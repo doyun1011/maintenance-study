@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08강 전기장과 전위 — 난로에서 멀어질수록 약해지는 것</title>
+<style>
+:root{--ink:#263951;--blue:#215bc6;--red:#c93e28;--line:#d5deea;--bg:#eef3fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+header{background:#1d2d47;color:#fff;padding:18px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:14px 10px 10px;display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 1px 3px rgba(30,50,80,.12)}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.04em}
+h2 span{color:var(--blue);margin-right:9px}
+.analogy{background:#eaf3ff;border-radius:12px;padding:10px 12px;margin:8px 0;color:#1b3f7e;font-weight:600}
+p{margin:8px 0}
+svg{display:block;width:100%;background:#f3f7fc;border-radius:14px;touch-action:manipulation;cursor:pointer}
+svg text{font-family:inherit}
+button{font:inherit;font-weight:700;min-height:46px;cursor:pointer;touch-action:manipulation;border:1px solid #ced7e4;background:#fff;border-radius:10px;color:#33445e;padding:0 4px}
+button[aria-pressed=true]{background:#1d2d47;color:#fff;border-color:#1d2d47}
+.pick{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}
+.pick button{flex:1;min-width:72px;letter-spacing:-.04em}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#526079;margin:6px 0}
+.playrow button{width:104px;color:#194eb0}
+.note{margin:6px 0 0}
+.big{text-align:center;font-weight:700;font-size:19px;padding:9px;margin:6px 0;color:#134fa7;background:#eaf3ff;border-radius:10px}
+.formula{text-align:center;font-weight:700;font-size:19px;padding:8px;margin:6px 0;border-top:1px solid var(--line)}
+.small{color:#495872;text-align:center}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center;vertical-align:middle}
+th{background:#eef3fa}
+td.l{text-align:left}
+.rows{display:grid;gap:6px;margin:8px 0}
+.rows div{display:flex;gap:8px;align-items:flex-start;background:#f6f9fd;border-radius:10px;padding:7px 10px}
+.rows b{color:var(--blue);min-width:20px}
+.tag{display:inline-block;font-size:14px;background:#eef3fa;color:#526079;border-radius:8px;padding:1px 8px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qtext{font-size:18px;font-weight:700;margin:10px 0;letter-spacing:-.02em}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;padding:10px 12px;min-height:50px;font-weight:600;line-height:1.45}
+.choices button.ok{background:#e4f5ea;border-color:#2f9a58;color:#14633a}
+.choices button.bad{background:#fdeceb;border-color:#c93e28;color:#8c2415}
+.exp{margin-top:10px;background:#f6f9fd;border-radius:12px;padding:10px 12px}
+.exp[hidden]{display:none}
+.exp b.r{color:#14633a}
+.next{width:100%;margin-top:10px;background:#1d2d47;color:#fff}
+.bar{height:8px;background:#e3eaf4;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+footer{max-width:560px;margin:0 auto;padding:6px 14px 30px;color:#546176;text-align:center;font-size:15px}
+</style></head><body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<header><h1>08강 전기장과 전위</h1>
+<p>전하 하나 = 난로 하나. 멀어질수록 약해져요.<br>영상을 보며 그림을 눌러 멈춰 보세요.</p></header>
+<main>
+
+<section class="card">
+<h2><span>01</span>전기장 · 난로의 온기</h2>
+<div class="analogy">난로 = 전하 Q · 온기가 닿는 공간 = 전기장 · 온기의 세기 = 전기장의 세기</div>
+<div class="pick" id="q1"><button>전하 Q 1배</button><button>전하 Q 2배</button></div>
+<div class="pick" id="r1"><button>1m</button><button>2m</button><button>3m</button></div>
+<svg id="s1" viewBox="0 0 340 200" role="img" aria-label="난로에서 멀어질수록 온도계 막대가 짧아지는 그림"></svg>
+<div class="playrow"><span id="s1Hint">그림을 누르면 멈춰요</span><button id="s1Play">Ⅱ 멈춤</button></div>
+<p class="big" id="r1out" aria-live="polite"></p>
+<p class="small">1m · 전하 1배일 때와 비교한 세기예요.</p>
+<p class="formula">E = 9×10⁹ · Q / r² <span style="font-weight:400">[V/m]</span></p>
+<p class="small">E 전기장의 세기 · Q 전하 · r 거리<br>단위 V/m = 볼트 퍼 미터 (1m당 볼트)</p>
+<p><b>쿨롱의 법칙과 다른 점</b>: 쿨롱은 전하 <b>둘</b> 사이의 힘, 전기장은 전하 <b>하나</b>가 둘레에 만드는 세기예요.</p>
+</section>
+
+<section class="card">
+<h2><span>02</span>전기력선 · 철가루가 보여 주는 힘의 모양</h2>
+<div class="analogy">자석 위에 철가루를 뿌리면 힘의 모양이 보여요. 전기도 눈에 안 보이는 힘을 선으로 그려요.</div>
+<div class="pick" id="m2"><button>(+) 하나</button><button>(−) 하나</button><button>(+)(−)</button><button>(+)(+)</button></div>
+<svg id="s2" viewBox="0 0 340 230" role="img" aria-label="전하 모양에 따른 전기력선"></svg>
+<div class="playrow"><span id="s2Hint">그림을 누르면 멈춰요</span><button id="s2Play">Ⅱ 멈춤</button></div>
+<p class="note" id="n2" aria-live="polite"></p>
+<b>성질 6가지</b>
+<div class="rows">
+<div><b>1</b>(+)에서 나와 (−)로 들어가요</div>
+<div><b>2</b>서로 교차하지 않아요 (한 점의 방향은 하나뿐)</div>
+<div><b>3</b>선의 접선 방향 = 그 점의 전기장 방향</div>
+<div><b>4</b>등전위면과 직각으로 만나요</div>
+<div><b>5</b>촘촘할수록 전기장이 세요 &nbsp;E = N / S (선 수 ÷ 면적)</div>
+<div><b>6</b>도체 표면에는 수직으로 출입, 도체 안에는 없어요</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>03</span>가우스의 정리 · 선이 몇 가닥 나올까</h2>
+<div class="analogy">같은 전하 Q라도 둘러싼 매질(공기·물·기름 등)에 따라 나오는 선 수가 달라져요.</div>
+<div class="pick" id="m3"><button>공기 (ε)</button><button>ε 2배 매질</button><button>ε 4배 매질</button><button>전속</button></div>
+<svg id="s3" viewBox="0 0 340 220" role="img" aria-label="매질에 따라 전하에서 나오는 선의 수가 달라지는 그림"></svg>
+<div class="playrow"><span id="s3Hint">그림을 누르면 멈춰요</span><button id="s3Play">Ⅱ 멈춤</button></div>
+<p class="big" id="n3" aria-live="polite"></p>
+<p class="formula">전기력선 수 = Q / ε</p>
+<p class="small">ε 유전율(입실론) = 매질이 전기장을 얼마나 잘 통과시키나</p>
+<p>가우스의 정리는 선을 세려는 게 아니라 <b>전기장의 세기(E)를 구하려고</b> 쓰는 법칙이에요.</p>
+</section>
+
+<section class="card">
+<h2><span>04</span>전속과 전속밀도 · 선이 퍼지면 성겨져요</h2>
+<div class="analogy">밥 1인분을 밥풀 수로 세지 않고 "한 공기"로 정한 것처럼, 전속은 1C에서 1가닥으로 정했어요. 전속밀도 = 면적당 가닥 수 (인구 밀도처럼).</div>
+<div class="pick" id="r4"><button>1m</button><button>2m</button><button>3m</button></div>
+<svg id="s4" viewBox="0 0 340 260" role="img" aria-label="전하에서 멀어질수록 같은 전속이 넓은 면에 퍼져 밀도가 줄어드는 그림"></svg>
+<div class="playrow"><span id="s4Hint">그림을 누르면 멈춰요</span><button id="s4Play">Ⅱ 멈춤</button></div>
+<p class="big" id="n4" aria-live="polite"></p>
+<p class="formula">D = Q / S = Q / 4πr² <span style="font-weight:400">[C/m²]</span></p>
+<p class="small">D = εE = ε₀εₛE &nbsp;(εₛ 비유전율)<br>S 구의 겉넓이 4πr² · 단위 C/m² = 쿨롬 퍼 제곱미터</p>
+</section>
+
+<section class="card">
+<h2><span>05</span>전위 · 전기의 높이(수위)</h2>
+<div class="analogy">물은 높은 곳(수위)에서 낮은 곳으로 흘러요. 전기의 높이가 전위예요. 전하에 가까울수록 높고, 멀수록 낮아요.</div>
+<div class="pick" id="m5"><button>영상 문제 (4m · 2m)</button><button>기출 원형 (2m · 1m)</button></div>
+<svg id="s5" viewBox="0 0 340 256" role="img" aria-label="전하에서 멀어질수록 전위가 낮아지는 곡선과 두 점의 전위차"></svg>
+<div class="playrow"><span id="s5Hint">그림을 누르면 멈춰요</span><button id="s5Play">Ⅱ 멈춤</button></div>
+<p class="big" id="n5" aria-live="polite"></p>
+<p class="formula">V = 9×10⁹ · Q / r <span style="font-weight:400">[V]</span></p>
+<p><b>등전위면</b>은 지도의 등고선과 같아요. 높이(전위)가 같은 점을 이은 면이고, 전기력선과 항상 직각이에요.</p>
+</section>
+
+<section class="card">
+<h2><span>06</span>한눈에 비교</h2>
+<table>
+<tr><th>이름</th><th>식</th><th>거리 2배면</th></tr>
+<tr><td>쿨롱의 힘 F<br><small>전하 둘</small></td><td>Q₁Q₂ / r²</td><td><b>1/4배</b></td></tr>
+<tr><td>전기장 E<br><small>전하 하나</small></td><td>Q / r²</td><td><b>1/4배</b></td></tr>
+<tr><td>전위 V<br><small>전하 하나</small></td><td>Q / r</td><td><b>1/2배</b></td></tr>
+</table>
+<table>
+<tr><th>이 말이 나오면</th><th>단위</th></tr>
+<tr><td class="l">전기장(전계·전장)의 세기</td><td>V/m (N/C)</td></tr>
+<tr><td class="l">전속밀도</td><td>C/m²</td></tr>
+<tr><td class="l">전위</td><td>V (= J/C = N·m/C)</td></tr>
+<tr><td class="l">자계의 세기 / 자속밀도</td><td>A/m / Wb/m²</td></tr>
+</table>
+</section>
+
+<section class="card" id="quiz">
+<h2><span>07</span>문제 풀이 11문제</h2>
+<p class="small" style="margin-top:0">숫자키 1~4로 답하고, 해설을 본 뒤 아무 숫자나 Enter로 다음 문제.</p>
+<div class="bar"><i id="qbar"></i></div>
+<div id="qbox"></div>
+</section>
+
+</main>
+<footer>영상 대조 전 시안<br>영상에는 문제 글이 안 나와서(강사님이 교재를 읽음) 같은 문제를 기출 사이트(모두CBT 등)에서 찾아 넣었어요. 보기 순서·숫자가 영상과 다를 수 있고, 각 문제에 출처를 적었어요.</footer>
+
+<script>
+const $=function(id){return document.getElementById(id)};
+const BLUE='#215bc6',RED='#c93e28',INK='#263951';
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||20)+'" font-weight="'+(o.bold?700:500)+'" fill="'+(o.col||INK)+'" text-anchor="'+(o.anchor||'middle')+'">'+s+'</text>'}
+function dot(x,y,plus,r){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(plus?RED:BLUE)+'"/><path transform="translate('+x+' '+y+')" d="M-'+r*.5+' 0H'+r*.5+(plus?' M0 -'+r*.5+'V'+r*.5:'')+'" stroke="#fff" stroke-width="'+Math.max(2.5,r*.18)+'" stroke-linecap="round"/>';
+}
+function choose(id,fn){
+ const b=$(id).children;
+ for(let i=0;i<b.length;i++)b[i].onclick=function(){
+  for(let j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',i===j?'true':'false');
+  fn(i)};
+ b[0].click();
+}
+/* 장면: 진짜로 멈추는 재생기 */
+const scenes=[];
+function scene(id,draw){
+ const svg=$(id),btn=$(id+'Play'),hint=$(id+'Hint');
+ const s={t:0,play:true,vis:true,draw:draw};
+ s.render=function(){svg.innerHTML=draw(s.t)};
+ function toggle(){s.play=!s.play;btn.textContent=s.play?'Ⅱ 멈춤':'▶ 이어서';hint.textContent=s.play?'그림을 누르면 멈춰요':'누르면 이어서 재생돼요'}
+ svg.onclick=btn.onclick=toggle;
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){s.vis=e[0].isIntersecting}).observe(svg);
+ scenes.push(s);s.render();return s;
+}
+let last=null;
+function loop(ts){
+ if(last!==null){const dt=Math.min(.1,(ts-last)/1000);scenes.forEach(function(s){if(s.play&&s.vis){s.t+=dt;s.render()}})}
+ last=ts;requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* 01 난로 */
+const st1={q:1,r:1};
+const F1={'1-1':'1배','1-2':'1/4배','1-3':'1/9배','2-1':'2배','2-2':'1/2배','2-3':'2/9배'};
+function heat(t){
+ const X0=50,sc=70;
+ let g='<path d="M8 150H332" stroke="#b6c4d8" stroke-width="2"/>';
+ for(let i=0;i<4;i++){
+  const u=((t/10)+i/4)%1,rad=u*270,op=.8*Math.pow(1-u,1.5)*(st1.q===2?1:.7);
+  g+='<circle cx="'+X0+'" cy="130" r="'+rad.toFixed(1)+'" fill="none" stroke="'+RED+'" stroke-width="4" opacity="'+op.toFixed(3)+'"/>';
+ }
+ g+='<rect x="20" y="104" width="60" height="46" rx="8" fill="#52647a"/><path d="M50 62c-16 18-16 30-6 36c-2-8 4-12 6-16c2 8 14 10 8 22c14-8 20-24-8-42z" fill="'+RED+'" transform="translate(0 14)"/>'+T(50,134,'Q'+(st1.q===2?'×2':''),{col:'#fff',bold:1});
+ const x=X0+st1.r*sc,v=st1.q/(st1.r*st1.r),h=44*v;
+ g+='<rect x="'+(x-10)+'" y="'+(150-h)+'" width="20" height="'+h+'" rx="5" fill="'+BLUE+'"/>';
+ [1,2,3].forEach(function(m){const xx=X0+m*sc;g+='<path d="M'+xx+' 150v8" stroke="#70839e" stroke-width="2"/>'+T(xx,182,m+'m',{bold:m===st1.r,col:m===st1.r?BLUE:'#70839e'})});
+ return g+T(x,Math.min(140,150-h-8),'세기',{col:BLUE,bold:1});
+}
+const sc1=scene('s1',heat);
+function upd1(){$('r1out').textContent='세기 = '+F1[st1.q+'-'+st1.r];sc1.render()}
+choose('q1',function(i){st1.q=i+1;upd1()});
+choose('r1',function(i){st1.r=i+1;upd1()});
+
+/* 02 전기력선 */
+const M2=[
+ {c:[{x:170,y:115,q:1}],n:'(+)에서 사방으로 나가요.'},
+ {c:[{x:170,y:115,q:-1}],n:'(−)로 사방에서 들어와요.'},
+ {c:[{x:95,y:115,q:1},{x:245,y:115,q:-1}],n:'(+)에서 나와 (−)로 들어가요. 서로 끌어당기는 모양이에요.'},
+ {c:[{x:95,y:115,q:1},{x:245,y:115,q:1}],n:'서로 밀어내서 선이 만나지 않고 가운데가 비어요.'}
+];
+function trace(charges){
+ const paths=[],pos=charges.filter(function(c){return c.q>0}),srcs=pos.length?pos:charges,sign=pos.length?1:-1;
+ srcs.forEach(function(c){
+  for(let k=0;k<12;k++){
+   const a=k*Math.PI/6+.26;let x=c.x+13*Math.cos(a),y=c.y+13*Math.sin(a);const pts=[[x,y]];
+   for(let s=0;s<900;s++){
+    let ex=0,ey=0;
+    charges.forEach(function(d){const dx=x-d.x,dy=y-d.y,r2=dx*dx+dy*dy,r=Math.sqrt(r2);ex+=d.q*dx/(r2*r);ey+=d.q*dy/(r2*r)});
+    const m=Math.hypot(ex,ey)||1;x+=sign*ex/m*3;y+=sign*ey/m*3;pts.push([x,y]);
+    if(x<-5||x>345||y<-5||y>235)break;
+    if(charges.some(function(d){return d!==c&&d.q*c.q<0&&Math.hypot(x-d.x,y-d.y)<12}))break;
+   }
+   paths.push(sign>0?pts:pts.reverse());
+  }
+ });
+ return paths;
+}
+let m2=0;const cache2=[];
+function lines2(i){
+ if(cache2[i])return cache2[i];
+ const paths=trace(M2[i].c);let s='';
+ paths.forEach(function(p){
+  s+='<path d="M'+p.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'" fill="none" stroke="#7f9fd4" stroke-width="2.5"/>';
+  const m=Math.floor(p.length/2),a=p[Math.max(0,m-1)],b=p[Math.min(p.length-1,m+1)],ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  s+='<path transform="translate('+p[m][0].toFixed(1)+' '+p[m][1].toFixed(1)+') rotate('+ang.toFixed(1)+')" d="M-6 -6L7 0L-6 6Z" fill="#4a73bd"/>';
+ });
+ return cache2[i]={paths:paths,svg:s};
+}
+function field(t){
+ const L=lines2(m2);let g=L.svg;
+ L.paths.forEach(function(p,i){
+  const u=((t/16)+(i%4)/4)%1,q=p[Math.floor(u*(p.length-1))];
+  g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5" fill="#1d2d47"/>';
+ });
+ M2[m2].c.forEach(function(c){g+=dot(c.x,c.y,c.q>0,13)});
+ return g;
+}
+const sc2=scene('s2',field);
+choose('m2',function(i){m2=i;$('n2').textContent=M2[i].n;sc2.render()});
+
+/* 03 가우스 */
+let m3=0;
+const M3=[
+ {k:1,bg:'#f3f7fc',lab:'공기',t:'전기력선 16가닥 = Q/ε'},
+ {k:2,bg:'#e3ecf8',lab:'ε 2배 매질',t:'ε가 2배 → 전기력선 8가닥'},
+ {k:4,bg:'#d3e2f4',lab:'ε 4배 매질',t:'ε가 4배 → 전기력선 4가닥'},
+ {k:1,bg:'#f3f7fc',lab:'어떤 매질이든',t:'전속 = Q 가닥 (매질과 관계없이 1C에서 1가닥)',flux:1}
+];
+function gauss(t){
+ const m=M3[m3],N=m.flux?12:16/m.k;let g='<rect x="0" y="0" width="340" height="220" fill="'+m.bg+'"/>';
+ for(let i=0;i<N;i++){
+  const a=i*2*Math.PI/N+.2,c=Math.cos(a),s=Math.sin(a);
+  g+='<path d="M'+(170+c*18).toFixed(1)+' '+(110+s*18).toFixed(1)+'L'+(170+c*80).toFixed(1)+' '+(110+s*80).toFixed(1)+'" stroke="#7f9fd4" stroke-width="3"/>';
+  const u=((t/9)+(i%4)/4)%1,d=18+u*62;
+  g+='<circle cx="'+(170+c*d).toFixed(1)+'" cy="'+(110+s*d).toFixed(1)+'" r="4.5" fill="#1d2d47"/>';
+  g+='<path transform="translate('+(170+c*50).toFixed(1)+' '+(110+s*50).toFixed(1)+') rotate('+(a*180/Math.PI).toFixed(1)+')" d="M-6 -6L7 0L-6 6Z" fill="#4a73bd"/>';
+ }
+ return g+dot(170,110,true,18)+T(170,22,m.lab,{bold:1})+T(170,212,'Q = 1C',{col:'#70839e'});
+}
+const sc3=scene('s3',gauss);
+choose('m3',function(i){m3=i;$('n3').textContent=M3[i].t;sc3.render()});
+
+/* 04 전속밀도 */
+let r4=1;
+function flux(t){
+ let g='';
+ for(let m=3;m>=1;m--)g+='<circle cx="170" cy="125" r="'+(m*40)+'" fill="none" stroke="'+(m===r4?BLUE:'#b6c4d8')+'" stroke-width="'+(m===r4?5:2)+'" '+(m===r4?'':'stroke-dasharray="6 6"')+'/>';
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6+.26,c=Math.cos(a),s=Math.sin(a);
+  g+='<path d="M'+(170+c*16).toFixed(1)+' '+(125+s*16).toFixed(1)+'L'+(170+c*124).toFixed(1)+' '+(125+s*124).toFixed(1)+'" stroke="#7f9fd4" stroke-width="2.5"/>';
+  const u=((t/10)+(i%4)/4)%1,d=16+u*108;
+  g+='<circle cx="'+(170+c*d).toFixed(1)+'" cy="'+(125+s*d).toFixed(1)+'" r="3.5" fill="#1d2d47"/>';
+  g+='<circle cx="'+(170+c*r4*40).toFixed(1)+'" cy="'+(125+s*r4*40).toFixed(1)+'" r="5" fill="'+BLUE+'"/>';
+ }
+ return g+dot(170,125,true,15)+T(170,252,'r = '+r4+'m 의 구 · 전속 12가닥',{bold:1,col:BLUE});
+}
+const sc4=scene('s4',flux);
+const A4=['1배','4배','9배'],D4=['1배','1/4배','1/9배'];
+choose('r4',function(i){r4=i+1;$('n4').innerHTML='면적 '+A4[i]+' → 전속밀도 '+D4[i];sc4.render()});
+
+/* 05 전위 */
+let m5=0;
+const M5=[{rq:2,rp:4,vq:90,vp:45,d:45},{rq:1,rp:2,vq:180,vp:90,d:90}];
+function X5(r){return 30+r*58}
+function Y5(v){return 215-.85*v}
+function pot(t){
+ const m=M5[m5];
+ let g='<path d="M20 215H332" stroke="#70839e" stroke-width="2"/>',pts=[];
+ for(let r=.8;r<=5.2;r+=.1)pts.push(X5(r).toFixed(1)+' '+Y5(180/r).toFixed(1));
+ g+='<path d="M'+pts.join('L')+'" fill="none" stroke="#7f9fd4" stroke-width="4"/>';
+ g+='<circle cx="30" cy="215" r="10" fill="'+RED+'"/>'+T(30,250,'전하',{col:RED,bold:1});
+ [['Q',m.rq,m.vq],['P',m.rp,m.vp]].forEach(function(p){
+  const x=X5(p[1]),y=Y5(p[2]);
+  g+='<path d="M'+x+' 215V'+y.toFixed(1)+'" stroke="#70839e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="6" fill="'+INK+'"/>'+T(x+8,(y+30).toFixed(1),p[0]+' '+p[2]+'V',{bold:1,anchor:'start'})+T(x,236,p[1]+'m',{col:'#70839e'});
+ });
+ const xp=X5(m.rp),yq=Y5(m.vq),yp=Y5(m.vp);
+ g+='<path d="M'+X5(m.rq)+' '+yq.toFixed(1)+'H'+(xp+10)+'M'+(xp+10)+' '+yq.toFixed(1)+'V'+yp.toFixed(1)+'" stroke="'+RED+'" stroke-width="3" fill="none"/>'+T(334,28,'전위차 '+m.d+'V',{anchor:'end',col:RED,bold:1});
+ const u=((t/10)%1),e=u<.15?0:u>.85?1:(u-.15)/.7,r=m.rq+(m.rp-m.rq)*e;
+ g+='<circle cx="'+X5(r).toFixed(1)+'" cy="'+(Y5(180/r)-9).toFixed(1)+'" r="9" fill="'+BLUE+'"/>';
+ return g;
+}
+const sc5=scene('s5',pot);
+choose('m5',function(i){
+ m5=i;const m=M5[i];
+ $('n5').innerHTML='Q점 '+m.vq+'V − P점 '+m.vp+'V = <span style="color:'+RED+'">'+m.d+'[V]</span>';
+ sc5.render();
+});
+
+/* 07 문제 풀이 */
+const Q=[
+ {src:'기출 원문 · 05년 4회',q:'다음 중 전기력선의 성질로 틀린 것은?',c:['전기력선은 양전하에서 나와 음전하에서 끝난다.','전기력선은 접선방향이 그 점의 전장의 방향이다.','전기력선의 밀도는 전장의 크기를 나타낸다.','전기력선은 서로 교차한다.'],a:4,
+  e:'한 점에서 힘의 방향은 하나뿐이에요. 그래서 선이 서로 <b>교차하지 않아요</b>. ④가 틀린 설명이에요.'},
+ {src:'기출 원문 · 16년 3회',q:'전기력선에 대한 설명으로 틀린 것은?',c:['같은 전기력선은 흡인한다.','전기력선은 서로 교차하지 않는다.','전기력선은 도체의 표면에 수직으로 출입한다.','전기력선은 양전하의 표면에서 나와서 음전하의 표면에서 끝난다.'],a:1,
+  e:'같은 방향의 전기력선끼리는 서로 <b>반발</b>해요. 끌어당기지 않아요. ①이 틀린 설명이에요.'},
+ {src:'기출 원문 · 15년 1회',q:'전기장의 세기 단위로 옳은 것은?',c:['H/m','F/m','AT/m','V/m'],a:4,
+  e:'전기장의 세기 = 1m당 볼트 = <b>V/m</b>.<br>H/m 투자율 · F/m 유전율 · AT/m 자계의 세기예요.'},
+ {src:'영상 숫자 · 보기는 연습용',q:'2×10⁻⁶[C]의 점전하로부터 100[cm] 떨어진 점의 전기장의 세기는?',c:['1.8 [V/m]','180 [V/m]','1.8×10⁴ [V/m]','9×10³ [V/m]'],a:3,
+  e:'먼저 100cm = <b>1m</b>.<br>E = 9×10⁹ × 2×10⁻⁶ / 1² = 18,000 = <b>1.8×10⁴ [V/m]</b><br>cm를 m로 안 바꾸면 틀려요.'},
+ {src:'영상 문제 유형 · 보기는 연습용',q:'전기력선의 밀도를 이용하여 주로 대칭 정전계의 세기를 구하는 데 이용되는 법칙은?',c:['쿨롱의 법칙','가우스의 법칙','패러데이의 법칙','렌츠의 법칙'],a:2,
+  e:'선의 밀도 = 전기장의 세기. 대칭인 모양에서 이 세기를 구하는 법칙이 <b>가우스의 법칙</b>이에요.'},
+ {src:'기출 유형 · 보기 순서는 영상 기준',q:'가우스의 정리를 이용하여 구하는 것은?',c:['전위','전계의 세기','전계의 에너지','전하간의 힘'],a:2,
+  e:'가우스의 정리로 구하는 것은 <b>전계(전기장)의 세기</b>예요.<br>전하 사이의 힘은 쿨롱의 법칙이에요.'},
+ {src:'기출 유형 · 보기는 영상 언급 기준',q:'전속밀도의 단위는?',c:['C/m²','A/m','Wb/m²','V/m'],a:1,
+  e:'전속밀도 = 전속(C) ÷ 면적(m²) = <b>C/m²</b>.<br>A/m 자계의 세기 · Wb/m² 자속밀도 · V/m 전계의 세기.'},
+ {src:'기출 원문 · 전기산업기사 20년 3회 (보기 순서는 영상과 다를 수 있음)',q:'반지름이 a[m]인 도체구에 전하 Q[C]을 주었을 때, 구 중심에서 r[m] 떨어진 구 외부(r>a)의 한 점에서의 전속밀도 D[C/m²]는?',c:['Q / 4πa²','Q / 4πr²','Q / 4πεa²','Q / 4πεr²'],a:2,
+  e:'전속은 Q 가닥이고, 반지름 r인 구의 겉넓이는 4πr²예요.<br>D = Q / 4πr² (영상은 같은 식이 4번 자리).<br>ε이 들어가면 전속밀도가 아니라 전기장 E 식이에요.'},
+ {src:'기출 원문 · 10년 2회',q:'비유전율 2.5의 유전체 내부의 전속밀도가 2×10⁻⁶[C/m²]되는 점의 전기장의 세기는?',c:['18×10⁴ [V/m]','9×10⁴ [V/m]','6×10⁴ [V/m]','3.6×10⁴ [V/m]'],a:2,
+  e:'E = D / (ε₀·εₛ) = 2×10⁻⁶ / (8.855×10⁻¹² × 2.5)<br>≈ <b>9×10⁴ [V/m]</b>'},
+ {src:'기출 원문 유형 · 보기 순서는 영상 기준',q:'전위의 단위로 맞지 않은 것은?',c:['V/m','J/C','N·m/C','V'],a:1,
+  e:'<b>V/m</b>은 전기장의 세기 단위예요.<br>전위는 V = J/C = N·m/C 모두 맞아요.'},
+ {src:'영상 숫자 · 기출 원형은 21년 1회',q:'공기 중에 놓인 2×10⁻⁸[C]의 전하에서 4[m] 떨어진 점 P와 2[m] 떨어진 점 Q의 전위차는?',c:['45 [V]','90 [V]','135 [V]','180 [V]'],a:1,
+  e:'V = 9×10⁹ × 2×10⁻⁸ / r = 180 / r<br>Q점(2m) = 90V, P점(4m) = 45V<br>전위차 = 90 − 45 = <b>45[V]</b><br><span class="tag">기출 원형</span> P 2m · Q 1m이면 180 − 90 = 90V (보기 80/90/100/110)'}
+];
+let qi=0,qdone=false,qscore=0,qwrong=[],list=Q.slice();
+function showQ(){
+ const box=$('qbox');
+ if(qi>=list.length){
+  $('qbar').style.width='100%';
+  box.innerHTML='<p class="big">'+qscore+' / '+list.length+' 맞았어요</p>'+(qwrong.length?'<p>틀린 문제: '+qwrong.map(function(n){return n+'번'}).join(', ')+'</p><button class="next" id="again">틀린 것만 다시</button>':'<p>모두 맞았어요.</p>')+'<button class="next" id="all" style="background:#fff;color:#1d2d47">처음부터 다시</button>';
+  if($('again'))$('again').onclick=function(){const w=qwrong.slice();startQ(Q.filter(function(x,i){return w.indexOf(i+1)>=0}))};
+  $('all').onclick=function(){startQ(Q.slice())};
+  return;
+ }
+ const q=list[qi];qdone=false;
+ $('qbar').style.width=(qi/list.length*100)+'%';
+ box.innerHTML='<div class="qhead"><b>'+(Q.indexOf(q)+1)+'번 <span style="font-weight:400">('+(qi+1)+'/'+list.length+')</span></b></div><span class="tag">'+q.src+'</span><div class="qtext">'+q.q+'</div><div class="choices" id="ch"></div><div class="exp" id="ex" hidden></div><button class="next" id="nx" hidden>다음 문제 ▶</button>';
+ q.c.forEach(function(t,i){const b=document.createElement('button');b.innerHTML=(i+1)+'&nbsp; '+t;b.onclick=function(){pickQ(i+1)};$('ch').appendChild(b)});
+ $('nx').onclick=nextQ;
+}
+function startQ(l){list=l;qi=0;qscore=0;qwrong=[];showQ()}
+function pickQ(n){
+ if(qdone)return;qdone=true;
+ const q=list[qi],ok=n===q.a,bs=$('ch').children;
+ bs[q.a-1].classList.add('ok');
+ if(!ok){bs[n-1].classList.add('bad');qwrong.push(Q.indexOf(q)+1)}else qscore++;
+ $('ex').innerHTML=(ok?'<b class="r">정답!</b> ':'<b style="color:#8c2415">정답은 '+q.a+'번.</b> ')+q.e;
+ $('ex').hidden=false;$('nx').hidden=false;
+}
+function nextQ(){qi++;showQ()}
+document.addEventListener('keydown',function(e){
+ if(qi>=list.length)return;
+ if(e.key>='1'&&e.key<='4'){if(!qdone)pickQ(+e.key);else nextQ()}
+ else if(e.key==='Enter'&&qdone)nextQ();
+});
+showQ();
+</script>
+</body></html>
