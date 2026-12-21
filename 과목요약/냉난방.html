@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냉·난방장치 요약</title>
+<link rel="stylesheet" href="lib/edu.css?v=2612191454">
+<link rel="stylesheet" href="lib/sum.css?v=2612191454">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.two.four{grid-template-columns:repeat(4,1fr)}
+.two.five{grid-template-columns:repeat(5,1fr)}.two.five button{font-size:13px}
+.two .lb{grid-column:1/-1;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:-4px}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.fig.big{max-width:560px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:56px;height:56px;border-radius:12px}.lamp div>b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}
+.ask li{margin:8px 0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L);line-height:1.5}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;margin:8px 0;font-weight:700;font-size:15px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:4px 8px}.flowc span.k{background:#fff3d6;border-color:#f2b84b}.flowc i{font-style:normal;color:#5b6475;padding:0 2px}
+.vt td:first-child{white-space:normal;word-break:keep-all}
+.vt .ab{display:block;font-weight:400}
+.chk{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}.chk summary{font-weight:700;cursor:pointer;line-height:1.5}.chk div{margin-top:8px;line-height:1.6;color:#394255}
+.stp li{margin:8px 0;line-height:1.55}
+.gwp{margin:8px 0}.gwp div{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px;font-weight:700}
+.gwp span{display:block;height:24px;border-radius:6px;color:#fff;font-size:13px;line-height:24px;padding:0 6px;white-space:nowrap}
+@media print{.two,.actl{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>냉·난방장치</h1>
+  <p>냉매가 도는 길 · 공조기 · 자동 에어컨 · 냉매 교환을 움직이는 그림으로</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="adv">어드바이저용</button>
+  <button data-p="know">상식</button>
+  <button data-p="quizp">점검 문제</button>
+  <button data-p="blankp">백지 노트</button>
+</nav>
+<main>
+
+<!-- ================= 시험용 ================= -->
+<div class="page" id="exam">
+<div class="snav card">
+  <button data-s="cycle">냉방 사이클</button><button data-s="parts">부품</button><button data-s="heat">난방·공조기</button>
+  <button data-s="auto">자동 에어컨</button><button data-s="gas">냉매</button><button data-s="work">점검·충전</button>
+</div>
+
+<!-- ---------- 냉방 사이클 ---------- -->
+<div class="sec" id="exam-cycle">
+<section class="card">
+  <h2>에어컨은 "열을 옮기는 장치"예요 <span class="star">핵심</span></h2>
+  <p class="lead">손에 알코올을 바르면 <b>마르면서 시원</b>하죠? <b>액체가 기체로 바뀔 때 주위의 열을 가져가기</b> 때문이에요.</p>
+  <div class="def">실내에서 <em>열을 먹고</em>(증발기)<br>차 앞에서 <em>열을 버려요</em>(응축기)</div>
+  <p class="cond">교재: 냉방장치는 "액체가 증발할 때 주위의 열을 흡수하는 현상(잠열)"을 이용해요.</p>
+</section>
+
+<section class="card">
+  <h2>냉매가 도는 길 <span class="star">자주</span></h2>
+  <p class="lead">방식을 고르고, 그림 속 <b>부품을 눌러</b> 보세요.</p>
+  <div class="two"><button data-cyc="txv" class="on">TXV <span class=ab>(팽창밸브 방식)</span></button><button data-cyc="ccot">CCOT <span class=ab>(오리피스 방식)</span></button></div>
+  <svg class="fig big" id="f_cycle" viewBox="0 0 360 400" role="img" aria-label="냉방 사이클 흐름도"></svg>
+  <div class="leg"><span><i style="background:#e0582b"></i>뜨거운 고압 기체</span><span><i style="background:#f59e0b"></i>고압 액체</span><span><i style="background:#22b8cf"></i>차가운 안개(습증기)</span><span><i style="background:#2563eb"></i>차가운 저압 기체</span></div>
+  <div class="actl"><button data-pl="f_cycle">⏸ 멈춤</button></div>
+  <div class="pinfo" id="cycInfo" aria-live="polite">👆 그림 속 <b>부품을 눌러 보세요.</b></div>
+</section>
+
+<section class="card">
+  <h2>고압 쪽과 저압 쪽 <span class="star">압력 측정</span></h2>
+  <table class="vt">
+    <tr><th></th><th>고압 쪽</th><th>저압 쪽</th></tr>
+    <tr><td>어디부터</td><td><b>압축기 나간 뒤</b> ~ 팽창밸브 앞</td><td><b>팽창밸브 뒤</b> ~ 압축기 앞</td></tr>
+    <tr><td>파이프</td><td>상대적으로 <b>가는</b> 관</td><td>상대적으로 <b>굵은</b> 관</td></tr>
+    <tr><td>게이지 호스</td><td><b style="color:#d64545">빨강</b></td><td><b style="color:#2563eb">파랑</b></td></tr>
+  </table>
+  <p class="cond">저압 쪽이 굵은 까닭: 압력이 낮은 기체는 부피가 커요. 가는 관이면 잘 못 지나가요.</p>
+</section>
+
+<section class="card">
+  <h2>TXV ↔ CCOT <span class="star">헷갈림</span></h2>
+  <div class="def">차이는 딱 하나에서 시작해요<br><em>냉매 양을 조절할 수 있나?</em></div>
+  <p class="lead">뜨거운 팬에 <b>물 떨어뜨리기</b>로 생각해 보세요. 팬 = 증발기, 물 = 냉매예요. 두 버튼을 바꿔 눌러 보세요.</p>
+  <div class="two"><button data-tx="txv" class="on">TXV <span class=ab>(보면서 조절)</span></button><button data-tx="ccot">CCOT <span class=ab>(구멍 고정)</span></button></div>
+  <div class="two"><button data-wx="hot" class="on">🔥 더운 날</button><button data-wx="cool">🍃 선선한 날</button></div>
+  <svg class="fig" id="f_txcc" style="max-width:440px" viewBox="0 0 360 500" role="img" aria-label="TXV와 CCOT 비교"></svg>
+  <div class="actl"><button data-pl="f_txcc">⏸ 멈춤</button></div>
+  <div class="capt" id="c_txcc"></div>
+
+  <h3>흐르는 순서와 이유 <span class="star">순서 시험</span></h3>
+  <p class="cond">위 TXV/CCOT 버튼을 바꾸면 순서도 같이 바뀌어요.</p>
+  <div class="flowc" id="txFlow"></div>
+  <div id="txSteps"></div>
+
+  <h3>왜 탱크 자리가 다를까?</h3>
+  <div class="pair"><b>TXV: 밸브가 있으니 → 탱크는 밸브 <u>앞</u> (고압)</b>
+    <div>① 밸브가 증발기 출구 온도를 보고 <b>딱 끓일 만큼만</b> 보내요<br>② 그래서 압축기에는 <b>기체만</b> 가요<br>③ 대신 밸브가 갑자기 크게 열어도 줄 액체가 있어야 해요 → 밸브 앞에 <b>받아 둬요</b><br>= <b>리시버</b>(receiver, 받아 두는 통) + <b>드라이어</b>(dryer, 말리는 것: 수분 제거)</div></div>
+  <div class="pair"><b>CCOT: 구멍뿐이니 → 탱크는 압축기 <u>앞</u> (저압)</b>
+    <div>① 구멍 크기가 고정이라 <b>양을 못 줄여요</b><br>② 선선한 날은 다 못 끓이고 <b>액체가 남아요</b><br>③ 액체가 압축기로 가면 부서져요 → 압축기 앞에 <b>모아 둬요</b><br>= <b>어큐뮬레이터</b>(accumulator, 모으는 통)<br>④ 증발기가 너무 차가워지면 → <b>압축기를 껐다 켜요</b><br>= <b>Clutch Cycling</b>(클러치 반복) <b>Orifice</b>(구멍) <b>Tube</b>(관). 이름이 곧 방식이에요</div></div>
+  <div class="key"><b>한 줄 기억</b>: <b>밸브</b>가 있으면 <b>앞에서 받아 두고</b>(고압), <b>구멍</b>뿐이면 <b>뒤에서 모아 둔다</b>(저압)</div>
+  <p class="cond"><b>압력 스위치로 어떻게 온도를 알아요?</b> 냉매는 <b>압력이 낮아지면 온도도 내려가요</b>. 그래서 저압이 너무 낮다 = 증발기가 얼 만큼 차갑다는 신호예요.</p>
+
+  <h3>표로 정리</h3>
+  <table class="vt">
+    <tr><th></th><th>TXV <span class=ab>(Thermal eXpansion Valve, 온도식 팽창밸브)</span></th><th>CCOT <span class=ab>(Clutch Cycling Orifice Tube, 클러치를 껐다 켜는 오리피스 방식)</span></th></tr>
+    <tr><td>순서</td><td>압축기→응축기→<b>리시버드라이어</b>→<b>팽창밸브</b>→증발기</td><td>압축기→응축기→<b>오리피스 튜브</b>→증발기→<b>어큐뮬레이터</b></td></tr>
+    <tr><td>압력 낮추기</td><td>팽창밸브 (양을 <b>조절</b>)</td><td>오리피스 튜브 (구멍 크기 <b>고정</b>)</td></tr>
+    <tr><td>수분·이물질</td><td>리시버드라이어 (<b>고압</b> 쪽)</td><td>어큐뮬레이터 (<b>저압</b> 쪽, 증발기와 압축기 사이)</td></tr>
+    <tr><td>압축기 제어</td><td>압력 스위치·핀서모</td><td>어큐뮬레이터의 <b>저압 스위치</b></td></tr>
+  </table>
+  <p class="cond">교재: CCOT 저압 스위치의 가운데 나사를 좌우로 돌리면 압축기 작동 시간(냉방 상태)을 조절할 수 있어요.</p>
+  <h3>스스로 확인 <small>눌러서 답 보기</small></h3>
+  <details class="chk"><summary>선선한 날 CCOT에서 압축기를 지키는 두 가지는?</summary><div><b>어큐뮬레이터</b>가 남은 액체를 모으고, 너무 차가우면 <b>압축기를 꺼요</b>.</div></details>
+  <details class="chk"><summary>TXV의 탱크는 왜 밸브 "앞"에 있어요?</summary><div>밸브가 크게 열 때 바로 줄 <b>액체</b>를 받아 두려고요. 압축기 쪽은 밸브가 조절해 줘서 <b>기체만</b> 가요.</div></details>
+  <details class="chk"><summary>더운 날, TXV 밸브는 크게 열까요 작게 열까요?</summary><div><b>크게</b>. 팬이 뜨거울수록 물을 많이 부어도 다 끓는 것과 같아요.</div></details>
+</section>
+</div>
+
+<!-- ---------- 부품 ---------- -->
+<div class="sec" id="exam-parts">
+<section class="card">
+  <h2>부품은 어디에 있어요?</h2>
+  <p class="lead">위에서 본 차예요. <b>앞이 위쪽</b>. 차마다 조금씩 달라요.</p>
+  <svg class="fig big" id="f_map" viewBox="0 0 360 430" role="img" aria-label="냉난방 부품 위치"></svg>
+</section>
+
+<section class="card">
+  <h2>압축기 <span class="ab">(컴프레서)</span> <span class="star">자주</span></h2>
+  <p class="lead">냉매를 <b>눌러서 돌리는 펌프</b>예요. 엔진 차는 <b>크랭크축 풀리의 벨트</b>가 돌려요.</p>
+  <div class="two"><button data-clu="off" class="on">A/C 끔</button><button data-clu="on">A/C 켬</button></div>
+  <svg class="fig" id="f_clutch" viewBox="0 0 360 230" role="img" aria-label="마그네틱 클러치"></svg>
+  <div class="actl"><button data-pl="f_clutch">⏸ 멈춤</button></div>
+  <div class="capt" id="c_clu">A/C <b>끔</b>: 풀리는 벨트 따라 <b>혼자 돌고</b>, 압축기는 <b>멈춰</b> 있어요</div>
+  <table class="vt">
+    <tr><th>무엇</th><th>설명</th></tr>
+    <tr><td>마그네틱 클러치</td><td>코일에 전기 → 자석이 원판을 당겨 붙임 → 압축기가 돌아요. 붙을 때 "<b>딸깍</b>"</td></tr>
+    <tr><td>공기 간극 <span class=ab>(에어 갭)</span></td><td>원판과 풀리 사이 틈. 규정 <b>0.35~0.62mm</b>(교재 예, 차마다 다름). <b>필러 게이지</b>로 둘레 <b>3곳</b>, <b>심(shim)</b> 두께로 조정</td></tr>
+    <tr><td>고압 안전밸브 <span class=ab>PRV (Pressure Relief Valve, 압력 방출 밸브)</span></td><td>압력이 너무 높으면 냉매를 <b>밖으로 빼서</b> 터지지 않게</td></tr>
+    <tr><td>외부 가변용량 사판식</td><td><b>ECV</b> <span class=ab>(Electronic Control Valve, 전자식 용량 제어 밸브)</span>로 뿜는 양을 조절. 클러치를 껐다 켜지 않아 <b>조용</b>하고 <b>연비</b>에 유리</td></tr>
+    <tr><td>전동식 압축기</td><td>전기차처럼 엔진이 없으면 <b>모터</b>로 돌려요</td></tr>
+  </table>
+  <div class="warnb">⚠ 하이브리드·전기차 전동 압축기는 <b>고전압</b>이에요. 냉동오일은 전기가 안 통하는 <b>POE</b> <span class=ab>(Polyolester, 절연성 오일)</span>만 써요. 일반 차의 <b>PAG</b> <span class=ab>(Polyalkylene Glycol, 일반 에어컨 오일)</span>가 섞이면 절연이 나빠져 고장·감전 위험이 생길 수 있어요. 고전압 작업은 교육받은 사람이 절차대로 해요.</div>
+</section>
+
+<section class="card">
+  <h2>응축기 <span class="ab">(콘덴서)</span></h2>
+  <ul>
+    <li><b>라디에이터 앞</b>에 있어요. 달릴 때 <b>바람</b>을 가장 먼저 맞으려고요</li>
+    <li>뜨거운 기체를 식혀 <b>액체</b>로 만들어요</li>
+    <li>A/C를 켜면 <b>냉각팬·응축기 팬</b>이 돌아요. 서 있을 때는 바람이 없으니까요</li>
+    <li>핀이 막히거나 돌 파편에 터지면 → 열을 못 버리거나 냉매가 새요</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>리시버드라이어 <span class="ab">(건조기)</span> · 어큐뮬레이터</h2>
+  <ul>
+    <li>냉매 속 <b>수분</b>과 <b>이물질</b>을 걸러요</li>
+    <li>액체 냉매를 잠깐 모았다가 <b>출렁임(맥동) 없이</b> 팽창밸브로 보내요</li>
+    <li><b>듀얼·트리플 압력 스위치</b>가 달리는 자리예요. 응축기와 <b>한 몸</b>인 차도 있어요</li>
+  </ul>
+  <div class="key"><b>수분이 왜 나빠요?</b> 팽창밸브는 아주 차가워요. 물이 섞여 있으면 좁은 구멍에서 <b>얼어붙어 길이 막혀요</b>. 냉동오일도 상해요.</div>
+</section>
+
+<section class="card">
+  <h2>팽창밸브</h2>
+  <ul>
+    <li>좁은 곳을 지나게 해 압력을 뚝 떨어뜨려요(<b>교축 작용</b>) → 저온·저압 습증기</li>
+    <li><b>감온통</b>이 <b>증발기 출구 온도</b>를 느껴 냉매 양을 조절해요. 더우면 많이, 차가우면 적게</li>
+    <li>모양: <b>블록형</b>(요즘 많음) · <b>앵글형</b></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>증발기와 핀서모 센서 <span class="star">핵심</span></h2>
+  <p class="lead">증발기는 아주 차가워서 물방울이 맺혀요. 너무 차가우면 <b>얼어붙어 바람길이 막혀요</b>. 그래서 온도를 보고 압축기를 껐다 켜요.</p>
+  <svg class="fig" id="f_pin" viewBox="0 0 360 260" role="img" aria-label="핀서모 센서와 압축기 ON OFF"></svg>
+  <div class="actl"><button data-pl="f_pin">⏸ 멈춤</button></div>
+  <table class="vt">
+    <tr><th>증발기 온도</th><th>압축기</th></tr>
+    <tr><td>약 <b>0.5~1℃ 이하</b></td><td><b style="color:#d64545">OFF</b> (더 차가워지지 않게)</td></tr>
+    <tr><td>약 <b>3~4℃ 이상</b></td><td><b style="color:#1f9d55">ON</b> (다시 식히기)</td></tr>
+  </table>
+  <div class="key"><b>끄는 온도와 켜는 온도가 다른 까닭</b>: 같으면 그 온도에서 1초에도 여러 번 껐다 켜져 클러치가 상해요. 사이를 벌려 두는 거예요.</div>
+  <p class="cond">교재는 쪽마다 "0.5~-10℃", "0.5℃ 이하/3℃ 이상"처럼 조금 다르게 적혀 있어요. 시험은 <b>지문 값</b>을 따라요. 핀서모는 <b>NTC</b>(온도↑ → 저항↓) 서미스터예요.</p>
+</section>
+
+<section class="card">
+  <h2>압력 스위치: 냉매 압력이 이상하면 멈춰요 <span class="star">숫자</span></h2>
+  <p class="lead">트리플 = <b>저압 + 중간 + 고압</b> 스위치 3개. 고압 라인(압축기~팽창밸브)에 달아요.</p>
+  <table class="vt">
+    <tr><th>스위치</th><th>값 <small>kgf/cm²</small></th><th>하는 일</th></tr>
+    <tr><td>저압</td><td>2.1에서 ON<br>2.0에서 OFF</td><td>냉매가 <b>모자라면</b> 압축기 <b>정지</b> (압축기 윤활·보호)</td></tr>
+    <tr><td>중간 <small>(Middle)</small></td><td>15.5에서 ON<br>11.5에서 OFF</td><td>압력이 오르면 <b>냉각팬 고속</b> → 압력 상승 막기</td></tr>
+    <tr><td>고압</td><td>32에서 OFF<br>26에서 ON</td><td>너무 <b>높으면</b> 압축기 <b>정지</b> (파손 방지)</td></tr>
+  </table>
+  <div class="key">압축기가 돌려면 <b>저압·고압 스위치가 둘 다 ON</b>이어야 해요. <b>듀얼</b> 압력 스위치 = 저압 + 고압.</div>
+  <div class="pair"><b>APT <span class=ab>(Automotive Pressure Transducer, 냉매 압력 센서)</span></b><div>트리플 스위치를 대신해 압력을 <b>쭉 이어서</b> 재요. 그 값으로 압축기·냉각팬을 더 알맞게 제어 → <b>연비·변속감</b> 향상. 정상 작동 중 약 <b>2.5V</b></div></div>
+</section>
+</div>
+
+<!-- ---------- 난방·공조기 ---------- -->
+<div class="sec" id="exam-heat">
+<section class="card">
+  <h2>공조기 속: 문 3개가 바람을 정해요 <span class="star">핵심</span></h2>
+  <p class="lead">바람은 <b>위에서 아래로 한 길</b>로 가요. <b>문 3개</b>가 길을 <b>막고(✕)</b> 열어요. 버튼을 눌러 보세요.</p>
+  <div class="two four"><span class="lb">① 내·외기 문: 어떤 공기를 쓸까?</span><button data-in="out" class="on">외기</button><button data-in="in">내기</button><span></span><span></span></div>
+  <div class="two four"><span class="lb">② 온도 문 (템프 도어): 얼마나 데울까?</span><button data-tp="cold" class="on">차갑게</button><button data-tp="mid">중간</button><button data-tp="hot">따뜻하게</button><span></span></div>
+  <div class="two"><span class="lb">❄ A/C 버튼 = 압축기 스위치 (온도 버튼과 따로)</span><button data-ac="1" class="on">A/C 켬</button><button data-ac="0">A/C 끔</button></div>
+  <div class="two five"><span class="lb">③ 풍향 문 (모드 도어): 어디로 보낼까?</span><button data-md="vent" class="on">VENT</button><button data-md="bi">BI</button><button data-md="floor">FLOOR</button><button data-md="mix">MIX</button><button data-md="def">DEF</button></div>
+  <svg class="fig" id="f_hvac" style="max-width:440px" viewBox="0 0 360 500" role="img" aria-label="공조기 속 바람 길"></svg>
+  <div class="actl"><button data-pl="f_hvac">⏸ 멈춤</button></div>
+  <div class="capt" id="c_hvac"></div>
+  <table class="vt">
+    <tr><th>문</th><th>하는 일</th></tr>
+    <tr><td>내·외기 <span class=ab>(인테이크 도어)</span></td><td>바깥 공기를 들일지, 실내 공기를 돌릴지</td></tr>
+    <tr><td>템프 <span class=ab>(에어 믹스 도어)</span></td><td>바람을 히터코어로 <b>얼마나</b> 보낼지 → <b>토출 온도</b>. 최대 냉방 = 히터코어 길을 <b>막음</b>, 최대 난방 = 바람을 <b>모두 히터코어로</b></td></tr>
+    <tr><td>풍향 <span class=ab>(모드 도어)</span></td><td>얼굴(VENT)·앞유리(DEF)·발(FLOOR)</td></tr>
+  </table>
+  <div class="key">바람이 지나가는 순서: <b>블로워 → 증발기(식히고 물기 빼기) → 히터코어(필요한 만큼 데우기) → 송풍구</b>. 그래서 A/C를 켜고 온도를 따뜻하게 하면 "물기를 뺀 따뜻한 바람"이 나와요.</div>
+  <p class="cond">VENT <span class=ab>(얼굴)</span> · BI-LEVEL <span class=ab>(얼굴+발)</span> · FLOOR <span class=ab>(발)</span> · MIX <span class=ab>(발+앞유리)</span> · DEF <span class=ab>(Defroster, 앞유리 성에 제거)</span></p>
+</section>
+
+<section class="card">
+  <h2>A/C 켬 ↔ 끔, 뭐가 달라요? <span class="star">헷갈림</span></h2>
+  <div class="def">A/C 버튼은 온도가 아니라<br><em>압축기를 돌리는 스위치</em>예요</div>
+  <p class="lead">같은 <b>덥고 습한 바람</b>을 넣고 둘을 나란히 비교해 보세요.</p>
+  <svg class="fig" id="f_ac" style="max-width:440px" viewBox="0 0 360 340" role="img" aria-label="A/C 켬과 끔 비교"></svg>
+  <div class="actl"><button data-pl="f_ac">⏸ 멈춤</button></div>
+  <table class="vt">
+    <tr><th></th><th style="color:#2563eb">온도 <b>차갑게</b></th><th style="color:#e0582b">온도 <b>따뜻하게</b></th></tr>
+    <tr><td><b>A/C 켬</b></td><td>시원하고 <b>뽀송</b><br><small>여름</small></td><td>따뜻하고 <b>뽀송</b><br><small>비 오는 날·김 서림</small></td></tr>
+    <tr><td><b>A/C 끔</b></td><td>들어온 온도 <b>그대로</b><br><small>봄·가을 환기</small></td><td>따뜻한 바람, 습기는 <b>그대로</b><br><small>겨울 난방</small></td></tr>
+  </table>
+  <div class="key"><b>A/C를 꺼도</b> 바람은 나와요(블로워). 히터도 따뜻해요(냉각수). <b>못 하는 건 두 가지</b>: 들어온 공기보다 <b>차갑게</b> 하기, <b>습기 빼기</b>.</div>
+  <p class="cond">A/C를 켜면 엔진이 압축기를 돌려야 해서 <b>연료를 더 써요</b>(전기차는 배터리).</p>
+</section>
+
+<section class="card">
+  <h2>난방 열은 어디서 와요? <span class="star">종류</span></h2>
+  <div class="two five"><button data-ht="water" class="on">온수식</button><button data-ht="plug">가열<br>플러그</button><button data-ht="ptc">PTC</button><button data-ht="burn">연소식</button><button data-ht="pump">히트<br>펌프</button></div>
+  <svg class="fig" id="f_heat" viewBox="0 0 360 250" role="img" aria-label="난방 방식"></svg>
+  <div class="actl"><button data-pl="f_heat">⏸ 멈춤</button></div>
+  <div class="capt" id="c_heat"></div>
+  <table class="vt">
+    <tr><th>방식</th><th>열</th><th>주로</th></tr>
+    <tr><td>온수식</td><td>엔진 <b>냉각수 폐열</b> → 히터코어 (워밍업 뒤 90℃ 이상)</td><td>대부분의 엔진 차</td></tr>
+    <tr><td>가열플러그 <span class=ab>(프리히터)</span></td><td>히터로 가는 <b>냉각수를 미리 데움</b></td><td>추운 날</td></tr>
+    <tr><td>PTC</td><td>전기 발열체가 <b>공기를 직접</b> 데움</td><td>디젤·하이브리드·전기차</td></tr>
+    <tr><td>연소식</td><td>따로 <b>연료를 태움</b> (직접형: 공기를 데움 / 간접형: 냉각수를 데움, 자동차는 주로 간접형)</td><td>커먼레일 디젤 승합·대형차</td></tr>
+    <tr><td>히트펌프</td><td>냉방 사이클을 <b>거꾸로</b> (냉매 흐름 전환)</td><td>전기차·하이브리드</td></tr>
+  </table>
+  <p class="cond">연소식: 외부 <b>3℃ 이하</b>에서 작동, 냉각수 <b>125℃ 이상</b>이면 연료를 끊어 과열을 막아요. 연료를 쓰니 자주 쓰면 <b>연비가 나빠져요</b>.</p>
+</section>
+
+<section class="card">
+  <h2>NTC ↔ PTC <span class="star">반대 짝</span></h2>
+  <svg class="fig" id="f_ntc" viewBox="0 0 360 220" role="img" aria-label="NTC와 PTC 온도 저항 그래프"></svg>
+  <table class="vt">
+    <tr><th></th><th>NTC <span class=ab>(Negative Temperature Coefficient, 부특성)</span></th><th>PTC <span class=ab>(Positive Temperature Coefficient, 정특성)</span></th></tr>
+    <tr><td>온도가 오르면</td><td>저항 <b>↓</b></td><td>저항 <b>↑</b></td></tr>
+    <tr><td>쓰는 곳</td><td>온도 <b>센서</b> (핀서모·실내·외기·수온)</td><td>난방 <b>히터</b></td></tr>
+  </table>
+  <div class="key"><b>PTC 히터가 안전한 까닭</b>: 처음(차가울 때)은 저항이 낮아 전류가 많이 흘러 <b>빨리 뜨거워지고</b>, 뜨거워지면 저항이 커져 전류가 줄어 <b>스스로 덜 뜨거워져요</b>.</div>
+</section>
+
+<section class="card">
+  <h2>PTC 히터는 언제, 어떻게 켜져요?</h2>
+  <ol class="stp">
+    <li><b>시동이 걸려 있을 때만</b>. 전기를 많이 써서 배터리가 방전되지 않게</li>
+    <li>조건이 맞으면 <b>엔진 ECU</b> <span class=ab>(Electronic Control Unit, 전자 제어 장치)</span>가 <b>릴레이 1</b>을 켜요</li>
+    <li>에어컨 ECU(FATC)가 <b>15초 간격</b>으로 <b>릴레이 2, 3</b>을 켜요 → 한꺼번에 켜서 전류가 확 몰리지 않게</li>
+    <li>워밍업이 끝나면 릴레이 1을 끄고, 2·3을 차례로 꺼요</li>
+  </ol>
+  <p class="cond">디젤은 열효율이 좋아 냉각수가 <b>늦게</b> 데워져서 PTC·연소식 같은 보조 난방을 써요.</p>
+</section>
+</div>
+
+<!-- ---------- 자동 에어컨 ---------- -->
+<div class="sec" id="exam-auto">
+<section class="card">
+  <h2>FATC: 정한 온도를 알아서 맞춰요 <span class="star">핵심</span></h2>
+  <p class="lead"><b>FATC</b> <span class=ab>(Full Automatic Temperature Control, 자동 온도 조절 장치)</span></p>
+  <svg class="fig big" id="f_fatc" viewBox="0 0 360 330" role="img" aria-label="FATC 입력과 출력"></svg>
+  <div class="key"><b>입력</b>(제어 유닛에 정보를 보내는 것) = 센서·스위치: 실내·외기·수온·핀서모 온도 센서, 일사량·AQS·습도 센서, 트리플 압력 스위치·APT, 위치 센서.<br><b>출력</b>(제어 유닛이 명령해 움직이는 것) = 온도·풍향·내외기 액추에이터, 블로워 속도 제어(파워 TR·파워 MOSFET), 압축기(A/C 릴레이). 액추에이터와 파워 TR·모스펫은 <b>출력</b>이에요.</div>
+  <div class="key">에어컨 압축기는 마지막에 <b>엔진 ECU</b>가 <b>A/C 릴레이</b>를 켜서 돌려요. A/C 스위치 → 에어컨 ECU → 엔진 ECU → 압력(트리플·APT)과 증발기 온도(핀서모) 조건 확인 → 릴레이.</div>
+</section>
+
+<section class="card">
+  <h2>센서 <span class="star">위치·특징</span></h2>
+  <table class="vt">
+    <tr><th>센서</th><th>재는 것 · 위치</th><th>외울 것</th></tr>
+    <tr><td>핀서모</td><td>증발기 온도 · 증발기 코어</td><td>NTC. 얼지 않게 압축기 OFF/ON</td></tr>
+    <tr><td>실내 온도</td><td>실내 공기 · 앞 패널</td><td>NTC. 정확히 재려고 <b>작은 DC 모터</b>나 송풍기 <b>부압</b>으로 공기를 빨아들여요. 블로워 속도·온도 문·내외기 보정</td></tr>
+    <tr><td>외기 온도 <span class=ab>AMB (Ambient, 바깥 공기)</span></td><td>앞 범퍼 ↔ 라디에이터 사이</td><td>NTC. 토출 온도·풍량 보정, AMB 버튼 누르면 표시. AQS와 한 몸인 차도</td></tr>
+    <tr><td>냉각수 온도 <span class=ab>ECTS (Engine Coolant Temperature Sensor)</span></td><td>실린더 냉각수 통로</td><td>NTC. 난방 가동 제어 + 엔진 ECU 연료량에도 씀</td></tr>
+    <tr><td>일사량 <span class=ab>(포토 센서)</span></td><td>대시보드 윗면 가운데</td><td><b>광기전성 다이오드</b> → <b>전원이 필요 없어요</b>. 작업등 비추면 약 <b>0.8V</b>면 정상. <b>자기진단에 안 잡혀요</b></td></tr>
+    <tr><td>AQS <span class=ab>(Air Quality System, 공기 오염 감지)</span></td><td>범퍼 안, 응축기 부근</td><td>오염이면 <b>약 5V</b> → 내기 / 깨끗하면 약 <b>0V</b> → 외기</td></tr>
+    <tr><td>습도</td><td>실내(실내 온도 센서 옆인 차도)</td><td>고분자 임피던스형. <b>습도↑ → 출력 주파수↓</b>(반비례). 유리 김 서림 막기</td></tr>
+    <tr><td>트리플·APT</td><td>고압 라인</td><td>APT 정상 작동 약 <b>2.5V</b></td></tr>
+  </table>
+  <div class="pair"><b>AQS 제어</b><div>Key ON 뒤 약 <b>35초</b> 데운 뒤 정상 작동 · 문이 닫히는 데 4~6초 · 내기로 바뀌면 바깥이 깨끗해져도 <b>약 20초</b>는 내기 유지(문이 자꾸 왔다 갔다 하지 않게). 잡는 가스: NOx, SO₂, CO, 탄화수소(CxHy) 등</div></div>
+  <div class="pair"><b>습도 센서에 물기가 남으면</b><div>에어컨이 계속 돌 수 있어요. 커넥터를 뽑아 에어컨이 멈추면 센서를 빛으로 말려요(교재).</div></div>
+</section>
+
+<section class="card">
+  <h2>CELO: 차가운 바람이 발에 안 나오게</h2>
+  <p class="lead"><b>CELO</b> <span class=ab>(Cold Engine Lock Out, 엔진이 차가울 때 송풍 잠금)</span></p>
+  <div class="def">AUTO + 풍향이 <em>BI·FLOOR</em><br>+ 설정이 실내보다 <em>3℃ 높음</em><br>+ 냉각수 <em>58℃ 이하</em></div>
+  <p>→ 난방 기동 제어를 해서, 아직 덜 데워진 <b>찬 바람이 발에 나오지 않게</b> 해요.</p>
+</section>
+
+<section class="card">
+  <h2>작동기: 문 3개와 블로워 <span class="star">자주</span></h2>
+  <table class="vt">
+    <tr><th>작동기</th><th>외울 것</th></tr>
+    <tr><td>온도 액추에이터</td><td><b>DC 모터 + 위치 센서</b>. 문 위치를 ECU에 알려주면(피드백), 목표에 오면 모터를 멈춰요</td></tr>
+    <tr><td>풍향 액추에이터</td><td>모드 버튼 누를 때마다 <b>벤트 → 바이레벨 → 플로어 → 믹스</b> → 벤트. <b>DEF 버튼</b>은 순서와 상관없이 바로 DEF + <b>외기</b></td></tr>
+    <tr><td>내·외기 액추에이터</td><td>모터에 주는 <b>배터리 극성을 바꿔</b> 방향을 정해요</td></tr>
+  </table>
+  <p class="cond">교재 다른 쪽에는 VENT → DEFROST → FLOOR → MIX 로도 적혀 있어요. 순서 문제는 지문 보기를 확인해요.</p>
+</section>
+
+<section class="card">
+  <h2>블로워 속도: 저항 → 파워 TR → 파워 MOSFET <span class="star">비교</span></h2>
+  <p class="lead">수동 에어컨은 <b>저항(레지스터)</b>으로 전압을 나눠요. 눌러 보세요.</p>
+  <div class="two five"><button data-bw="1" class="on">1단</button><button data-bw="2">2단</button><button data-bw="3">3단</button><button data-bw="4">4단</button><button data-bwx="1">저항<br>끊김</button></div>
+  <svg class="fig" id="f_blower" viewBox="0 0 360 262" role="img" aria-label="블로워 저항 회로"></svg>
+  <div class="actl"><button data-pl="f_blower">⏸ 멈춤</button></div>
+  <div class="capt" id="c_blower"></div>
+  <table class="vt">
+    <tr><th></th><th>속도 조절</th><th>특징</th></tr>
+    <tr><td>수동</td><td><b>레지스터</b> (저항)</td><td>단수별 (교재: 8단 이하)</td></tr>
+    <tr><td>자동</td><td><b>파워 TR</b> <span class=ab>(TR, Transistor · NPN형)</span></td><td>ECU가 <b>베이스 전류</b> 조절, 컬렉터 전압을 보고 속도 유지</td></tr>
+    <tr><td>자동(진보형)</td><td><b>파워 MOSFET</b> <span class=ab>(모스펫 · Metal Oxide Semiconductor Field Effect Transistor, 전계효과 트랜지스터)</span></td><td><b>게이트 전압</b>으로 조절, <b>무단</b>. 내부 저항이 작아 손실↓·큰 전류 OK → <b>Hi 블로워 릴레이 필요 없음</b></td></tr>
+  </table>
+  <p class="cond">FET 단자: 게이트(G)·드레인(D)·소스(S). TR 단자: 베이스·컬렉터·이미터.</p>
+</section>
+
+<section class="card">
+  <h2>자기진단과 고장 코드 <span class="star">자주</span></h2>
+  <ol class="stp">
+    <li>점화스위치 ON → <b>AUTO</b>를 누른 채 <b>AMB</b>를 <b>2초 안에 4번 이상</b></li>
+    <li>화면이 0.5초 간격 <b>3번 깜빡</b>인 뒤, 설정 온도 칸에 <b>2자리 코드</b></li>
+    <li>코드가 여러 개면 <b>2번씩</b> 차례로</li>
+    <li><b>OFF</b>를 누르면 끝. 진단기는 운전석 아래 <b>DLC</b> <span class=ab>(Data Link Connector, 진단 커넥터)</span>에 연결</li>
+  </ol>
+  <table class="vt">
+    <tr><th>코드 <small>(단선/단락)</small></th><th>센서</th><th>고장 나면 대신 쓰는 값</th></tr>
+    <tr><td>00</td><td>정상</td><td>-</td></tr>
+    <tr><td>11 / 12</td><td>실내 온도</td><td><b>25℃</b></td></tr>
+    <tr><td>13 / 14</td><td>외기 온도</td><td><b>20℃</b></td></tr>
+    <tr><td>15 / 16</td><td>수온</td><td><b>0℃</b></td></tr>
+    <tr><td>17 / 18</td><td>핀서모</td><td><b>-2℃</b></td></tr>
+    <tr><td>19 / 20</td><td>온도 액추에이터 위치 센서 / 구동계</td><td>설정 17~24.5℃면 <b>최대 냉방</b>, 25~32℃면 <b>최대 난방</b> 고정</td></tr>
+  </table>
+  <div class="key"><b>왜 핀서모는 -2℃로 대신해요?</b> "아주 차갑다"고 여기면 압축기를 켜지 않아요. 센서가 고장 났을 때 증발기가 <b>어는 것</b>보다 안 시원한 쪽이 안전하니까요.</div>
+  <p class="cond">코드 번호·대체값은 교재 차종 예예요. 실차는 정비지침서를 봐요.</p>
+</section>
+</div>
+
+<!-- ---------- 냉매 ---------- -->
+<div class="sec" id="exam-gas">
+<section class="card">
+  <h2>냉매 3세대 <span class="star">핵심</span></h2>
+  <table class="vt">
+    <tr><th></th><th>R-12 <small>구냉매</small></th><th>R-134a <small>신냉매</small></th><th>R-1234yf <small>최신</small></th></tr>
+    <tr><td>계열</td><td>CFC (프레온)</td><td>HFC</td><td>HFO</td></tr>
+    <tr><td>ODP</td><td>있음</td><td><b>0</b></td><td><b>0</b></td></tr>
+    <tr><td>GWP</td><td>매우 큼</td><td><b>1,430</b></td><td><b>4</b></td></tr>
+    <tr><td>가연성</td><td>-</td><td>없음</td><td><b>약간 있음</b></td></tr>
+    <tr><td>대기 수명</td><td>-</td><td>14년</td><td>12일</td></tr>
+    <tr><td>냉동 능력</td><td>-</td><td>1</td><td>0.97</td></tr>
+  </table>
+  <p class="cond">CFC <span class=ab>(Chloro Fluoro Carbon, 염화불화탄소)</span> · HFC <span class=ab>(Hydro Fluoro Carbon, 수소불화탄소)</span> · HFO <span class=ab>(Hydro Fluoro Olefin, 수소불화올레핀)</span><br>ODP <span class=ab>(Ozone Depletion Potential, 오존층 파괴 지수)</span> · GWP <span class=ab>(Global Warming Potential, 지구온난화 지수: CO₂를 1로 볼 때)</span></p>
+  <h3>지구를 데우는 힘 (GWP) 비교</h3>
+  <div class="gwp">
+    <div>R-134a<span style="width:100%;background:#e0582b">1,430</span></div>
+    <div>R-1234yf<span style="width:44px;background:#1f9d55">4</span></div>
+  </div>
+  <p class="cond">막대 길이는 비율 그대로가 아니에요. 실제로는 350배 넘게 차이 나요.</p>
+</section>
+
+<section class="card">
+  <h2>오존층과 온난화는 다른 문제예요</h2>
+  <ul>
+    <li><b>오존층</b>: R-12가 올라가 자외선을 받으면 <b>염소(Cl)</b>가 나와 오존(O₃)을 깨요 → 자외선이 그대로 와요(피부암 등)</li>
+    <li><b>온난화</b>: 냉매 자체가 열을 가두는 온실가스예요. R-134a는 오존은 안 깨도 <b>온난화에는 나빠요</b></li>
+  </ul>
+  <div class="key">그래서 "R-134a는 ODP가 0이니 대기로 빼도 된다" → <b>X</b>. 냉매는 회수기로 <b>회수</b>해야 해요.</div>
+</section>
+
+<section class="card">
+  <h2>R-134a와 R-1234yf 다룰 때 <span class="star">자주</span></h2>
+  <div class="pair"><b>R-134a: 알갱이(분자)가 작아요</b><div>염소를 수소로 바꾼 셈 → 고무를 <b>파고들어 새기 쉬움</b> → 고무 구간을 줄이고 안쪽을 <b>나일론</b> 코팅, <b>전용 O링</b>. 압축하면 압력이 쉽게 올라 <b>과충전 위험</b></div></div>
+  <div class="pair"><b>R-134a: 더운 날 약해질 수 있어요</b><div><b>임계온도</b>가 낮아 외기 약 30℃ 이상에서 응축 능력이 떨어져요 → <b>냉각팬·응축기</b>를 키웠고, 수리할 때 냉각 계통도 점검</div></div>
+  <div class="pair"><b>섞으면 안 돼요</b><div>구냉매와 부품·<b>냉동오일</b>·<b>O링</b> 호환 안 됨. 다른 냉매가 섞였으면 전용액으로 <b>세척 후 다시 충전</b></div></div>
+  <div class="pair"><b>R-1234yf</b><div>열 특성이 R-134a와 비슷해 설계를 크게 안 바꿔도 돼요. 약가연성이라 <b>화기 금지·환기</b>, <b>전용 회수·충전기</b> 필요</div></div>
+  <p class="cond">EU: GWP 150 넘는 냉매를 2011년 새 차종, 2017년 모든 새 차부터 금지. (교재는 "세계의 모든 자동차"라고 적었지만 EU 규정이에요. 시험은 교재 지문대로)</p>
+</section>
+
+<section class="card">
+  <h2>좋은 냉매의 조건 <span class="star">OX 단골</span></h2>
+  <table class="vt">
+    <tr><th>조건</th><th>왜?</th></tr>
+    <tr><td>증발 압력: 저온에서 <b>대기압보다 조금 높게</b></td><td>낮으면 새는 곳으로 <b>공기·수분</b>이 빨려 들어와요</td></tr>
+    <tr><td>응축 압력: <b>낮게</b></td><td>높으면 부품을 더 튼튼하게 만들어야 해요</td></tr>
+    <tr><td>임계온도: <b>높게</b></td><td>임계온도를 넘으면 눌러도 <b>액체가 안 돼요</b></td></tr>
+    <tr><td>응고 온도: <b>낮게</b></td><td>차가운 곳에서 <b>얼면</b> 못 써요</td></tr>
+    <tr><td>증발 잠열: <b>크게</b></td><td>적은 냉매로 많이 식혀요</td></tr>
+    <tr><td>액체 비열: <b>작게</b></td><td>쉽게 식어야 해요</td></tr>
+    <tr><td>비체적·점도: <b>작게</b></td><td>압축기를 작게, 잘 흐르게</td></tr>
+    <tr><td>안정, 부식·인화·폭발·독성·악취 <b>없게</b></td><td>오래 쓰고 안전하게</td></tr>
+    <tr><td>싸고 구하기 쉽게, 소요 동력 <b>적게</b></td><td>경제성</td></tr>
+  </table>
+</section>
+</div>
+
+<!-- ---------- 점검·충전 ---------- -->
+<div class="sec" id="exam-work">
+<section class="card">
+  <h2>압력 재기 <span class="star">실기</span></h2>
+  <ol class="stp">
+    <li><b>보안경·장갑</b> (냉매가 닿으면 <b>동상</b>). 게이지 밸브는 <b>시계방향으로 모두 잠금</b></li>
+    <li><b style="color:#2563eb">파랑</b> = 저압(굵은 관) · <b style="color:#d64545">빨강</b> = 고압(가는 관) 연결</li>
+    <li>엔진 <b>워밍업</b> → A/C ON, 온도 <b>최저</b>, 블로워 <b>최대</b></li>
+    <li>엔진 <b>2,000rpm</b> 유지, 압축기가 도는 상태에서 읽기</li>
+  </ol>
+  <p class="cond">같은 냉매량이어도 <b>바깥 온도</b>에 따라 압력이 달라요. 교재 정상 예(게이지 사진·성능 시험): 저압 약 2, 고압 약 14~17 kgf/cm² 근처.</p>
+</section>
+
+<section class="card">
+  <h2>게이지로 고장 읽기 <span class="star">시험 중요</span></h2>
+  <div class="two four"><button data-gg="ok" class="on">정상</button><button data-gg="low">냉매<br>부족</button><button data-gg="high">과충전·<br>응축 불량</button><button data-gg="air">공기<br>유입</button><button data-gg="shut">팽창밸브<br>막힘</button><button data-gg="open">팽창밸브<br>열린 채</button><button data-gg="comp">압축기<br>불량</button><button data-gg="flow">냉매<br>비순환</button></div>
+  <svg class="fig big" id="f_gauge" viewBox="0 0 360 200" role="img" aria-label="매니폴드 게이지 바늘"></svg>
+  <div class="pinfo" id="ggInfo"></div>
+  <table class="vt">
+    <tr><th>저압 / 고압</th><th>같이 보이는 것</th><th>원인</th></tr>
+    <tr><td>둘 다 <b>낮음</b></td><td>사이트글라스에 <b>기포</b></td><td>냉매 부족</td></tr>
+    <tr><td>둘 다 <b>높음</b></td><td>-</td><td>냉매 과다 · 응축기 냉각 불량</td></tr>
+    <tr><td>둘 다 높음</td><td>저압 배관이 <b>미지근</b></td><td>시스템에 <b>공기</b></td></tr>
+    <tr><td>저압 <b>부압</b> / 고압 낮음</td><td>리시버드라이어 주변 <b>이슬</b></td><td>팽창밸브 <b>막힘</b>(먼지·수분·동결), 감온통 가스 누설</td></tr>
+    <tr><td>둘 다 높음(특히 고압)</td><td>저압 배관에 <b>서리·이슬 많음</b></td><td>팽창밸브 <b>열린 채 고착</b></td></tr>
+    <tr><td>저압 <b>높고</b> / 고압 <b>낮음</b></td><td>-</td><td><b>압축기</b> 결함</td></tr>
+    <tr><td>저압이 <b>부압↔정상</b> 왔다 갔다</td><td>-</td><td>냉매 비순환</td></tr>
+  </table>
+  <p class="cond">부압 = 대기압보다 낮음(게이지 0 아래). 사이트글라스 = 냉매가 흐르는 것을 보는 작은 유리창.<br>표는 교재 그대로예요. 실차에서 이슬·서리는 <b>막힌 곳 바로 뒤</b>에 생기므로, 건조기 주변 이슬이면 건조기 자체 막힘도 함께 봐요.</p>
+</section>
+
+<section class="card">
+  <h2>냉매 교환 순서 <span class="star">무조건 시험</span></h2>
+  <div class="def"><em>회수</em> → <em>진공</em> → <em>신유</em> → <em>충전</em> → 누설 점검</div>
+  <table class="vt">
+    <tr><th>단계</th><th>하는 법 · 왜</th></tr>
+    <tr><td>① 회수</td><td><b>천천히</b>(교재: 고압 쪽 밸브부터 서서히). 빨리 빼면 <b>냉동오일이 같이 빠져나가요</b>. 회수 전 냉방 시운전. 다 빼기 전에 분리하면 냉매·오일이 뿜어져 나와요</td></tr>
+    <tr><td>② 진공</td><td>공기와 <b>수분</b> 제거 (압력이 낮으면 물이 낮은 온도에서 끓어 빠져요). <b>5~10분</b>(수동 방법 교재 10분). 밸브 잠그고 압력이 <b>올라가면 누설</b></td></tr>
+    <tr><td>③ 신유(냉동오일)</td><td><b>빠져나온 폐유 양만큼</b> 새 오일 (교재 예 10~20cc·15cc, 차마다 다름). 부족하면 <b>압축기 고착</b>. 공기·습기 들어가지 않게</td></tr>
+    <tr><td>④ 충전</td><td><b>규정량</b>을 저울로 (교재 예 550g, 차마다 다름). <b>과충전 금지</b></td></tr>
+    <tr><td>⑤ 누설 점검</td><td>전자 누설 감지기 · 형광액(약 5cc) + <b>자외선</b>(UV) 램프·안경. 불꽃을 대 보는 방법은 위험해서 쓰지 않아요(R-1234yf는 약가연성)</td></tr>
+  </table>
+  <p class="cond">교재 끝 점검표에는 "회수→교환→신유→진공→충전"이라고 적은 줄도 있어요. 본문·장비 절차는 <b>진공 뒤에 신유</b>예요.</p>
+</section>
+
+<section class="card">
+  <h2>게이지로 직접 충전: 기체 ↔ 액체 <span class="star">반대 짝</span></h2>
+  <div class="two"><button data-chg="gas" class="on">기체 충전</button><button data-chg="liq">액체 충전</button></div>
+  <svg class="fig" id="f_charge" viewBox="0 0 360 270" role="img" aria-label="기체 충전과 액체 충전"></svg>
+  <div class="actl"><button data-pl="f_charge">⏸ 멈춤</button></div>
+  <table class="vt">
+    <tr><th></th><th>기체 충전</th><th>액체 충전</th></tr>
+    <tr><td>연결(넣는 곳)</td><td><b>저압</b> 쪽</td><td><b>고압</b> 쪽</td></tr>
+    <tr><td>냉매 통</td><td><b>똑바로</b></td><td><b>거꾸로</b></td></tr>
+    <tr><td>엔진</td><td><b>켜고</b>(고속) 에어컨 ON</td><td><b>끄고</b></td></tr>
+    <tr><td>주의</td><td>저압 게이지 <b>4.2 kgf/cm² 넘지 않게</b></td><td>저압 밸브는 <b>반드시 잠금</b> (압축기 손상)</td></tr>
+  </table>
+  <p class="cond">충전이 너무 느리면 냉매 통을 <b>40℃</b> 정도 물에 담가요. <b>52℃ 이상 데우지 않기</b>(통 압력 상승, 위험).</p>
+</section>
+
+<section class="card">
+  <h2>부품을 바꿀 때</h2>
+  <ul>
+    <li>냉매 <b>회수</b> 먼저. 압축기는 배터리 <b>(−) 분리</b> → 벨트 → 호스 순서, 조립은 거꾸로</li>
+    <li>분리한 배관은 <b>바로 마개</b> → 습기·먼지 차단</li>
+    <li>O링은 <b>새것·같은 규격</b>, 냉동오일을 살짝 바르고, <b>규정 토크</b>로 (호스 비틀지 않기)</li>
+    <li>누설이 계속되면 다시 분리해 접촉면 확인, 손상 있으면 교환</li>
+  </ul>
+  <p><b>압축기 마그네틱 점검</b>: 압축기 단자에 배터리 (+), 몸체에 (−) → <b>"딸깍" 작동음</b>으로 판단</p>
+</section>
+
+<section class="card">
+  <h2>냉방 성능 시험 <span class="star">조건 숫자</span></h2>
+  <table class="vt">
+    <tr><th></th><th>정식 시험 (교재 순서)</th><th>현장 간단 확인</th></tr>
+    <tr><td>자리</td><td>그늘</td><td>그늘, 외기 25~35℃</td></tr>
+    <tr><td>도어·후드</td><td><b>모두 열고</b></td><td><b>모두 닫고</b></td></tr>
+    <tr><td>조건</td><td>1,500~2,000rpm, 블로워 Hi, MAX COLD, 내기, VENT, <b>10분 이상</b></td><td>10분, 내기, VENT, 최저 온도 (교재: 풍속 1/2단)</td></tr>
+    <tr><td>판정</td><td>블로워 입구 건구·습구로 <b>습공기 선도</b>에서 <b>상대습도</b> 구하고, (입구 건구 − VENT 건구) <b>온도차</b>를 표준 성능표에 대조</td><td>VENT 토출 <b>4~7℃</b>면 우수</td></tr>
+  </table>
+  <p class="cond">블로워 입구 온도가 25~35℃가 아니면 정확히 판정 못 해 <b>시험을 미뤄요</b>. 고압이 14~17 kgf/cm² 밖이면: 높으면 응축기에 <b>물</b>, 낮으면 응축기 앞을 <b>가려요</b>.</p>
+</section>
+
+<section class="card">
+  <h2>증상별 원인 (교재 표) <span class="star">서술형</span></h2>
+  <table class="vt">
+    <tr><th>고장 상태</th><th>원인</th></tr>
+    <tr><td>블로워가 안 돌아요</td><td>퓨즈 · 스위치 · 블로워 모터 · 배선 단선/단락 · 파워 TR · MOSFET</td></tr>
+    <tr><td>압축기가 안 돌아요</td><td>퓨즈 · 트리플 스위치 · APT · 에어컨 릴레이 · 배선 · 에어컨 스위치 · 에어컨 ECU</td></tr>
+    <tr><td>찬 바람이 안 나와요</td><td>냉매 부족/과충전 · 응축기 막힘·오염 · 콘덴서 팬 · 증발기 막힘 · 블로워 · 에어필터</td></tr>
+    <tr><td>더운 바람이 안 나와요</td><td>히터코어·정온기 · 냉각수 부족 · PTC 코일 · PTC 퓨즈/릴레이 · 에어필터</td></tr>
+  </table>
+  <p class="cond">정온기 = 냉각수 온도를 맞추는 문(서모스탯). 에어필터(에어컨·항균 필터)는 교재 교환 주기 <b>12,000km</b>, 동승석 글러브 박스 뒤.</p>
+</section>
+</div>
+</div>
+
+<!-- ================= 어드바이저용 ================= -->
+<div class="page" id="adv">
+<div class="snav card"><button data-s="sym">증상별</button><button data-s="lamp">버튼·표시</button><button data-s="talk">설명·질문</button></div>
+<div class="sec" id="adv-sym">
+<section class="card">
+  <h2>고객 말 → 원인과 이유 <small>눌러서 펼쳐요</small></h2>
+  <p class="cond">원인은 "~일 수 있어요"예요. 점검으로 확인한 뒤 고쳐요.</p>
+  <div id="sym"></div>
+</section>
+</div>
+<div class="sec" id="adv-lamp">
+<section class="card">
+  <h2>에어컨 버튼·표시 모음</h2>
+  <p class="cond">고객이 "이 버튼 뭐예요?" 할 때. 모양은 차마다 조금 달라요.</p>
+  <div id="btns"></div>
+</section>
+</div>
+<div class="sec" id="adv-talk">
+<section class="card">
+  <h2>부품을 고객 말로</h2>
+  <table class="vt">
+    <tr><th>부품</th><th>이렇게 말해요</th></tr>
+    <tr><td>냉매</td><td>"에어컨 속에서 열을 옮기는 가스예요. 기름처럼 닳아 없어지진 않아서, 줄었다면 <b>어딘가 새는지</b> 같이 봐야 해요."</td></tr>
+    <tr><td>압축기</td><td>"냉매를 눌러서 돌리는 <b>에어컨의 심장</b>이에요."</td></tr>
+    <tr><td>응축기</td><td>"차 앞에서 실내 열을 버리는 <b>에어컨용 라디에이터</b>예요."</td></tr>
+    <tr><td>증발기</td><td>"대시보드 안에서 바람을 차갑게 만드는 부분이에요. 여기에 물이 맺혀요."</td></tr>
+    <tr><td>히터코어</td><td>"엔진의 뜨거운 냉각수가 지나가며 바람을 데우는 <b>작은 난로</b>예요."</td></tr>
+    <tr><td>블로워 모터</td><td>"바람을 만드는 <b>선풍기</b>예요."</td></tr>
+    <tr><td>에어컨 필터</td><td>"실내로 들어오는 <b>공기를 거르는 마스크</b>예요."</td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>자주 받는 질문</h2>
+  <div class="pair"><b>"냉매는 매년 채워야 하죠?"</b><div>아니에요. 냉매는 반영구적으로 써요(교재). 줄었다면 <b>새는 곳</b>이 있을 수 있어서, 점검하고 진공 뒤 <b>규정량</b>을 넣어요.</div></div>
+  <div class="pair"><b>"가스만 조금 더 넣어 주세요"</b><div>얼마나 남았는지 모르고 더 넣으면 <b>과충전</b>이 되어 압력이 올라 오히려 덜 시원하고 압축기에 무리가 갈 수 있어요. <b>회수해서 재고</b> 규정량을 넣어요.</div></div>
+  <div class="pair"><b>"여름엔 냉매를 더 넣어야죠?"</b><div>아니에요. 계절과 상관없이 <b>규정량</b>이에요.</div></div>
+  <div class="pair"><b>"겨울에도 A/C를 켜야 해요?"</b><div>유리에 김이 서릴 때 A/C는 <b>제습기</b> 역할을 해요. 냉동오일이 돌며 씰이 마르지 않는 데도 도움이 될 수 있어요.</div></div>
+  <div class="pair"><b>"내기만 계속 켜도 돼요?"</b><div>매연 구간에서는 좋지만 오래 두면 <b>이산화탄소·습기</b>가 쌓여 졸음·김 서림이 생길 수 있어요. 중간중간 <b>외기</b>로.</div></div>
+  <div class="pair"><b>"에어컨 냄새, 필터 갈면 끝나요?"</b><div>필터가 원인이면 나아지지만, <b>증발기에 곰팡이</b>가 있으면 증발기 세척이 필요할 수 있어요.</div></div>
+</section>
+<section class="card">
+  <h2>접수할 때 적어 둘 것</h2>
+  <ul>
+    <li><b>언제</b>: 항상 / 처음만 / 한참 달린 뒤 / 서 있을 때만 / 비 오는 날</li>
+    <li><b>무엇이</b>: 온도 / 바람 세기 / 바람 방향 / 소리 / 냄새 / 물</li>
+    <li>최근 <b>냉매 충전·사고·범퍼 수리</b>를 했는지, <b>냉각수</b>를 보충했는지</li>
+    <li>하이브리드·전기차인지 (에어컨 작업에 <b>고전압</b>·전용 오일)</li>
+  </ul>
+  <div class="warnb">⚠ 고객에게 직접 냉매를 넣거나 배관을 풀어 보라고 안내하지 않아요. 냉매는 <b>동상</b> 위험이 있고 <b>대기로 내보내면 안 돼요</b>.</div>
+</section>
+</div>
+</div>
+
+<!-- ================= 상식 ================= -->
+<div class="page" id="know">
+<section class="card">
+  <h2>더운 차, 빨리 식히는 법</h2>
+  <p>타자마자는 창문을 열고 <b>외기</b>로 잠깐 뜨거운 공기를 내보낸 뒤, 창을 닫고 <b>내기 + A/C</b>. 이미 식은 실내 공기를 다시 식히는 게 빨라요.</p>
+</section>
+<section class="card">
+  <h2>에어컨 냄새 덜 나게</h2>
+  <p>도착 2~3분 전에 <b>A/C를 끄고 송풍</b>만 켜서 증발기의 물기를 말려요.</p>
+</section>
+<section class="card">
+  <h2>에어컨과 히터, 기름은?</h2>
+  <ul>
+    <li>A/C: 압축기를 <b>엔진이 돌려서</b> 연료를 더 써요</li>
+    <li>엔진 차 히터: 버리던 <b>냉각수 열</b>이라 연료가 거의 더 안 들어요(바람 모터 전기만)</li>
+    <li>전기차 히터: 버릴 열이 적어 <b>배터리</b>로 데워서 주행거리가 줄어요 → 히트펌프로 아껴요</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>차 밑의 물은?</h2>
+  <p>여름에 에어컨을 켜고 서면 <b>맑은 물</b>이 뚝뚝 떨어지는 건 증발기에 맺힌 물이 빠지는 거예요. 정상일 수 있어요. 색이 있거나 끈적하면 점검해요.</p>
+</section>
+</div>
+
+<!-- ================= 점검 문제 ================= -->
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+
+<!-- ================= 백지 노트 ================= -->
+<div class="page noprint" id="blankp">
+<section class="card" id="blankList"></section>
+</div>
+</main>
+<script src="lib/edu.js?v=2612191454"></script>
+<script src="lib/quiz.js?v=2612191454"></script>
+<script src="lib/blank.js?v=2612191454"></script>
+<script src="lib/hvac.js?v=2612191454"></script>
+<script>
+/* ---------- 버튼·표시 그림 ---------- */
+const IC=(label,inner,col)=>`<svg viewBox="0 0 48 48" role="img" aria-label="${label}"><rect width="48" height="48" rx="10" fill="#2f3542"/><g fill="none" stroke="${col||'#ffb020'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+const ICT=(x,y,t,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz||13}" font-weight="800" fill="#fff" stroke="none">${t}</text>`;
+const CAR='<path d="M5 31v-7l6-2 6-9h15l8 9 3 2v7z"/><circle cx="13" cy="33" r="3.5"/><circle cx="36" cy="33" r="3.5"/>';
+const SEAT='<circle cx="22" cy="10" r="4"/><path d="M19 17l-3 16h14l6 8"/><path d="M11 18l3 21h10"/>';
+const LAMPS={
+ac:{svg:IC('A/C 버튼',ICT(24,31,'A/C',17),'#38bdf8'),n:'A/C',d:'압축기를 켜요. 찬 바람과 <b>제습</b>. 켜지면 표시등이 들어와요.'},
+re:{svg:IC('내기 순환',CAR+'<path d="M16 25c2-7 14-7 16 0"/><path d="M28 22l4 4 3-5"/>'),n:'내기 순환',d:'차 안 공기를 <b>돌려</b> 써요. 빨리 시원·따뜻, 매연 차단. 오래 두면 김 서림·답답함.'},
+fr:{svg:IC('외기 유입','<path d="M14 31v-7l6-2 5-8h9l6 8 3 2v7z"/><circle cx="21" cy="33" r="3"/><circle cx="37" cy="33" r="3"/><path d="M3 18h13l6 6"/><path d="M22 18v7h-7"/>'),n:'외기 유입',d:'바깥 공기를 <b>들여요</b>. 김 서림 줄이기, 환기.'},
+def:{svg:IC('앞유리 성에 제거','<path d="M6 17C16 8 32 8 42 17l-4 18H10z"/><path d="M16 39c-4-6 4-9 0-16M24 39c-4-6 4-9 0-16M32 39c-4-6 4-9 0-16"/>'),n:'앞유리 성에 제거 (DEF)',d:'바람을 <b>앞유리</b>로. 누르면 보통 <b>외기</b>로 바뀌고 A/C가 함께 켜지는 차가 많아요.'},
+rr:{svg:IC('뒤 유리 열선','<rect x="8" y="11" width="32" height="26" rx="5"/><path d="M17 31c-4-5 4-8 0-14M24 31c-4-5 4-8 0-14M31 31c-4-5 4-8 0-14"/>'),n:'뒤 유리 열선',d:'네모 모양. 뒤 유리의 <b>열선</b>을 켜요(바람이 아니에요). <span class=ab>ETACS (Electronic Time and Alarm Control System, 보디 전장 컴퓨터)</span>가 작동시켜요.'},
+vent:{svg:IC('얼굴 바람',SEAT+'<path d="M45 14H31M34 11l-4 3 4 3"/>','#e2e8f0'),n:'얼굴 (VENT)',d:'얼굴·상체 쪽으로 나와요. 냉방할 때.'},
+floor:{svg:IC('발 바람',SEAT+'<path d="M45 40H33M36 37l-4 3 4 3"/>','#e2e8f0'),n:'발 (FLOOR)',d:'발 쪽으로 나와요. 난방할 때. 화살표 두 개면 <b>BI-LEVEL</b>(얼굴+발).'},
+auto:{svg:IC('AUTO',ICT(24,30,'AUTO',13),'#38bdf8'),n:'AUTO',d:'온도만 정하면 바람 세기·방향·문을 <b>알아서</b> 조절해요(FATC).'},
+aqs:{svg:IC('AQS',ICT(24,30,'AQS',14),'#38bdf8'),n:'AQS (공기 오염 감지)',d:'바깥 공기가 나쁘면 스스로 <b>내기</b>로 바꿔요.'},
+off:{svg:IC('OFF',ICT(24,30,'OFF',14),'#94a3b8'),n:'OFF',d:'공조기를 꺼요. 자기진단 중에 누르면 진단이 끝나요.'},
+temp:{svg:IC('냉각수 온도 경고등','<path d="M22 8v19a6 6 0 1 0 5 0V8a2.5 2.5 0 0 0-5 0z" /><path d="M27 12h7M27 18h7M6 39c4-3 7 3 11 0M32 39c4-3 7 3 11 0"/>','#ff5a5a'),n:'냉각수 온도 경고등 (빨강)',d:'에어컨 버튼은 아니지만 함께 물어요. 빨간 불이면 <b>안전한 곳에 세우고</b> 점검. 뜨거울 때 냉각수 캡을 열면 <b>화상</b>.'}
+};
+function lampHtml(l,note){if(!l)return '';return '<div class="lamps">'+l.map(k=>`<div class="lamp">${LAMPS[k].svg}<div><b>${LAMPS[k].n}</b><span>${LAMPS[k].d}</span></div></div>`).join('')+'</div>'+(note?'<p class="lampnote">모양은 차종마다 조금 달라요. 정확한 건 차량 설명서를 봐요.</p>':'')}
+if($('btns'))$('btns').innerHTML=lampHtml(['auto','ac','fr','re','def','rr','vent','floor','aqs','off','temp'],true);
+
+/* ---------- 증상 카드 (BKW 와 순서·개수 맞추기) ---------- */
+const DRAIN=`<svg class="fig" style="display:block" viewBox="0 0 360 230" role="img" aria-label="증발기 물 빠지는 길"><text x="180" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2330">옆에서 본 증발기 아래</text><rect x="70" y="40" width="200" height="110" rx="12" fill="#eef4ff" stroke="#1d2330" stroke-width="2"/><rect x="130" y="56" width="60" height="70" rx="4" fill="#dff6fb" stroke="#0b7285" stroke-width="2"/><text x="160" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#0b7285">증발기</text><path d="M110 132 L160 146 L210 132" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M160 146 V196" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="212" r="5" fill="#2563eb"/><text x="176" y="188" font-size="13" font-weight="800" fill="#2563eb">배수 호스 → 차 밑</text><text x="222" y="120" font-size="12" fill="#5b6475">물받이</text><text x="40" y="170" font-size="12" font-weight="800" fill="#d64545">막히면</text><text x="40" y="188" font-size="12" font-weight="800" fill="#d64545">조수석 바닥으로</text></svg>`;
+const SYM=[
+{h:'에어컨이 예전만큼 안 시원해요',g:'시원함·바람',lamps:['ac'],see:'바람은 나오는데 전보다 덜 차가워요.',
+ ask:['언제부터예요? 서서히, 아니면 갑자기? <i>→ 서서히면 냉매가 조금씩 새는 쪽, 갑자기면 팬·압축기·파손 쪽부터</i>','서 있을 때만 그래요, 달릴 때도 그래요? <i>→ 서 있을 때만이면 응축기를 식히는 팬을 먼저 봐요</i>','최근에 냉매를 넣었거나 앞 범퍼 쪽을 수리했어요? <i>→ 너무 많이 넣었거나(과충전), 응축기·배관이 다쳤을 수 있어요</i>'],
+ why:[['냉매가 모자람','냉매가 적으면 증발기에서 <b>열을 옮길 일꾼이 부족</b>해요. 진동으로 이음새가 풀리거나 <b>O링</b>이 굳으면 조금씩 새요.','<b class="q">어떻게 확인해요?</b>게이지에서 저압·고압이 <b>둘 다 낮고</b>, 사이트글라스에 기포. 새는 곳은 연결부의 <b>기름 흔적</b>, 전자 누설 감지기, 형광액+자외선으로 찾아요. 정확한 양은 <b>회수해서 저울로</b> 확인해요.'],
+  ['냉매가 너무 많음','너무 많으면 응축기에서 액체가 될 자리가 줄고 <b>압력이 올라</b> 오히려 덜 시원해요.','<b class="q">어떻게 확인해요?</b>저압·고압이 <b>둘 다 높아요</b>. 다만 응축기 냉각 불량·공기 혼입도 같은 모습이라 게이지만으로 단정하지 않아요. 회수해서 양을 재고 <b>규정량</b>을 넣어요.'],
+  ['응축기가 열을 못 버림','응축기는 실내에서 가져온 열을 <b>버리는 곳</b>이에요. 벌레·먼지로 핀이 막히거나 <b>팬</b>이 안 돌면 열이 쌓여요. 서 있을 때는 바람이 없어 팬이 더 중요해요.','<b class="q">어떻게 확인해요?</b>A/C를 켜면 팬이 도는지, 핀이 막히거나 휘었는지 봐요.']],
+ ord:'팬이 도는지·응축기 앞 → 토출 온도 측정 → 게이지 압력 → 누설 점검',
+ say:'냉매 양과 앞쪽 팬을 먼저 확인할게요. 냉매가 줄었다면 새는 곳이 있는지까지 보고 말씀드릴게요.',tip:''},
+{h:'에어컨을 켜도 찬 바람이 아예 안 나와요',g:'시원함·바람',lamps:['ac'],see:'A/C를 눌러도 바깥 공기 같은 바람만 나와요.',
+ ask:['A/C 버튼 불이 들어와요? <i>→ 안 들어오면 스위치·퓨즈·에어컨 ECU 쪽</i>','켤 때 "딸깍" 소리가 나요? <i>→ 안 나면 압축기 클러치가 안 붙는 것일 수 있어요</i>','계절이 언제예요, 바깥이 아주 추워요? <i>→ 증발기가 너무 차가우면 일부러 압축기를 꺼요</i>'],
+ why:[['냉매가 거의 없음','압력이 너무 낮으면 <b>압력 스위치</b>가 압축기를 <b>일부러 멈춰요</b>. 냉매 속 오일이 압축기를 윤활하기 때문에, 냉매 없이 돌면 망가져요.','<b class="q">어떻게 확인해요?</b>게이지·진단기의 압력(APT) 값을 봐요. 새는 곳을 고친 뒤 진공·충전.'],
+  ['퓨즈·릴레이·배선·스위치','압축기는 <b>엔진 ECU → 에어컨 릴레이 → 클러치</b> 순서로 전기를 받아요. 한 곳이 끊기면 안 돌아요.','<b class="q">어떻게 확인해요?</b>퓨즈 → 릴레이 → 클러치에 전압이 오는지. 냉매 압력이 괜찮은지 본 뒤에 진단기 <b>강제 구동</b>으로 켜 봐요.'],
+  ['마그네틱 클러치·압축기 고장','전기가 와도 클러치 코일이 끊겼거나 <b>틈(에어 갭)</b>이 너무 벌어지면 못 붙어요. 압축기 속이 고장 나도 못 눌러요.','<b class="q">어떻게 확인해요?</b>마그네틱 클러치 방식만: 정비지침 절차대로 클러치에 배터리를 대 "딸깍" 소리(전동 압축기에는 하지 않아요), 필러 게이지로 틈(교재 예 0.35~0.62mm). 압축기 불량이면 저압은 높고 고압은 낮아요.']],
+ ord:'A/C 표시등 → 퓨즈·릴레이 → 클러치 붙는지 → 압력 → 압축기',
+ say:'압축기가 도는지부터 확인하고, 안 돌면 전기 문제인지 냉매 문제인지 나눠서 말씀드릴게요.',tip:'요즘 차 중에는 <b>클러치 없는 가변용량 압축기</b>도 있어 "딸깍" 소리가 원래 없어요.'},
+{h:'처음엔 시원하다가 한참 달리면 바람이 약해지고 미지근해져요',g:'시원함·바람',see:'시동 직후는 괜찮은데 오래 켜면 바람이 줄었다가, 껐다 켜면 다시 돌아와요.',
+ ask:['바람 <b>세기</b>가 줄어요, <b>온도</b>만 올라가요? <i>→ 세기가 줄면 증발기가 얼어 길이 막히는 것일 수 있어요</i>','잠깐 끄면 다시 잘 나와요? <i>→ 얼음이 녹으면 돌아오는 모습이에요</i>','에어컨 작업을 한 적 있어요? <i>→ 진공이 모자랐으면 안에 수분이 남았을 수 있어요</i>'],
+ why:[['증발기가 얼어붙음','핀서모 센서가 <b>0.5~1℃</b>쯤에서 압축기를 꺼야 해요. 센서가 틀리거나 릴레이가 붙어 버리면 계속 돌아 <b>얼음</b>이 생기고 바람길이 막혀요.','<b class="q">어떻게 확인해요?</b>진단기의 증발기 온도 값과 실제를 비교, 압축기가 꺼지는지 관찰. 핀서모는 <b>NTC</b>라 저항·전압을 표와 대조해요.'],
+  ['냉매 속 수분이 팽창밸브에서 얼어붙음','물이 섞여 있으면 아주 차가운 팽창밸브 구멍에서 <b>얼어 길을 막고</b>, 녹으면 다시 뚫려요. 이때는 바람 <b>세기는 그대로</b>이고 온도만 올라가요.','<b class="q">어떻게 확인해요?</b>게이지 저압이 <b>부압이 됐다 정상이 됐다</b> 해요. 건조기 교환과 충분한 <b>진공</b>이 필요해요.'],
+  ['바람이 약해 증발기가 더 잘 얼어요','에어컨 필터가 꽉 막히면 증발기를 지나는 바람이 적어 <b>열을 못 받고 더 차가워져</b> 얼기 쉬워요.','<b class="q">어떻게 확인해요?</b>글러브 박스 뒤 필터를 꺼내 봐요.']],
+ ord:'필터 → 증발기 온도·핀서모 → 압력 변화 → 팽창밸브·건조기',
+ say:'안쪽이 얼었다 녹는 것처럼 보여요. 필터와 온도 센서를 먼저 보고, 냉매 속 수분도 확인할게요.',tip:''},
+{h:'바람이 약해요',g:'시원함·바람',see:'블로워를 최대로 해도 바람이 시원치 않게 나와요.',
+ ask:['모든 송풍구가 약해요, 한 곳만 약해요? <i>→ 한 곳이면 문(도어)·덕트, 전부면 필터·블로워</i>','에어컨 필터를 언제 갈았어요? <i>→ 막히면 바람 길이 좁아져요</i>','블로워 소리는 큰데 바람만 약해요? <i>→ 그렇다면 어딘가 막힌 쪽</i>'],
+ why:[['에어컨 필터 막힘','필터는 들어오는 공기를 거르는 <b>마스크</b>예요. 먼지·낙엽이 쌓이면 소리만 크고 바람은 약해요.','<b class="q">어디에 있어요?</b>동승석 글러브 박스를 열고 뒤쪽 커버. 교재 교환 주기 12,000km(사용 환경에 따라 더 자주).'],
+  ['블로워 모터·속도 조절 문제','<b>레지스터·파워 TR·MOSFET</b>이 이상하면 모터에 가는 <b>전압</b>이 낮아져요. 모터가 닳으면 전압이 정상이어도 <b>힘이 약해요</b>.','<b class="q">어떻게 확인해요?</b>단수를 바꾸며 <b>모터 양단 전압</b>과 소비 전류를 함께 재요.'],
+  ['증발기 막힘·결빙','증발기에 먼지·곰팡이가 끼거나 얼면 바람이 못 지나가요.','<b class="q">어떻게 확인해요?</b>필터를 뺀 자리로 내시경 확인, 한참 켠 뒤에만 약한지 확인.']],
+ ord:'필터 → 블로워 전압 → 증발기',
+ say:'먼저 필터를 확인해 볼게요. 필터가 괜찮으면 바람을 만드는 모터 쪽을 보겠습니다.',tip:''},
+{h:'바람이 아예 안 나오거나 4단만 나와요',g:'시원함·바람',see:'단수를 올려도 조용하거나, 가장 센 단에서만 바람이 나와요.',
+ ask:['모든 단에서 안 나와요, 최고 단만 나와요? <i>→ 최고 단만 되면 저항(레지스터) 쪽</i>','소리(웅)는 나요? <i>→ 아무 소리도 없으면 전기가 안 가거나 모터 고장</i>','타는 냄새가 났어요? <i>→ 배선·커넥터 녹음 확인</i>'],
+ why:[['저항(레지스터) 끊김','낮은 단은 <b>저항을 거쳐</b> 전압을 낮춰요. 저항이 끊기면 그 저항을 지나는 단이 안 돌고, 최고 단은 저항을 <b>안 거쳐서</b> 살아 있어요(수동 에어컨). 끊긴 위치에 따라 일부 단만 안 될 수도 있어요.','<b class="q">어떻게 확인해요?</b>블로워 레지스터 저항값 측정. (난방·공조기 → 자동 에어컨 칸의 블로워 그림)'],
+  ['퓨즈·릴레이·배선','블로워 전원은 <b>퓨즈 → 릴레이 → 모터 → 속도 조절 → 접지</b> 순서예요. <b>공통 전원·접지</b>가 끊기면 전 단이 안 돌아요.','<b class="q">어떻게 확인해요?</b>퓨즈부터, 모터에 전압이 오는지. 새 퓨즈가 또 나가면 모터가 뻑뻑한지·단락인지 봐요.'],
+  ['블로워 모터·파워 TR·MOSFET 고장','전기는 오는데 모터가 탔거나, 자동 에어컨은 <b>파워 TR·MOSFET</b>이 접지를 못 열면 안 돌아요.','<b class="q">어떻게 확인해요?</b>진단기 강제 구동(저속·중속·고속), 모터에 직접 전원.']],
+ ord:'퓨즈 → 모터 전압 → 레지스터·파워 TR → 모터',
+ say:'바람을 만드는 모터나 속도를 조절하는 부품 쪽일 수 있어요. 전기가 어디까지 오는지 확인해 드릴게요.',tip:'⚠ <b>타는 냄새</b>가 나면 송풍을 끄고 안전한 곳에 세워요. <b>연기</b>가 나면 시동을 끄고 차에서 떨어져 119에 신고해요.'},
+{h:'에어컨을 켜면 쉰 냄새가 나요',g:'냄새·물·소리',see:'처음 켤 때 걸레 냄새, 식초 냄새 같은 게 나요.',
+ ask:['켠 직후에만 나요, 계속 나요? <i>→ 직후면 증발기 곰팡이가 흔해요</i>','<b>달콤한</b> 냄새이고 유리에 기름막이 껴요? <i>→ 냉각수(히터코어) 누설일 수 있어요</i>','필터를 언제 갈았어요? <i>→ 젖은 먼지도 냄새 원인</i>'],
+ why:[['증발기의 곰팡이','증발기는 에어컨을 켜면 <b>젖어요</b>. 젖은 채로 주차하면 어둡고 습해 곰팡이가 자라요.','<b class="q">어떻게 해요?</b>증발기 세척·배수 확인. 도착 전 A/C를 끄고 송풍으로 <b>말리면</b> 덜 생겨요.'],
+  ['에어컨 필터 오염','필터에 낙엽·먼지가 젖어 있으면 냄새가 바람에 실려 와요.','<b class="q">어떻게 확인해요?</b>필터를 꺼내 색·냄새 확인 후 교환.'],
+  ['히터코어에서 냉각수 샘','냉각수는 <b>달콤한 냄새</b>가 나요. 실내로 새면 유리에 기름막, 조수석 바닥이 끈적해요.','<b class="q">어떻게 확인해요?</b>냉각수 양이 줄었는지(식은 뒤 확인), 바닥 물이 색이 있고 미끈한지. 새어 나온 액체는 <b>맨손으로 만지지 않아요</b>.']],
+ ord:'냄새 종류 → 필터 → 배수 호스·증발기 → 냉각수 양',
+ say:'필터와 안쪽 냉각기의 곰팡이를 확인할게요. 혹시 달콤한 냄새면 냉각수 새는지도 같이 봐야 해요.',tip:''},
+{h:'조수석 바닥이 젖었어요',g:'냄새·물·소리',see:'비가 안 왔는데 조수석 매트 아래가 축축해요.',pic:DRAIN,
+ ask:['에어컨을 많이 켠 뒤에 그래요? <i>→ 증발기 물 빠지는 길이 막혔을 수 있어요</i>','물이 맑아요, 색이 있고 끈적해요? <i>→ 끈적·달콤하면 냉각수</i>','비 온 뒤에만 그래요? <i>→ 그렇다면 빗물 새는 곳(유리·선루프 배수)</i>'],
+ why:[['배수(드레인) 호스 막힘','증발기에 맺힌 물은 <b>호스로 차 밖에</b> 떨어져야 해요. 먼지·낙엽이 막으면 물받이가 넘쳐 <b>실내로</b> 들어와요.','<b class="q">어떻게 확인해요?</b>에어컨을 켠 채 차 밑에 물이 떨어지는지 봐요. 안 떨어지고 안이 젖으면 호스가 <b>막혔는지, 빠졌는지</b> 확인해요.'],
+  ['히터코어 누설','히터코어 속은 냉각수가 지나가요. 새면 <b>색 있고 끈적한</b> 물이 바닥에 고이고 냉각수가 줄어요. 과열로 이어질 수 있어요.','<b class="q">어떻게 확인해요?</b>냉각수 양, 냉각 계통 압력 시험.']],
+ ord:'물 색·끈적임(장갑) → 냉각수 양 → 배수 호스 → 빗물 경로',
+ say:'물이 맑으면 에어컨 물 빠지는 길이 막힌 경우가 많고, 끈적하면 냉각수라서 바로 점검해야 해요.',tip:'여름에 차 <b>밑</b>으로 맑은 물이 떨어지는 건 정상일 수 있어요.'},
+{h:'히터를 틀어도 안 따뜻해요',g:'히터·김서림',lamps:['temp'],see:'한참 달려도 미지근하거나 찬 바람이 나와요.',
+ ask:['냉각수 온도계는 올라가요? 경고등은? <i>→ 안 올라가면 정온기, 빨간 경고면 바로 세워야 해요</i>','냉각수를 자주 보충해요? <i>→ 부족하면 히터코어까지 뜨거운 물이 못 가요</i>','출발 직후만 그래요? <i>→ 엔진이 아직 안 데워진 것일 수 있어요</i>'],
+ why:[['냉각수 부족','히터는 <b>뜨거운 냉각수</b>로 바람을 데워요. 모자라면 위쪽에 있는 히터코어에 물이 <b>덜 차요</b>.','<b class="q">어떻게 확인해요?</b>식은 뒤 보조 탱크 양, 새는 흔적. 뜨거울 때 캡을 열지 않아요.'],
+  ['정온기(서모스탯)가 열린 채 고장','정온기가 계속 열려 있으면 냉각수가 <b>늘 라디에이터에서 식어</b> 뜨거워지지 않아요.','<b class="q">어떻게 확인해요?</b>수온 데이터가 오래 달려도 낮게 머무는지.'],
+  ['히터코어 막힘·온도 문 고장','히터코어가 녹·찌꺼기로 막혔거나 <b>템프 도어</b>가 찬 바람 쪽에 걸리면 데워지지 않아요.','<b class="q">어떻게 확인해요?</b>히터코어 들어가는·나오는 호스 온도 비교, 진단기로 온도 액추에이터 <b>0%↔100%</b> 강제 구동.'],
+  ['PTC(보조 히터) 고장','디젤·하이브리드는 냉각수가 늦게 데워져 <b>PTC</b>가 초반을 도와요. 전기차는 엔진 열이 없어 <b>PTC</b>나 히트펌프가 주 난방이에요.','<b class="q">어떻게 확인해요?</b>PTC 퓨즈·릴레이, 커넥터 전압·저항. 전기차·하이브리드의 <b>고전압</b> PTC는 교육받은 정비사가 제조사 절차로만 점검해요.']],
+ ord:'수온·냉각수 양 → 정온기 → 호스 온도 → 온도 문·PTC',
+ say:'냉각수 양과 온도를 먼저 확인할게요. 냉각수가 줄었다면 새는 곳까지 보는 게 좋아요.',tip:'⚠ 빨간 수온 경고등이 켜지거나 <b>김</b>이 나면 안전한 곳에 세우고 시동을 끈 뒤 긴급출동을 불러요. 냉각수 캡은 열지 않아요.'},
+{h:'유리에 김이 자꾸 서려요',g:'히터·김서림',lamps:['def','fr','ac','rr'],see:'비 오는 날·겨울에 앞유리가 뿌예져요.',
+ ask:['내기로 두고 타세요? <i>→ 숨 쉬며 나온 습기가 갇혀요</i>','바닥·매트가 젖어 있어요? <i>→ 젖은 실내는 계속 습기를 만들어요</i>','김이 <b>기름처럼 끈적</b>하고 달콤한 냄새가 나요? <i>→ 히터코어 누설</i>'],
+ why:[['습한 공기가 차 안에 갇힘','따뜻하고 습한 공기가 <b>차가운 유리</b>에 닿으면 물방울이 돼요(찬 컵 겉면처럼). 내기는 습기를 계속 가둬요.','<b class="q">어떻게 해요?</b><b>DEF + 외기 + A/C</b>. A/C가 공기의 물기를 빼고, 따뜻하게 하면 더 빨라요.'],
+  ['A/C가 안 돌아 제습이 안 됨','증발기는 공기의 <b>물을 맺히게 해 빼는</b> 일도 해요. 압축기가 안 돌면 제습이 안 돼요.','<b class="q">어떻게 확인해요?</b>A/C 작동, 습도 센서 값.'],
+  ['젖은 실내·히터코어 누설','매트 물기나 냉각수 누설이 있으면 아무리 말려도 다시 서려요.','<b class="q">어떻게 확인해요?</b>바닥 물기·색·냄새, 냉각수 양.']],
+ ord:'외기·DEF·A/C 사용법 → A/C 작동 → 실내 물기·누설',
+ say:'앞유리 버튼과 외기, A/C를 함께 켜 보세요. 그래도 끈적하게 낀다면 냉각수가 새는지 봐야 해요.',tip:'⚠ 앞이 안 보이면 안전한 곳에 세우고, 김이 다 걷힌 뒤 출발해요.'},
+{h:'에어컨을 켤 때 소리가 나요',g:'냄새·물·소리',see:'A/C를 켜면 딸깍, 끼익, 웅~ 같은 소리가 나요.',
+ ask:['"딸깍" 한 번이에요, 계속 소리예요? <i>→ 한 번 딸깍은 클러치가 붙는 정상 소리일 수 있어요</i>','"끼익~" 하는 벨트 소리예요? <i>→ 벨트 장력·마모</i>','바람 쪽에서 "따다닥" 나요? <i>→ 블로워에 낙엽이 들어갔을 수 있어요</i>'],
+ why:[['클러치 작동음(정상일 수 있음)','압축기는 필요할 때 <b>붙었다 떨어져요</b>. 그때 "딸깍"이 나고 엔진이 살짝 힘들어해요.','<b class="q">어떻게 구분해요?</b>한 번씩만 나고 다른 이상이 없으면 정상일 수 있어요.'],
+  ['벨트 미끄러짐','압축기가 돌면 벨트에 <b>부하</b>가 커져요. 늘어나거나 닳은 벨트는 그때 "끼익" 해요.','<b class="q">어떻게 확인해요?</b>벨트 갈라짐·장력, 텐션 풀리. 엔진이 도는 벨트 근처에 손대지 않아요.'],
+  ['압축기·풀리 베어링, 블로워 이물','베어링이 닳으면 웅~·갈리는 소리, 블로워에 이물이 있으면 단수에 따라 따다닥.','<b class="q">어떻게 확인해요?</b>A/C를 껐다 켜며 소리가 바뀌는지, 단수를 바꾸며 바뀌는지.']],
+ ord:'언제 나는 소리인지 → 벨트 → 압축기·베어링 → 블로워',
+ say:'켤 때 한 번 딸깍은 정상일 수 있어요. 계속 나는 소리면 벨트와 압축기를 확인하겠습니다.',tip:''},
+{h:'바람 방향이나 온도가 안 바뀌어요',g:'히터·김서림',lamps:['vent','floor','auto'],see:'버튼을 눌러도 화면만 바뀌고 바람은 그대로예요.',
+ ask:['방향이 안 바뀌어요, 온도가 안 바뀌어요? <i>→ 어느 문(액추에이터)인지 나눠요</i>','대시보드 안에서 "딱딱딱" 소리가 나요? <i>→ 액추에이터 기어가 헛도는 것일 수 있어요</i>','운전석·조수석 온도가 서로 달라요? <i>→ 좌우 온도 문, 그 밖에 냉매 부족·히터코어 일부 막힘도 확인</i>'],
+ why:[['액추에이터(모터) 고장','문은 작은 <b>DC 모터</b>가 움직여요. 모터나 기어가 상하면 화면은 바뀌어도 문이 안 움직여요.','<b class="q">어떻게 확인해요?</b>진단기 <b>강제 구동</b>(VENT·FLOOR·DEF, 최대 냉방 0%·난방 100%)으로 움직이는지.'],
+  ['위치 센서·배선','액추에이터 안 <b>위치 센서</b>가 문이 어디 있는지 알려줘야 목표에서 멈춰요. 신호가 틀리면 엉뚱한 곳에 서요.','<b class="q">어떻게 확인해요?</b>위치 센서 값(%)이 버튼 따라 바뀌는지, 고장 코드 19·20(교재 예).'],
+  ['센서 값이 틀려 자동 제어가 이상','AUTO는 실내·외기·일사 센서를 보고 정해요. 센서가 틀리면 온도를 <b>잘못 맞춰요</b>.','<b class="q">어떻게 확인해요?</b>진단기에서 센서 값이 실제와 비슷한지.']],
+ ord:'자기진단 코드 → 센서 값 → 강제 구동 → 액추에이터',
+ say:'안에서 바람 길을 바꾸는 작은 모터를 진단기로 움직여 보고 확인할게요.',tip:''}
+];
+$('sym').innerHTML=SYM.map(s=>`<div class="fold"><button aria-expanded="false">"${s.h}"</button><div class="fb">
+ <h4>현상</h4><p>${s.see}</p>${lampHtml(s.lamps)}${s.pic||''}
+ <h4>물어볼 것</h4><ul class="ask">${s.ask.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <h4>원인과 이유</h4>${s.why.map(w=>`<div class="cz"><b class="t">${w[0]}</b><p>${w[1]}</p>${w[2]?`<div class="ex">${w[2]}</div>`:''}</div>`).join('')}
+ <h4>보는 순서</h4><div class="ord">${s.ord}</div>
+ ${s.tip?`<div class="key">${s.tip}</div>`:''}
+ <h4>이렇게 안내해요</h4><div class="say2">"${s.say}"</div><button class="prt noprint" data-quiz="${s.g}">📝 이 증상 문제 풀기 →</button></div></div>`).join('');
+document.querySelectorAll('.fold>button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('on')));
+
+/* ---------- 백지 노트: 타자로 쓸 때 자동 표시할 단어 (SYM 순서·개수와 같게) ---------- */
+const BKW=[
+{ask:[['언제','서서히','갑자기'],['서있','정차','달릴','신호'],['충전','냉매','범퍼','수리','사고']],
+ why:[['부족','모자','누설','샘','새'],['과충전','많'],['응축기','콘덴서','팬']],
+ ord:[['팬','응축'],['온도'],['압력','게이지'],['누설','새는']]},
+{ask:[['불','표시','버튼','램프'],['딸깍','소리','클러치'],['계절','추','날씨','겨울']],
+ why:[['냉매','압력'],['퓨즈','릴레이','배선','스위치'],['클러치','압축기','컴프']],
+ ord:[['표시','버튼'],['퓨즈','릴레이'],['클러치'],['압력'],['압축기','컴프']]},
+{ask:[['세기','풍량','온도'],['끄면','껐다','다시'],['작업','충전','진공','수리']],
+ why:[['증발기','에바','얼','결빙','핀서모'],['수분','물','팽창'],['필터','바람']],
+ ord:[['필터'],['증발기','핀서모','온도'],['압력'],['팽창','건조']]},
+{ask:[['한곳','전부','모든','송풍구'],['필터'],['소리','블로워']],
+ why:[['필터'],['블로워','모터','레지스터','저항','TR','MOS'],['증발기','얼','결빙']],
+ ord:[['필터'],['블로워','전압'],['증발기']]},
+{ask:[['단','최고','4단'],['소리'],['냄새','탄']],
+ why:[['저항','레지스터'],['퓨즈','릴레이','배선'],['모터','TR','MOS']],
+ ord:[['퓨즈'],['전압'],['레지스터','저항','TR'],['모터']]},
+{ask:[['직후','처음','계속'],['달콤','기름','냉각수'],['필터']],
+ why:[['곰팡이','증발기'],['필터'],['히터코어','냉각수']],
+ ord:[['냄새'],['필터'],['배수','증발기'],['냉각수']]},
+{ask:[['에어컨','켠','많이'],['색','끈적','맑'],['비','빗물']],
+ why:[['배수','드레인','호스','막'],['히터코어','냉각수']],
+ ord:[['색','물'],['냉각수'],['배수','호스'],['빗물','비']]},
+{ask:[['온도계','수온','경고'],['냉각수','보충'],['직후','출발','처음']],
+ why:[['냉각수','부족'],['정온기','서모스탯'],['히터코어','온도문','템프','도어'],['PTC']],
+ ord:[['냉각수','수온'],['정온기'],['호스'],['PTC','온도문','템프']]},
+{ask:[['내기'],['젖','매트','바닥'],['끈적','달콤','기름']],
+ why:[['습기','습한','내기','유리'],['제습','A/C','에어컨','압축기'],['누설','히터코어','젖']],
+ ord:[['외기','DEF','앞유리'],['A/C','에어컨','작동'],['물기','누설']]},
+{ask:[['딸깍','한번','계속'],['벨트','끼익'],['블로워','따다','바람']],
+ why:[['클러치','정상','딸깍'],['벨트'],['베어링','이물','낙엽']],
+ ord:[['언제','소리'],['벨트'],['압축기','베어링'],['블로워']]},
+{ask:[['방향','온도'],['딱딱','소리'],['좌우','운전석','조수석']],
+ why:[['액추에이터','모터','기어'],['위치','센서','배선'],['실내','외기','일사','센서','자동']],
+ ord:[['자기진단','코드'],['센서'],['강제'],['액추에이터','모터']]}];
+BLANK.init({key:'blank_hvac',data:SYM,kw:BKW,list:'blankList',
+ showCard:i=>{openPage('adv/sym',true);const f=document.querySelectorAll('#sym .fold')[i];
+  if(f&&!f.classList.contains('on'))f.querySelector('button').click();if(f)window.scrollTo(0,f.getBoundingClientRect().top+scrollY-70)}});
+document.querySelectorAll('#sym .fold').forEach((f,i)=>f.querySelector('button').addEventListener('click',()=>{if(f.classList.contains('on'))BLANK.read(i)}));
+
+/* ---------- 약어 풀이 자동 붙이기 (카드·문제 해설) ---------- */
+const GLOSS={FATC:'Full Automatic Temperature Control, 자동 온도 조절 장치',ECU:'Electronic Control Unit, 전자 제어 장치',
+ TXV:'Thermal eXpansion Valve, 온도식 팽창밸브',CCOT:'Clutch Cycling Orifice Tube, 클러치를 껐다 켜는 오리피스 방식',
+ PTC:'Positive Temperature Coefficient, 정특성: 온도↑ 저항↑',NTC:'Negative Temperature Coefficient, 부특성: 온도↑ 저항↓',
+ APT:'Automotive Pressure Transducer, 냉매 압력 센서',AQS:'Air Quality System, 공기 오염 감지 장치',AMB:'Ambient, 바깥 공기 온도',
+ CELO:'Cold Engine Lock Out, 엔진이 차가울 때 송풍 잠금',DLC:'Data Link Connector, 진단 커넥터',ECTS:'Engine Coolant Temperature Sensor, 냉각수 온도 센서',
+ PRV:'Pressure Relief Valve, 고압 방출 밸브',ECV:'Electronic Control Valve, 전자식 용량 제어 밸브',
+ POE:'Polyolester, 절연성 냉동오일',PAG:'Polyalkylene Glycol, 일반 에어컨 냉동오일',
+ ODP:'Ozone Depletion Potential, 오존층 파괴 지수',GWP:'Global Warming Potential, 지구온난화 지수',
+ CFC:'Chloro Fluoro Carbon, 염화불화탄소',HFC:'Hydro Fluoro Carbon, 수소불화탄소',HFO:'Hydro Fluoro Olefin, 수소불화올레핀',
+ TR:'Transistor, 트랜지스터',MOSFET:'Metal Oxide Semiconductor Field Effect Transistor, 전계효과 트랜지스터',
+ DEF:'Defroster, 앞유리 성에 제거',ETACS:'Electronic Time and Alarm Control System, 보디 전장 컴퓨터',UV:'Ultraviolet, 자외선'};
+function abbrLine(html){const txt=html.replace(/<span class=["']?ab["']?>[^<]*<\/span>/g,'').replace(/<[^>]+>/g,' ');
+  const hit=Object.keys(GLOSS).filter(k=>new RegExp('(^|[^A-Za-z])'+k+'(?![A-Za-z₂])').test(txt));
+  return hit.length?'<span class=ab>'+hit.map(k=>k+' ('+GLOSS[k]+')').join(' · ')+'</span>':''}
+document.querySelectorAll('#sym .fb').forEach(fb=>{const a=abbrLine(fb.innerHTML);if(a){const p=document.createElement('p');p.className='abl';p.innerHTML=a;fb.insertBefore(p,fb.querySelector('[data-quiz]'))}});
+
+</script>
+<script>
+/* 냉·난방장치 점검 문제
+   규칙: 기존 문제는 지우지 않고, 새 문제는 맨 뒤에 붙인다(틀린 문제 기록이 번호로 저장됨).
+   E=객관식(첫 번째가 정답) / S=주관식(답, 같은 뜻 답) / O=맞으면 O / X=틀리면 X */
+const QLIST=[];
+let CAT='시험',GRP='';
+const E=(q,o,why)=>QLIST.push({cat:CAT,g:GRP,q,o,why});
+const S=(q,a,why)=>QLIST.push({cat:CAT,g:GRP,q,a,why});
+const O=(q,why)=>QLIST.push({cat:CAT,g:GRP,q,o:['O','X'],why});
+const X=(q,why)=>QLIST.push({cat:CAT,g:GRP,q,o:['X','O'],why});
+
+/* ===== 시험 · 냉방 사이클 ===== */
+GRP='냉방 사이클';
+E('자동차 냉방장치가 차 안을 시원하게 만드는 원리는?',['액체가 증발하면서 주위의 열을 흡수해요','기체가 액체가 되면서 주위의 열을 흡수해요','냉매가 엔진 냉각수를 직접 식혀 보내요','압축기가 찬 공기를 만들어 실내로 보내요'],'액체가 기체가 될 때 필요한 열(잠열)을 주위에서 가져가요. 손에 바른 알코올이 마르며 시원한 것과 같아요.');
+E('TXV 방식의 냉매 순환 순서로 맞는 것은?',['압축기→응축기→리시버드라이어→팽창밸브→증발기','압축기→증발기→리시버드라이어→팽창밸브→응축기','압축기→응축기→팽창밸브→리시버드라이어→증발기','압축기→리시버드라이어→응축기→증발기→팽창밸브'],'누르고(압축) → 식히고(응축) → 거르고(건조) → 압력을 낮추고(팽창) → 열을 먹어요(증발).');
+E('CCOT 방식의 냉매 순환 순서로 맞는 것은?',['압축기→응축기→오리피스 튜브→증발기→어큐뮬레이터','압축기→응축기→어큐뮬레이터→오리피스 튜브→증발기','압축기→증발기→오리피스 튜브→응축기→어큐뮬레이터','압축기→어큐뮬레이터→응축기→오리피스 튜브→증발기'],'CCOT는 팽창밸브 대신 오리피스 튜브를 쓰고, 어큐뮬레이터는 증발기와 압축기 사이(저압 쪽)에 있어요.');
+E('냉방 사이클의 4가지 과정을 순서대로 나열한 것은?',['압축 → 응축 → 팽창 → 증발','압축 → 팽창 → 응축 → 증발','응축 → 압축 → 증발 → 팽창','증발 → 응축 → 압축 → 팽창'],'압축기 → 응축기 → 팽창밸브 → 증발기 순서예요.');
+E('압축기에서 나온 냉매의 상태는?',['고온·고압 기체','고온·고압 액체','저온·저압 기체','저온·저압 습증기'],'기체를 눌러 바깥 공기보다 뜨겁게 만들어야 열이 밖으로 빠져요.');
+E('응축기에서 나온 냉매의 상태는?',['고온·고압 액체','고온·고압 기체','저온·저압 액체','저온·저압 기체'],'바람으로 식혀 열을 버리면 기체가 액체가 돼요. 압력은 그대로 높아요.');
+E('팽창밸브를 지난 냉매의 상태는?',['저온·저압 습증기','저온·저압 기체','고온·저압 액체','저온·고압 액체'],'좁은 구멍을 지나며 압력이 뚝 떨어지고 온도도 떨어져 안개 같은 상태가 돼요.');
+E('증발기에서 나온 냉매의 상태는?',['저온·저압 기체','저온·저압 액체','고온·고압 기체','고온·저압 습증기'],'실내의 열을 먹고 모두 끓어 기체가 된 뒤 압축기로 돌아가요.');
+E('실내 공기의 열을 흡수하는 부품은?',['증발기','응축기','압축기','리시버드라이어'],'증발기에서 냉매가 끓으며 실내 바람의 열을 가져가요.');
+E('냉매의 열을 바깥으로 버리는 부품은?',['응축기','증발기','팽창밸브','어큐뮬레이터'],'응축기는 차 앞(라디에이터 앞)에서 바람과 팬으로 냉매를 식혀요.');
+E('압력과 온도를 뚝 떨어뜨리는 부품은?',['팽창밸브','압축기','응축기','리시버드라이어'],'좁은 구멍을 지나게 하는 교축 작용이에요.');
+E('냉매를 눌러 순환시키는 부품은?',['압축기','증발기','블로워 모터','오리피스 튜브'],'압축기는 냉매를 돌리는 펌프예요.');
+E('냉방 사이클의 <b>고압</b> 구간은?',['압축기 출구에서 팽창밸브 입구까지','팽창밸브 출구에서 압축기 입구까지','증발기 입구에서 압축기 입구까지','증발기 출구에서 압축기 입구까지'],'압축기가 눌러 준 뒤부터 팽창밸브가 압력을 낮추기 전까지가 고압이에요.');
+E('냉방 사이클의 <b>저압</b> 구간은?',['팽창밸브 출구에서 압축기 입구까지','압축기 출구에서 응축기 입구까지','응축기 출구에서 팽창밸브 입구까지','압축기 출구에서 팽창밸브 입구까지'],'팽창밸브 → 증발기 → 압축기 입구가 저압이에요.');
+E('저압 배관과 고압 배관의 굵기를 바르게 설명한 것은?',['저압 배관이 굵고 고압 배관이 가늘어요','고압 배관이 굵고 저압 배관이 가늘어요','두 배관의 굵기는 언제나 똑같아요','액체가 흐르는 배관이 가장 굵어요'],'압력이 낮은 기체는 부피가 커서 굵은 관이 필요해요.');
+E('CCOT 방식에서 압력을 낮추는 부품은?',['오리피스 튜브','블록형 팽창밸브','앵글형 팽창밸브','리시버드라이어'],'구멍 크기가 고정된 오리피스 튜브를 써요.');
+E('TXV와 CCOT를 비교한 것으로 <b>틀린</b> 것은?',['CCOT의 리시버드라이어는 고압 쪽에 있어요','TXV는 팽창밸브로 냉매 양을 조절해요','CCOT의 오리피스는 구멍 크기가 고정돼요','CCOT의 어큐뮬레이터는 저압 쪽에 있어요'],'CCOT는 리시버드라이어 대신 어큐뮬레이터를 저압 쪽에 써요.');
+S('CCOT 방식에서 증발기와 압축기 사이에 있는 부품 이름은?',['어큐뮬레이터','어큐물레이터','accumulator'],'남은 액체 냉매를 걸러 압축기에는 기체만 가게 해요.');
+S('TXV 방식에서 응축기와 팽창밸브 사이에 있고 수분·이물질을 거르는 부품은?',['리시버드라이어','리시버 드라이어','건조기','리시버','드라이어','리시버드라이'],'수분을 빨아들이고 액체 냉매를 잠깐 모아 둬요.');
+O('압축기에는 냉매가 기체 상태로 들어가야 한다.','액체는 눌러도 부피가 줄지 않아 압축기가 부서질 수 있어요.');
+X('응축기에서는 냉매가 액체에서 기체로 바뀐다.','거꾸로예요. 응축기는 기체 → 액체, 증발기가 액체 → 기체예요.');
+X('팽창밸브를 지나면 냉매의 압력과 온도가 올라간다.','둘 다 뚝 떨어져요.');
+S('좁은 곳을 지나게 해서 압력을 떨어뜨리는 작용을 무엇이라고 하나?',['교축 작용','교축작용','교축','스로틀링'],'팽창밸브·오리피스 튜브가 하는 일이에요.');
+E('냉방 사이클에서 냉매가 <b>액체에서 기체로</b> 바뀌며 열을 흡수하는 곳은?',['증발기','응축기','압축기','어큐뮬레이터'],'증발 = 액체 → 기체, 열 흡수예요.');
+
+/* ===== 시험 · 부품 ===== */
+GRP='부품';
+E('엔진 차량의 에어컨 압축기를 돌리는 것은?',['크랭크축 풀리에 걸린 벨트','배터리로 도는 블로워 모터','캠축에 직접 물린 기어','변속기 출력축의 체인'],'엔진의 크랭크축 풀리 → 벨트 → 압축기 풀리예요.');
+E('엔진 시동 중 A/C를 껐을 때 마그네틱 클러치의 모습은?',['풀리만 돌고 압축기 축은 멈춰 있어요','풀리와 압축기 축이 함께 돌아가요','풀리와 압축기 축이 모두 멈춰요','압축기 축만 돌고 풀리는 멈춰요'],'코일에 전기가 없으면 원판이 떨어져 풀리만 헛돌아요.');
+E('마그네틱 클러치의 공기 간극(에어 갭)을 재는 공구는?',['필러 게이지','토크 렌치','버니어 캘리퍼스','마이크로미터'],'둘레 3곳을 재고 심(shim)으로 맞춰요.');
+E('마그네틱 클러치 공기 간극을 조정하는 방법은?',['심(shim)의 두께를 바꿔요','코일의 감은 수를 바꿔요','벨트의 장력을 바꿔요','풀리를 조여 눌러 줘요'],'압축기 축과 원판(허브) 사이에 끼우는 심의 두께로 원판·풀리 틈을 맞춰요.');
+E('교재 예의 마그네틱 클러치 공기 간극 규정값은?',['0.35~0.62mm','0.02~0.05mm','1.35~1.62mm','3.5~6.2mm'],'차종마다 다르니 실차는 정비지침서를 봐요.');
+E('압축기 마그네틱 클러치를 직접 점검하는 방법은?',['배터리 전원을 대고 작동음(딸깍)을 들어요','압축공기를 불어 넣고 새는 소리를 들어요','물에 담그고 공기 방울이 나오는지 봐요','손으로 눌러 냉매가 나오는지 확인해요'],'단자에 (+), 몸체에 (−)를 대면 "딸깍" 붙어요.');
+E('냉매 압력이 지나치게 높을 때 냉매를 밖으로 빼 파손을 막는 것은?',['고압 안전밸브(PRV)','핀서모 센서','전자식 용량 제어 밸브','서비스 밸브'],'압축기에 달린 안전장치예요.');
+E('외부 가변용량 사판식 압축기에서 뿜는 양을 조절하는 것은?',['ECV(전자식 용량 제어 밸브)','PRV(압력 방출 안전 밸브)','APT(냉매 압력 감지 센서)','AQS(공기 오염 감지 센서)'],'클러치를 껐다 켜는 대신 용량을 바꿔 조용하고 연비에 유리해요.');
+E('하이브리드·전기차 전동 압축기에 써야 하는 냉동오일은?',['절연성이 있는 POE 오일','일반 에어컨용 PAG 오일','엔진 오일','브레이크 액'],'고전압 모터가 오일에 닿아요. PAG가 섞이면 절연이 나빠져요.');
+E('응축기가 설치되는 위치는?',['라디에이터 앞쪽','대시보드 안쪽','트렁크 바닥 아래','엔진 실린더 헤드 옆'],'바람을 가장 먼저 맞는 자리예요.');
+E('A/C를 켜고 정차 중일 때 응축기를 식혀 주는 것은?',['냉각팬·응축기 팬','블로워 모터','워터 펌프','인테이크 도어'],'서 있으면 주행풍이 없어 팬이 꼭 필요해요.');
+E('리시버드라이어의 기능이 <b>아닌</b> 것은?',['냉매의 압력을 떨어뜨려 안개 상태로 만들어요','냉매 속의 수분을 흡수해요','이물질을 걸러 줘요','액체 냉매를 저장해 맥동 없이 보내요'],'압력을 떨어뜨리는 것은 팽창밸브예요.');
+E('냉매에 수분이 섞였을 때 생길 수 있는 일은?',['팽창밸브에서 얼어 냉매 길이 막혀요','냉매 압력이 언제나 0이 돼요','블로워 모터의 저항이 커져요','엔진 냉각수가 얼어붙어요'],'아주 차가운 팽창밸브 구멍에서 물이 얼어요. 냉동오일도 상해요.');
+E('팽창밸브의 감온통이 온도를 느끼는 곳은?',['증발기 출구','응축기 입구','압축기 몸체','리시버드라이어 출구'],'증발기 출구가 더우면 냉매를 많이, 차가우면 적게 보내요.');
+S('팽창밸브에서 증발기 출구 온도를 느끼는 부분의 이름은?',['감온통','감온부','감온구'],'안에 든 가스가 온도에 따라 늘고 줄며 밸브를 움직여요.');
+E('핀서모 센서의 역할은?',['증발기가 얼지 않게 압축기를 끄고 켜요','냉매 압력이 높으면 팬을 고속으로 돌려요','바깥 온도를 재서 내기·외기를 바꿔요','냉매 속의 수분과 이물질을 걸러요'],'증발기 온도를 재요. 너무 차가우면 압축기 OFF.');
+E('핀서모 센서가 붙어 있는 곳은?',['증발기 코어','응축기 코어','히터코어','압축기 토출구'],'증발기 핀 온도를 직접 재요.');
+E('핀서모 센서로 쓰는 소자는?',['NTC 서미스터','PTC 서미스터','광기전성 다이오드','피에조 압전 소자'],'온도가 오르면 저항이 내려가요.');
+E('핀서모에 의해 압축기가 <b>OFF</b> 되는 증발기 온도(교재)로 가장 가까운 것은?',['약 0.5~1℃ 이하','약 10~12℃ 이하','약 -20℃ 이하','약 25℃ 이하'],'더 차가워지면 맺힌 물이 얼어요.');
+E('압축기를 끄는 온도와 켜는 온도를 다르게 둔 까닭은?',['짧은 시간에 반복해서 켜지고 꺼지지 않게','냉매를 더 많이 넣을 수 있게 하려고','증발기를 얼려서 냉방을 세게 하려고','블로워 모터를 오래 쓰게 하려고'],'같은 값이면 클러치가 쉴 새 없이 붙었다 떨어져요.');
+E('트리플 압력 스위치를 이루는 3가지는?',['저압·중간·고압 스위치','저압·수온·고압 스위치','흡입·배기·중간 스위치','온도·습도·압력 스위치'],'리시버드라이어 쪽 고압 라인에 달려요.');
+E('냉매가 모자랄 때 압축기를 멈춰 보호하는 것은?',['저압 스위치','중간 압력 스위치','핀서모 센서','일사량 센서'],'냉매 속 오일이 압축기를 윤활해요. 냉매 없이 돌면 망가져요.');
+E('트리플 스위치의 <b>중간(Middle)</b> 압력 스위치가 ON 되면?',['냉각팬이 고속으로 돌아요','압축기가 즉시 정지해요','블로워가 저속으로 바뀌어요','내기 순환으로 바뀌어요'],'압력이 오르기 시작하면 팬을 세게 돌려 식혀요(교재 15.5 ON / 11.5 OFF kgf/cm²).');
+E('교재의 고압 스위치 작동값(kgf/cm²)으로 맞는 것은?',['32에서 OFF, 26에서 ON','26에서 OFF, 32에서 ON','15.5에서 OFF, 11.5에서 ON','2.0에서 OFF, 2.1에서 ON'],'너무 높으면 압축기를 멈춰 파손을 막아요.');
+E('교재의 저압 스위치 작동값(kgf/cm²)으로 맞는 것은?',['2.0에서 OFF, 2.1에서 ON','11.5에서 OFF, 15.5에서 ON','26에서 OFF, 32에서 ON','0.2에서 OFF, 0.3에서 ON'],'냉매가 모자라 압력이 낮으면 멈춰요.');
+E('압력 스위치 대신 냉매 압력을 연속으로 재는 센서는?',['APT','AQS','ECTS','PRV'],'압력 값을 이어서 알 수 있어 압축기·팬을 더 알맞게 제어해요.');
+O('압축기가 작동하려면 저압 스위치와 고압 스위치가 모두 ON 상태여야 한다.','하나라도 OFF면 압축기를 멈춰요.');
+X('CCOT 방식의 어큐뮬레이터는 고압 라인에 설치한다.','증발기와 압축기 사이, 저압 라인이에요.');
+S('냉방장치에서 증발기 온도를 감지해 압축기를 ON·OFF 하게 하는 센서 이름은?',['핀서모 센서','핀서모','핀 서모 센서','핀써모','에바 센서','증발기 센서','이배퍼레이터 센서'],'증발기가 어는 것을 막아요.');
+
+/* ===== 시험 · 난방·공조기 ===== */
+GRP='난방·공조기';
+E('일반 엔진 차량의 온수식 난방이 쓰는 열원은?',['데워진 엔진 냉각수','배기가스를 실내로 직접','압축기에서 나온 냉매','배터리로 달군 전열선'],'냉각수가 히터코어를 지나며 바람을 데워요.');
+E('냉각수의 열로 바람을 데우는 부품은?',['히터코어','증발기','응축기','라디에이터 캡'],'작은 라디에이터처럼 생겼고 공조기 안에 있어요.');
+E('토출되는 바람의 온도를 정하는 문(도어)은?',['템프(에어 믹스) 도어','인테이크(내·외기) 도어','모드(풍향 전환) 도어','블로워(송풍기) 팬'],'바람을 히터코어로 얼마나 보낼지 정해요.');
+E('바깥 공기를 들일지 실내 공기를 돌릴지 정하는 문은?',['인테이크 도어','템프 도어','모드 도어','템프 도어와 모드 도어'],'내기·외기 선택 문이에요.');
+E('바람이 얼굴·발·앞유리 중 어디로 나올지 정하는 문은?',['모드 도어','인테이크 도어','템프 도어','트렁크 게이트'],'풍향(모드) 도어예요.');
+E('BI-LEVEL 모드의 바람 방향은?',['얼굴과 발','발과 앞유리','앞유리만','뒷좌석만'],'VENT와 FLOOR를 함께 여는 모드예요.');
+E('MIX 모드의 바람 방향은?',['발과 앞유리','얼굴과 발','얼굴과 앞유리','얼굴만'],'발을 데우면서 앞유리 김도 막아요.');
+E('DEF 모드의 뜻은?',['앞유리 성에·김 제거','뒤 유리 열선 켜기','실내 공기 순환','바람 끄기'],'Defroster, 바람이 앞유리로 가요.');
+E('공조기 안에서 바람이 지나가는 순서로 맞는 것은?',['블로워 → 증발기 → 히터코어 → 송풍구','블로워 → 히터코어 → 증발기 → 송풍구','증발기 → 송풍구 → 블로워 → 히터코어','히터코어 → 블로워 → 송풍구 → 증발기'],'먼저 증발기에서 식히고 물기를 뺀 뒤, 필요한 만큼 히터코어로 데워요.');
+E('디젤·전기차에서 전기 발열체로 공기를 직접 데우는 보조 히터는?',['PTC 히터','온수식 히터','가열플러그','리시버드라이어'],'냉각수가 늦게 데워지거나 없을 때 써요.');
+E('가열플러그(프리히터) 방식이 데우는 것은?',['히터로 가는 냉각수','실내로 가는 공기','압축기로 가는 냉매','연료 탱크의 경유'],'냉각수 라인에서 미리 데워요.');
+E('연소식 히터의 설명으로 <b>틀린</b> 것은?',['연료를 쓰지 않아 연비에 영향이 없어요','별도로 연료를 태워 열을 만들어요','간접형은 냉각수를 데워서 써요','커먼레일 디젤 승합·대형차에 써요'],'연료를 태우니 자주 쓰면 연비가 나빠져요.');
+E('교재의 연소식 히터가 작동하는 외부 온도는?',['3℃ 이하','13℃ 이하','23℃ 이하','58℃ 이하'],'추울 때만 작동해요.');
+E('교재의 연소식 히터에서 연료를 차단하는 냉각수 온도는?',['125℃ 이상','85℃ 이상','58℃ 이상','3℃ 이하'],'과열을 막기 위해서예요.');
+E('냉방 사이클의 냉매 흐름을 거꾸로 해서 난방하는 방식은?',['히트펌프','온수식','연소식','가열플러그식'],'전기차·하이브리드에서 배터리 소모를 줄여요.');
+E('NTC 서미스터의 특성은?',['온도가 오르면 저항이 내려가요','온도가 오르면 저항이 올라가요','온도와 관계없이 저항이 같아요','빛을 받으면 전압이 생겨요'],'Negative: 반대로 움직여요. 온도 센서에 써요.');
+E('PTC의 특성은?',['온도가 오르면 저항이 올라가요','온도가 오르면 저항이 내려가요','압력이 오르면 저항이 내려가요','습도가 오르면 저항이 0이 돼요'],'Positive: 같이 움직여요. 뜨거워지면 전류가 줄어 스스로 과열을 막아요.');
+E('PTC 히터를 시동이 걸려 있을 때만 작동시키는 까닭은?',['전기를 많이 써서 배터리 방전을 막으려고','냉매가 새어 나가는 것을 미리 막으려고','압축기 속을 오일로 충분히 윤활하려고','블로워가 내는 바람 소리를 줄이려고'],'발전기가 돌 때 써야 해요.');
+E('PTC 릴레이 2, 3번을 시간차를 두고 켜는 까닭은?',['전류가 한꺼번에 몰리지 않게','냉매 압력을 서서히 올리려고','실내 온도 센서를 보정하려고','엔진 회전수를 낮추려고'],'교재: 에어컨 ECU가 15초 간격으로 켜요.');
+S('온수식 난방에서 냉각수가 지나가며 바람을 데우는 부품은?',['히터코어','히터 코어','heater core'],'새면 조수석 바닥이 젖고 달콤한 냄새가 나요.');
+S('바람을 히터코어로 얼마나 보낼지 정해 온도를 맞추는 문의 이름은?',['템프 도어','템프도어','에어 믹스 도어','에어믹스도어','믹스 도어','온도 조절 도어'],'Temp door = Air mix door.');
+O('디젤 엔진은 열효율이 좋아 냉각수가 늦게 데워지므로 보조 난방장치를 쓴다.','버리는 열이 적어 초반 난방이 약해요. PTC·연소식 등을 써요.');
+X('PTC 히터는 시동을 끄고 키 ON 상태에서도 정상 작동해야 한다.','시동이 걸려 있을 때만 작동해요.');
+O('전기차는 엔진 냉각수 열이 없어 PTC 히터나 히트펌프로 난방한다.','배터리 전기를 쓰니 주행거리가 줄어요.');
+X('템프 도어를 최대 냉방으로 하면 바람이 모두 히터코어를 지나간다.','최대 냉방은 히터코어 길을 막고, 최대 난방이 히터코어로 모두 보내요.');
+
+/* ===== 시험 · 자동 에어컨 ===== */
+GRP='자동 에어컨';
+E('FATC의 뜻은?',['자동 온도 조절 장치','수동 온도 조절 장치','냉매 압력 감지 장치','공기 오염 감지 장치'],'설정한 온도를 센서로 알아서 맞춰요.');
+E('FATC의 <b>입력</b> 신호가 아닌 것은?',['블로워 모터','실내 온도 센서','외기 온도 센서','일사량 센서'],'블로워 모터는 ECU가 움직이는 출력(작동) 쪽이에요.');
+E('FATC의 <b>출력</b>(작동) 대상이 아닌 것은?',['일사량 센서','온도 액추에이터','풍향 액추에이터','블로워 속도 제어'],'일사량 센서는 입력이에요.');
+E('에어컨 압축기를 최종적으로 켜는 것은?',['엔진 ECU가 A/C 릴레이를 구동해요','블로워 모터가 압축기를 구동해요','일사량 센서가 클러치에 전원을 줘요','FATC가 배터리를 클러치에 직결해요'],'압력·증발기 온도 조건을 확인한 뒤 릴레이를 켜요.');
+E('실내 온도 센서가 공기를 정확히 재기 위해 쓰는 것은?',['DC 모터(또는 블로워 부압)로 공기를 흡입해요','냉매를 센서 둘레로 흘려 보내 식혀 줘요','창의 햇빛을 모아 센서를 따뜻하게 데워요','냉각수를 센서 바로 옆으로 지나가게 해요'],'센서 주변에 공기가 고여 있으면 실내 온도를 잘못 재요.');
+E('외기 온도 센서가 설치되는 곳은?',['앞 범퍼와 라디에이터 사이','대시보드 윗면 가운데','증발기 코어 안쪽','트렁크 매트 아래'],'바깥 공기가 닿는 앞쪽이에요.');
+E('냉각수 온도 센서(ECTS)의 소자는?',['NTC 서미스터','PTC 서미스터','포토 다이오드','홀 센서'],'온도가 오르면 저항이 내려가요.');
+E('대시보드 윗면에서 햇빛의 세기를 재는 센서는?',['일사량 센서','습도 센서','AQS 센서','핀서모 센서'],'햇빛이 강하면 바람을 더 세고 차갑게 보정해요.');
+E('일사량 센서의 특징으로 <b>틀린</b> 것은?',['5V 전원을 받아야만 작동해요','광기전성 다이오드를 써요','햇빛을 받으면 스스로 전압을 내요','자기진단에서 고장이 잡히지 않아요'],'빛을 받으면 스스로 전압이 생겨 전원이 필요 없어요.');
+E('작업등을 일사량 센서에 비췄을 때 교재의 정상 전압은?',['약 0.8V','약 5V','약 12V','약 2.5V'],'멀티미터로 센서 단자 전압을 재요.');
+E('AQS 센서의 역할은?',['바깥 공기가 오염되면 내기로 바꿔요','증발기가 얼면 압축기를 꺼요','냉매 압력이 높으면 팬을 돌려요','햇빛에 따라 풍량을 바꿔요'],'배기가스 냄새가 심한 터널·정체에서 도움이 돼요.');
+E('AQS 센서가 감지하는 가스가 <b>아닌</b> 것은?',['산소(O₂)','질소산화물(NOx)','아황산가스(SO₂)','일산화탄소(CO)'],'오염 물질을 잡아요. 탄화수소(CxHy)도 잡아요.');
+E('AQS 출력이 약 5V일 때의 뜻과 제어는?',['공기가 오염 → 내기','공기가 깨끗 → 외기','공기가 오염 → 외기','공기가 깨끗 → 내기'],'교재: 오염 약 5V, 정상 약 0V.');
+E('AQS가 내기로 바꾼 뒤 바로 외기로 돌아가지 않고 약 20초 유지하는 까닭은?',['문이 짧은 시간에 자꾸 왔다 갔다 하지 않게','내기 상태에서 냉매가 새는 것을 막으려고','오래 돌던 블로워 모터를 잠깐 식히려고','햇빛의 세기를 처음부터 다시 재려고'],'오염과 정상이 빠르게 바뀔 때 떨림을 막아요.');
+E('습도 센서를 쓰는 목적으로 가장 알맞은 것은?',['유리에 김이 서리는 것을 막으려고','냉매가 새는 것을 찾으려고','압축기 윤활 상태를 보려고','엔진 과열을 알리려고'],'습도가 높으면 A/C로 제습해요.');
+E('고분자 임피던스형 습도 센서에서 습도가 오르면 출력 주파수는?',['낮아져요','높아져요','변하지 않아요','0과 최대를 반복해요'],'반비례예요. 교재 예: 10%에서 7224Hz, 100%에서 6033Hz.');
+E('CELO 기능의 목적은?',['덜 데워진 찬 바람이 발에 나오지 않게','증발기가 얼어 바람길이 막히지 않게','블로워 모터가 뜨거워져 타지 않게','냉매가 규정량보다 많이 들어가지 않게'],'Cold Engine Lock Out. 냉각수가 차가울 때 송풍을 조절해요.');
+E('교재의 CELO 작동 조건이 <b>아닌</b> 것은?',['냉각수 온도 90℃ 이상','AUTO 상태','풍향이 BI 또는 FLOOR','설정 온도가 실내보다 3℃ 이상 높음'],'냉각수는 58℃ <b>이하</b>여야 해요.');
+E('온도 액추에이터 안에서 문의 현재 위치를 ECU에 알려주는 것은?',['위치 센서','압력 스위치','감온통','필러 게이지'],'피드백을 받아 목표 위치에서 모터를 멈춰요.');
+E('내·외기 액추에이터 모터의 방향을 바꾸는 방법은?',['모터에 주는 전원의 극성을 바꿔요','냉매가 흐르는 방향을 바꿔요','저항을 하나씩 끊어요','벨트를 반대로 걸어요'],'DC 모터는 (+)(−)를 바꾸면 거꾸로 돌아요.');
+E('수동 에어컨 블로워의 속도를 조절하는 것은?',['레지스터(저항)','파워 MOSFET','APT 센서','감온통'],'저항으로 모터에 가는 전압을 낮춰요.');
+E('레지스터가 끊겼을 때 수동 에어컨 블로워의 흔한 증상은?',['최고 단에서만 바람이 나와요','1단에서만 바람이 나와요','모든 단에서 최고 속도로 돌아요','압축기가 계속 돌아요'],'최고 단은 저항을 거치지 않아요.');
+E('자동 에어컨의 파워 TR에서 ECU가 조절하는 것은?',['베이스 전류','게이트 전압','냉매 압력','벨트 장력'],'NPN형 트랜지스터예요.');
+E('파워 MOSFET 방식 블로워 제어의 특징은?',['게이트 전압으로 무단 조절해요','저항 3개로 단을 나눠요','베이스 전류로 조절해요','Hi 블로워 릴레이가 꼭 필요해요'],'내부 저항이 작아 Hi 블로워 릴레이가 필요 없어요.');
+E('FET의 3단자가 <b>아닌</b> 것은?',['베이스','게이트','드레인','소스'],'베이스는 일반 트랜지스터(TR)의 단자예요.');
+E('교재의 자동 에어컨 자기진단 진입 방법은?',['IG ON에서 AUTO를 누른 채 AMB를 4번 이상','시동을 끈 채 A/C 버튼을 3초 이상 길게','OFF를 누른 채 내기 버튼을 2초 안에 2번','DEF와 뒤 열선 버튼을 함께 10초 이상'],'2초 안에 4번 이상 눌러요.');
+E('자기진단 고장 코드 <b>11·12</b>가 가리키는 것은?',['실내 온도 센서','외기 온도 센서','수온 센서','핀서모 센서'],'11/12 실내 · 13/14 외기 · 15/16 수온 · 17/18 핀서모 · 19/20 온도 액추에이터.');
+E('자기진단 고장 코드 <b>17·18</b>이 가리키는 것은?',['핀서모 센서','수온 센서','외기 온도 센서','온도 액추에이터'],'11/12 실내 · 13/14 외기 · 15/16 수온 · 17/18 핀서모.');
+E('외기 온도 센서가 고장 났을 때 교재의 대체값은?',['20℃','25℃','0℃','-2℃'],'실내 25℃ · 외기 20℃ · 수온 0℃ · 핀서모 -2℃.');
+E('핀서모 센서가 고장 났을 때 교재의 대체값은?',['-2℃','25℃','20℃','0℃'],'아주 차갑다고 여겨 압축기를 켜지 않아요. 얼어붙는 것보다 안전해요.');
+E('온도 액추에이터가 고장이고 설정 온도가 18℃이면?',['최대 냉방으로 고정돼요','최대 난방으로 고정돼요','중간 온도로 고정돼요','공조기가 완전히 꺼져요'],'교재: 17~24.5℃는 최대 냉방, 25~32℃는 최대 난방.');
+S('핀서모·실내·외기 온도 센서에 쓰는, 온도가 오르면 저항이 내려가는 소자는?',['NTC','NTC 서미스터','부특성 서미스터','부특성'],'Negative Temperature Coefficient.');
+S('바깥 공기 오염을 감지해 내기로 바꿔 주는 장치의 약자는?',['AQS','Air Quality System'],'Air Quality System.');
+O('일사량 센서의 고장은 자기진단기에 나타나지 않는다.','전압을 직접 재서 확인해요.');
+X('습도 센서는 습도가 높을수록 출력 주파수가 높아진다.','반대예요. 습도↑ → 주파수↓.');
+O('DEF 버튼을 누르면 모드 순서와 관계없이 바로 DEF 모드가 되고 외기로 바뀐다.','김을 빨리 없애려면 마른 바깥 공기가 유리해요.');
+
+/* ===== 시험 · 냉매 ===== */
+GRP='냉매';
+E('R-134a 냉매의 계열은?',['HFC','CFC','HFO','HCFC'],'R-12 = CFC, R-134a = HFC, R-1234yf = HFO.');
+E('R-1234yf 냉매의 계열은?',['HFO','HFC','CFC','HC'],'HFO(수소불화올레핀)예요.');
+E('오존층을 파괴해 사용이 금지된 구냉매는?',['R-12','R-134a','R-1234yf','CO₂'],'CFC의 염소(Cl)가 오존을 깨요.');
+E('R-12가 오존층을 파괴하는 원인 성분은?',['염소(Cl)','수소(H)','불소(F)','질소(N)'],'자외선을 받아 떨어져 나온 염소가 오존(O₃)을 분해해요.');
+E('R-134a의 ODP(오존층 파괴 지수)는?',['0','4','1,430','0.97'],'염소가 없어 오존층은 깨지 않아요.');
+E('교재의 R-134a GWP(지구온난화 지수)는?',['1,430','4','0','150'],'오존은 안 깨도 온난화에는 영향이 커요.');
+E('R-1234yf의 GWP는?',['4','1,430','150','14'],'R-134a보다 훨씬 낮아요.');
+E('R-1234yf의 특성으로 맞는 것은?',['약한 가연성이 있어요','오존층 파괴 지수가 커요','GWP가 R-134a보다 커요','대기 중에 14년간 남아요'],'대기 수명은 약 12일이에요. 화기·환기에 주의해요.');
+E('R-1234yf의 대기 중 수명으로 맞는 것은?',['약 12일','약 14년','약 100년','약 1시간'],'R-134a는 약 14년이에요.');
+E('R-134a를 쓰는 장치의 설명으로 <b>틀린</b> 것은?',['R-12의 O링과 냉동오일을 그대로 써도 돼요','분자가 작아 고무를 통과해 새기 쉬워요','호스 안쪽을 나일론으로 코팅해요','과충전에 주의해야 해요'],'냉동오일·O링이 호환되지 않아요.');
+E('R-134a 호스 안쪽을 나일론으로 코팅하는 까닭은?',['분자가 작아 고무를 파고들어 새는 것을 줄이려고','냉매가 지나가면서 더 차갑게 식게 하려고','고전압이 흐를 때 감전되는 것을 막으려고','햇빛의 자외선이 호스를 뚫지 못하게 하려고'],'누설 방지예요.');
+E('외기 온도가 약 30℃를 넘으면 R-134a 냉방이 약해질 수 있는 까닭은?',['임계온도가 낮아 응축 능력이 떨어져서','어는점이 높아 배관 속에서 냉매가 얼어서','분자가 커서 좁은 배관을 흐르지 못해서','증발 잠열이 0에 가깝게 뚝 떨어져서'],'그래서 팬·응축기를 키워요.');
+E('R-1234yf 장치를 작업할 때 맞는 것은?',['전용 회수·충전기를 쓰고 환기해요','R-134a 장비를 그대로 함께 써요','화기 옆에서 작업해도 괜찮아요','남은 냉매는 대기로 빼요'],'약가연성 냉매라 전용 장비가 필요해요.');
+E('냉매가 갖춰야 할 조건으로 <b>틀린</b> 것은?',['임계온도가 낮아야 해요','증발 잠열이 커야 해요','응고 온도가 낮아야 해요','화학적으로 안정해야 해요'],'임계온도는 높아야 해요. 넘으면 눌러도 액체가 안 돼요.');
+E('냉매의 응축 압력은 어떤 것이 좋은가?',['낮을수록 좋아요','높을수록 좋아요','0이어야 해요','압력과 상관없어요'],'높으면 부품을 더 튼튼하게 만들어야 해요.');
+E('냉매의 증발 압력이 저온에서 대기압보다 조금 높아야 하는 까닭은?',['새는 곳으로 공기·수분이 들어오지 않게','압축기가 더 빠른 속도로 돌게 하려고','냉매를 담는 통의 무게를 가볍게 하려고','블로워 모터에서 나는 소음을 줄이려고'],'대기압보다 낮으면 밖의 공기가 빨려 들어와요.');
+E('냉매의 조건 중 <b>작을수록</b> 좋은 것은?',['액체의 비열','증발 잠열','임계온도','화학적 안정성'],'액체의 비열·비체적·점도는 작게, 잠열·임계온도는 크게(높게).');
+S('R-12를 대신해 널리 쓰인, HFC 계열의 신냉매 이름은?',['R-134a','R134a','134a','HFC-134a','R-134A'],'ODP 0, GWP 1,430.');
+S('냉매가 지구를 데우는 정도를 CO₂ 기준으로 나타낸 지수의 약자는?',['GWP','지구온난화지수','지구 온난화 지수'],'Global Warming Potential.');
+O('R-134a는 오존층을 파괴하지 않지만 온실가스이므로 회수해야 한다.','대기 방출 금지예요.');
+X('R-1234yf는 불이 전혀 붙지 않는 냉매이다.','약한 가연성이 있어요.');
+O('다른 냉매가 섞여 들어간 장치는 전용액으로 세척한 뒤 다시 충전해야 한다.','섞인 냉매·오일은 고장 원인이 돼요.');
+X('좋은 냉매는 폭발성과 인화성이 커야 열을 잘 옮긴다.','부식·인화·폭발·독성·악취가 없어야 해요.');
+S('냉매가 액체에서 기체로 변할 때 흡수하는 열을 무엇이라 하나?',['증발 잠열','잠열','증발잠열','기화열','증발열'],'온도 변화 없이 상태를 바꾸는 데 쓰이는 열이에요.');
+
+/* ===== 시험 · 점검·충전 ===== */
+GRP='점검·충전';
+E('매니폴드 게이지의 호스 색으로 맞는 것은?',['저압은 파랑, 고압은 빨강','저압은 빨강, 고압은 파랑','저압은 노랑, 고압은 파랑','저압은 검정, 고압은 흰색'],'파랑 = 저압(굵은 관), 빨강 = 고압(가는 관). 노랑은 보통 중앙 호스예요.');
+E('냉매 작업 때 보안경과 장갑을 끼는 주된 까닭은?',['냉매가 닿으면 동상을 입을 수 있어서','냉매가 닿으면 감전될 수 있어서','냉매에서 강한 빛이 나와서','냉매가 옷을 불태워서'],'대기압에서 순식간에 끓으며 아주 차가워져요.');
+E('교재의 냉매 압력 측정 조건이 <b>아닌</b> 것은?',['시동을 끄고 키 ON 상태에서 읽어요','엔진을 워밍업해요','온도를 최저, 블로워를 최대로 해요','엔진 회전수를 약 2,000rpm으로 해요'],'압축기가 돌아야 작동 압력을 볼 수 있어요.');
+E('저압과 고압이 <b>모두 낮고</b> 사이트글라스에 기포가 보이면?',['냉매 부족','냉매 과다','시스템에 공기 유입','압축기 정상'],'냉매가 모자라 압력이 안 만들어져요. 누설을 찾아요.');
+E('저압과 고압이 <b>모두 높을</b> 때 의심할 것은?',['냉매 과다 또는 응축기 냉각 불량','냉매 부족 또는 배관 이음부의 누설','리시버드라이어 입구가 꽉 막힌 상태','압축기를 돌리는 벨트가 끊어진 상태'],'냉매가 너무 많거나 열을 못 버리면 압력이 올라요.');
+E('저압·고압이 모두 높고 저압 배관이 <b>미지근</b>하다면?',['시스템에 공기가 들어갔어요','냉매가 부족해요','핀서모가 정상이에요','에어컨 필터가 새 것이에요'],'공기는 액체가 되지 않아 압력만 올려요. 진공 작업이 필요해요.');
+E('저압은 <b>부압</b>, 고압은 낮고 리시버드라이어 주변에 이슬이 맺히면?',['팽창밸브 막힘','압축기 결함','냉매 과충전','응축기 팬 고속'],'냉매가 지나가지 못해 저압 쪽이 비어요. 감온통 가스 누설도 원인이에요. (교재 표 기준. 실차에서 이슬·서리는 막힌 곳 바로 뒤에 생기므로 건조기 자체 막힘도 함께 봐요.)');
+E('저압·고압이 높고 저압 배관에 <b>서리·이슬이 많이</b> 맺히면?',['팽창밸브가 열린 채 고착','팽창밸브가 완전히 막힘','냉매가 거의 없음','압축기 벨트가 끊어짐'],'냉매가 너무 많이 흘러 배관까지 차가워져요.');
+E('저압은 <b>높고</b> 고압은 <b>낮을</b> 때 의심할 것은?',['압축기 결함','냉매 과다','응축기 막힘','핀서모 단선'],'압축기가 제대로 누르지 못해 두 압력이 가까워져요.');
+E('저압 게이지가 부압과 정상 사이를 <b>왔다 갔다</b> 하면?',['냉매 비순환','냉매 과충전','압축기 정상','히터코어 누설'],'수분이 얼었다 녹으며 길이 막혔다 뚫렸다 할 수 있어요.');
+E('냉매 교환 작업의 순서로 맞는 것은?',['회수 → 진공 → 신유 주입 → 충전','진공 → 회수 → 충전 → 신유 주입','회수 → 충전 → 진공 → 신유 주입','충전 → 회수 → 신유 주입 → 진공'],'빼고 → 공기·수분 없애고 → 오일 보충 → 규정량 충전.');
+E('냉매를 회수할 때 밸브를 천천히 여는 까닭은?',['냉동오일이 함께 빠져나가지 않게','냉매가 더 차가워지게 하려고','공기가 섞여 들어가게 하려고','압축기를 더 빨리 돌리려고'],'빨리 빼면 오일이 딸려 나와요.');
+E('진공 작업을 하는 가장 큰 목적은?',['장치 안의 공기와 수분을 없애려고','장치 안의 냉동오일을 모두 빼내려고','압축기의 회전 속도를 더 높이려고','냉매를 규정량보다 더 넣으려고'],'압력이 낮아지면 물이 낮은 온도에서 끓어 빠져요.');
+E('진공을 잡고 밸브를 잠갔는데 압력이 다시 올라가면?',['어딘가 새고 있어요','진공이 아주 잘 된 거예요','냉동오일이 충분해요','냉매가 과충전됐어요'],'밖의 공기가 들어오는 거예요. 누설을 고친 뒤 다시 해요.');
+E('새 냉동오일을 넣는 양의 기준은?',['회수할 때 빠져나온 폐유 양만큼','새로 충전하는 냉매와 똑같은 무게만큼','차종과 관계없이 언제나 500cc씩','압축기가 잠길 때까지 가득히'],'모자라면 압축기가 고착되고, 너무 많으면 냉방이 나빠져요.');
+E('냉동오일이 부족할 때 가장 걱정되는 것은?',['압축기 고착(눌어붙음)','블로워 저항(레지스터) 끊김','일사량 센서의 출력 전압 저하','히터코어 속 냉각수 통로 막힘'],'오일이 압축기를 윤활해요.');
+E('냉매 누설 점검 방법이 <b>아닌</b> 것은?',['불꽃을 대고 타는지 확인해요','전자식 누설 감지기를 써요','형광액과 자외선 램프를 써요','진공 뒤 압력 상승을 봐요'],'불꽃은 위험해요. 특히 R-1234yf는 약가연성이에요.');
+E('<b>기체 충전</b>의 방법으로 맞는 것은?',['저압 쪽, 통을 세우고, 엔진 가동','고압 쪽, 통을 세우고, 엔진 정지','저압 쪽, 통을 뒤집고, 엔진 정지','고압 쪽, 통을 뒤집고, 엔진 가동'],'압축기가 기체를 빨아들이게 해요.');
+E('<b>액체 충전</b>의 방법으로 맞는 것은?',['고압 쪽, 통을 뒤집고, 엔진 정지','저압 쪽, 통을 세우고, 엔진 가동','저압 쪽, 통을 뒤집고, 엔진 가동','고압 쪽, 통을 세우고, 엔진 가동'],'액체가 저압 쪽·압축기로 가면 망가져요. 저압 밸브는 꼭 잠가요.');
+E('기체 충전 중 저압 게이지가 넘지 않아야 하는 교재 값은?',['4.2 kgf/cm²','14 kgf/cm²','26 kgf/cm²','0.5 kgf/cm²'],'밸브를 조절하며 천천히 넣어요.');
+E('냉매 통을 데워야 할 때 맞는 방법은?',['약 40℃의 물에 담가요','토치 불꽃으로 살짝 달궈요','끓는 물에 담가요','배기 머플러 위에 올려요'],'52℃ 이상은 통 압력이 올라 위험해요.');
+E('분리한 냉매 배관은 어떻게 해야 하나?',['바로 마개를 막아 습기·먼지를 차단해요','말리기 위해 열어 둔 채로 둬요','물로 씻어서 말려요','압축공기로 계속 불어요'],'수분이 들어가면 얼거나 오일이 상해요.');
+E('O링을 조립할 때 맞는 것은?',['새 O링에 냉동오일을 바르고 규정 토크로 조여요','쓰던 O링에 그리스를 발라 세게 조여요','새 O링을 마른 상태로 손힘껏 조여요','O링 대신 실리콘을 발라 조여요'],'같은 규격 새것, 규정 토크예요.');
+E('정식 냉방 성능 시험에서 도어와 후드는?',['모두 열고 시험해요','모두 닫고 시험해요','도어만 닫고 시험해요','운전석 창만 열어요'],'교재 정식 시험은 열고, 현장 간단 확인은 닫고 해요.');
+E('냉방 성능 시험에서 블로워 입구 온도의 알맞은 범위는?',['25~35℃','0~10℃','45~55℃','-5~5℃'],'범위를 벗어나면 정확히 판정하기 어려워 시험을 미뤄요.');
+E('성능 시험 중 고압이 너무 높을 때 하는 조치는?',['응축기에 물을 뿌려 식혀요','응축기 앞을 판으로 가려요','증발기에 물을 뿌려요','냉매를 더 넣어요'],'낮으면 반대로 응축기 앞을 가려요.');
+E('에어컨 필터(항균 필터)가 주로 있는 곳은?',['동승석 글러브 박스 뒤','앞 범퍼 안쪽 응축기 옆','운전석 아래 배터리 옆','트렁크 매트 아래 공간'],'교재 교환 주기 12,000km.');
+E('압축기가 돌지 않는 원인으로 가장 거리가 <b>먼</b> 것은?',['에어컨 필터 막힘','퓨즈 단선','에어컨 릴레이 불량','트리플 압력 스위치 불량'],'필터가 막히면 바람이 약해지지만 압축기 회로와는 직접 관계가 없어요.');
+E('더운 바람이 안 나오는 원인으로 가장 거리가 <b>먼</b> 것은?',['냉매 과충전','냉각수 부족','정온기 고장','히터코어 막힘'],'난방은 냉각수·히터코어 쪽이에요. 냉매는 냉방 쪽.');
+S('냉매를 빼낸 뒤 장치 안의 공기와 수분을 없애는 작업은?',['진공','진공 작업','진공작업','진공 펌프 작업','배큠'],'보통 5~10분 해요.');
+S('냉매가 흐르는 모습을 눈으로 확인하는 작은 유리창의 이름은?',['사이트글라스','사이트 글라스','점검창','sight glass'],'기포가 보이면 냉매 부족을 의심해요.');
+O('액체 충전을 할 때는 저압 밸브를 반드시 잠가야 한다.','액체가 압축기로 들어가면 파손돼요.');
+X('냉매는 여름에는 규정량보다 더 많이 충전해야 한다.','계절과 관계없이 규정량이에요.');
+O('냉매 충전량은 차종마다 다르므로 저울로 규정량을 맞춘다.','엔진룸 라벨·정비지침서를 봐요.');
+
+/* ===== 어드바이저 · 시원함·바람 ===== */
+CAT='어드바이저';GRP='시원함·바람';
+E('고객: "에어컨이 예전만큼 안 시원해요." 가장 먼저 물어볼 것으로 알맞은 것은?',['언제부터, 서서히인지 갑자기인지','타이어를 마지막으로 언제 바꿨는지','엔진 오일 색이 요즘 어떤지','블랙박스를 새로 달았는지'],'서서히면 냉매 누설, 갑자기면 팬·압축기·파손 쪽부터 의심할 수 있어요.');
+E('"서 있을 때만 덜 시원해요." 먼저 확인할 것은?',['냉각팬·응축기 팬 작동','트렁크 문 고무 패킹 상태','네 바퀴의 타이어 공기압','앞 유리 와이퍼 고무 상태'],'서 있으면 주행풍이 없어 팬이 응축기를 식혀야 해요.');
+E('고객: "냉매가 줄었다니, 원래 닳는 거 아니에요?" 알맞은 안내는?',['닳아 없어지진 않아서 새는 곳을 확인해야 해요','네, 매년 조금씩 채워 주는 게 정상이에요','네, 여름이 오기 전에 전부 갈아야 해요','줄어도 고장이 아니니 그냥 타셔도 돼요'],'줄었다면 누설 점검 → 수리 → 진공 → 규정량이에요.');
+E('고객: "가스만 조금 더 넣어 주세요." 알맞은 안내는?',['남은 양을 모른 채 넣으면 과충전이 될 수 있어 회수해서 재고 넣어요','네, 압력이 더 오를 때까지 넉넉하게 넣어 드릴게요','많이 넣을수록 시원해지니 두 배로 넣어 드릴게요','냉매는 손대지 않고 에어컨 필터만 바꾸면 돼요'],'과충전은 압력을 올려 덜 시원하게 하고 압축기에 무리를 줘요.');
+E('"에어컨을 켜도 바깥 바람 같아요. 딸깍 소리도 없어요." 가능한 원인으로 가장 거리가 <b>먼</b> 것은?',['에어컨 필터 오염','냉매가 거의 없음','에어컨 릴레이·퓨즈 불량','마그네틱 클러치 불량'],'필터는 바람 세기·냄새 쪽이에요. 압축기가 안 붙는 것과는 거리가 멀어요.');
+E('냉매가 거의 없을 때 압축기가 안 도는 까닭을 바르게 설명한 것은?',['압력 스위치가 압축기 보호를 위해 멈춰요','냉매가 없으면 배터리가 방전돼요','블로워가 압축기 전원을 가져가요','냉매가 없으면 벨트가 벗겨져요'],'오일이 냉매와 함께 돌아요. 일부러 멈추는 거예요.');
+E('"처음엔 시원한데 한참 달리면 바람이 약해지고, 껐다 켜면 돌아와요." 의심할 것은?',['증발기가 얼어 바람길이 막힘','타이어 편마모','히터코어가 완전히 터짐','배터리 단자 풀림'],'핀서모 센서와 에어컨 필터를 먼저 확인해요. 얼음이 녹으면 바람이 다시 나와요.');
+E('위 증상(한참 뒤 결빙)의 원인이 될 수 있는 것은?',['핀서모가 압축기를 제때 끄지 못함','와이퍼 모터가 힘이 약해져 느리게 움직임','연료 필터를 교환 주기보다 늦게 바꿈','브레이크 패드가 한계선 가까이 닳음'],'에어컨 필터가 막혀도 증발기가 얼기 쉬워요. 냉매 속 수분이 팽창밸브에서 얼면 바람 세기는 그대로이고 온도만 올라가요.');
+E('"블로워 소리는 큰데 바람이 약해요." 가장 먼저 볼 것은?',['에어컨 필터','압축기 클러치 간극','냉매 충전량','점화 플러그'],'바람 길이 막힌 쪽부터 봐요.');
+E('"가장 센 단에서만 바람이 나와요."(수동 에어컨) 의심할 것은?',['블로워 레지스터 끊김','에어컨 냉매 부족','핀서모 센서 단선','히터코어 누설'],'최고 단은 저항을 거치지 않아 살아 있어요.');
+E('"모든 단에서 바람이 아예 안 나와요." 점검 순서의 시작으로 알맞은 것은?',['블로워 퓨즈와 모터 전압','냉매 고압·저압 게이지 값','네 바퀴의 휠 밸런스 상태','엔진 실린더의 압축 압력'],'퓨즈 → 모터 전압 → 접지·스위치(자동은 파워 TR) → 모터 순으로 봐요.');
+E('접수할 때 "최근에 앞 범퍼를 수리했어요"가 중요한 까닭은?',['응축기·배관이 다쳤을 수 있어서','타이어가 닳았을 수 있어서','연료가 적게 남았을 수 있어서','와이퍼가 휘었을 수 있어서'],'응축기는 범퍼 바로 뒤에 있어요.');
+X('에어컨이 덜 시원하면 원인은 언제나 냉매 부족이다.','팬·응축기·압축기·필터·결빙 등도 원인일 수 있어요. 점검 뒤에 말해요.');
+O('냉매를 너무 많이 넣어도 에어컨이 덜 시원해질 수 있다.','압력이 올라 냉방이 나빠지고 압축기에 무리가 가요.');
+X('고객에게 냉매 캔을 사서 직접 넣어 보라고 안내하는 것이 좋다.','동상·과충전·대기 방출 위험이 있어요. 점검을 권해요.');
+E('전기차·하이브리드 고객의 에어컨 작업 접수에서 꼭 알려야 할 것은?',['고전압·전용 냉동오일을 쓰는 작업이라는 점','일반 오일을 섞어 넣어도 된다는 점','냉매 작업이 필요 없는 차라는 점','시동 벨트만 갈면 끝난다는 점'],'전동 압축기는 POE 오일과 고전압 절차가 필요해요.');
+
+/* ===== 어드바이저 · 히터·김서림 ===== */
+GRP='히터·김서림';
+E('"히터가 안 따뜻해요. 냉각수를 자주 보충해요." 가장 걱정할 것은?',['냉각수가 어딘가 새고 있음','에어컨 냉매가 너무 많이 들어감','대시보드의 일사량 센서 고장','타이어 공기압이 점점 빠짐'],'누설 → 히터에 물이 덜 참 → 과열 위험도 있어요.');
+E('"한참 달려도 수온계가 안 올라가고 히터가 미지근해요." 의심할 것은?',['정온기가 열린 채 고장','냉매 고압 쪽 압력이 높음','블로워 퓨즈가 끊어짐','에어컨 필터가 새것임'],'냉각수가 늘 라디에이터에서 식어요.');
+E('"빨간 수온 경고등이 켜졌어요." 알맞은 첫 안내는?',['안전한 곳에 세우고 시동을 꺼 주세요','히터를 끄고 계속 빠르게 달려 주세요','바로 냉각수 캡을 열어 확인해 주세요','에어컨을 최대로 켜고 달려 주세요'],'뜨거울 때 캡을 열면 화상을 입어요.');
+E('비 오는 날 앞유리 김을 빨리 없애는 방법은?',['DEF + 외기 + A/C','FLOOR + 내기 + A/C 끔','VENT + 내기 + 송풍 1단','창을 닫고 공조기를 끔'],'마른 공기를 앞유리에 보내고 A/C로 제습해요.');
+E('김 서림에 A/C가 도움이 되는 까닭은?',['증발기에서 공기의 습기를 맺히게 해 빼요','압축기가 앞유리를 직접 데워요','냉매가 유리 안쪽을 닦아 줘요','블로워 소리가 물방울을 떨어뜨려요'],'A/C는 제습기 역할도 해요.');
+E('"내기만 켜고 타는데 유리에 김이 자주 서려요." 알맞은 설명은?',['숨에서 나온 습기가 갇혀서 그래요. 외기로 바꿔 보세요','냉매가 부족해서 그래요. 가스를 더 넣어야 해요','히터코어가 확실히 터졌어요. 바로 교환해야 해요','앞유리가 불량이라 그래요. 유리를 바꿔야 해요'],'내기는 습기를 계속 가둬요.');
+E('김이 <b>기름처럼 끈적</b>하고 달콤한 냄새가 나면 의심할 것은?',['히터코어 냉각수 누설','에어컨 필터 막힘','블로워 저항 끊김','냉매 과충전'],'냉각수 성분이 바람에 실려 유리에 붙어요.');
+E('"버튼을 눌러도 바람 방향이 그대로예요." 의심할 것은?',['모드 액추에이터·위치 센서','압축기 클러치의 공기 간극','리시버드라이어 속 건조제','응축기 냉각팬의 릴레이'],'문을 움직이는 작은 모터 쪽이에요. 진단기 강제 구동으로 확인해요.');
+E('"온도를 바꾸면 대시보드 안에서 딱딱딱 소리가 나요." 가능성이 높은 것은?',['액추에이터 기어가 헛돎','배관 속에서 냉매가 끓음','타이어 홈에 잔돌이 낌','배터리가 방전되는 중'],'문이 끝에 걸리거나 기어가 상하면 나요.');
+E('디젤 승용차 고객: "겨울 아침에 히터가 늦게 따뜻해져요." 알맞은 설명은?',['디젤은 냉각수가 늦게 데워져 보조 히터가 도와줘요','디젤차는 원래 히터가 달려 있지 않은 차예요','밤사이 냉매가 얼어붙어서 그런 거예요','에어컨 필터를 빼고 타면 바로 해결돼요'],'그래도 한참 달려도 안 따뜻하면 점검해요.');
+E('자동 에어컨이 설정 온도와 다르게 이상하게 작동할 때 먼저 볼 것은?',['진단기의 센서 값과 고장 코드','네 바퀴의 휠 얼라인먼트 값','연료 라인의 연료 압력','브레이크 액의 수분 함량'],'센서가 틀리면 제어가 엉뚱해져요.');
+O('AUTO인데 시동 직후 발에 바람이 잠깐 안 나오는 것은 CELO 동작일 수 있다.','냉각수가 차가울 때 찬 바람이 발에 안 나오게 해요.');
+X('유리에 김이 서리면 A/C는 끄고 내기로 돌리는 것이 좋다.','외기 + A/C + DEF가 좋아요.');
+X('냉각수가 뜨거워도 캡을 천천히 열면 안전하게 확인할 수 있다.','압력이 있어 뜨거운 냉각수가 뿜어질 수 있어요. 식은 뒤에 확인해요.');
+
+/* ===== 어드바이저 · 냄새·물·소리 ===== */
+GRP='냄새·물·소리';
+E('"에어컨을 켜면 처음에 쉰 냄새가 나요." 가장 흔히 의심할 곳은?',['증발기의 곰팡이·에어컨 필터','타이어 옆면과 휠 안쪽','브레이크 캘리퍼와 디스크','연료 주입구 마개의 패킹'],'젖은 증발기에 곰팡이가 자랄 수 있어요.');
+E('냄새를 줄이는 사용 습관으로 알맞은 것은?',['도착 전에 A/C를 끄고 송풍으로 말려요','시동 끄기 직전까지 A/C를 최대로 켜요','항상 내기만 켜고 다녀요','에어컨을 겨울에는 절대 켜지 않아요'],'증발기의 물기를 말려요.');
+E('"여름에 주차하면 차 밑에 맑은 물이 떨어져요." 알맞은 안내는?',['증발기에 맺힌 물이 빠지는 것일 수 있어요','냉매가 새는 것이니 바로 견인해야 해요','연료가 새는 것이니 시동을 켜지 마세요','라디에이터가 터진 것이 확실해요'],'맑고 냄새 없는 물이면 정상일 수 있어요. 색·끈적임이 있으면 점검.');
+E('"조수석 바닥이 젖었고 물이 맑아요. 에어컨을 많이 켰어요." 의심할 것은?',['증발기 배수 호스 막힘','히터코어의 냉각수 누설','브레이크 액 배관의 누설','워셔액 탱크의 균열'],'물이 차 밖으로 못 나가 실내로 넘쳐요.');
+E('조수석 바닥 물이 <b>색이 있고 끈적</b>하며 달콤한 냄새가 나면?',['히터코어에서 냉각수가 새는 것일 수 있어요','배수 호스로 빠지는 정상 응축수예요','에어컨 냉매가 액체로 고인 거예요','에어컨 필터에서 나온 먼지예요'],'냉각수 양을 확인하고 바로 점검해요.');
+E('A/C를 켤 때 "딸깍" 한 번 나고 다른 이상이 없으면?',['클러치가 붙는 정상 소리일 수 있어요','압축기 안이 부서질 때 나는 소리예요','배관 속 냉매가 폭발하는 소리예요','히터코어가 터질 때 나는 소리예요'],'계속 나거나 갈리는 소리면 점검해요.');
+E('A/C를 켜면 "끼익~" 소리가 나요. 먼저 확인할 것은?',['벨트 장력·마모','에어컨 필터 색','일사량 센서 전압','냉각수 색'],'압축기가 돌면 벨트 부하가 커져요.');
+E('"바람 나오는 쪽에서 따다닥, 단수를 올리면 빨라져요." 가장 의심할 것은?',['블로워에 낙엽 같은 이물','압축기 클러치의 간극 불량','냉매를 너무 많이 충전함','응축기 냉각팬 모터의 마모'],'블로워 속도에 따라 소리가 바뀌면 블로워 쪽이에요.');
+O('달콤한 냄새와 유리의 기름막은 냉각수 누설을 의심할 신호이다.','냉각수(부동액)는 달콤한 냄새가 나요.');
+X('에어컨 냄새는 필터만 바꾸면 언제나 해결된다.','증발기 곰팡이면 세척이 필요할 수 있어요.');
+X('차 밑에 떨어지는 맑은 물은 모두 고장이므로 바로 수리해야 한다.','에어컨 응축수일 수 있어요.');
+E('냄새 증상을 접수할 때 물어볼 것으로 <b>가장 덜</b> 중요한 것은?',['타이어 교환 날짜','처음만 나는지 계속 나는지','달콤한 냄새인지 쉰 냄새인지','에어컨 필터 교환 시기'],'냄새의 때·종류·필터가 원인을 좁혀 줘요.');
+
+/* ===== 상식 ===== */
+CAT='상식';GRP='';
+E('뜨겁게 달궈진 차를 빨리 식히는 방법으로 알맞은 것은?',['창을 열고 잠깐 환기한 뒤 닫고 내기 + A/C','창을 닫은 채 처음부터 히터를 켜요','시동을 끄고 송풍구를 손으로 막아요','외기로 두고 창을 모두 연 채 계속 달려요'],'뜨거운 공기를 먼저 내보내고, 식은 실내 공기를 다시 식혀요.');
+E('전기차에서 겨울에 히터를 켜면 주행거리가 줄어드는 까닭은?',['버릴 엔진 열이 없어 배터리 전기로 데워서','히터 바람이 타이어를 차갑게 만들어서','차 안의 냉매가 모두 증발해 버려서','블로워가 구동 모터를 자꾸 멈춰 세워서'],'히트펌프를 쓰면 전기를 아낄 수 있어요.');
+O('엔진 차의 히터는 버려지던 냉각수 열을 쓰므로 연료가 거의 더 들지 않는다.','바람 모터 전기 정도예요.');
+X('에어컨(A/C)을 켜도 엔진 차의 연료 소모는 전혀 늘지 않는다.','압축기를 엔진이 돌려서 연료를 더 써요.');
+O('내기 순환만 오래 쓰면 이산화탄소와 습기가 쌓일 수 있다.','중간중간 외기로 환기해요.');
+
+/* 2026-12-16 추가: TXV ↔ CCOT 이해 */
+CAT='시험';GRP='냉방 사이클';
+E('CCOT 방식의 어큐뮬레이터가 <b>압축기 앞</b>에 있는 까닭은?',['덜 끓은 액체가 압축기로 가지 않게','밸브가 열릴 때 줄 액체를 저장하려고','응축기의 열을 더 빨리 버리려고','냉매의 압력을 높여서 보내려고'],'오리피스는 양을 조절하지 못해 액체가 남을 수 있어요.');
+E('TXV 방식에 압축기 앞 어큐뮬레이터가 없어도 되는 까닭은?',['팽창밸브가 양을 조절해 기체만 나가게 해요','압축기가 액체를 눌러도 괜찮게 만들어져요','증발기에서 냉매가 하나도 끓지 않아요','응축기에서 액체를 모두 없애 버려요'],'밸브가 증발기 출구 온도를 보고 끓일 만큼만 보내요.');
+E('냉매의 압력이 낮아지면 온도는?',['함께 내려가요','함께 올라가요','변하지 않아요','두 배가 돼요'],'그래서 CCOT는 저압 스위치로 증발기가 너무 차가운지 알 수 있어요.');
+E('선선한 날 CCOT에서 압축기가 켜졌다 꺼졌다 하는 것은?',['증발기가 얼지 않게 하는 정상 동작일 수 있어요','압축기가 부서졌다는 뜻이 확실해요','냉매를 두 배로 넣어야 한다는 뜻이에요','블로워 저항이 끊겼다는 뜻이에요'],'Clutch Cycling이라는 이름 그대로예요. 너무 자주 반복하면 냉매 부족 등을 점검해요.');
+
+/* 2026-12-16 추가: A/C 켬·끔 */
+CAT='시험';GRP='난방·공조기';
+E('자동차의 A/C 버튼이 켜고 끄는 것은?',['압축기','블로워 모터','히터코어','온도 문'],'A/C는 압축기 스위치예요. 바람 세기와 온도는 따로 정해요.');
+E('A/C를 <b>끈</b> 상태에서 할 수 <b>없는</b> 것은?',['실내 공기의 습기를 빼 주기','블로워로 바람 보내기','히터코어로 바람 데우기','바깥 공기를 실내로 들이기'],'제습과 냉방은 증발기가 차가워야 해요.');
+E('비 오는 날 A/C를 켜고 온도를 따뜻하게 하면?',['습기를 뺀 따뜻한 바람이 나와요','냉방과 난방이 서로 지워 바람이 멈춰요','압축기가 고장 나서 멈춰요','습기가 더해진 찬 바람만 나와요'],'증발기에서 물기를 빼고 히터코어에서 데워요. 김 서림에 좋아요.');
+
+/* 2026-12-18 추가: 학원 AI캠퍼스 7회 유형 점검 (원문 복사 없이 교재 근거로 새로 씀) */
+CAT='시험';GRP='점검·충전';
+E('냉매를 회수할 때 밸브를 한꺼번에 확 열면 생기는 일은?',['냉동오일이 냉매와 함께 많이 빠져나가요','냉매가 더 빨리 깨끗해져서 시간이 줄어요','압축기가 저절로 다시 켜져 회수가 멈춰요','응축기 핀이 얼어붙어 막혀 버려요'],'교재: 고압 밸브부터 천천히 열어 서서히 빼요. 오일이 같이 빠지면 압축기가 오일 부족으로 상할 수 있어요.');
+X('냉매를 빨리 회수하려면 고압·저압 밸브를 처음부터 끝까지 활짝 여는 것이 좋다.','천천히 열어야 해요. 급하게 빼면 압축기 냉동오일이 많이 딸려 나와요.');
+S('형광액으로 냉매 누설을 찾을 때 냉동오일과 함께 넣는 형광액은 약 몇 ml(cc)일까요? (숫자만)',['5','5ml','5cc','5 ml','5 cc'],'교재: 형광액 약 5ml(cc)를 넣고 달린 뒤 자외선 램프로 새는 곳을 찾아요.');
+S('교재의 수동 진공 작업에서 저압 게이지가 진공을 유지하도록 계속 진공시키는 시간은 몇 분일까요? (숫자만)',['10','10분'],'교재: 10분 정도 진공 작업을 해요. 현장에서는 5~10분 이상이라고도 해요.');
+X('냉동 사이클이 정상이면 같은 양의 냉매를 넣었을 때 외기 온도가 달라도 라인 압력은 똑같이 나온다.','교재 수행 tip: 외기 온도에 따라 라인 압력이 달라져요. 게이지를 볼 때 그날 기온을 같이 생각해요.');
+E('블로워 입구의 건구·습구 온도를 <b>습공기 선도</b>에 대어 구하는 값은?',['공기의 상대습도','냉매의 포화압력','압축기의 기계 효율','냉동오일의 점도'],'교재: 에어컨 성능 시험에서 상대습도를 구하고, 입구와 VENT 토출구의 건구 온도 차를 표준 성능표와 비교해요.');
+
+CAT='시험';GRP='자동 에어컨';
+E('자동 에어컨 제어 유닛(FATC)에 들어오는 <b>입력</b> 신호가 아닌 것은?',['파워 TR','핀서모 센서','외기 온도 센서','실내 온도 센서'],'파워 TR은 ECU가 블로워 모터 속도를 조절하려고 쓰는 출력 쪽 부품이에요.');
+E('FATC가 받아들이는 <b>입력</b> 신호가 아닌 것은?',['파워 모스펫','일사량 센서','트리플 압력 스위치','핀서모 센서'],'파워 모스펫도 블로워를 움직이는 출력 쪽 소자예요. 센서·스위치가 입력이에요.');
+X('FATC의 온도 조절 액추에이터는 제어 유닛에 정보를 보내는 입력 신호 장치이다.','반대예요. 액추에이터는 제어 유닛의 명령으로 문을 움직이는 출력(작동) 쪽이에요.');
+X('파워 모스펫은 열이 많이 나서 반드시 별도의 Hi 블로워 릴레이가 필요하다.','반대예요. 교재: 내부 저항이 작아 전력 손실이 적고, Hi 블로워 릴레이 없이 전 영역을 제어해요.');
+E('Key ON 직후 AQS 센서가 정상 작동하기까지 약 35초가 걸리는 까닭은?',['가스 센서를 동작 온도까지 데워야 해서','내기·외기 문이 움직이는 시간이 걸려서','엔진 ECU가 시동 신호를 기다려야 해서','필터에 쌓인 먼지를 털어 내야 해서'],'교재: Key ON 뒤 약 35초 데운 뒤 정상 작동해요.');
+X('일사량 센서는 햇빛이 강할수록 출력 전압(기전력)이 낮아진다.','반대예요. 광기전성 다이오드라 빛이 셀수록 기전력이 커져요.');
+
+CAT='시험';GRP='난방·공조기';
+E('난방장치의 종류로 <b>맞지 않는</b> 것은?',['NTC 난방장치','온수식 난방장치','연소식 난방장치','PTC 난방장치'],'NTC는 온도를 재는 소자 이름이에요. 난방 방식은 온수식·PTC·연소식·가열플러그식(프리히터)·히트펌프예요.');
+
+/* ---------- 약어 풀이 붙이고 문제 만들기 ---------- */
+QLIST.forEach(x=>{if(!x.g)delete x.g;const a=abbrLine(x.q+' '+(x.o||[]).join(' ')+' '+x.why);if(a)x.why+='<br>'+a});
+const QZ=makeQuiz({box:'quiz',key:'hvac',list:QLIST});
+
+</script>
+<script>
+/* ---------- 탭 (주소: #/exam/cycle, #/adv/sym, #/quizp …) ---------- */
+const PG=['exam','adv','know','quizp','blankp'],SUB={exam:'cycle',adv:'sym'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+/* 키보드: 1~4 로 고르기, 해설이 나온 뒤엔 숫자·Enter로 다음 */
+document.addEventListener('keydown',e=>{
+  if(!$('quizp').classList.contains('on')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  const n=/^[1-9]$/.test(e.key)?+e.key:0;if(!n&&e.key!=='Enter')return;
+  const nx=document.querySelector('#quiz .qr .qnext');
+  if(nx){e.preventDefault();nx.click();return}
+  const b=n&&document.querySelectorAll('#quiz .qa .qopt')[n-1];
+  if(b&&!b.disabled){e.preventDefault();b.click()}
+});
+</script>
+</body>
+</html>

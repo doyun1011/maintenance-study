@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휠 얼라인먼트 시뮬레이터 · 스러스트각</title>
+<meta name="description" content="뒷바퀴 토를 바꾸고 스러스트각·핸들 센터·게걸음을 직접 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="휠 얼라인먼트 시뮬레이터 · 스러스트각">
+<meta property="og:description" content="뒷바퀴 토를 바꾸고 핸들 센터·게걸음을 눈으로 확인">
+<meta property="og:url" content="https://doyun1011.github.io/alignment/thrust.html">
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--ink:#1d2330;--sub:#5b6475;--line:#dde1e8;--ok:#1f9d55;--warn:#d98b00;--bad:#d64545;--L:#2563eb;--R:#e0582b;--accent:#1d2330}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:14px 16px 12px}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;font-size:13px;opacity:.75}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs button,.tabs a{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;color:var(--sub);text-decoration:none;font-family:inherit}
+.tabs .on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.tabs button:disabled{opacity:.45}
+main{max-width:1120px;margin:0 auto;padding:12px;display:grid;gap:12px}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}.span2{grid-column:1/3}}
+.card{background:var(--card);border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h2 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:4px}
+.cap{font-size:12px;color:var(--sub);margin:4px 0 0}
+details summary{cursor:pointer;font-weight:600}
+details p,details li{font-size:14px}
+.ctrl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:56px 1fr 96px;align-items:center;gap:8px}
+.row label{font-weight:700}
+.row .val{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:16px;line-height:1.2}
+.row .val small{display:block;font-size:11px;color:var(--sub);font-weight:400}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:6px;outline:none;
+ background:linear-gradient(90deg,#cfdcf7 0%,#cfdcf7 50%,#c9ecd7 50%,#c9ecd7 60%,#f7e1b5 60%,#f7e1b5 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid currentColor;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid currentColor}
+#sL{color:var(--L)}#sR{color:var(--R)}
+.scale{display:grid;grid-template-columns:56px 1fr 96px;gap:8px;font-size:11px;color:var(--sub)}
+.scale .sc2{position:relative;height:28px;margin:0 13px}
+.scale .sc2 span{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.3}
+.total{font-size:15px;background:#f6f7fa;border-radius:10px;padding:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.modes button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-family:inherit;color:var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.modes button{font-size:15px;padding:10px 4px;font-weight:600}
+.modes button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lock{display:flex;align-items:center;gap:6px;font-size:14px}
+.lock input{width:18px;height:18px}
+.explain{font-size:14px;margin-top:8px;padding:10px;border-radius:10px;background:#f6f7fa}
+.sym{display:grid;gap:9px}
+.sym .item{display:grid;grid-template-columns:136px 1fr;gap:8px;align-items:center;font-size:14px}
+.sym .name{font-weight:700}
+.bar{height:10px;border-radius:6px;background:#eceef2;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.sym .txt{grid-column:2;font-size:13px;color:var(--sub);margin-top:-4px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;margin-right:4px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.legendL{color:var(--L);font-weight:700}.legendR{color:var(--R);font-weight:700}
+svg{width:100%;height:auto;display:block}
+.anim svg,.m3 svg{background:#fafbfc;border-radius:12px}
+#drive{border-radius:10px}
+.step{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+.def{font-size:20px;font-weight:800;text-align:center;margin:4px 0 10px;line-height:1.45}
+.def em{font-style:normal;color:var(--L)}
+.caption{font-size:19px;font-weight:800;text-align:center;margin:12px 0 4px;min-height:34px;line-height:1.45}
+.actl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+.actl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:15px;font-family:inherit}
+.dots{display:flex;gap:6px;margin:0 6px}.dots b{width:10px;height:10px;border-radius:50%;background:#c8ccd4;cursor:pointer}.dots b.on{background:var(--accent)}
+.more{margin-top:10px;font-size:14px;background:#f6f7fa;border-radius:10px;padding:8px 12px}
+.more summary{color:var(--sub)}.more p{margin:6px 0}
+.why{border:1px solid var(--L);color:var(--L);background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:6px;vertical-align:1px;font-family:inherit}
+.why.on{background:var(--L);color:#fff}
+.chain{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f1f5ff;border-radius:10px;padding:10px}
+.chain span{background:#fff;border:1px solid #c9d8fb;border-radius:8px;padding:4px 9px;font-size:13px}
+.chain em{font-style:normal;color:var(--L);font-weight:800}
+.chain small{flex-basis:100%;color:var(--sub);font-size:12px}
+.golink{color:var(--L);font-weight:700;cursor:pointer;text-decoration:underline}
+.term{border-bottom:2px dotted var(--L);cursor:pointer;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pullgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+@media(max-width:760px){.pullgrid,.g2{grid-template-columns:1fr}}
+.sub{font-size:14px;font-weight:800;margin:0 0 6px}
+.say{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.sc h3{margin:0;font-size:16px}
+.sc .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+.sc ul{margin:0;padding-left:18px;font-size:14px}.sc li{margin:3px 0}
+.key{background:#fff7e0;border:1px solid #f3d98a;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.note{font-size:12px;color:var(--sub);margin:0}
+.chain2{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px}
+.chain2 span{background:#f1f5ff;border:1px solid #c9d8fb;border-radius:7px;padding:2px 7px}.chain2 em{font-style:normal;color:var(--L);font-weight:800}
+#tip{position:absolute;max-width:260px;background:#1d2330;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;z-index:20;display:none;line-height:1.5}
+.cmp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.cmp3{grid-template-columns:1fr}}
+.cbox{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.cbox.best{border-color:#1f9d55;background:#f0faf4}
+.cbox h3{margin:0 0 6px;font-size:16px}.cbox h3 small{font-size:12px;color:var(--sub);font-weight:400}
+.cbox p{margin:4px 0}
+.eq{align-items:stretch}
+.pnl{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pnl .sub{margin:0}.pnl svg{background:transparent!important;max-width:100%;margin:0 auto}
+.pnl .note{margin:0}
+.stat{font-size:15px;line-height:1.6;background:#fff;border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color:var(--sub)}
+#sL,#sR{background:linear-gradient(90deg,#cfdcf7 0%,#cfdcf7 50%,#c9ecd7 50%,#c9ecd7 71%,#f7e1b5 71%,#f7e1b5 100%)}
+.row,.scale{grid-template-columns:80px 1fr 96px}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" style="color:inherit;font-size:14px;text-decoration:none;opacity:.85">← 모음</a>
+  <h1>휠 얼라인먼트 시뮬레이터</h1>
+  <p>뒷바퀴 토를 바꾸고 스러스트각·핸들 센터·게걸음이 어떻게 되는지 확인해 보세요</p>
+</header>
+<nav class="tabs">
+  <a href="./">캐스터</a>
+  <a href="camber.html">캠버</a>
+  <a href="toe.html">토</a>
+  <a href="sai.html">킹핀 경사각 SAI</a>
+  <a href="setback.html">셋백</a>
+  <a class="on" href="thrust.html">스러스트각</a>
+</nav>
+
+<main>
+  <section class="card span2 anim">
+    <h2><span class="step">1</span>스러스트각이 뭐예요?</h2>
+    <div class="def">차를 위에서 봤을 때, <em>뒷바퀴가 미는 방향</em>이 <em>차 중심선과 어긋난 각도</em></div>
+    <svg id="concept" viewBox="0 0 600 260"></svg>
+    <div class="caption" style="font-size:18px" id="conCap"></div>
+    <p class="cap" style="text-align:center">몸은 앞을 보는데 두 발이 같은 쪽으로 돌아가 있으면, 몸이 비스듬히 밀려가죠? 차는 뒷바퀴가 그 발이에요.</p>
+    <details class="more"><summary>자세히 ▾</summary>
+      <p><b>스러스트선</b> = 뒷바퀴 두 개가 함께 미는 방향(좌우 뒷바퀴 방향의 가운데)이에요. 이 선이 차 중심선과 이루는 각도가 <b>스러스트각</b>이에요.</p>
+      <p>뒷바퀴 둘이 <b>같은 만큼 안쪽</b>을 보면(토인) 서로 상쇄돼서 스러스트각은 0이에요. <b>좌우가 다르게</b> 돌아가 있을 때 생겨요. 그래서 스러스트각 ≈ (왼쪽 뒤 토 − 오른쪽 뒤 토) ÷ 2 예요.</p>
+      <p>정상은 <b>0° 근처</b>예요. 교재 측정 인쇄물도 −0.02° → 조정 후 +0.01°였어요.</p>
+    </details>
+  </section>
+
+  <section class="card span2 anim">
+    <h2><span class="step">2</span>스러스트각이 생기면 뭐가 문제예요?</h2>
+    <svg id="why" viewBox="0 0 600 300"></svg>
+    <div class="caption" id="cap"></div>
+    <div style="text-align:center;font-size:12px;color:#5b6475" id="whyHint">그림을 누르면 멈춰요</div>
+    <div class="actl">
+      <button id="aPrev">◀</button>
+      <button id="aPlay">⏸ 멈춤</button>
+      <div class="dots" id="dots"><b></b><b></b><b></b></div>
+      <button id="aNext">▶</button>
+    </div>
+    <details class="more"><summary>자세히 ▾</summary>
+      <p><b>① 게걸음</b>: 뒷바퀴가 한쪽을 밀어서, 차 뒤가 앞바퀴 자국보다 옆으로 비켜 따라와요. 뒤에서 보면 차가 살짝 비스듬히 가요.</p>
+      <p><b>② 핸들 삐뚤어짐</b>: 핸들을 가운데 두면 차가 한쪽으로 돌아가요. 똑바로 가려면 앞바퀴를 뒷바퀴가 미는 방향에 맞춰 돌려 잡아야 해서, <b>앞 토를 좌우 똑같이 맞춰도 핸들이 삐뚤어져</b> 보여요.</p>
+      <p><b>③ 순서</b>: 그래서 <b>뒷바퀴 토를 먼저</b> 맞춰 스러스트각을 0에 가깝게 만들고, 앞 토는 그 스러스트선 기준으로 맞춰요(교재: 전륜 토는 후륜 토 작업 후 스러스트 각에 준하여 조정).</p>
+    </details>
+    <div class="key"><b>어떻게 조정해요?</b> 뒷바퀴 토를 조정할 수 있는 차는 <b>리어 어시스트 암 캠 볼트</b>를 돌려 좌우 뒤 토를 맞춰요 → 스러스트각이 0 근처가 돼요. 그다음 <b>앞 토를 스러스트선 기준으로</b> 맞춰 핸들 센터를 잡아요. 뒤 토 조정이 없는 차(토션빔 등)는 휜 트레일링 암·부싱을 확인하고, 교재 말대로 차대가 틀어졌으면 <b>판금</b>으로 바로잡아요.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>직접 바꿔 보기 <small>뒷바퀴 토 · 초록 = 정상 범위(예시)</small></h2>
+    <div class="ctrl">
+      <div class="row"><label class="legendL">왼쪽 뒤</label><input id="sL" type="range" min="-0.6" max="0.6" step="0.05" value="0.1"><span class="val" id="vL"></span></div>
+      <div class="row"><label class="legendR">오른쪽 뒤</label><input id="sR" type="range" min="-0.6" max="0.6" step="0.05" value="0.1"><span class="val" id="vR"></span></div>
+      <div class="scale"><div></div><div class="sc2"><span style="left:0%">−0.6°<br>토아웃</span><span style="left:50%">0°</span><span style="left:71%">+0.25°</span><span style="left:100%">+0.6°<br>토인</span></div><div></div></div>
+      <div class="total" id="tot"></div>
+      <div class="chips">
+        <button data-p="0.1,0.1">정상</button>
+        <button data-p="0.4,0.4">양쪽 토인 큼 (스러스트 0)</button>
+        <button data-p="0.35,-0.15">좌우 다름</button>
+        <button data-p="0.5,-0.3">좌우 많이 다름</button>
+        <button data-p="-0.2,0.4">반대쪽으로 다름</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>결과 <small>지금 값 기준 · '왜?'를 누르면 이유가 나와요</small></h2>
+    <div class="sym" id="sym"></div>
+  </section>
+
+  <section class="card span2 m3">
+    <h2>스러스트각이 있으면 뭐가 달라져요? <small>위 슬라이더 값 · 그림은 12배 과장</small></h2>
+    <div class="g2 eq">
+      <div class="pnl">
+        <p class="sub">위에서 본 차</p>
+        <svg id="top2" viewBox="0 0 400 330"></svg>
+        <p class="note">회색 점선 = 차 중심선 · 빨간 화살표 = 스러스트선(뒷바퀴가 미는 방향)</p>
+      </div>
+      <div class="pnl">
+        <p class="sub">똑바로 가려고 핸들을 잡으면 (위에서 본 모습)</p>
+        <svg id="drive" viewBox="0 0 680 560"></svg>
+        <p class="note">반투명한 흰 차 = 정상 차 · 주황 = 지금 · 오른쪽 위 = 핸들</p>
+      </div>
+    </div>
+    <div class="explain" id="explain"></div>
+  </section>
+</main>
+
+<footer>
+  정상 범위는 설명용 예시입니다(뒤 개별 토 0° ~ +0.25°, 스러스트각 ±0.15°). 정확한 값은 차종별 정비지침서를 확인하세요. 교재 측정 인쇄물의 스러스트각은 −0.02°(조정 후 +0.01°)였어요.<br>
+  핸들 각도는 조향비 15:1, 게걸음 거리는 휠베이스 2,700mm 기준으로 계산한 대략값입니다. 그림의 각도는 과장했습니다.
+</footer>
+
+<script>
+const S={L:0.1,R:0.1};
+const N={min:0,max:0.25,th:0.15,ratio:15,wb:2700};
+const EX=12;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const D2R=Math.PI/180;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function kf(u,k){for(let i=1;i<k.length;i++){if(u<=k[i][0]){const[t0,v0]=k[i-1],[t1,v1]=k[i];return v0+(v1-v0)*ease((u-t0)/((t1-t0)||1));}}return k[k.length-1][1]}
+const fmt=v=>(v>0.004?'+':v<-0.004?'−':'')+Math.abs(v).toFixed(2).replace(/\.?0+$/,'')+'°';
+const kind=v=>v>0.004?'토인':v<-0.004?'토아웃':'0';
+const LC='#2563eb',RC='#e0582b',GR='#9aa3b2',TC='#d64545';
+const thr=()=>(S.L-S.R)/2; // + = 스러스트선이 오른쪽
+
+/* ---------- 그리기 도구 ---------- */
+// 바퀴: deg = 바퀴 앞쪽 방향(시계방향 + = 오른쪽)
+function wh(cx,cy,deg,W,H,o={}){
+  let g=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${deg.toFixed(2)})"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="${W*0.3}" fill="${o.fill||'#2a2f3a'}"/>`;
+  for(let y=-H/2+8;y<H/2-4;y+=9)g+=`<line x1="${-W/2+3}" y1="${y}" x2="${W/2-3}" y2="${y}" stroke="#4a5160" stroke-width="2"/>`;
+  if(o.ac)g+=`<line x1="0" y1="${-H/2+4}" x2="0" y2="${-H/2-(o.al||26)+11}" stroke="${o.ac}" stroke-width="3"/><path d="M0 ${-H/2-(o.al||26)} L-6 ${-H/2-(o.al||26)+11} L6 ${-H/2-(o.al||26)+11}Z" fill="${o.ac}"/>`;
+  return g+'</g>';
+}
+function arrowAt(x,y,deg,len,col,w=4){
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(2)})"><line x1="0" y1="0" x2="0" y2="${-len+12}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M0 ${-len} L${-w-4} ${-len+14} L${w+4} ${-len+14}Z" fill="${col}"/></g>`;
+}
+// 작은 차: 각 바퀴 방향(차 기준, deg)
+function carT(x,y,rot,col,op=1,sc=1,fl=0,fr=0,rl=0,rr=0){
+  const w=(xx,yy,d)=>`<g transform="translate(${xx} ${yy}) rotate(${d.toFixed(2)})"><rect x="-4" y="-9" width="8" height="18" rx="2" fill="#111"/></g>`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${sc})" opacity="${op}">`+
+  w(-22,-25,fl)+w(22,-25,fr)+w(-22,26,rl)+w(22,26,rr)+
+  `<rect x="-19" y="-42" width="38" height="84" rx="11" fill="${col}"/><rect x="-14" y="-26" width="28" height="15" rx="4" fill="#cfe0f5"/><rect x="-13" y="22" width="26" height="10" rx="3" fill="#cfe0f5"/></g>`;
+}
+function wheelSW(cx,cy,deg,r=44){
+  return `<g transform="rotate(${deg.toFixed(2)} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2330" stroke-width="${r/4.4}"/><line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#1d2330" stroke-width="${r/6.3}"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+r}" stroke="#1d2330" stroke-width="${r/6.3}"/><circle cx="${cx}" cy="${cy}" r="${r/4}" fill="#1d2330"/><circle cx="${cx}" cy="${cy-r}" r="${r/7}" fill="#f2c94c"/></g>`;
+}
+function footP(x,y,ang,side,col){
+  const m=side==='L'?-1:1;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${m} 1)"><path d="M0 -24 C10 -24 12 -10 10 2 C9 12 8 22 1 22 C-6 22 -8 14 -9 4 C-10 -8 -9 -24 0 -24Z" fill="${col}"/><circle cx="-6" cy="-27" r="3.2" fill="${col}"/><circle cx="0" cy="-29" r="3.2" fill="${col}"/><circle cx="6" cy="-27" r="3" fill="${col}"/></g>`;
+}
+
+/* ---------- 1. 개념: 두 발 = 뒷바퀴 ---------- */
+let conPh=null;
+function aConcept(t){
+  const u=(t/1000)%12;
+  const ph=kf(u,[[0,0],[2.2,0],[3.4,1],[8.4,1],[9.6,0],[12,0]]);
+  const col=ph>0.3?RC:'#1d2330',a=ph*22;
+  let g=`<rect x="40" y="10" width="200" height="225" rx="14" fill="#eef0f4"/>`;
+  // 사람(위에서): 어깨·머리
+  g+=`<line x1="140" y1="200" x2="140" y2="40" stroke="${GR}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g+=`<ellipse cx="140" cy="128" rx="44" ry="15" fill="#c8ced8"/><circle cx="140" cy="126" r="13" fill="#9aa3b2"/>`;
+  g+=footP(118,176,a,'L',col)+footP(162,176,a,'R',col);
+  g+=arrowAt(140,112,a,62,ph>0.3?TC:'#1f9d55',4);
+  g+=`<text x="140" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="${ph>0.3?RC:'#5b6475'}">${ph>0.3?'두 발이 같은 쪽을 봄':'두 발이 앞을 봄'}</text>`;
+  g+=`<text x="140" y="252" text-anchor="middle" font-size="12" fill="#5b6475">위에서 본 사람 (앞 ↑)</text>`;
+  g+=`<text x="290" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="${GR}">=</text>`;
+  // 차: 뒷바퀴가 같은 쪽
+  g+=`<line x1="460" y1="236" x2="460" y2="40" stroke="${GR}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g+=`<rect x="420" y="62" width="80" height="160" rx="20" fill="#d5dbe5"/><rect x="400" y="96" width="120" height="8" fill="#8d96a6"/><rect x="400" y="180" width="120" height="8" fill="#8d96a6"/>`;
+  g+=wh(390,100,0,24,58)+wh(530,100,0,24,58);
+  g+=wh(390,184,a*0.7,24,58,{fill:ph>0.3?'#3a2a26':'#2a2f3a'})+wh(530,184,a*0.7,24,58,{fill:ph>0.3?'#3a2a26':'#2a2f3a'});
+  g+=arrowAt(460,184,a*0.7,100,ph>0.3?TC:'#1f9d55',4);
+  if(ph>0.3)g+=`<text x="470" y="74" font-size="13" font-weight="800" fill="${TC}" opacity="${ph.toFixed(2)}">스러스트선</text>`;
+  g+=`<text x="460" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="${col}">${ph>0.3?'스러스트각 있음':'스러스트각 0'}</text>`;
+  g+=`<text x="460" y="252" text-anchor="middle" font-size="12" fill="#5b6475">위에서 본 차 (앞 ↑)</text>`;
+  $('concept').innerHTML=g;
+  const np=ph>0.5?1:0;
+  if(np!==conPh){conPh=np;$('conCap').innerHTML=np?'<b>두 발이 같은 쪽</b> → 미는 방향이 비스듬해요 = <b style="color:#e0582b">스러스트각</b>':'<b>두 발이 앞을 봄</b> → 똑바로 밀어요 = <b>스러스트각 0</b>';}
+}
+
+/* ---------- 2. 왜 ---------- */
+const WY={sc:0,t0:0,play:true,pe:0};
+const DUR=[10,11,12];
+const WCAP=['뒷바퀴가 한쪽을 밀면 차 뒤가 옆으로 비켜 따라와요 → <b>비스듬히 가요(게걸음)</b>',
+ '핸들을 가운데로 잡으면 한쪽으로 돌아가요. 똑바로 가려면 <b>핸들을 돌려 잡아야 해요</b> → 핸들이 삐뚤어 보여요',
+ '그래서 <b>뒷바퀴 토를 먼저</b> 맞추고(스러스트각 0), <b>앞 토는 그 기준으로</b> 맞춰요'];
+function setCap(){$('cap').innerHTML=WCAP[WY.sc];[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===WY.sc))}
+function goWhy(n,t){WY.sc=(n+3)%3;WY.t0=t||performance.now();WY.pe=0;setCap()}
+function togglePlay(){const now=performance.now();if(WY.play){WY.pe=(now-WY.t0)/1000;WY.play=false}else{WY.t0=now-WY.pe*1000;WY.play=true}$('aPlay').textContent=WY.play?'⏸ 멈춤':'▶ 재생';$('whyHint').textContent=WY.play?'그림을 누르면 멈춰요':'멈춤 · 그림을 누르면 이어서 재생'}
+function road(cx,w,e){let g=`<rect x="${cx-w/2}" y="34" width="${w}" height="240" rx="10" fill="#5d6470"/>`;const off=(e*60)%50;for(let yy=34-50+off;yy<274;yy+=50)if(yy>34)g+=`<rect x="${cx-2}" y="${yy.toFixed(1)}" width="4" height="22" fill="#fff" opacity=".5"/>`;return g}
+function aWhy(t){
+  if(!WY.t0)WY.t0=t;
+  let e=WY.play?(t-WY.t0)/1000:WY.pe;
+  if(WY.play&&e>DUR[WY.sc]){goWhy(WY.sc+1,t);e=0}
+  let g='';
+  if(WY.sc===0){
+    const k=ease(clamp(e/2,0,1)),rot=-10*k,sc=1.5;
+    [[150,0,'정상','#1f9d55'],[450,1,'스러스트각 있음',RC]].forEach(([cx,on,lab,lc])=>{
+      g+=`<text x="${cx}" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="${lc}">${lab}</text>`+road(cx,220,e);
+      const r=on?rot:0,cy=160;
+      // 바퀴 자국: 앞/뒤
+      const fx=cx+Math.sin(r*D2R)*25*sc,rx=cx-Math.sin(r*D2R)*26*sc;
+      g+=`<line x1="${(fx-22*sc).toFixed(1)}" y1="${cy}" x2="${(fx-22*sc).toFixed(1)}" y2="274" stroke="#7ee2a8" stroke-width="3" stroke-dasharray="6 5" opacity=".8"/>`;
+      if(on)g+=`<line x1="${(rx-22*sc).toFixed(1)}" y1="${cy+40}" x2="${(rx-22*sc).toFixed(1)}" y2="274" stroke="#ffb199" stroke-width="3" stroke-dasharray="6 5"/>`;
+      g+=carT(cx,cy,r,on?RC:'#ffffff',1,sc,-r,-r,on?-r:0,on?-r:0);
+      if(on&&e>2.5){const o=ease(clamp((e-2.5)/1,0,1));g+=`<g opacity="${o.toFixed(2)}"><text x="${cx}" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="${TC}">뒷바퀴 자국(주황)이 앞바퀴 자국(초록)과 어긋나요</text></g>`;}
+      if(!on)g+=`<text x="${cx}" y="292" text-anchor="middle" font-size="12" fill="#5b6475">앞뒤 바퀴 자국이 겹쳐요</text>`;
+    });
+  }else if(WY.sc===1){
+    // 왼쪽: 핸들 놓으면 → 돌아감 / 오른쪽: 똑바로 가려면 핸들 돌림
+    const p=(e%5.5)/5.5;
+    g+=`<text x="150" y="22" text-anchor="middle" font-size="15" font-weight="800">핸들을 가운데 두면</text>`+road(150,220,0);
+    let d='M150 262';for(let i=0;i<=20;i++){const pp=p*i/20;d+=` L${(150-90*pp*pp).toFixed(1)} ${(262-200*pp).toFixed(1)}`}
+    g+=`<line x1="150" y1="262" x2="150" y2="50" stroke="#7ee2a8" stroke-width="3" stroke-dasharray="6 5"/><path d="${d}" fill="none" stroke="#ffb199" stroke-width="3" stroke-dasharray="6 5"/>`;
+    g+=carT(150-90*p*p,262-200*p,-50*p,RC,1,1,0,0,10,10);
+    g+=`<text x="150" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="${TC}">왼쪽으로 돌아가요</text>`;
+    const k=ease(clamp((e-1)/2,0,1));
+    g+=`<text x="450" y="22" text-anchor="middle" font-size="15" font-weight="800">똑바로 가려면</text>`;
+    g+=`<rect x="340" y="34" width="220" height="240" rx="10" fill="#f1f3f7"/>`;
+    g+=wheelSW(450,140,32*k,62);
+    g+=`<line x1="450" y1="64" x2="450" y2="52" stroke="${GR}" stroke-width="2"/><text x="450" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="${k>0.5?TC:'#1d2330'}">${k>0.5?'핸들을 오른쪽으로 돌려 잡음':'핸들 가운데'}</text>`;
+    g+=`<text x="450" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="${TC}">${k>0.5?'"핸들이 삐뚤어요"':''}</text>`;
+  }else{
+    const r1=ease(clamp((e-1)/3,0,1)),r2=ease(clamp((e-5.5)/3,0,1)),th=10*(1-r1);
+    g+=`<line x1="300" y1="270" x2="300" y2="30" stroke="${GR}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    g+=`<rect x="255" y="60" width="90" height="190" rx="22" fill="#d5dbe5"/><rect x="232" y="96" width="136" height="8" fill="#8d96a6"/><rect x="232" y="206" width="136" height="8" fill="#8d96a6"/>`;
+    const fdir=10*(1-r2); // 앞바퀴는 스러스트선을 따라 돌아가 있다가 정렬
+    g+=wh(222,100,fdir,26,62,{ac:r2>0.9?'#1f9d55':RC})+wh(378,100,fdir,26,62,{ac:r2>0.9?'#1f9d55':RC});
+    g+=wh(222,210,th,26,62,{fill:r1<1?'#3a2a26':'#2a2f3a'})+wh(378,210,th,26,62,{fill:r1<1?'#3a2a26':'#2a2f3a'});
+    g+=arrowAt(300,210,th,150,r1>0.95?'#1f9d55':TC,4);
+    g+=`<text x="440" y="214" font-size="14" font-weight="800" fill="${r1>0.95?'#1f9d55':TC}">① 뒤 토 먼저</text><text x="440" y="232" font-size="12" fill="#5b6475">${r1>0.95?'스러스트각 0 ✓':'캠 볼트로 맞춤'}</text>`;
+    g+=`<text x="440" y="104" font-size="14" font-weight="800" fill="${r2>0.95?'#1f9d55':e>5.5?RC:GR}">② 앞 토는 나중</text><text x="440" y="122" font-size="12" fill="#5b6475">${r2>0.95?'핸들 센터 ✓':'스러스트선 기준'}</text>`;
+    g+=wheelSW(110,150,32*(1-r2),40);
+    g+=`<text x="110" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="${r2>0.95?'#1f9d55':TC}">${r2>0.95?'핸들 가운데':'핸들 삐뚤'}</text>`;
+  }
+  $('why').innerHTML=g;
+}
+$('aPrev').onclick=()=>goWhy(WY.sc-1);
+$('aNext').onclick=()=>goWhy(WY.sc+1);
+$('aPlay').onclick=togglePlay;$('why').onclick=togglePlay;$('why').style.cursor='pointer';
+[...$('dots').children].forEach((b,i)=>b.onclick=()=>goWhy(i));
+
+/* ---------- 입력 ---------- */
+function setVals(l,r){S.L=l;S.R=r;$('sL').value=l;$('sR').value=r;update()}
+$('sL').addEventListener('input',e=>{S.L=+e.target.value;update()});
+$('sR').addEventListener('input',e=>{S.R=+e.target.value;update()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[l,r]=b.dataset.p.split(',').map(Number);setVals(l,r)});
+
+/* ---------- 결과 ---------- */
+const openWhy=new Set();
+function chain(a,note){return `<div class="chain">${a.map((x,i)=>(i?'<em>→</em>':'')+`<span>${x}</span>`).join('')}${note?`<small>${note}</small>`:''}</div>`}
+function wearOf(t){if(t>N.max+0.05)return['warn','바깥쪽 깃털 마모'];if(t<N.min-0.05)return['warn','안쪽 깃털 마모'];return['ok','고르게']}
+function judge(t){return t>N.max+0.001?['warn','토인 과대']:t<N.min-0.001?['warn','토아웃']:['ok','정상']}
+function lvl(T){const a=Math.abs(T);return a<=N.th+0.001?'ok':a<=0.3?'warn':'bad'}
+function buildSym(){
+  const L=S.L,R=S.R,T=thr(),aT=Math.abs(T),k=lvl(T),sw=T*N.ratio,crab=Math.tan(aT*D2R)*N.wb;
+  const tdir=T>0?'오른쪽':'왼쪽',pull=T>0?'왼쪽':'오른쪽';
+  const wb=x=>`<button class="why${openWhy.has(x)?' on':''}" data-w="${x}">왜?</button>`;
+  const ch=x=>openWhy.has(x)?W[x]:'';
+  const W={
+    th: chain(aT>0.004?[`왼쪽 뒤 ${fmt(L)} · 오른쪽 뒤 ${fmt(R)}`,'좌우 뒷바퀴가 다르게 돌아감',`둘이 함께 미는 방향이 ${tdir}으로 기욺`]:['좌우 뒷바퀴가 같은 만큼 돌아감','서로 상쇄됨','똑바로 밂'],'스러스트각 = (왼쪽 뒤 − 오른쪽 뒤) ÷ 2'),
+    sw: chain(k==='ok'?['스러스트각 작음','앞바퀴를 거의 돌릴 필요 없음','핸들 가운데']:[`뒷바퀴가 차 뒤를 ${tdir}으로 밀어서`,`차 앞쪽이 ${pull}으로 돌아감 (핸들을 가운데로 잡고 있으면)`,`똑바로 가려면 핸들을 ${tdir}으로 돌려 잡음`,'핸들 삐뚤어짐'],'앞 토를 좌우 똑같이 맞춰도 생겨요. 그래서 앞 토는 스러스트선 기준으로 맞춰요.'),
+    crab: chain(['뒷바퀴가 비스듬히 밂','차 뒤가 옆으로 비켜 따라옴','뒷바퀴 자국이 앞바퀴 자국과 어긋남'])
+  };
+  const badge=`<span class="badge ${k}">${k==='ok'?'정상':k==='warn'?'주의':'심함'}</span>`;
+  const wL=wearOf((L+R)/2),wR=wL,jL=judge(L),jR=judge(R);
+  $('sym').innerHTML=`
+  <div class="item"><span class="name">스러스트각${wb('th')}</span><div>${badge} <b>${fmt(T)}</b> <span style="color:#5b6475;font-size:12px">${aT>0.004?`(${tdir}으로 밂)`:'(똑바로 밂)'}</span></div>${ch('th')}</div>
+  <div class="item"><span class="name">핸들 센터${wb('sw')}</span><div><span class="badge ${k}">${k==='ok'?'가운데':'삐뚤어짐'}</span></div><span class="txt">${k==='ok'?'직진할 때 핸들이 거의 가운데':`직진할 때 핸들이 ${tdir}으로 약 ${Math.abs(sw).toFixed(1)}° 돌아가 있음 · 가운데로 잡으면 ${pull}으로 감`}</span>${ch('sw')}</div>
+  <div class="item"><span class="name">게걸음${wb('crab')}</span><div><span class="badge ${k}">${k==='ok'?'거의 없음':'비스듬히 감'}</span></div><span class="txt">${crab<0.5?'뒷바퀴가 앞바퀴 자국을 그대로 따라감(어긋남 없음)':`뒷바퀴가 앞바퀴 자국보다 ${T>0?'오른쪽':'왼쪽'}으로 약 ${crab.toFixed(0)}mm 비켜 감`}</span>${ch('crab')}</div>
+  <div class="item"><span class="name">뒤 총 토</span><div><b>${fmt(L+R)}</b> <span style="color:#5b6475;font-size:12px">(${kind(L+R)})</span></div><span class="txt">총 토와 스러스트각은 따로예요. 양쪽이 같으면 총 토가 커도 스러스트각은 0이에요.</span></div>
+  <div class="item"><span class="name">타이어 마모</span><div><span class="legendL">왼쪽 뒤</span> <span class="badge ${wL[0]}">${wL[1]}</span> <span class="legendR">오른쪽 뒤</span> <span class="badge ${wR[0]}">${wR[1]}</span></div><span class="txt">차가 스러스트선을 따라 가니, 뒤 총 토를 좌우가 반씩 나눠 가져요. 좌우가 달라도 총 토가 작으면 마모는 적어요.</span></div>
+  <div class="item"><span class="name">개별 판정</span><div><span class="legendL">왼쪽 ${fmt(L)}</span> <span class="badge ${jL[0]}">${jL[1]}</span> <span class="legendR">오른쪽 ${fmt(R)}</span> <span class="badge ${jR[0]}">${jR[1]}</span></div></div>`;
+}
+$('sym').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const x=b.dataset.w;openWhy.has(x)?openWhy.delete(x):openWhy.add(x);buildSym()}});
+
+/* ---------- 위에서 본 차 ---------- */
+function buildTop2(){
+  const L=S.L,R=S.R,T=thr(),k=lvl(T),col=k==='ok'?'#1f9d55':k==='warn'?'#d98b00':'#d64545';
+  let g=`<line x1="200" y1="310" x2="200" y2="50" stroke="${GR}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g+=`<rect x="140" y="56" width="120" height="236" rx="26" fill="#d5dbe5"/><text x="200" y="84" text-anchor="middle" font-size="12" fill="#5b6475">▲ 차 앞</text>`;
+  g+=`<rect x="110" y="108" width="180" height="8" fill="#8d96a6"/><rect x="110" y="246" width="180" height="8" fill="#8d96a6"/>`;
+  g+=wh(100,112,0,28,72)+wh(300,112,0,28,72);
+  g+=wh(100,250,L*EX,28,72,{ac:LC,al:30})+wh(300,250,-R*EX,28,72,{ac:RC,al:30});
+  g+=arrowAt(200,250,T*EX,170,TC,5);
+  g+=`<text x="200" y="20" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">스러스트각 ${fmt(T)}</text>`;
+  g+=`<text x="200" y="40" text-anchor="middle" font-size="12" fill="#5b6475">${Math.abs(T)>0.004?`뒷바퀴가 ${T>0?'오른쪽':'왼쪽'}으로 밂`:'뒷바퀴가 똑바로 밂'}</text>`;
+  g+=`<text x="100" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="${LC}">왼쪽 뒤 ${fmt(L)}</text><text x="300" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="${RC}">오른쪽 뒤 ${fmt(R)}</text>`;
+  $('top2').innerHTML=g;
+}
+
+/* ---------- 주행 ---------- */
+function explain(){
+  const T=thr(),k=lvl(T),tdir=T>0?'오른쪽':'왼쪽';
+  $('explain').innerHTML=k==='ok'?'스러스트각이 작아서 <b>핸들 가운데로 똑바로</b> 가요. "좌우 다름" 버튼으로 비교해 보세요. "양쪽 토인 큼"은 총 토는 커도 스러스트각은 0이라 핸들이 가운데예요.':
+    `뒷바퀴가 ${tdir}으로 밀어서 <b>차가 살짝 비스듬히</b> 가고, 똑바로 가려면 <b>핸들을 ${tdir}으로 약 ${Math.abs(T*N.ratio).toFixed(1)}°</b> 돌려 잡아야 해요. 앞 토를 차 중심선에만 맞추면 핸들이 삐뚤어져요 → <b>뒤 토부터</b> 맞추고, 앞 토는 <b>스러스트선</b>에 맞춰요.`;
+}
+function aDrive(t){
+  const L=S.L,R=S.R,T=thr();
+  let g=`<rect width="680" height="560" fill="#5d6470"/>`;
+  const off=(t/5)%60;
+  for(const x of[200,480])for(let y=-60+off;y<560;y+=60)g+=`<rect x="${x-2}" y="${y.toFixed(1)}" width="4" height="30" fill="#fff" opacity=".8"/>`;
+  const rot=-T*EX;
+  g+=carT(340,330,0,'#ffffff',0.35,2.4);
+  // 바퀴 자국
+  const sc=2.4,fx=340+Math.sin(rot*D2R)*25*sc,rx=340-Math.sin(rot*D2R)*26*sc;
+  g+=`<line x1="${(fx-22*sc).toFixed(1)}" y1="${330-25*sc}" x2="${(fx-22*sc).toFixed(1)}" y2="560" stroke="#7ee2a8" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/><line x1="${(rx-22*sc).toFixed(1)}" y1="${330+26*sc}" x2="${(rx-22*sc).toFixed(1)}" y2="560" stroke="#ffb199" stroke-width="3" stroke-dasharray="8 6"/>`;
+  g+=carT(340,330,rot,'#e0582b',1,sc,-rot,-rot,L*EX,-R*EX);
+  const swd=clamp(T*N.ratio*3,-80,80);
+  g+=`<rect x="540" y="12" width="128" height="140" rx="12" fill="#1d2330" opacity=".85"/>`+`<g>${wheelSW(604,72,swd,40).replace(/#1d2330/g,'#ffffff')}</g><text x="604" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="${Math.abs(T)>N.th?'#ffd2c2':'#c9ecd7'}">핸들 ${Math.abs(T)>N.th+0.001?(T>0?'오른쪽 ':'왼쪽 ')+Math.abs(T*N.ratio).toFixed(1)+'°':'거의 가운데'}</text>`;
+  g+=`<rect x="12" y="12" width="200" height="34" rx="8" fill="#1d2330" opacity=".8"/><text x="112" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">똑바로 가는 중</text>`;
+  $('drive').innerHTML=g;
+}
+
+/* ---------- 실행 ---------- */
+function update(){
+  const v=x=>`${fmt(x)}<small>${kind(x)==='0'?'0':kind(x)}</small>`;
+  $('vL').innerHTML=v(S.L);$('vR').innerHTML=v(S.R);
+  const T=thr(),k=lvl(T);
+  $('tot').innerHTML=`스러스트각 = (왼쪽 뒤 − 오른쪽 뒤) ÷ 2 = <b>${fmt(T)}</b> <span class="badge ${k}">${k==='ok'?'정상':k==='warn'?'주의':'심함'}</span>`;
+  buildTop2();buildSym();explain();
+}
+const VIS=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
+['concept','why','drive'].forEach(id=>io.observe($(id)));
+const AN={concept:aConcept,why:aWhy,drive:aDrive};
+function loop(t){for(const k in AN)if(VIS.has(k))AN[k](t);requestAnimationFrame(loop)}
+setCap();update();
+for(const k in AN)AN[k](0);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hi-DS 진단기 누르는 법 · 다이너스티</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="screens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#12141c;color:#fff;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-text-size-adjust:100%;touch-action:manipulation;word-break:keep-all}
+main{max-width:430px;margin:0 auto;padding:6px 10px 82px;--used:246px;
+  --pad:clamp(180px,calc((100vh - var(--used)) / 2.11),320px);--pad:clamp(180px,calc((100dvh - var(--used)) / 2.11),320px)}
+main.has-sec{--used:288px}
+main.manual{--used:322px}
+main.manual.has-sec{--used:364px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font-family:inherit;border:0;color:#fff;background:#272b3a;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.tabs button{min-height:38px;font-size:15px;font-weight:700;border-radius:9px;color:#cfd3e2}
+.tabs button:first-child,.tabs button:last-child{grid-column:1/-1}
+.tabs button.on{background:#ffd54a;color:#1a1600}
+.secs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+.secs button{min-height:36px;border-radius:9px;font-size:14px;font-weight:700;color:#aab0c4}
+.secs button.on{background:#3d63ff;color:#fff}
+.say{height:70px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  background:#1f2330;border-radius:12px;padding:4px 8px;margin-bottom:6px}
+.say .press{font-size:19px;line-height:1.3;font-weight:800;color:#ffd54a}
+.say .why{font-size:15px;line-height:1.3;color:#e8eaf2}
+.step{color:#8b91a7;font-size:11px;line-height:1.2}
+.frame{position:relative;background:#34363d;border:6px solid #262c5e;border-radius:18px;padding:6px;width:min(100%,calc(var(--pad) * 1.2 + 24px));margin:0 auto}
+.pad{position:relative;width:var(--pad);margin:6px auto 0;aspect-ratio:680/790;overflow:hidden;border-radius:14px}
+.pad img{position:absolute;width:147.06%;left:-23.53%;top:-84.8%;user-select:none;-webkit-user-drag:none}
+.hot{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;background:transparent}
+.ring{position:absolute;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  border:4px solid #ffd54a;box-shadow:0 0 0 3px #0009,0 0 16px 6px #ffd54a99;animation:pulse 1.2s ease-in-out infinite}
+.ring.down{animation:none;background:#ffd54acc;width:13%}
+.ring.hide{display:none}
+@keyframes pulse{50%{width:21%}}
+.paused .ring{animation-play-state:paused}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#12141cf2;padding:8px 10px calc(18px + env(safe-area-inset-bottom))}
+.bar div{max-width:410px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr 1.2fr 1.5fr;gap:6px}
+.bar button{min-height:48px;border-radius:12px;font-size:15px;font-weight:700}
+.bar button.main{background:#3d63ff}
+.bar button.go,.bar button.try.on{background:#ffd54a;color:#1a1600}
+
+/* 필요한 순간에만 화면 위에 뜨는 표시 */
+.cue{position:absolute;left:10px;right:10px;bottom:10px;background:#fffffff5;color:#17262b;border-radius:12px;padding:8px;text-align:center;
+  box-shadow:0 6px 18px #0008;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.cue b{display:block;font-size:17px;line-height:1.4}
+.cue .path{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}
+.cue .path span{font-size:14px;font-weight:700;padding:4px 8px;border-radius:8px;background:#e4eaec;color:#5a6d73;white-space:nowrap}
+.cue .path span.now{background:#ffd54a;color:#1a1600}
+.cue .path i{font-style:normal;color:#8fa0a6}
+
+/* 커넥터 확인 */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+.chips button{min-height:44px;border-radius:10px;font-size:15px;font-weight:700;color:#cfd3e2}
+.chips button.on{background:#ffd54a;color:#1a1600}
+.info{font-size:15px;line-height:1.45;text-align:center;margin-bottom:6px;color:#e8eaf2}
+.info small{display:block;color:#9aa1b8;font-size:13px}
+.shot{width:100%;border-radius:12px;display:block}
+.nophoto{aspect-ratio:16/8;border-radius:12px;background:#1f2330;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.6;color:#9aa1b8}
+/* 연결/탈거 묻기: 화면 아래에 붙되 차분한 색 */
+.pick{position:sticky;bottom:8px;z-index:2;margin-top:10px;background:#1f2330;border:1.5px solid #8d7c3f;border-radius:14px;padding:9px;box-shadow:0 4px 14px #0009}
+.q{text-align:center;font-size:16px;font-weight:700;color:#efe3b0;margin-bottom:8px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{min-height:60px;border-radius:11px;border:1.5px solid;line-height:1.35;background:#282d3d;padding:4px}
+.yn b{display:block;font-size:17px}
+.yn span{display:block;font-size:13px;color:#b9bfd3}
+.yn #on{border-color:#4d8468}
+.yn #off{border-color:#9a605a}
+.yn #on.on{background:#2c5241;border-color:#86c7a3}
+.yn #off.on{background:#5c3734;border-color:#d9968e}
+.yn button.on span{color:#fff}
+.pick:not(.wait) button:not(.on){opacity:.45}
+.ans{width:100%;border-collapse:collapse;margin-top:8px;background:#fff;color:#17262b;border-radius:10px;overflow:hidden;font-size:16px}
+.ans td{border-bottom:1px solid #d5dedf;padding:9px 10px;vertical-align:top}
+.ans td:first-child{width:108px;background:#eef4f2;font-weight:700}
+body.checking main{padding-bottom:20px}
+
+/* 넘어가기 전에 묻기 */
+.ask{position:fixed;inset:0;z-index:5;background:#05060acc;display:flex;align-items:center;justify-content:center;padding:20px}
+.ask>div{width:100%;max-width:340px;background:#1f2330;border:2px solid #ffd54a;border-radius:18px;padding:20px 16px 16px;text-align:center}
+.ask h2{font-size:19px;line-height:1.4;margin-bottom:6px}
+.ask p{font-size:15px;line-height:1.45;color:#c3c8da;margin-bottom:16px}
+.ask .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask button{min-height:52px;border-radius:12px;font-size:16px;font-weight:800}
+.ask #askYes{background:#ffd54a;color:#1a1600}
+</style>
+<style>main{position:relative}.gohome{position:absolute;left:10px;top:6px;width:60px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #3a3f55;border-radius:9px;color:#cfd3e2;font-size:14px;text-decoration:none}.tabs button:first-child{margin-left:64px}</style>
+</head>
+<body>
+<main id="main">
+  <h1>Hi-DS 진단기, 이렇게 눌러요</h1>
+  <a class="gohome" href="../index.html">‹ 모음</a>
+  <div class="tabs" id="tabs"></div>
+
+  <div id="device">
+    <div class="secs" id="secs" hidden></div>
+    <div class="say" id="say" aria-live="polite" hidden><div class="press" id="press"></div><div class="why" id="why"></div><div class="step" id="step"></div></div>
+    <div class="frame" id="frame"><div class="lcd" id="lcd"></div><div class="cue" id="cue" aria-live="polite" hidden></div></div>
+    <div class="pad" id="pad"><img src="img/device.jpg" alt="Hi-DS 스캐너 버튼"><div class="ring hide" id="ring"></div></div>
+  </div>
+
+  <div id="check" hidden>
+    <div class="chips" id="chips"></div>
+    <div class="info" id="info"></div>
+    <div id="photo"></div>
+    <div class="pick wait" id="pick">
+      <div class="q" id="q"></div>
+      <div class="yn">
+        <button id="on"><b></b><span>고장기억 미소거</span></button>
+        <button id="off"><b></b><span></span></button>
+      </div>
+    </div>
+    <table class="ans" id="ans" hidden></table>
+  </div>
+</main>
+<div class="bar" id="bar"><div>
+  <button id="prev">◀ 이전</button>
+  <button id="play" class="main">❚❚ 멈춤</button>
+  <button id="next">다음 ▶</button>
+  <button id="try" class="try">직접 눌러보기</button>
+</div></div>
+<div class="ask" id="ask" hidden><div role="dialog" aria-modal="true" aria-labelledby="askTitle">
+  <h2 id="askTitle">커넥터 확인으로<br>넘어갈까요?</h2>
+  <p id="askText"></p>
+  <div class="btns"><button id="askNo">아니요, 더 볼게요</button><button id="askYes">네, 넘어가기</button></div>
+</div></div>
+<script src="screens.js"></script>
+<script src="parts.js"></script>
+<script src="steps.js"></script>
+<script>
+(function () {
+  // 버튼 위치 (img/device.jpg 1000x1580 기준) → 아래 잘라 보여 주는 칸(x160~840, y670~1460)의 %
+  const POS = {F1:[283,721],F2:[368,721],F3:[454,722],F4:[539,723],F5:[625,725],F6:[709,727],
+    PGUP:[375,868],PGDN:[605,868],UP:[495,952],DOWN:[493,1118],LEFT:[390,1036],RIGHT:[596,1038],
+    ESC:[350,1190],ENT:[645,1190],PWR:[308,1337],HELP:[488,1338],MENU:[667,1338]};
+  const NAME = {F1:"F1",PGDN:"︾ 목록이 나올 때까지",UP:"▲",DOWN:"▼",ESC:"ESC (뒤로)",ENT:"ENT (선택)",PWR:"◐ (전원 켜기)"};
+  const xy = k => [(POS[k][0] - 160) / 680 * 100, (POS[k][1] - 670) / 790 * 100];
+  const $ = id => document.getElementById(id);
+  const pad = $("pad"), ring = $("ring");
+
+  let flow = 0, i = 0, paused = false, manual = false, miss = false, timer = null;
+  let part = "g", plug = null;
+
+  Object.keys(POS).forEach(k => {
+    const b = document.createElement("button");
+    b.className = "hot"; b.setAttribute("aria-label", NAME[k] || k); b.dataset.k = k;
+    const [x, y] = xy(k); b.style.left = x + "%"; b.style.top = y + "%";
+    b.addEventListener("click", () => tap(k));
+    pad.appendChild(b);
+  });
+  const addButton = (box, text, fn) => {
+    const b = document.createElement("button");
+    b.textContent = text; b.addEventListener("click", fn); box.appendChild(b); return b;
+  };
+  FLOWS.forEach((f, n) => addButton($("tabs"), f.name, () => open(n)));
+  PARTS.forEach(p => addButton($("chips"), p.tab, () => { part = p.id; plug = null; renderCheck(); }));
+
+  function open(n) {
+    if (FLOWS[n].check && FLOWS[flow].part) { part = FLOWS[flow].part; plug = null; }
+    flow = n; i = 0; miss = false; paused = false; render();
+    window.scrollTo(0, 0);
+  }
+  const steps = () => FLOWS[flow].steps;
+
+  function render() {
+    clearTimeout(timer);
+    const f = FLOWS[flow];
+    [...$("tabs").children].forEach((b, n) => b.classList.toggle("on", n === flow));
+    $("device").hidden = !!f.check; $("bar").hidden = !!f.check; $("check").hidden = !f.check;
+    document.body.classList.toggle("checking", !!f.check);
+    if (f.check) { renderCheck(); return; }
+
+    const s = steps()[i];
+    $("say").hidden = !manual; $("main").classList.toggle("manual", manual);
+    renderSections(f);
+    drawScreen($("lcd"), s.screen);
+    renderCue(s.cue);
+    if (s.key) {
+      const [x, y] = xy(s.key);
+      ring.style.left = x + "%"; ring.style.top = y + "%";
+      ring.className = "ring" + (manual && !miss ? " hide" : "");
+      $("press").textContent = (manual && !miss) ? "어느 버튼일까요?" : NAME[s.key] + " 누르기" + (s.count ? "  (" + s.count + ")" : "");
+    } else {
+      ring.className = "ring hide";
+      $("press").textContent = "✅ 끝";
+    }
+    $("why").textContent = (manual && !miss && s.ask) ? s.ask : s.say;
+    $("step").textContent = (i + 1) + " / " + steps().length + (manual ? " · 직접 누르기" : " · 화면을 누르면 멈춤");
+    $("play").textContent = !s.key ? "↺ 처음" : paused ? "▶ 계속" : "❚❚ 멈춤";
+    $("play").disabled = manual && !!s.key;
+    const onward = !s.key && f.next != null;
+    $("next").textContent = onward ? FLOWS[f.next].name + " ▶" : "다음 ▶";
+    $("next").classList.toggle("go", onward);
+    document.body.classList.toggle("paused", paused);
+    if (!manual && !paused && s.key) timer = setTimeout(pushAndGo, s.fast ? 700 : 3600);
+  }
+
+  function renderCue(c) {
+    const box = $("cue");
+    box.hidden = !c; box.textContent = "";
+    if (!c) return;
+    const add = (parent, tag, text, cls) => {
+      const e = document.createElement(tag);
+      e.textContent = text; if (cls) e.className = cls; parent.appendChild(e); return e;
+    };
+    add(box, "b", c.title);
+    if (!c.path || (manual && !miss)) return;   // 직접 눌러보기에서는 정답을 미리 보이지 않음
+    const row = add(box, "div", "", "path");
+    c.path.forEach((t, n) => { if (n) add(row, "i", "›"); add(row, "span", t, n === c.at ? "now" : ""); });
+  }
+
+  function renderSections(f) {
+    const box = $("secs");
+    box.hidden = !f.sections; $("main").classList.toggle("has-sec", !!f.sections);
+    if (!f.sections) return;
+    box.textContent = "";
+    const cur = f.sections.filter(x => i >= x.at).length - 1;
+    f.sections.forEach((x, n) => {
+      const b = addButton(box, x.name, () => { i = x.at; miss = false; paused = false; render(); });
+      b.classList.toggle("on", n === cur);
+    });
+  }
+
+  function renderCheck() {
+    const p = PARTS.find(x => x.id === part);
+    [...$("chips").children].forEach((b, n) => b.classList.toggle("on", PARTS[n].id === part));
+    $("info").textContent = p.code;
+    const small = document.createElement("small");
+    small.textContent = p.where + (p.hint ? " · " + p.hint : "");
+    $("on").querySelector("b").textContent = p.ok; $("off").querySelector("b").textContent = p.ng;
+    $("off").querySelector("span").textContent = p.name + " 커넥터 탈거";
+    $("info").appendChild(small);
+    const box = $("photo"); box.textContent = "";
+    if (p.img) {
+      const im = document.createElement("img");
+      im.className = "shot"; im.src = "img/" + p.img + ".jpg"; im.alt = p.name + " 커넥터 위치";
+      box.appendChild(im);
+    } else {
+      const d = document.createElement("div");
+      d.className = "nophoto"; d.textContent = "사진 없음 — " + p.where + "에서 확인";
+      box.appendChild(d);
+    }
+    $("on").classList.toggle("on", plug === true); $("off").classList.toggle("on", plug === false);
+    $("pick").classList.toggle("wait", plug === null);
+    $("q").textContent = plug === null ? p.ask : "아래가 답입니다 (다시 눌러 바꾸기)";
+    const t = $("ans"); t.textContent = ""; t.hidden = plug === null;
+    if (plug !== null) answerOf(p, plug).forEach(([k, v]) => {
+      const tr = t.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = v;
+    });
+  }
+
+  function pushAndGo() {
+    const [x, y] = xy(steps()[i].key);
+    ring.style.left = x + "%"; ring.style.top = y + "%";
+    ring.className = "ring down";
+    timer = setTimeout(() => { go(1); }, 350);
+  }
+  function go(d) {
+    i = Math.max(0, Math.min(steps().length - 1, i + d));
+    miss = false; render();
+  }
+  function tap(k) {
+    const s = steps()[i];
+    if (!manual) { togglePause(); return; }
+    if (!s.key) return;
+    if (k === s.key) { clearTimeout(timer); pushAndGo(); }
+    else { miss = true; render(); }
+  }
+  function togglePause() {
+    if (manual || !steps()[i].key) return;
+    paused = !paused; render();
+  }
+  $("frame").addEventListener("click", togglePause);
+  $("prev").addEventListener("click", () => { paused = true; go(-1); });
+  $("next").addEventListener("click", () => {
+    const f = FLOWS[flow];
+    if (!steps()[i].key && f.next != null) {
+      if (FLOWS[f.next].check) { $("askText").textContent = f.confirm; $("ask").hidden = false; }
+      else open(f.next);
+      return;
+    }
+    paused = !manual; go(1);
+  });
+  $("play").addEventListener("click", () => {
+    if (!steps()[i].key) { i = 0; paused = false; render(); return; }
+    togglePause();
+  });
+  $("try").addEventListener("click", () => {
+    manual = !manual; i = 0; paused = false; miss = false;
+    $("try").classList.toggle("on", manual);
+    $("try").textContent = manual ? "자동으로 보기" : "직접 눌러보기";
+    render();
+  });
+  $("askYes").addEventListener("click", () => { $("ask").hidden = true; open(FLOWS[flow].next); });
+  $("askNo").addEventListener("click", () => { $("ask").hidden = true; });
+  $("ask").addEventListener("click", e => { if (e.target === $("ask")) $("ask").hidden = true; });
+  $("on").addEventListener("click", () => { plug = true; renderCheck(); $("ans").scrollIntoView({ block: "nearest" }); });
+  $("off").addEventListener("click", () => { plug = false; renderCheck(); $("ans").scrollIntoView({ block: "nearest" }); });
+  window.gotoStep = (f, n) => { flow = f; i = n || 0; paused = true; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

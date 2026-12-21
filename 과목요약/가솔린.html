@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가솔린 전자제어 요약</title>
+<link rel="stylesheet" href="lib/edu.css?v=1216b">
+<link rel="stylesheet" href="lib/sum.css?v=1216bs2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.capt{font-size:17px;text-align:center;margin:6px 0;min-height:28px}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+svg.wi{width:58px!important;height:46px;flex:0 0 58px;background:#1c222c;border-radius:10px;padding:5px;box-sizing:border-box;display:inline-block;vertical-align:middle}
+svg.wi.r{color:#ff5252}svg.wi.y{color:#ffb52e}svg.wi.g{color:#3ddc84}svg.wi.b{color:#5aa9ff}svg.wi.w{color:#fff}
+.qq svg.wi{display:block;width:120px!important;height:92px;padding:10px;margin:0 auto 10px}
+.lamp{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
+.lamp b.n{font-size:16px}.lamp p{margin:2px 0;font-size:15px;line-height:1.5}
+svg.wi.s{width:34px!important;height:27px;padding:3px;border-radius:7px;margin-right:4px}.lamps .lamp:first-child{border-top:0}
+.lh{margin:16px 0 4px;padding:6px 12px;border-radius:10px;font-weight:800;font-size:16px}
+.milbox{background:#1c222c;border-radius:14px;padding:22px;text-align:center;margin:8px 0}
+.milbox svg{width:130px!important;height:92px;margin:0 auto;color:#ffb52e;filter:drop-shadow(0 0 8px #ffb52e88)}
+.milbox.run svg{color:#39414e;filter:none}
+.milbox.blink svg{animation:mb 1s steps(1) infinite}@keyframes mb{50%{color:#39414e;filter:none}}
+.c_mil{min-height:96px;font-size:16px;line-height:1.55;margin:6px 0}
+.two.three{grid-template-columns:repeat(3,1fr)}.two button{line-height:1.25;padding:4px}
+.vt .ab{display:block;white-space:normal;font-weight:400}
+.vt td:first-child:has(.ab){white-space:normal;width:40%}
+.vt td:not(:first-child) .ab{display:inline}
+.ft{font-size:13px;color:var(--sub)}
+#ped{background:linear-gradient(90deg,#dbe7ff,#f7c9b5);color:var(--R);height:14px;margin:12px 0}
+.qgrp button:first-child:nth-last-child(n){background:#fff;color:var(--ink)}
+@media print{.two,.actl,#ped{display:none!important}}
+</style>
+<style>.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>가솔린 전자제어</h1>
+  <p>센서와 제어를 쉽게</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="adv">어드바이저용</button>
+  <button data-p="know">상식</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i_mil" viewBox="-2 -2 84 57"><g fill="currentColor"><path d="M21.33,3.23V0h27V3.24H40.73v3h1.18c2.28,0,4.56,0,6.84,0a5.44,5.44,0,0,1,5.74,5.1,8,8,0,0,0,.21,1.3,2.36,2.36,0,0,0,2.44,1.87l6.36,0a2.12,2.12,0,0,1,.32.17v6.1h3.31v-6.1a7.6,7.6,0,0,1,.8-.14c2.72,0,5.44,0,8.16,0a1,1,0,0,1,1.15.89c.58,2.49,1.27,5,1.84,7.44a15.64,15.64,0,0,1,.39,3.2c0,3.4-.11,6.8,0,10.2a32.26,32.26,0,0,1-1.45,10.38c-.31,1.12-.53,2.26-.87,3.36-.11.34-.49.84-.75.84-3,.06-6.07,0-9.24,0V44.62h-3.4c0,1.06,0,2.05,0,3A5.38,5.38,0,0,1,58.57,53c-9.56,0-19.12,0-28.68,0a6,6,0,0,1-4.2-2c-2.1-2.08-4.24-4.13-6.31-6.23a3.32,3.32,0,0,0-2.66-1.1c-1.11,0-2.24,0-3.36,0A5.37,5.37,0,0,1,8.1,38.18c0-3.4,0-6.8,0-10.29H3.76V40.42c-2.17-.3-2.55-.72-2.55-2.66,0-3.32,0-6.64,0-10,0-.41,0-1-.3-1.21-1-.77-.9-1.78-.9-2.82C0,21,0,18.25,0,15.49A3,3,0,0,1,.8,13.75c.8-.91,1.76-1.69,2.86-2.73V24.31H8.1V19.83c0-.84,0-1.68,0-2.52a5.48,5.48,0,0,1,5.3-5.56c.36,0,.72,0,1.08,0,2.23,0,2.38-.15,3.31-2.18A5.34,5.34,0,0,1,22.88,6.2c2,0,4.06,0,6.18,0v-3ZM60.48,17.85H57.69c-3.82,0-6-2-6.5-5.74-.23-2-.84-2.54-2.88-2.54H23.72c-2,0-2.34.25-3.13,2.11a5.29,5.29,0,0,1-4.68,3.4c-.71.06-1.44,0-2.16,0a2.18,2.18,0,0,0-2.3,2.37q0,10.2,0,20.39a2.13,2.13,0,0,0,2.27,2.38c1.08.06,2.16,0,3.24,0a6.07,6.07,0,0,1,4.62,1.91c2.13,2.15,4.32,4.25,6.46,6.4a3.51,3.51,0,0,0,2.66,1.1c9,0,18,0,27,0,2,0,2.76-.77,2.77-2.73V41.28H70.53v6.26c1.19,0,2.26,0,3.33,0a1,1,0,0,0,.7-.6c.63-2.83,1.75-5.55,1.65-8.55-.12-3.35-.16-6.72,0-10.07s-.79-6.48-1.6-9.64c-.08-.29-.38-.73-.6-.75-1.13-.07-2.27,0-3.54,0V24.1h-10Z"/></g></symbol><symbol id="i_oil" viewBox="0 0 56 48"><path d="M14 19h19l12-7 3 3-13 21H14z" fill="currentColor"/><path d="M14 23H6v-6h5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 18v-5M17 12h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22c2.500 3.500 4 5.500 4 8a4 4 0 0 1-8 0c0-2.500 1.500-4.500 4-8z" fill="currentColor"/></symbol><symbol id="i_bat" viewBox="0 0 48 48"><path d="M5 15h38v24H5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8h9v7H9zM30 8h9v7h-9z" fill="currentColor"/><path d="M11 26h8M29 26h8M33 22v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_brk" viewBox="0 0 48 48"><path d="M24 11a13 13 0 1 1 0 26 13 13 0 1 1 0-26z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9a21 21 0 0 0 0 30M39 9a21 21 0 0 1 0 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 17v8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 29a2.500 2.500 0 1 1 0 5 2.500 2.500 0 1 1 0-5z" fill="currentColor"/></symbol><symbol id="i_abs" viewBox="0 0 48 48"><path d="M24 10a14 14 0 1 1 0 28 14 14 0 1 1 0-28z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9a21 21 0 0 0 0 30M39 9a21 21 0 0 1 0 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="28.5" font-size="11.5" font-weight="900" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif">ABS</text></symbol><symbol id="i_air" viewBox="0 0 48 48"><path d="M15 5a5 5 0 1 1 0 10 5 5 0 1 1 0-10zM33 14a8.500 8.500 0 1 1 0 17 8.500 8.500 0 1 1 0-17z" fill="currentColor"/><path d="M11 20l5 14h13l6 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 22l7 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_temp" viewBox="0 0 48 48"><path d="M22 6v20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 22a6 6 0 1 1 0 12 6 6 0 1 1 0-12z" fill="currentColor"/><path d="M28 8h8M28 15h8M28 22h8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 40q5-5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_tpm" viewBox="0 0 48 48"><path d="M14 8C4 18 5 30 12 38h24c7-8 8-20-2-30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 42v-3M19 42v-3M24 42v-3M29 42v-3M35 42v-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12v12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 28a3 3 0 1 1 0 6 3 3 0 1 1 0-6z" fill="currentColor"/></symbol><symbol id="i_vdc" viewBox="0 0 48 48"><path d="M13 22l4-10q1-2 3-2h8q2 0 3 2l4 10h3v9h-3v4h-5v-4H18v4h-5v-4h-3v-9zM18 21h12l-3-7h-6z" fill="currentColor"/><path d="M14 37q5 2.500 0 4.500t0 4.500M34 37q-5 2.500 0 4.500t0 4.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_vof" viewBox="0 0 48 48"><g transform="translate(6 -5) scale(.75)"><path d="M13 22l4-10q1-2 3-2h8q2 0 3 2l4 10h3v9h-3v4h-5v-4H18v4h-5v-4h-3v-9zM18 21h12l-3-7h-6z" fill="currentColor"/></g><g transform="translate(6 -4) scale(.75)"><path d="M14 37q5 2.500 0 4.500t0 4.500M34 37q-5 2.500 0 4.500t0 4.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="46" font-size="15" font-weight="900" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif">OFF</text></symbol><symbol id="i_fuel" viewBox="0 0 48 48"><path d="M9 42V7h18v35M5 42h26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 11h10v9H13z" fill="currentColor"/><path d="M27 24h4v10a4 4 0 0 0 8 0V17l-6-7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_imm" viewBox="0 0 48 48"><path d="M3 27l7-2 6-9q1-1 3-1h11q2 0 3 1l6 9 6 2v9H3z" fill="currentColor"/><circle cx="18" cy="28" r="4" fill="none" stroke="#1c222c" stroke-width="3"/><path d="M22 28h12v4M29 28v3" fill="none" stroke="#1c222c" stroke-width="3"/></symbol><symbol id="i_mdps" viewBox="0 0 56 48"><path d="M22 9a15 15 0 1 1 0 30 15 15 0 1 1 0-30z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 23q14-6 28 0M22 26v12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 12v15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 31a3 3 0 1 1 0 6 3 3 0 1 1 0-6z" fill="currentColor"/></symbol><symbol id="i_epb" viewBox="0 0 48 48"><text x="24" y="31" font-size="20" font-weight="900" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif">EPB</text></symbol><symbol id="i_wash" viewBox="0 0 48 48"><path d="M5 18q19-12 38 0l-6 22q-13-5-26 0z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 34V20M24 20q-2-7-8-3M24 20q2-7 8-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_tail" viewBox="0 0 56 48"><path d="M24 12c-9 0-9 24 0 24zM32 12c9 0 9 24 0 24z" fill="currentColor"/><path d="M11 16l-7-4M10 24H3M11 32l-7 4M45 16l7-4M46 24h7M45 32l7 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_fog" viewBox="0 0 48 48"><path d="M27 8c20 0 20 32 0 32z" fill="currentColor"/><path d="M22 12L6 16M22 23L6 27M22 34L6 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8q-4 5 0 10t0 10 0 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i_high" viewBox="0 0 48 48"><path d="M27 9c20 0 20 30 0 30z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 11H4M20 19H4M20 28H4M20 37H4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<main>
+<!-- ================= 시험용 ================= -->
+<div class="page" id="exam">
+<div class="snav"><button data-s="base">기본</button><button data-s="o2">산소센서</button><button data-s="air">공기·페달</button><button data-s="rot">회전</button><button data-s="ev">연료·밸브</button><button data-s="diag">진단</button></div>
+
+<div class="sec" id="exam-base">
+<section class="card">
+  <h2>엔진도 사람처럼 움직여요</h2>
+  <svg class="fig" id="f_big" viewBox="0 0 360 206"></svg>
+  <div class="actl"><button data-pl="f_big">⏸ 멈춤</button></div>
+  <p class="lead">눈·귀가 <b>보고</b>, 머리가 <b>생각하고</b>, 손발이 <b>움직여요</b>.</p>
+  <table class="vt">
+    <tr><td>눈·귀<br>(입력)</td><td><b>○○ 센서</b><br>산소센서, WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>, CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>, APS <span class="ab">(Accelerator Position Sensor, 가속 페달 위치 센서)</span></td></tr>
+    <tr><td>머리</td><td><b>ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span></b> 또는 <b>ECU <span class="ab">(Engine Control Unit, 엔진 컴퓨터)</span></b><br>연료·점화·공기를 관리하는 <b>전체 시스템</b>은 EMS <span class="ab">(Engine Management System, 엔진 관리 시스템)</span></td></tr>
+    <tr><td>손·발<br>(출력)</td><td><b>○○ 밸브·코일·펌프·인젝터</b><br>인젝터, 점화 코일, 연료 펌프, PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span></td></tr>
+  </table>
+  <div class="key"><b>시험 요령</b>: "출력이 아닌 것은?" → 이름이 <b>센서</b>로 끝나는 걸 골라요. <b>차속 센서</b>가 자주 나와요.</div>
+</section>
+
+<section class="card">
+  <h2>공기와 연료의 비율 <small><span class="star">★18</span></small></h2>
+  <p class="lead">라면 물처럼 <b>딱 맞는 양</b>이 있어요. 공기 <b>14.7g</b>에 연료 <b>1g</b>이에요.</p>
+  <div class="def">공기 14.7 : 연료 1<small>이론 공연비 · 람다(λ) = 1</small></div>
+  <table class="vt">
+    <tr><th></th><th>연료가 많다</th><th>연료가 적다</th></tr>
+    <tr><td>이름</td><td><b>농후</b> (진함)</td><td><b>희박</b> (묽음)</td></tr>
+    <tr><td>람다</td><td>λ <b>&lt; 1</b></td><td>λ <b>&gt; 1</b></td></tr>
+    <tr><td>산소센서<br><small>지르코니아</small></td><td><b>0.9V</b>쯤</td><td><b>0.1V</b>쯤</td></tr>
+    <tr><td>ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>은</td><td>연료를 <b>줄여요</b></td><td>연료를 <b>늘려요</b></td></tr>
+  </table>
+  <p><b>왜 14.7일까요?</b> 남는 공기도, 남는 연료도 없이 <b>다 타는</b> 양이에요. 이때 촉매(배기가스를 깨끗하게 하는 장치)도 일을 가장 잘해요.</p>
+  <div class="pair"><b>계산 문제</b><div>공기가 250g이면 연료는? → 250 ÷ 14.7 = <b>약 17g</b></div></div>
+  <div class="key">가솔린 엔진은 <b>공기량을 먼저 알아내고</b>, 거기에 맞춰 연료를 줘요. 거꾸로 적힌 보기는 틀린 거예요.</div>
+</section>
+<section class="card">
+  <h2>공기 비율에 따라 나쁜 가스가 달라져요</h2>
+  <svg class="fig" viewBox="0 0 360 300" font-family="inherit">
+<rect x="163.39999999999998" y="30" width="27.0" height="200" fill="#e7f6ec"/>
+<line x1="176.89999999999998" y1="30" x2="176.89999999999998" y2="230" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="176.89999999999998" y="22" text-anchor="middle" font-size="15" fill="#16a34a" font-weight="700">14.7</text>
+<line x1="50" y1="30" x2="50" y2="230" stroke="#e5e7eb"/><text x="50" y="250" text-anchor="middle" font-size="15" fill="#5b6475">10</text><line x1="104" y1="30" x2="104" y2="230" stroke="#e5e7eb"/><text x="104" y="250" text-anchor="middle" font-size="15" fill="#5b6475">12</text><line x1="158" y1="30" x2="158" y2="230" stroke="#e5e7eb"/><text x="158" y="250" text-anchor="middle" font-size="15" fill="#5b6475">14</text><line x1="212" y1="30" x2="212" y2="230" stroke="#e5e7eb"/><text x="212" y="250" text-anchor="middle" font-size="15" fill="#5b6475">16</text><line x1="266" y1="30" x2="266" y2="230" stroke="#e5e7eb"/><text x="266" y="250" text-anchor="middle" font-size="15" fill="#5b6475">18</text><line x1="320" y1="30" x2="320" y2="230" stroke="#e5e7eb"/><text x="320" y="250" text-anchor="middle" font-size="15" fill="#5b6475">20</text><line x1="50" y1="230" x2="320" y2="230" stroke="#394255"/>
+<path d="M50,70 L77,98 L104,128 L131,160 L158,198 L185,219 L212,225 L266,226 L320,226" fill="none" stroke="#d97706" stroke-width="3"/>
+<path d="M50,160 L77,169 L104,179 L131,188 L158,195 L185,200 L212,204 L266,197 L320,182" fill="none" stroke="#dc2626" stroke-width="3"/>
+<path d="M50,227 L77,221 L104,213 L131,180 L158,117 L185,60 L212,43 L239,67 L266,103 L293,127 L320,143" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<text x="60.80000000000001" y="64" font-size="17" fill="#d97706" font-weight="700">CO</text>
+<text x="58.10000000000002" y="152" font-size="17" fill="#dc2626" font-weight="700">HC</text>
+<text x="228.20000000000005" y="39" font-size="17" fill="#7c3aed" font-weight="700">NOx</text>
+<text x="70" y="280" font-size="16" fill="#394255">← 진함(농후)</text><text x="300" y="280" text-anchor="end" font-size="16" fill="#394255">묽음(희박) →</text>
+</svg>
+  <div class="capt">가로: 공기 ÷ 연료 (공연비) · 초록 줄 = 14.7<br><small>교재 그림(가솔린 전자제어장치 정비 p.11)을 보고 다시 그렸어요. 선 모양만 보세요.</small></div>
+  <table class="vt">
+    <tr><th>가스</th><th>언제 많아요?</th><th>왜?</th></tr>
+    <tr><td><b>CO <span class="ab">(Carbon monoxide, 일산화탄소)</span></b></td><td>진할 때(왼쪽)</td><td>산소가 모자라 연료가 <b>덜 타요</b></td></tr>
+    <tr><td><b>HC <span class="ab">(Hydrocarbon, 탄화수소)</span></b></td><td>진할 때, 그리고 <b>너무 묽을 때</b> 다시 조금 늘어요</td><td>진하면 다 못 타고, 너무 묽으면 <b>불이 잘 안 붙어</b> 그냥 나가요</td></tr>
+    <tr><td><b>NOx <span class="ab">(Nitrogen Oxides, 질소산화물)</span></b></td><td><b>14.7보다 조금 묽을 때</b>(약 16) 가장 많아요</td><td>산소가 <b>남고</b> 불이 <b>아주 뜨거워서</b> 공기 속 질소까지 타요</td></tr>
+  </table>
+  <div class="key"><b>그래서 14.7이에요</b><br>한 가스를 줄이면 다른 가스가 늘어요. 14.7 근처에서는 셋 다 <b>적당히</b> 나오고, 이때 삼원 촉매가 <b>셋을 한꺼번에</b> 줄여요. 산소센서로 14.7을 계속 맞추는 이유예요.</div>
+</section>
+
+<section class="card">
+  <h2>연료를 얼마나 뿌릴까? <small><span class="star">★28</span></small></h2>
+  <ol class="steps">
+    <li><b>기본 양</b>을 정해요: <b>AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span></b>(또는 MAP <span class="ab">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서) + <b>CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span></b>(회전수)</li>
+    <li><b>더하거나 빼요</b>: 다른 센서를 보고 맞춰요</li>
+    <li>인젝터를 <b>여는 시간</b>으로 양을 조절해요</li>
+  </ol>
+  <table class="vt">
+    <tr><th>이럴 때</th><th>연료는</th></tr>
+    <tr><td>시동 걸 때</td><td><b>늘려요</b></td></tr>
+    <tr><td>엔진이 차가움</td><td><b>늘려요</b> (차가운 벽에 연료가 달라붙어서)</td></tr>
+    <tr><td>세게 밟음</td><td><b>늘려요</b></td></tr>
+    <tr><td>배터리가 약함</td><td>여는 시간을 <b>늘려요</b> (인젝터가 늦게 열려서)</td></tr>
+    <tr><td>달리다 발을 뗌</td><td><b>끊어요</b> (회전수가 낮아지면 다시 줘요)</td></tr>
+  </table>
+  <h3>피드백 제어 <small class="ab">결과를 보고 다시 고치기</small></h3>
+  <p>국의 <b>간을 보고</b> 물을 더 넣는 것과 같아요. <b>산소센서</b>로 확인하고 연료를 고쳐요.</p>
+  <div class="key"><b>피드백을 멈추는 때 5가지</b><br>① 냉각수가 <b>차가울</b> 때 ② <b>시동 걸</b> 때 ③ 시동 직후 연료를 <b>늘릴</b> 때 ④ <b>힘을 낼</b> 때 ⑤ 연료를 <b>끊을</b> 때<br><b>함정</b>: "냉각수 온도가 <b>높을</b> 때"는 틀린 보기예요. 따뜻하면 피드백을 <b>해요</b>.</div>
+</section>
+<button class="prt nx" data-go="exam/o2">다음: 산소센서 →</button>
+</div>
+
+<div class="sec" id="exam-o2">
+<section class="card">
+  <h2>산소센서 = 간 보는 혀 <span class="star">★48</span></h2>
+  <svg class="fig" id="f_o2" viewBox="0 0 360 296"></svg>
+  <div class="actl"><button data-pl="f_o2">⏸ 멈춤</button></div>
+  <ul>
+    <li>연료가 <b>많으면</b> 산소를 다 써 버려요 → 산소가 조금 남음 → <b>높은 전압</b></li>
+    <li>연료가 <b>적으면</b> 산소가 남아돌아요 → 산소가 많음 → <b>낮은 전압</b></li>
+  </ul>
+  <div class="key"><b>외우기</b>: 연료 <b>많</b>으면 전압도 <b>높</b>다. (많 → 높)<br><small>가장 흔한 지르코니아 산소센서 이야기예요. <b>티타니아는 반대</b>예요 → 아래 "산소센서 종류"</small></div>
+</section>
+<section class="card">
+  <h2>산소센서 종류: 지르코니아·티타니아·광역(람다)</h2>
+  <p class="lead">세 센서는 <b>값이 움직이는 방향</b>이 달라요. 특히 <b>지르코니아와 티타니아는 반대</b>예요.</p>
+  <svg class="fig" viewBox="0 0 360 350" font-family="inherit">
+<line x1="200" y1="22" x2="200" y2="318" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="200" y="16" text-anchor="middle" font-size="15" fill="#16a34a" font-weight="700">λ=1 (14.7)</text>
+<rect x="64" y="46" width="282" height="64" fill="none" stroke="#e5e7eb"/>
+<text x="6" y="38" font-size="16" fill="#2563eb" font-weight="700">지르코니아</text>
+<text x="58" y="59" text-anchor="end" font-size="14" fill="#394255">0.9V</text>
+<text x="58" y="107" text-anchor="end" font-size="14" fill="#394255">0.1V</text>
+<path d="M66,54 L182,54 C198,54 202,102 218,102 L344,102" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+<rect x="64" y="146" width="282" height="64" fill="none" stroke="#e5e7eb"/>
+<text x="6" y="138" font-size="16" fill="#d97706" font-weight="700">티타니아</text>
+<text x="58" y="159" text-anchor="end" font-size="14" fill="#394255">높음</text>
+<text x="58" y="207" text-anchor="end" font-size="14" fill="#394255">낮음</text>
+<path d="M66,202 L182,202 C198,202 202,154 218,154 L344,154" fill="none" stroke="#d97706" stroke-width="3.5"/>
+<rect x="64" y="246" width="282" height="64" fill="none" stroke="#e5e7eb"/>
+<text x="6" y="238" font-size="16" fill="#7c3aed" font-weight="700">광역(람다)</text>
+<text x="58" y="259" text-anchor="end" font-size="14" fill="#394255">+</text>
+<text x="58" y="307" text-anchor="end" font-size="14" fill="#394255">−</text>
+<line x1="64" y1="278" x2="346" y2="278" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<text x="58" y="283" text-anchor="end" font-size="14" fill="#394255">0</text>
+<path d="M66,302 L344,254" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+<text x="66" y="340" font-size="15" fill="#394255">← 농후(연료 많음)</text>
+<text x="346" y="340" text-anchor="end" font-size="15" fill="#394255">희박(산소 많음) →</text>
+</svg>
+  <div class="capt">가로: 왼쪽 농후 ↔ 오른쪽 희박 · 초록 줄 = λ=1<br><small>선 모양(방향)만 보세요. 숫자는 아래 표예요.</small></div>
+  <table class="vt">
+    <tr><th></th><th>지르코니아</th><th>티타니아</th><th>광역(람다)</th></tr>
+    <tr><td>쉽게 말해</td><td><b>발전기</b><br>스스로 전기를 만듦</td><td><b>저항</b><br>5V를 받아 씀</td><td><b>펌프</b><br>전류로 맞춤</td></tr>
+    <tr><td>농후<br><small>연료 많음</small></td><td><b>0.9V</b>쯤<br>(높음)</td><td><b>2.5V 아래</b><br>(낮음)</td><td><b>(−)</b> 전류</td></tr>
+    <tr><td>희박<br><small>산소 많음</small></td><td><b>0.1V</b>쯤<br>(낮음)</td><td><b>2.5V</b><br>(높음)</td><td><b>(+)</b> 전류</td></tr>
+    <tr><td>λ=1</td><td>0.45V를 오르내림</td><td>가운데서 확 바뀜</td><td><b>0A</b></td></tr>
+    <tr><td>얼마나 진한지</td><td colspan="2">모름. "진하다·묽다"만 알려 줌 (<b>바이너리</b>)</td><td><b>앎</b> (<b>리니어</b>)</td></tr>
+    <tr><td>파형 전압 축<br><small>(교재)</small></td><td><b>1V</b></td><td><b>5V</b></td><td>진단기 전류 값</td></tr>
+    <tr><td>문제 속 낱말</td><td>기전력, 산소 발전기, 농도 차이</td><td>전기 저항, 5V 공급</td><td>펌핑 전류, 광역, 리니어</td></tr>
+  </table>
+  <div class="key"><b>외우기</b><br>지르코니아는 <b>연료 편</b>: 연료가 많으면 높아요.<br>티타니아·광역은 <b>산소 편</b>: 산소가 많으면 높아요(+).</div>
+  <div class="pair"><b>지르코니아는 왜 농후일 때 높아요?</b><div>센서 안쪽은 <b>바깥 공기</b>, 바깥쪽은 <b>배기가스</b>에 닿아요. 두 쪽의 산소 <b>차이</b>로 전기를 만들어요.<br>농후하면 배기 속 산소가 거의 없어 차이가 <b>커요</b> → 전압이 높아요(0.9V). 희박하면 배기에도 산소가 남아 차이가 작아요 → 0.1V.</div></div>
+  <div class="pair"><b>티타니아는 왜 반대예요?</b><div>티타니아는 전기를 만들지 못하고, 산소에 따라 <b>저항</b>만 바뀌어요. 산소가 <b>많으면</b> 저항이 <b>커져요</b>.<br>ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 5V를 보내고 센서에 걸린 전압을 재요. 저항이 커지면 센서에 걸리는 전압도 올라가요. 그래서 <b>희박</b>(산소 많음)이면 <b>높게</b>, 농후면 낮게 나와요.<br><small>신교재: 산소 많으면 2.5V, 적으면 2.5V 이하 · 구교재: 희박이면 5V 가까이, 농후면 0V 가까이. 숫자는 달라도 방향은 같아요. 구교재에는 "차에 따라 반대로 나오는 것도 있다"고 적혀 있어요. 시험은 교재 방향대로 답해요.</small></div></div>
+  <div class="pair"><b>광역(람다) 센서는 어떻게 "얼마나"까지 알아요?</b><div>센서 안 작은 방을 ECM이 늘 <b>λ=1로 맞춰요</b>. 희박하면 남는 산소를 퍼내고 <b>(+) 전류</b>, 농후하면 산소를 넣어 주고 <b>(−) 전류</b>가 흘러요.<br>맞추는 데 든 <b>전류의 양</b> = 얼마나 진하거나 묽은지예요. 그래서 한쪽에 딱 붙는 바이너리와 달리 <b>직선처럼</b>(리니어) 변해요.<br><small>교재 값(앞 산소센서): λ=0.65(농후) <b>−2.22A</b> · λ=1 <b>0A</b> · λ=2.42(희박) <b>+1.38A</b> · 시동 전 키만 켬(공기만 닿음) 2.54A</small><br><small><b>단위 주의</b>: 교재 표는 A로 적었지만, 실제 보쉬 광역 센서 자료는 <b>mA</b>(천분의 1A)예요. 시험 보기에 A로 나오면 교재대로 골라요.</small></div></div>
+  <div class="pair">지르코니아 센서는 <b>370℃</b>쯤 되어야 제대로 일해요 <small>(교재. 광역 람다 센서는 450~600℃, 디젤 교재)</small><div>그래서 속에 <b>히터</b>(열선)를 넣어 빨리 데워요. 히터는 켰다 껐다를 아주 빠르게 되풀이해서<span class="ab">PWM (Pulse Width Modulation, 켜진 시간 조절)</span> 조절해요.</div></div>
+</section>
+<section class="card">
+  <h2>산소센서가 왜 두 개예요?</h2>
+  <p class="lead">정수기 <b>들어가는 물</b>과 <b>나온 물</b>을 비교하면 필터가 좋은지 알 수 있죠? 똑같아요.</p>
+  <div class="two"><button data-cat="0" class="on">촉매 정상</button><button data-cat="1">촉매 고장</button></div>
+  <svg class="fig" id="f_cat" viewBox="0 0 360 226"></svg>
+  <div class="capt" id="c_cat">뒤쪽은 <b>거의 일직선</b> → <b style="color:var(--ok)">촉매가 일을 잘해요</b></div>
+  <div class="actl"><button data-pl="f_cat">⏸ 멈춤</button></div>
+  <table class="vt">
+    <tr><td>앞 (B1S1)</td><td><b>연료</b>가 알맞은지 봐요</td></tr>
+    <tr><td>뒤 (B1S2)</td><td><b>촉매</b>가 일하는지 봐요. 0.6V쯤에서 거의 안 움직여야 정상</td></tr>
+  </table>
+  <p class="cond">이름 읽기: B = 뱅크(실린더 줄, <b>1번 실린더가 있는 줄이 B1</b>), S = 센서. <b>S1은 앞, S2는 뒤</b>. B2S1 = 2번 줄의 앞쪽</p>
+</section>
+<button class="prt nx" data-go="exam/air">다음: 공기·페달 →</button>
+</div>
+
+<div class="sec" id="exam-air">
+<section class="card">
+  <h2>페달을 밟으면 무슨 일이? <small><span class="star">★37</span></small></h2>
+  <svg class="fig" id="f_ped" viewBox="0 0 360 240"></svg>
+  <p style="margin:8px 0 0"><b>👇 밀어 보세요</b> (살살 ↔ 세게)</p>
+  <input type="range" id="ped" min="0" max="100" value="0" aria-label="페달 밟는 정도">
+  <table class="vt" id="ped_out"></table>
+  <p>요즘 차는 페달과 스로틀 밸브가 <b>줄로 이어져 있지 않아요</b>. 페달은 신호만 보내고, ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 모터로 스로틀 밸브를 열어요.</p>
+  <table class="vt">
+    <tr><td>APS <span class="ab">(Accelerator Position Sensor, 가속 페달 위치 센서)</span></td><td><b>페달</b>을 얼마나 밟았나</td></tr>
+    <tr><td>TPS <span class="ab">(Throttle Position Sensor, 스로틀 위치 센서)</span></td><td><b>스로틀 밸브</b>가 얼마나 열렸나</td></tr>
+    <tr><td>ETC <span class="ab">(Electronic Throttle Control, 전자식 스로틀)</span></td><td>모터로 여는 <b>전자식 스로틀 밸브</b>. 공회전도 맡아서 ISA <span class="ab">(Idle Speed Actuator, 공회전 조절 밸브)</span>가 따로 없어요</td></tr>
+  </table>
+  <div class="pair"><b>ETC인데 TPS는 왜 있어요?</b><div>ECM이 모터에 "20% 열어"라고 <b>시키고</b>, TPS로 <b>진짜 20% 열렸는지</b> 확인해요. 시킨 것과 실제가 다르면 고장으로 보고 힘을 줄여요(안전 모드).</div></div>
+  <div class="pair"><b>ISA는 왜 없어요?</b><div>예전 차는 페달과 스로틀이 <b>줄로 이어져</b> 있어서, 발을 떼면 스로틀이 꽉 닫혔어요. 그러면 공회전할 공기가 없으니 스로틀 <b>옆으로 돌아가는 작은 길</b>을 ISA가 열어 줬어요.<br>ETC는 모터가 스로틀을 <b>직접 조금 열어</b> 공회전 공기를 줘요. 에어컨을 켜면 조금 더 열고요. 그래서 옆길(ISA)이 필요 없어요.</div></div>
+  <div class="pair"><b>센서를 왜 두 개씩 넣나요?</b><div>하나가 거짓말하면 <b>차가 갑자기 튀어 나갈 수</b> 있어요. 그래서 둘이 <b>서로 감시</b>해요.</div></div>
+  <div class="key"><b>시험 숫자</b><br>· APS(교재) 2번은 1번의 <b>절반</b> ("2배"는 틀림)<br>· TPS(교재 파형): 1번 + 2번 = <b>5V</b><br>· 안 밟음: APS 1번 0.7~0.8V, 2번 0.29~0.46V<br>· 끝까지: APS 1번 3.85~4.35V, 2번 1.93~2.18V<br>· ETC 모터 듀티(켜진 시간 비율): 안 밟음 <b>20%</b>, 중간 50%, 끝까지 80~90%</div>
+</section>
+<section class="card">
+  <h2>공기량은 어떻게 재요? <small><span class="star">★30</span></small></h2>
+  <div class="g4">
+    <div class="ang"><svg id="g_hot" viewBox="0 0 200 150"></svg><h3>핫 필름<small>직접</small></h3><p>뜨거운 막이 <b>식는 정도</b>로 재요</p><p class="job">뜨거운 국을 후후 부는 것처럼</p></div>
+    <div class="ang"><svg id="g_map" viewBox="0 0 200 150"></svg><h3>MAP <span class="ab">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서<small>간접</small></h3><p>흡기관이 <b>빨아들이는 힘</b>(진공)으로 계산해요</p><p class="job">빨대를 막고 빨면 힘이 세지죠?</p></div>
+  </div>
+  <div class="actl"><button data-pl="g_hot">⏸ 멈춤</button><button data-pl="g_map">⏸ 멈춤</button></div>
+  <table class="vt">
+    <tr><td>직접 재기</td><td>핫 필름(<b>요즘 가장 많음</b>), 핫 와이어, 베인, 칼만 와류</td></tr>
+    <tr><td>간접 재기</td><td><b>MAP 센서 하나뿐!</b> 엔진 회전수·배기량과 함께 계산</td></tr>
+  </table>
+  <div class="key"><b>함정 보기</b>: <b>티타니아·지르코니아</b>는 산소센서 이름이에요. AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span> 문제에 끼워 넣어요.</div>
+  <p class="cond">MAP 센서 전압: 공회전 <b>0.9~1.5V</b>, 세게 밟으면 <b>2~4V</b>로 올라가요 (스로틀 밸브가 열려 빨아들이는 힘이 약해져서)</p>
+</section>
+<section class="card">
+  <h2>온도 센서</h2>
+  <p class="lead">온도가 <b>올라가면</b> 저항이 <b>내려가요</b>. 이런 부품을 <b>부특성 서미스터</b>라고 해요.</p>
+  <ul>
+    <li><b>쓰는 곳</b>: WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>, ATS <span class="ab">(Air Temperature Sensor, 흡기온도 센서)</span>, 오일 온도 센서</li>
+    <li><b>안 쓰는 곳</b>: TPS <span class="ab">(Throttle Position Sensor, 스로틀 위치 센서)</span> (가변 저항 또는 홀 센서)</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>스로틀 청소 뒤에는 꼭!</h2>
+  <p>스로틀 밸브에 <b>카본(검은 때)</b>이 끼면 공기 길이 좁아져요. ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>은 밸브를 <b>더 열도록 외워</b> 둬요.</p>
+  <p>때를 닦았는데 외운 값이 그대로면 공기가 <b>너무 많이</b> 들어와 회전수가 올라가요.</p>
+  <div class="def"><em>청소 → 학습값 초기화</em></div>
+</section>
+<button class="prt nx" data-go="exam/rot">다음: 회전 →</button>
+</div>
+
+<div class="sec" id="exam-rot">
+<section class="card">
+  <h2>CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span> <small>엔진에서 가장 중요한 센서</small></h2>
+  <div class="two"><button data-ck="h" class="on">홀 센서</button><button data-ck="i">인덕티브</button></div>
+  <svg class="fig" id="f_ck" viewBox="0 0 360 290"></svg>
+  <div class="capt" id="c_ck"><b>네모난</b> 신호(디지털). 전기를 <b>받아야</b> 일해요</div>
+  <div class="actl"><button data-pl="f_ck">⏸ 멈춤</button></div>
+  <p class="lead">톤 휠의 돌기 60개 중 <b>2개를 일부러 뺐어요</b>. 빈자리가 지나가면 "한 바퀴 돌았구나!" 하고 알아요.</p>
+  <table class="vt">
+    <tr><td>6°</td><td>돌기 <b>하나</b>의 각도 (360 ÷ 60)</td></tr>
+    <tr><td>참조점</td><td>돌기가 빠진 <b>2칸</b></td></tr>
+    <tr><td>19번째</td><td>참조점을 지나 <b>19번째</b> 돌기가 1번 피스톤이 맨 위(상사점)인 자리 <small>(교재)</small></td></tr>
+  </table>
+  <p class="cond">실제 엔진은 훨씬 빨리 돌아요. 보기 쉽게 천천히 그렸어요.</p>
+</section>
+<section class="card">
+  <h2>크랭크 ↔ 캠 <span class="star">★20</span></h2>
+  <table class="vt">
+    <tr><th></th><th>CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span></th><th>CMPS <span class="ab">(Camshaft Position Sensor, 캠축 위치 센서)</span></th></tr>
+    <tr><td>하는 일</td><td><b>회전수</b>와 피스톤 위치</td><td><b>1번 실린더</b> 찾기 → 연료 뿌릴 순서</td></tr>
+    <tr><td>고장 나면</td><td><b>시동이 안 걸리거나</b> 꺼져요</td><td>시동이 늦게 걸릴 수 있어요</td></tr>
+  </table>
+  <div class="key"><b>CKPS 방식 3개</b>: 홀 센서, 인덕티브, 광학식<br><b>함정</b>: '가변 저항 접점식'은 <b>아니에요</b></div>
+</section>
+<section class="card">
+  <h2>노킹과 실화</h2>
+  <div class="pair"><b>노킹</b>: 불이 <b>제멋대로</b> 붙어 "따다닥"<div><b>노크 센서</b>가 떨림을 느껴요 (압전 소자) → 점화를 <b>늦춰요</b>(지각)<br><small>정확히는 불꽃이 튄 뒤, 다 타기 전에 남은 연료가 <b>저절로</b> 터지는 거예요. 불꽃보다 <b>먼저</b> 불이 붙는 건 "조기 점화"예요. 교재는 노킹을 조기 점화로 설명하니 시험은 교재대로.</small></div></div>
+  <div class="pair"><b>실화</b>: 불이 <b>안 붙음</b><div>힘이 빠진 순간 회전이 느려져요 → <b>CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span></b>로 알아내요</div></div>
+  <div class="key"><b>함정</b>: 실화를 노크 센서나 산소센서로 찾는다 → <b>X</b></div>
+</section>
+<section class="card">
+  <h2>발을 뗄 때</h2>
+  <ul>
+    <li><b>연료 차단</b>: 달리다 발을 떼면 연료를 끊어요. 연료 절약, 유해가스 감소, 촉매 과열 방지</li>
+    <li><b>대시포트</b>: 스로틀 밸브를 <b>천천히</b> 닫아 시동이 꺼지지 않게 해요. <b>차속 센서</b> 신호를 써요</li>
+  </ul>
+  <div class="key">문제에서 "대시포트 제어를 하는 이유가 <b>아닌</b> 것"을 물으면 → <b>출력(힘) 증가</b><br><small>구 교재는 연료 차단도 '대시포트 제어'라고 묶어 불러요</small></div>
+</section>
+<button class="prt nx" data-go="exam/ev">다음: 연료·밸브 →</button>
+</div>
+
+<div class="sec" id="exam-ev">
+<section class="card">
+  <h2>증발가스: PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span>와 CCV <span class="ab">(Canister Close Valve, 캐니스터 차단 밸브)</span></h2>
+  <p class="lead">휘발유는 가만히 둬도 <b>증기</b>가 돼요. 밖으로 내보내면 공기가 더러워져서, <b>모았다가 엔진에서 태워요</b>.</p>
+  <div class="pair"><b>디젤 차엔 왜 없어요?</b><div>경유는 휘발유보다 <b>훨씬 덜 증발해요</b>. 주유소에서 휘발유 냄새는 확 나도 경유 냄새는 약한 것과 같아요. 여름에 세워 둬도 증기가 거의 안 생겨서 모아 둘 장치가 필요 없어요.</div></div>
+  <div class="two"><button data-ev="park" class="on">① 주차 중<br>모으기</button><button data-ev="purge">② 달릴 때<br>태우기</button><button data-ev="ok">③ 검사<br>안 샐 때</button><button data-ev="leak">④ 검사<br>샐 때</button></div>
+  <svg class="fig" id="f_ev" viewBox="0 0 360 376"></svg>
+  <div class="actl"><button data-pl="f_ev">⏸ 멈춤</button></div>
+  <div class="capt" id="c_ev"><b>PCSV 닫힘 · CCV 열림</b><br>휘발유 증기를 캐니스터에 <b>모아 둬요</b></div>
+  <div class="key"><b>외우기</b><br>· <b>P</b>CSV = 엔진 쪽 문. 평소 <b>닫힘</b><br>· <b>C</b>CV = 바깥 공기 쪽 문. 평소 <b>열림</b></div>
+  <h3>부품이 하는 일</h3>
+  <div class="pair"><b>캐니스터</b><div>숯(활성탄)이 든 통. 휘발유 증기를 <b>빨아들여 모아</b> 둬요.</div></div>
+  <div class="pair"><b>PCSV</b><div>모은 증기를 <b>스로틀 밸브 뒤 흡기관으로 보내는 밸브</b>. ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 열고 닫아요. 엔진이 차갑거나 공회전일 때는 닫혀 있고, <b>따뜻해진 뒤 가속할 때</b> 들어오는 공기 양에 맞춰 열어요(교재).</div></div>
+  <div class="pair"><b>CCV</b><div>캐니스터로 <b>바깥 공기가 들어오는 길</b>. 새는지 검사할 때만 닫아요.</div></div>
+  <div class="pair"><b>FTPS <span class="ab">(Fuel Tank Pressure Sensor, 연료탱크 압력 센서)</span></b><div>연료탱크의 <b>압력</b>을 재요. 이걸 보고 새는지 알아요.</div></div>
+  <div class="pair"><b>롤 오버 밸브</b><div>차가 <b>뒤집혔을 때</b> 연료가 흘러나오지 않게 막아요.</div></div>
+  <h3>고장 나면?</h3>
+  <table class="vt">
+    <tr><th></th><th>열린 채 고장</th><th>닫힌 채 고장</th></tr>
+    <tr><td>PCSV</td><td>증기가 계속 들어와 <b>공회전이 떨려요</b>. 주유한 뒤 시동이 잘 안 걸리기도 해요</td><td>증기를 못 태워 <b>휘발유 냄새</b>가 날 수 있어요</td></tr>
+    <tr><td>CCV</td><td>밀봉이 안 돼서 <b>새는 것처럼</b> 보여요</td><td>공기가 못 드나들어요. 주유할 때 탱크 속 공기가 못 빠져 <b>주유기가 자꾸 멈추고</b>, 탱크가 찌그러질 수도 있어요</td></tr>
+  </table>
+  <p class="cond">위 고장 네 가지 모두 <svg class="wi y s"><use href="#i_mil"/></svg> MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜질 수 있어요.</p>
+  <h3>PCSV는 왜 따뜻할 때 가속에서만 열어요?</h3>
+  <p>증기는 <b>진한 연료</b>예요. 엔진이 소화할 수 있을 때만 조금씩 넣어요.</p>
+  <table class="vt">
+    <tr><th>언제</th><th>PCSV</th><th>왜?</th></tr>
+    <tr><td>차가울 때</td><td>닫힘</td><td>ECM이 이미 연료를 <b>일부러 더</b> 주는 중이에요. 산소센서도 아직 차가워서 증기만큼 연료를 줄여 맞추지 못해요</td></tr>
+    <tr><td>공회전</td><td>닫힘<br><small>(구교재: 따뜻해진 뒤엔 조금 열리기도)</small></td><td>들어오는 공기가 <b>아주 적어서</b> 증기가 조금만 들어와도 확 진해져 떨려요. 컵 물에 진한 시럽 한 숟갈과 같아요</td></tr>
+    <tr><td>따뜻할 때 가속</td><td><b>열림</b></td><td>공기가 <b>많아서</b> 증기가 묽게 섞여요. 산소센서가 보고 인젝터 연료를 그만큼 줄여요. 양동이 물에 시럽 한 숟갈이에요</td></tr>
+  </table>
+  <h3>터보 엔진은? 듀얼 퍼지 이젝터</h3>
+  <svg class="fig" viewBox="0 0 360 250" font-family="inherit">
+   <rect x="10" y="100" width="80" height="50" rx="8" fill="#eef2f7" stroke="#5b6475"/><text x="50" y="131" text-anchor="middle" font-size="16">캐니스터</text>
+   <line x1="90" y1="125" x2="120" y2="125" stroke="#5b6475" stroke-width="3"/>
+   <rect x="120" y="105" width="56" height="40" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="148" y="131" text-anchor="middle" font-size="15" fill="#2563eb">PCSV</text>
+   <path d="M176 115 L220 115 L220 55 L250 55" fill="none" stroke="#16a34a" stroke-width="3"/>
+   <path d="M176 135 L220 135 L220 195 L250 195" fill="none" stroke="#d97706" stroke-width="3"/>
+   <rect x="250" y="35" width="100" height="40" rx="6" fill="#ecfdf3" stroke="#16a34a"/><text x="300" y="60" text-anchor="middle" font-size="15">흡기관</text>
+   <text x="250" y="25" font-size="15" fill="#16a34a" font-weight="700">1차: 터보 쉴 때</text>
+   <rect x="250" y="175" width="100" height="40" rx="6" fill="#fff7ed" stroke="#d97706"/><text x="300" y="200" text-anchor="middle" font-size="15">이젝터</text>
+   <text x="250" y="238" font-size="15" fill="#d97706" font-weight="700">2차: 터보 돌 때</text>
+  </svg>
+  <ol class="steps">
+    <li>보통은 흡기관의 <b>진공</b>(빨아들이는 힘)이 PCSV를 지난 증기를 빨아 가요. 이게 <b>1차 퍼지 라인</b>이에요</li>
+    <li>터보가 돌면 공기를 <b>밀어 넣어서</b> 흡기관 속이 꽉 차요. 진공이 없어 증기를 못 빨아요</li>
+    <li>그래서 <b>듀얼 퍼지 이젝터</b>가 <b>2차 퍼지 라인</b>으로 증기를 보내 태워요(교재)</li>
+  </ol>
+  <p class="cond">이젝터는 보통 빠르게 흐르는 공기가 옆 관을 <b>빨아들이는</b> 원리(분무기와 같아요)를 써요. 자세한 구조는 차종 정비지침서를 봐요.</p>
+</section>
+<section class="card">
+  <h2>새는지 검사하는 순서 <small>교재 5단계</small></h2>
+  <table class="vt">
+    <tr><th>단계</th><th>PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span></th><th>CCV <span class="ab">(Canister Close Valve, 캐니스터 차단 밸브)</span></th></tr>
+    <tr><td>1 평소 (태우기)</td><td style="color:#1f9d55"><b>열림</b></td><td style="color:#1f9d55"><b>열림</b></td></tr>
+    <tr><td>2 증기 양 보기</td><td style="color:#d64545"><b>닫힘</b></td><td style="color:#d64545"><b>닫힘</b></td></tr>
+    <tr><td>3 많이 새는지</td><td style="color:#1f9d55"><b>열림</b></td><td style="color:#d64545"><b>닫힘</b></td></tr>
+    <tr><td>4 조금 새는지</td><td style="color:#d64545"><b>닫힘</b></td><td style="color:#d64545"><b>닫힘</b></td></tr>
+    <tr><td>5 CCV 확인</td><td style="color:#d64545"><b>닫힘</b></td><td style="color:#1f9d55"><b>열림</b></td></tr>
+  </table>
+  <ul>
+    <li><b>3단계</b>에서 압력이 잘 안 떨어지면 → <b>많이</b> 새요</li>
+    <li>3단계는 괜찮은데 <b>4단계</b>에서 압력이 빨리 올라오면 → <b>조금</b> 새요</li>
+    <li><b>5단계</b>에서 압력이 확 안 올라오면 → CCV가 <b>닫힌 채 고장</b>이에요</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>연료를 어디에 뿌릴까?</h2>
+  <div class="two three"><button data-inj="tbi" class="on">TBI</button><button data-inj="mpi">MPI</button><button data-inj="gdi">GDI</button></div>
+  <svg class="fig" id="f_inj" viewBox="0 0 360 246"></svg>
+  <div class="actl"><button data-pl="f_inj">⏸ 멈춤</button></div>
+  <div class="capt" id="c_inj"><b>TBI</b>: 스로틀 밸브 쪽에서 <b>한꺼번에</b> 뿌려요</div>
+  <table class="vt">
+    <tr><td>TBI <span class="ab">(Throttle Body Injection, 스로틀 보디 분사)</span></td><td>옛날 방식</td></tr>
+    <tr><td>MPI <span class="ab">(Multi Point Injection, 다점 분사)</span></td><td>연료가 <b>흡기 밸브를 씻어</b> 줘요</td></tr>
+    <tr><td>GDI <span class="ab">(Gasoline Direct Injection, 가솔린 직접 분사)</span></td><td>흡기 밸브에 <b>때가 잘 껴요</b>. 세게 뿌려야 해서 <b>고압 연료 펌프</b>가 따로 있어요</td></tr>
+  </table>
+  <p class="cond"><b>연료 펌프</b>: 키를 켜면 <b>2초</b>만 돌고, 시동이 걸리면 계속 돌아요.</p>
+</section>
+<section class="card">
+  <h2>밸브 여닫기를 바꾸는 3형제</h2>
+  <div class="two three"><button data-cv="t" class="on">CVVT<br>때</button><button data-cv="d">CVVD<br>시간</button><button data-cv="l">CVVL<br>높이</button></div>
+  <svg class="fig" id="f_cv" viewBox="0 0 360 214"></svg>
+  <div class="actl"><button data-pl="f_cv">⏸ 멈춤</button></div>
+  <div class="capt" id="c_cv"><b>CVVT</b>: 여닫는 <b>때</b>가 옆으로 움직여요</div>
+  <p class="cond">회색 점선 = 바꾸기 전, 보라색 = 바꾼 뒤</p>
+  <table class="vt">
+    <tr><td>CVVT <span class="ab">(Continuously Variable Valve Timing, 밸브 시기 조절)</span></td><td>여닫는 <b>때</b> (OCV <span class="ab">(Oil Control Valve, 오일 밸브)</span>가 오일을 보내 조절)</td></tr>
+    <tr><td>CVVD <span class="ab">(Continuously Variable Valve Duration, 밸브 여는 시간 조절)</span></td><td>열려 있는 <b>시간</b></td></tr>
+    <tr><td>CVVL <span class="ab">(Continuously Variable Valve Lift, 밸브 높이 조절)</span></td><td>열리는 <b>높이</b></td></tr>
+  </table>
+  <div class="key"><b>외우기</b>: 끝 글자만 봐요. <b>T</b>iming 때, <b>D</b>uration 시간, <b>L</b>ift 높이</div>
+</section>
+<section class="card">
+  <h2>공기 길을 바꾸는 VICS <span class="ab">(Variable Intake Control System, 가변 흡기)</span></h2>
+  <div class="two"><button data-vi="low" class="on">천천히 달릴 때</button><button data-vi="high">빨리 달릴 때</button></div>
+  <svg class="fig" id="f_vi" viewBox="0 0 360 166"></svg>
+  <div class="actl"><button data-pl="f_vi">⏸ 멈춤</button></div>
+  <div class="capt" id="c_vi">천천히 달릴 때: <b>긴 길</b> → 밟으면 힘 있게</div>
+</section>
+<button class="prt" data-quiz="증발가스·밸브">📝 이 내용 문제 풀기 →</button>
+<button class="prt nx" data-go="exam/diag">다음: 진단 →</button>
+</div>
+
+<div class="sec" id="exam-diag">
+<section class="card">
+  <h2>고장 코드 읽기 <span class="star">★12</span></h2>
+  <div class="def">P 0 131</div>
+  <table class="vt">
+    <tr><td>P</td><td><b>어디</b>가 고장? 파워트레인(엔진·변속기)</td></tr>
+    <tr><td>0</td><td><b>0 = 모든 차 공통</b>, 1 = 제작사가 만든 코드</td></tr>
+    <tr><td>131</td><td><b>무슨</b> 고장? 고장마다 정해진 번호</td></tr>
+  </table>
+  <div class="pair"><b>첫 글자 4개</b><div><b>P</b> 엔진·변속기(Powertrain) · <b>B</b> 차 몸통·실내 전기(Body) · <b>C</b> 바퀴·하체(Chassis) · <b>U</b> 통신(Network)</div></div>
+  <div class="key"><b>함정</b>: 통신은 N이 아니라 <b>U</b>예요.</div>
+  <h3>이름 네 개</h3>
+  <table class="vt">
+    <tr><td>OBD <span class="ab">(On-Board Diagnostics, 차량 자기진단)</span></td><td>차가 <b>스스로</b> 고장을 찾는 기능</td></tr>
+    <tr><td>DTC <span class="ab">(Diagnostic Trouble Code, 고장 코드)</span></td><td>고장 <b>코드</b></td></tr>
+    <tr><td>MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span></td><td><svg class="wi y s"><use href="#i_mil"/></svg> 엔진 <b>경고등</b></td></tr>
+    <tr><td>DLC <span class="ab">(Data Link Connector, 진단 커넥터)</span></td><td>진단기 꽂는 <b>구멍</b></td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span>은 이렇게 생겼어요</h2>
+  <div style="text-align:center;margin:8px 0"><svg class="wi y" style="width:120px!important;height:88px"><use href="#i_mil"/></svg></div>
+  <ul>
+    <li><b>노란색(주황색)</b> 엔진 모양이에요</li>
+    <li>키만 켜면 <b>켜지고</b>, 시동을 걸면 <b>꺼져야</b> 정상이에요 (교재. 요즘 차는 약 3초 뒤 꺼지기도 해요)</li>
+    <li>배기가스나 엔진 전자제어에 고장이 생겼다는 뜻이에요. 엔진은 보통 <b>돌아가요</b></li>
+    <li><svg class="wi r s"><use href="#i_oil"/></svg> 엔진 오일 경고등은 <b>빨간색</b>. 더 위험해요</li>
+  </ul>
+  <button class="prt" data-go="adv/lamp">경고등 그림 모두 보기 →</button>
+</section>
+<section class="card">
+  <h2>지금 고장? 지난 고장?</h2>
+  <ol class="steps">
+    <li>코드와 <b>고장 상황 데이터</b>를 적어 두고 지워요</li>
+    <li>다시 <b>시동</b>을 걸어요</li>
+    <li>또 뜨면 → <b>현재 고장</b>. 안 뜨면 → <b>과거 고장</b></li>
+  </ol>
+  <p class="cond">실제로는 <b>달려 봐야</b> 다시 뜨는 고장도 있어요. 안 떴다고 바로 안심하지 않아요.</p>
+  <div class="pair"><b>1 드라이빙 사이클 ↔ 2 드라이빙 사이클</b><div>1번: 고장을 <b>한 번</b> 찾으면 바로 경고등<br>2번: <b>두 번의 주행</b>에서 같은 고장이 나와야 경고등<br><small>키만 두 번 껐다 켜는 게 아니라 <b>실제로 달려야</b> 해요</small></div></div>
+  <div class="pair"><b>드라이빙 사이클이 뭐예요?</b><div>시동 걸고 → 엔진이 따뜻해질 만큼 달리고 → 시동 끄기. 이 <b>한 번의 운행</b>이에요. 그동안 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 정해진 검사를 해요.</div></div>
+  <div class="pair"><b>왜 두 번이나 기다려요?</b><div>한 번 튄 값으로 켜면, 덜컹거린 길이나 날씨 때문에 잠깐 이상했던 것도 <b>고장처럼</b> 보여요. 손님은 괜히 정비소에 오고요. 그래서 <b>급하지 않은</b> 항목은 다음 운행에서도 또 나와야 켜요. 의사가 한 번 잰 열보다 <b>두 번 재서</b> 확인하는 것과 같아요.<br>반대로 <b>바로 위험한</b> 고장은 기다리지 않아요. 촉매를 상하게 할 만큼 심한 실화는 곧바로 <b>깜빡여요</b>.</div></div>
+  <h3>진단기 기능</h3>
+  <table class="vt">
+    <tr><td>센서 데이터</td><td><b>지금</b> 센서값 보기</td></tr>
+    <tr><td>고장 상황 데이터</td><td>고장 난 <b>그 순간</b>의 센서값</td></tr>
+    <tr><td>강제 구동</td><td>부품을 <b>억지로 움직여</b> 보기</td></tr>
+    <tr><td>순시 연료 보정 (+)</td><td>희박해서 연료를 <b>늘리는 중</b></td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>숫자만 모아 보기</h2>
+  <table class="vt">
+    <tr><td>14.7 : 1</td><td>이론 공연비 (λ = 1)</td></tr>
+    <tr><td>370℃</td><td>지르코니아 산소센서가 제대로 일하는 온도</td></tr>
+    <tr><td>0.1~0.9V</td><td>산소센서 (희박~농후)</td></tr>
+    <tr><td>5V</td><td>센서에 주는 전기, 티타니아 전원</td></tr>
+    <tr><td>3.3~4.1Ω</td><td>앞 산소센서 히터 저항</td></tr>
+    <tr><td>0.9~1.5V</td><td>공회전 때 MAP <span class="ab">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서</td></tr>
+    <tr><td>0.72~1.0ms</td><td>공회전 때 인젝터 여는 시간 (신교재. ms = 천분의 1초)<br><small>구교재(연료장치)는 2.5~6.0ms. 왜 다른지는 확인 필요</small></td></tr>
+    <tr><td>6°</td><td>돌기 하나의 각도</td></tr>
+    <tr><td>20%</td><td>페달 안 밟았을 때 ETC <span class="ab">(Electronic Throttle Control, 전자식 스로틀)</span> 모터 듀티</td></tr>
+    <tr><td>2초</td><td>키를 켰을 때 연료 펌프가 도는 시간</td></tr>
+    <tr><td>300~400V</td><td>점화 1차 전압: 1차 전류를 끊는 순간 튀는 전압 (전원은 12V, 2차는 3만~4만V)</td></tr>
+  </table>
+  <p class="cond">교재에 나온 예시 값이에요. 실제 차는 정비지침서를 봐요.</p>
+  <div class="warnb"><b>교재 주의</b><br>· 신교재 23쪽 광역 산소센서 펌핑 전류 표는 <b>A</b>로 적혀 있는데 실제 단위는 <b>mA</b>예요.<br>· 신교재 5쪽·구교재 11쪽에 "희박 λ&lt;1"이라고 적혀 있는데 <b>λ&gt;1이 맞아요</b>.<br>· 신교재 81쪽은 APS <span class="ab">(Accelerator Position Sensor, 가속 페달 위치 센서)</span> 1번·2번 값이 <b>서로 바뀐 것</b> 같아요. 1번이 큰 값이에요. 헷갈리면 선생님께 확인해요.</div>
+</section>
+<button class="prt nx" data-go="quizp">점검 문제 풀러 가기 →</button>
+</div>
+</div>
+
+<!-- ================= 어드바이저용 ================= -->
+<div class="page" id="adv">
+<div class="snav"><button data-s="sym">증상별</button><button data-s="lamp">경고등</button><button data-s="talk">설명·질문</button><button data-s="desk">접수·법</button></div>
+<div class="sec" id="adv-sym">
+<button class="prt noprint" data-go="quizp">📝 읽기 힘들면 문제로 익히기 →</button>
+<div class="key" style="margin:0">접수할 때 세 가지: <b>언제</b>(차가울 때·신호 대기·언덕) · <b>경고등</b>(켜짐·깜빡임) · <b>무슨 일 뒤에</b>(주유·정비)</div>
+<section class="card">
+  <h2>고객 말 → 원인과 이유 <small>눌러서 펼쳐요</small></h2>
+  <div id="sym"></div>
+</section>
+</div>
+<div class="sec" id="adv-lamp">
+<button class="prt noprint" data-quiz="경고등 그림">📝 경고등 그림 문제 풀기 →</button>
+<section class="card">
+  <h2>MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span>은 이렇게 떠요</h2>
+  <div class="milbox key" id="milbox"><svg><use href="#i_mil"/></svg></div>
+  <div class="two"><button data-mil="key" class="on">키만 켬</button><button data-mil="run">시동 걸림</button><button data-mil="on">계속 켜짐</button><button data-mil="blink">깜빡임</button></div>
+  <div class="c_mil" id="c_mil"><b>시동 전, 키만 켰을 때</b><br>켜지는 게 <b style="color:var(--ok)">정상</b>이에요. 전구가 살아 있는지 보여 주는 거예요.</div>
+  <div class="talk"><div class="say2">(깜빡일 때) "엔진 불이 제대로 안 붙는다는 뜻이에요. 계속 타시면 더 비싼 부품까지 상할 수 있어서, 안전한 곳에 세우시고 견인을 권해 드려요."</div></div>
+</section>
+<section class="card">
+  <h2>MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌다면 어떤 문제일까?</h2>
+  <div class="pair"><b>1. 실화 (불이 안 붙음)</b><div>느낌: 덜덜 떨리고 힘이 없어요. MIL이 <b>깜빡일</b> 수 있어요<br>볼 것: 점화 코일·점화 플러그·인젝터 <small>(P0300)</small>. 깜빡이는 다른 까닭이 있는 차도 있어 코드를 꼭 봐요</div></div>
+  <div class="pair"><b>2. 증발가스가 샘</b><div>느낌: 거의 없어요. 휘발유 냄새가 나기도 해요<br>볼 것: <b>주유구 뚜껑</b>(딸깍 소리가 나게 잠그기)·호스·PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span>·CCV <span class="ab">(Canister Close Valve, 캐니스터 차단 밸브)</span> <small>(P0442 조금 샘, P0455 많이 샘)</small><br>주유할 때 자꾸 일찍 "딸깍" 멈추면 <b>CCV</b>(바깥 공기 길)가 막혔을 수 있어요. 탱크 속 공기가 못 빠져서 주유기가 "가득 찼다"고 착각해요</div></div>
+  <div class="pair"><b>3. 산소센서</b><div>느낌: 기름을 더 먹어요<br>볼 것: 산소센서·배선 <small>(P0131)</small></div></div>
+  <div class="pair"><b>4. 촉매 성능이 떨어짐</b><div>느낌: 처음엔 없어요. 막히면 힘이 없어요<br>볼 것: 촉매, 그리고 촉매를 상하게 한 원인(실화 등) <small>(P0420)</small></div></div>
+  <div class="pair"><b>5. 연료가 모자람 (희박)</b><div>느낌: 공회전이 떨려요<br>볼 것: 공기가 새는 호스·연료 압력·AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span> <small>(P0171)</small><br><small>AFS가 공기를 실제보다 <b>적게</b> 재면 연료도 적게 줘서 묽어져요</small></div></div>
+  <div class="pair"><b>6. 센서나 배선</b><div>APS <span class="ab">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>·TPS <span class="ab">(Throttle Position Sensor, 스로틀 위치 센서)</span> → 힘이 줄어요<br>CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span> → 시동이 안 걸리거나 꺼져요<br>WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span> → 기름을 더 먹거나 냉각팬이 계속 돌아요</div></div>
+  <p class="cond">코드 번호는 예시예요. 코드는 의심할 곳이지 범인이 아니에요.</p>
+</section>
+<section class="card">
+  <h2>다른 경고등 <small>신호등처럼 색부터 봐요</small></h2>
+  <div class="lh" style="background:#fde8e8;color:#b42323">🔴 빨간색 = 위험해요</div>
+  <div class="lamp"><svg class="wi r"><use href="#i_oil"/></svg><div><b class="n">엔진 오일 압력</b><p>오일이 모자라거나 밀어 주는 힘(압력)이 약해요. 양이 정상이어도 켜질 수 있어요.</p><p><b>→ 안전한 곳에 세우고 시동 끄기, 견인</b></p></div></div>
+  <div class="lamp"><svg class="wi r"><use href="#i_temp"/></svg><div><b class="n">냉각수 온도</b><p>엔진이 너무 뜨거워요.</p><p><b>→ 세우고, 에어컨을 꺼요</b></p><p>· 김이 나거나, 새거나, 팬이 안 돌면 → <b>시동 끄고 견인</b><br>· 아니면 → <b>시동을 켠 채</b> 식혀요. 안 내려가면 시동을 꺼요<br>· 뜨거울 때 <b>냉각수 뚜껑·팬</b>은 만지지 않아요</p></div></div>
+  <div class="lamp"><svg class="wi r"><use href="#i_bat"/></svg><div><b class="n">충전 (배터리)</b><p>충전이 안 돼요. 발전기나 벨트를 의심해요. 달리다 <b>시동이 꺼지거나</b> 엔진이 뜨거워질 수 있어요.</p><p><b>→ 안전한 곳에 세우고 시동을 끈 다음 견인이나 긴급출동</b></p></div></div>
+  <div class="lamp"><svg class="wi r"><use href="#i_brk"/></svg><div><b class="n">브레이크</b><p>주차 브레이크가 걸려 있거나, 브레이크액이 모자라거나, 고장이에요.</p><p><b>→ 주차 브레이크를 풀어도 켜져 있으면 운전하지 않기</b></p></div></div>
+  <div class="lamp"><svg class="wi r"><use href="#i_air"/></svg><div><b class="n">에어백</b><p>에어백이나 안전띠 당겨 주는 장치 고장. 사고 때 안 움직일 수 있어요.</p><p><b>→ 빨리 점검</b></p></div></div>
+  <div class="lamp"><svg class="wi r"><use href="#i_mdps"/></svg><div><b class="n">MDPS <span class="ab">(Motor Driven Power Steering, 전동 핸들)</span></b><p>전동 핸들 고장. 계속 켜져 있거나 <b>깜빡여도</b> 고장이에요. 핸들이 갑자기 무거워질 수 있어요.</p><p><b>→ 안전한 곳에 세우고 점검. 핸들이 너무 무거우면 출동을 불러요</b></p></div></div>
+  <div class="lh" style="background:#fff3d6;color:#8a5a00">🟡 노란색 = 점검하세요</div>
+  <div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span> (엔진)</b><p>엔진 전자제어에 고장이 있어요.</p><p><b>→ 차가 평소 같아도 빨리 점검 예약. <b style="color:var(--bad)">깜빡이거나, 심하게 떨리거나, 힘이 없으면 세우기</b></b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_abs"/></svg><div><b class="n">ABS <span class="ab">(Anti-lock Brake System, 바퀴 잠김 방지 브레이크)</span></b><p>급브레이크 때 바퀴가 잠길 수 있어요. 보통 브레이크는 돼요.</p><p><b>→ 세우고 시동을 다시 걸어 보기. 또 켜지면 점검</b></p><p>빨간 브레이크등도 <b>같이</b> 켜지면 앞뒤 바퀴에 브레이크 힘을 나눠 주는 <b>EBD <span class="ab">(Electronic Brake-force Distribution, 제동력 배분 장치)</span></b>도 안 될 수 있어요. 급제동 때 차가 돌 수 있어 <b>고속·급제동을 피하고</b> 세운 뒤 견인해요(현대 설명서).</p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_vdc"/></svg><div><b class="n">VDC <span class="ab">(Vehicle Dynamic Control, 차체 자세 제어)</span> <small>(요즘 이름 ESC <span class="ab">(Electronic Stability Control, 차체 자세 제어)</span>)</small></b><p>깜빡이면 미끄러짐을 <b>막는 중</b>(정상). 계속 켜져 있으면 고장이에요.</p><p><b>→ 계속 켜져 있으면 점검</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_vof"/></svg><div><b class="n">VDC OFF</b><p>VDC를 버튼으로 꺼 둔 거예요.</p><p><b>→ 버튼을 다시 누르기. 그래도 안 꺼지면 점검</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_tpm"/></svg><div><b class="n">TPMS <span class="ab">(Tire Pressure Monitoring System, 타이어 공기압 감시)</span></b><p>타이어 공기압이 낮아요. 깜빡이다 켜지면 TPMS 자체 고장이에요.</p><p><b>→ 공기압부터 확인</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_fuel"/></svg><div><b class="n">연료 부족</b><p>기름이 얼마 없어요.</p><p><b>→ 주유하기</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_epb"/></svg><div><b class="n">EPB <span class="ab">(Electric Parking Brake, 전자식 주차 브레이크)</span></b><p>전자식 주차 브레이크 고장이에요.</p><p><b>→ 점검</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_imm"/></svg><div><b class="n">이모빌라이저</b><p>깜빡이면 차가 키를 못 알아보는 거예요. 시동이 안 걸릴 수 있어요. 잠깐 켜졌다 꺼지면 정상이에요.</p><p><b>→ 다른 키로 해 보기</b></p></div></div>
+  <div class="lamp"><svg class="wi y"><use href="#i_wash"/></svg><div><b class="n">워셔액</b><p>워셔액이 모자라요.</p><p><b>→ 워셔액 채우기</b></p></div></div>
+  <div class="lh" style="background:#e3f6ea;color:#14713c">🟢🔵 초록·파랑 = 켜져 있어요 (고장 아님)</div>
+  <div class="lamp"><svg class="wi g"><use href="#i_tail"/></svg><div><b class="n">미등</b><p>미등이 켜져 있어요</p></div></div>
+  <div class="lamp"><svg class="wi g"><use href="#i_fog"/></svg><div><b class="n">안개등</b><p>안개등이 켜져 있어요</p></div></div>
+  <div class="lamp"><svg class="wi b"><use href="#i_high"/></svg><div><b class="n">상향등</b><p>앞차가 눈부셔요. 안 쓸 때는 꺼요</p></div></div>
+  <p class="cond">모양과 색은 차마다 조금 달라요(MDPS는 노란색인 차도 있어요). <b>색만 보지 말고</b> 깜빡임과 같이 켜진 등도 봐요.</p>
+</section>
+<section class="card">
+  <h2>코드가 떴다 ≠ 그 부품이 고장</h2>
+  <p class="lead">화재경보기가 울린다고 <b>경보기</b>가 고장 난 건 아니죠?</p>
+  <p>'산소센서 신호 낮음' 코드가 떠도 원인은 여러 가지예요.</p>
+  <ul><li>산소센서 <b>자체</b> 고장</li><li><b>전선</b>이 끊기거나 닿음</li><li>연료가 <b>적게</b> 나옴, 공기가 <b>샘</b></li></ul>
+  <p>묽으면 일반(지르코니아) 산소센서는 원래 <b>0.1V쯤</b>(낮게) 나와요. 연료가 모자라거나 공기가 새면 센서는 <b>사실대로</b> 말한 건데, 코드는 "신호 낮음"으로 떠요.</p>
+  <div class="talk"><div class="say2">"코드는 의심할 곳을 알려 주는 거예요. 정확한 원인을 찾은 뒤에 부품을 바꿔 드릴게요."</div></div>
+</section>
+</div>
+<div class="sec" id="adv-desk">
+<button class="prt noprint" data-quiz="접수·보증">📝 이 내용 문제 풀기 →</button>
+<section class="card">
+  <h2>전화로 "경고등이 켜졌어요" <small>안전부터</small></h2>
+  <ol class="steps">
+    <li><b>지금 달리는 중인가요?</b> 그렇다면 안전한 곳에 먼저 세우게 해요</li>
+    <li><b>무슨 색, 무슨 모양?</b> 세운 다음 사진을 찍어 달라고 해요</li>
+    <li><b>깜빡이나요?</b> 같이 켜진 등이 있는지도 물어요</li>
+    <li><b>떨림·힘·냄새·김</b>이 있는지 물어요</li>
+  </ol>
+  <div class="warnb"><b>고속도로에서 멈췄다면</b><br>비상등을 켜고, 차 안에 있지 말고 <b>가드레일 밖</b>으로 나가게 해요. 한국도로공사 <b>1588-2504</b></div>
+</section>
+<section class="card">
+  <h2>접수부터 출고까지</h2>
+  <ol class="steps">
+    <li><b>듣기</b>: 고객 말을 그대로 적어요</li>
+    <li><b>먼저 조회</b>: 보증·리콜로 <b>무료</b>인지 봐요</li>
+    <li><b>진단비 말하기</b>: 얼마인지, 수리를 안 해도 받는지</li>
+    <li><b>견적서 주고 허락받기</b></li>
+    <li><b>더 고칠 것이 나오면</b>: 멈추고 다시 허락받기</li>
+    <li><b>명세서 주기</b>: 무엇을 했는지, 무상 기간은 언제까지인지</li>
+  </ol>
+  <div class="talk"><div class="say2">"점검해 보니 하나가 더 나왔어요. 추가하시면 얼마인지 먼저 말씀드릴게요. 안 하셔도 괜찮고, 정해 주시면 그대로 할게요."</div></div>
+  <div class="key"><b>왜 중요할까요?</b> 한국소비자원에 들어온 정비 피해 953건 중 <b>73%</b>가 정비 불량, <b>18%</b>가 말없이 받은 돈이나 과잉 정비였어요. <small>(2022년~2025년 5월)</small></div>
+</section>
+<section class="card">
+  <h2>법으로 정해진 4가지 <small>자동차관리법</small></h2>
+  <div class="pair"><b>1. 허락 없이 고치지 않기</b><div>고객이 해 달라고 하거나 <b>허락한 것만</b> 고쳐요.</div></div>
+  <div class="pair"><b>2. 견적서와 명세서 주기</b><div>고치기 <b>전에 견적서</b>, 고친 <b>뒤에 명세서</b>. 무상수리 등 법에 정한 경우에는 <b>견적서만</b> 생략할 수 있어요. 명세서는 줘요.</div></div>
+  <div class="pair"><b>3. 부품 고르게 하기</b><div>새 부품·중고·재생 부품 중에서 <b>고객이 고르게</b> 알려요.</div></div>
+  <div class="pair"><b>4. 잘못 고쳤으면 무상으로</b><div>정비를 <b>잘못해서</b> 생긴 고장은 기간 안에 무료로 고쳐요.</div></div>
+  <h3>무상 정비 기간</h3>
+  <table class="vt">
+    <tr><th>차 나이·거리</th><th>정비한 날부터</th></tr>
+    <tr><td>1년 미만 또는<br>2만 km 이내</td><td><b>90일</b></td></tr>
+    <tr><td>3년 미만 또는<br>6만 km 이내</td><td><b>60일</b></td></tr>
+    <tr><td>3년 이상 또는<br>6만 km 이상</td><td><b>30일</b></td></tr>
+  </table>
+  <p class="cond">차 나이와 거리가 서로 다른 칸이면 혼자 정하지 말고 선임자에게 확인해요.</p>
+  <div class="key"><b>교재 서식은 옛 기준이에요</b><br>교재의 정비명세서 서식에는 90일 / <b>80일</b> / 30일(<b>5년·10만 km</b>)로 적혀 있어요. 지금 법(시행규칙 134조)은 위 표예요. 시험에 서식 그대로 나오면 교재대로 답해요.</div>
+</section>
+<section class="card">
+  <h2>돈 받기 전에: 무료인지 보기</h2>
+  <h3>배출가스 부품 보증</h3>
+  <p>일반 보증이 끝나도 <b>배출가스 부품은 더 오래</b> 보증돼요.</p>
+  <table class="vt">
+    <tr><td>촉매·ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span></td><td><b>7년 또는 12만 km</b></td></tr>
+    <tr><td>산소센서·인젝터·<br>캐니스터 등</td><td><b>5년 또는 8만 km</b></td></tr>
+  </table>
+  <p class="cond">3.5톤 미만 휘발유 승용차 일반 기준이에요(환경부 해석, 현대 보증표). 둘 중 먼저 되는 쪽까지예요. 출고 연도·차종(하이브리드 등)에 따라 다를 수 있으니 꼭 조회해요.</p>
+  <h3>리콜</h3>
+  <p><b>자동차리콜센터</b>(car.go.kr)에서 차 번호로 찾아요. 리콜이면 <b>무료</b>예요.</p>
+</section>
+<section class="card">
+  <h2>자동차 검사와 MIL <span class="ab">(Malfunction Indicating Lamp, 고장 경고등)</span></h2>
+  <ul>
+    <li>자동차 검사에는 <b>전자 센서 진단</b>이 들어 있어요. <svg class="wi y s"><use href="#i_mil"/></svg> MIL이 켜졌으면 <b>검사 전에 고치는 게</b> 안전해요</li>
+    <li>검사 직전에 코드만 지우는 건 <b>고친 게 아니에요</b>. 다시 켜질 수 있어요</li>
+  </ul>
+  <div class="talk"><div class="say2">"합격인지는 검사소에서 정해요. 원인을 고치고 조금 달려서 다시 안 켜지는지 본 다음 검사받으시는 게 좋아요."</div></div>
+</section>
+<section class="card">
+  <h2>어디서 확인했나요? <small>2026년 12월 11·14일</small></h2>
+  <ul class="ft">
+    <li>현대 사용설명서: <a href="https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/ko_KR/warning_indicator_lights.html">경고등</a>, <a href="https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/emergency_situations_if_the_engine_overheats.html">엔진 과열</a></li>
+    <li>기아 사용설명서: <a href="https://ownersmanual.kia.com/full_webhelp/SG2/2025/en_US/topics/chapter5_19_1.html">경고등(영어)</a></li>
+    <li>법제처: <a href="https://www.law.go.kr/법령/자동차관리법/제58조">자동차관리법 58조</a>, <a href="https://www.law.go.kr/법령/자동차관리법시행규칙/제134조">시행규칙 134조</a></li>
+    <li>한국소비자원: <a href="https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1003900990">정비 피해 주의보</a></li>
+    <li>현대: <a href="https://www.hyundai.com/kr/ko/purchase-event/policy-Information/warranty/gas-part-warranty">배출가스 부품 보증</a> · 한국교통안전공단: <a href="https://main.kotsa.or.kr/portal/contents.do?menuCode=01010104">검사 절차</a></li>
+    <li>미국 정부 기관(영어): <a href="https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet">깜빡이는 경고등</a>, <a href="https://www.fueleconomy.gov/feg/maintain.jsp">연비 관리</a>, <a href="https://www.fueleconomy.gov/feg/octane.shtml">휘발유 고르기</a>, <a href="https://consumer.ftc.gov/articles/auto-repair-basics">정비 상식</a></li>
+    <li>덴소(영어): <a href="https://www.densoautoparts.com/reference-o2-and-af-sensor-troubleshooting/">산소센서 점검</a></li>
+    <li>현대 사용설명서: <a href="https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/id9a82aef671e.html">스마트 키 주의 사항</a>, <a href="https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/ko_KR/idef29c04692d.html">냉각수 교체(냉각팬)</a></li>
+    <li>기아 사용설명서: <a href="https://ownersmanual.kia.com/full_webhelp/MQ4/2023/ko_KR/topics/chapter2_2_20.html">배기가스가 차 안으로 들어올 때</a></li>
+    <li>환경부 해석(2025-07-28): 배출가스 부품 보증기간 · 캐나다 산업안전보건센터(영어): <a href="https://www.ccohs.ca/oshanswers/safety_haz/battery-charging.html">배터리 충전과 황화수소</a></li>
+  </ul>
+</section>
+</div>
+<div class="sec" id="adv-talk">
+<button class="prt noprint" data-quiz="고객 설명">📝 이 내용 문제 풀기 →</button>
+<section class="card">
+  <h2>부품을 고객 말로</h2>
+  <table class="vt">
+    <tr><th>부품·작업</th><th>이렇게 말해요 → 안 하면</th></tr>
+    <tr><td>산소센서</td><td>연료가 알맞은지 <b>간 보는 혀</b>예요<br>→ 기름을 더 먹고 매연이 늘어요</td></tr>
+    <tr><td>촉매</td><td>나쁜 가스를 덜 나쁘게 <b>바꿔 주는</b> 장치예요<br>→ 매연이 늘고, 막히면 힘이 없어요</td></tr>
+    <tr><td>점화 플러그</td><td>불꽃을 튀기는 <b>라이터</b>예요<br>→ 떨리고 힘이 없어요</td></tr>
+    <tr><td>점화 코일</td><td>라이터에 <b>센 전기</b>를 보내요<br>→ 덜덜 떨리고 <svg class="wi y s"><use href="#i_mil"/></svg> 엔진 경고등이 깜빡여요</td></tr>
+    <tr><td>인젝터</td><td>연료를 뿌리는 <b>분무기</b>예요<br>→ 막히면 떨리고 힘이 없어요</td></tr>
+    <tr><td>스로틀 청소</td><td>스로틀 밸브에 낀 <b>때</b>를 닦아요<br>→ 신호 대기 때 떨리거나 꺼져요</td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>자주 받는 질문</h2>
+  <div class="pair"><b><svg class="wi y s"><use href="#i_mil"/></svg> 경고등만 지워 주세요</b><div>지울 수는 있지만 원인이 남아 있으면 <b>다시 켜져요</b>. 고장 난 순간의 기록도 사라질 수 있어, <b>지우기 전에 적어 둬야</b> 해요.</div></div>
+  <div class="pair"><b><svg class="wi y s"><use href="#i_mil"/></svg> 어제 켜졌는데 오늘은 꺼졌어요</b><div>고장 조건이 잠깐 사라지면 경고등은 꺼질 수 있어요. 그래도 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>에 <b>지난 고장 기록</b>이 남아 있을 수 있어, 한 번 진단기로 확인해요.</div></div>
+  <div class="pair"><b>진단비는 왜 받아요?</b><div>코드만 읽는 게 아니라 <b>진짜 원인을 찾는 시간</b>이 들어요. 멀쩡한 부품을 바꾸는 일을 막아 줘요.</div></div>
+  <div class="pair"><b>산소센서 안 바꾸고 타면요?</b><div>차는 가지만 연료를 잘 못 맞춰요. 기름값이 늘고, 오래되면 진한 연료가 촉매 안에서 타면서 <b>비싼 촉매</b>까지 상할 수 있어요.</div></div>
+  <div class="pair"><b>코일 하나가 나갔는데 다 바꿔요?</b><div><b>플러그</b>는 같이 닳아서 보통 한꺼번에 바꿔요. <b>코일</b>은 주행거리를 보고 고객과 정해요.</div></div>
+  <div class="pair"><b>고급 휘발유 넣으면 좋아요?</b><div>설명서에 일반 휘발유라고 적힌 차는 <b>효과가 거의 없어요</b>. 설명서에 고급이 <b>필수</b>라고 적힌 차는 꼭 고급을, <b>권장</b>이면 일반도 되지만 힘과 연비가 조금 떨어질 수 있어요.</div></div>
+  <div class="pair"><b>스로틀 청소하고 회전수가 높아졌어요</b><div>ECM이 <b>예전 값을 외우고</b> 있어서 그럴 수 있어요. 학습값을 초기화하고, 그래도 높으면 공기가 새는 곳을 봐요.</div></div>
+</section>
+</div>
+</div>
+
+<!-- ================= 상식 ================= -->
+<div class="page" id="know">
+<section class="card">
+  <h2>배기가스 나쁜 친구 셋</h2>
+  <table class="vt">
+    <tr><td>CO <span class="ab">(Carbon monoxide, 일산화탄소)</span></td><td><b>색도 냄새도 없는 독가스</b>. 연료가 많을 때 생겨요. 막힌 곳에서 시동을 켜 두면 위험해요. 집에 붙은 차고는 문을 열어 둬도 안 돼요</td></tr>
+    <tr><td>HC <span class="ab">(Hydrocarbon, 탄화수소)</span></td><td><b>덜 탄 연료</b>. 냄새가 나요</td></tr>
+    <tr><td>NOx <span class="ab">(Nitrogen Oxides, 질소산화물)</span></td><td><b>너무 뜨겁게</b> 탈 때 생겨요. 스모그의 원인</td></tr>
+  </table>
+  <p>이 셋을 한꺼번에 깨끗하게 해서 <b>삼원 촉매</b>(세 가지를 처리하는 촉매)라고 불러요.</p>
+</section>
+<section class="card">
+  <h2>왜 이렇게 복잡해졌을까?</h2>
+  <ul>
+    <li><b>1943년</b> 미국 LA(로스앤젤레스)에 누런 스모그가 생겼어요. 나중에 <b>자동차 매연</b>이 큰 원인으로 밝혀졌어요</li>
+    <li><b>1973년</b>쯤 배기가스를 줄이는 장치가 달리고, 그 뒤 촉매가 나왔어요 <small>(교재)</small></li>
+    <li><b>1983년</b>쯤 산소센서가 달리면서 연료를 정밀하게 맞추게 됐어요 <small>(교재)</small></li>
+    <li>실제 기록: 미국은 <b>1975년</b>형 차부터 촉매, 첫 산소센서 양산은 <b>1976년</b>(보쉬, 볼보 차), <b>1981년</b>에는 새 차 대부분에 산소센서가 달렸어요. 시험은 교재 연도대로</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>알아 두면 좋은 것</h2>
+  <ul>
+    <li><b>옥탄가</b>: 노킹이 잘 <b>안 생기는</b> 정도예요. 높다고 힘이 세지는 건 아니에요</li>
+    <li><b>연료를 실린더 안에 뿌리는 차</b><span class="ab">GDI (Gasoline Direct Injection, 가솔린 직접 분사)</span>는 흡기 밸브에 때가 잘 껴요. 밸브를 <b>씻어 줄 연료</b>가 안 지나가거든요</li>
+    <li><b>가득 주유</b>: '딸깍' 멈춘 뒤 더 넣지 않아요. 캐니스터가 젖어 고장 날 수 있어요 <small>(확인 필요)</small></li>
+    <li><b>겨울 아침 하얀 김</b>은 대개 수증기라 괜찮아요. 따뜻해진 뒤에도 계속 나오고 냉각수가 줄면 점검해요</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>연기 색으로 알아보기</h2>
+  <table class="vt">
+    <tr><td>⚫ 검은색</td><td>연료가 <b>너무 많이</b> 들어감</td></tr>
+    <tr><td>🔵 푸른색</td><td><b>엔진 오일</b>이 타고 있음</td></tr>
+    <tr><td>⚪ 흰색</td><td>추운 날 잠깐은 수증기. 계속 나오면 <b>냉각수</b> 의심</td></tr>
+  </table>
+</section>
+</div>
+
+<!-- ================= 점검 문제 ================= -->
+<div class="page" id="quizp">
+<section class="card" id="quiz"></section>
+<button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<footer>★숫자 = 학원 문제풀이 280문제(40개×7번)에서 겹치는 것을 뺀 219개 중 나온 개수(대략). 점검 문제는 개념만 참고해 새로 만들었어요.<br>MIL 그림: Wikimedia Commons Motorkontrollleuchte.svg (퍼블릭 도메인). 다른 경고등 그림은 직접 그렸어요.</footer>
+
+<script src="lib/edu.js?v=1216b"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+/* ---------- 어드바이저: 증상별 ---------- */
+const SYM=[
+{h:'엔진 경고등이 켜졌어요',g:'경고등',see:'계기판에 노란 엔진 모양 불이 들어왔어요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p><b>계속 켜짐</b>: 빨리 점검<br><b>깜빡임</b>: 실화일 수 있어요. 세우고 견인</p></div></div>',
+ ask:['계속 켜져 있어요, 깜빡거려요? <i>→ 깜빡이면 실화. 가장 급해요</i>','차가 떨리거나 힘이 없어요? <i>→ 그렇다면 실화·연료 쪽</i>','주유한 뒤부터예요? <i>→ 주유구 뚜껑부터</i>','최근에 정비를 받았어요? <i>→ 커넥터·호스가 덜 꽂혔을 수 있어요</i>','차는 평소와 같아요? <i>→ 센서·배기가스 쪽이 많아요</i>'],
+ why:[['깜빡이면: 불이 안 붙음(실화)','타지 않은 연료가 그대로 촉매로 가요. 촉매 안에서 타서 <b>촉매가 너무 뜨거워져요</b>.','<b class="q">왜 깜빡이게 만들었어요?</b>계속 켜진 불과 구분하려고요. 깜빡임은 "이대로 달리면 비싼 부품(촉매)이 상할 수 있어요"라는 뜻이에요. 그래서 세우고 견인을 권해요.<b class="q">어떻게 확인해요?</b>진단기에서 실린더별 <b>실화 횟수</b>를 봐요. 많은 실린더가 범인이에요. 원인은 "떨려요" 카드를 봐요.'],
+  ['주유구 뚜껑이 덜 닫힘','ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>은 연료탱크를 <b>잠깐 막아 놓고</b> 압력이 그대로인지 봐요. 뚜껑이 헐거우면 압력이 새서 "증기가 샌다"고 판단해요. 시험용 증발가스 칸의 "새는지 검사하는 순서"가 바로 이 검사예요.','<b class="q">왜 뚜껑 하나로 경고등이 켜져요?</b>휘발유 증기도 배기가스처럼 공기를 더럽혀요. 그래서 법으로 새는지 감시하게 되어 있어요.<b class="q">다시 잠갔는데 안 꺼지면요?</b>설명서는 "다시 잠근 뒤에도 꺼지지 않으면 점검"이라고 해요. 뚜껑 탓이 아닐 수 있으니 점검을 권해요.<b class="q">어떻게 확인해요?</b>뚜껑 고무가 갈라졌는지 보고, 진단기 코드(증발가스 누설)를 봐요. 정비소에서는 연기를 넣어 새는 곳을 찾기도 해요.'],
+  ['센서나 전선 이상','센서 값이 <b>말이 안 되는 숫자</b>거나 아예 안 오면 켜져요. 차는 멀쩡하게 느껴질 수 있어요.','<b class="q">왜 차는 멀쩡해요?</b>센서 하나가 이상하면 ECM이 <b>정해진 값으로 대신</b> 달려요. 그래서 운전은 되지만, 연비나 배기가스가 나빠져요.<b class="q">어떻게 확인해요?</b>고장 코드로 어느 센서인지 보고, 센서값(데이터)과 커넥터·전선을 봐요.'],
+  ['정비 뒤 덜 꽂힌 곳','정비할 때 뺐던 <b>커넥터·호스</b>가 덜 꽂히면 센서 신호가 끊기거나 공기가 새요.','<b class="q">어떻게 확인해요?</b>고장 코드가 가리키는 곳이 <b>작업한 곳 근처</b>인지 봐요. 그 주변 커넥터·호스부터 다시 확인해요.'],
+  ['배기가스 장치 이상','산소센서·촉매가 제 일을 못 하면 배기가스가 더러워져요. ECM이 그걸 알아채고 켜요.','<b class="q">어떻게 알아채요?</b>촉매 <b>앞</b> 산소센서(일반 지르코니아형)는 출렁여요. 촉매는 산소를 <b>모았다 썼다</b> 하며 일하는데, 일을 잘하면 출렁임을 삼켜서 <b>뒤</b> 산소센서는 잔잔해요. 뒤도 앞처럼 출렁이면 촉매가 산소를 못 모은다고 봐요(P0420).<b class="q">그럼 촉매를 바로 갈아요?</b>아니에요. 실화·배기 새는 곳·산소센서 고장도 같은 코드를 띄울 수 있어서 그것부터 봐요.']],
+ ord:'깜빡이는지(급한지) → 고장 코드 읽기 → 코드가 가리키는 곳 확인 → 수리 → 코드 지우고 다시 타 보기',say:'달리는 중에 불이 깜빡였나요? 깜빡이거나 심하게 떨리면 안전한 곳에 세우고 견인을 불러 주세요. 계속 켜져만 있고 차가 평소 같으면 빨리 점검을 잡을게요.',
+ tip:'고장 코드는 <b>"어디가 이상하다"는 단서</b>예요. 코드만 보고 부품을 바로 바꾸지 않아요. 코드가 가리키는 곳을 확인한 뒤 바꿔요. 코드를 지우기 전에 <b>코드와 그때 기록</b>을 먼저 적어 둬요.'},
+{h:'차가 덜덜 떨리고 힘이 없어요',g:'떨림·꺼짐',see:'서 있을 때도 달릴 때도 엔진이 덜덜거려요. 엔진 경고등이 깜빡이기도 해요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>실화가 나면 켜지거나 <b>깜빡여요</b>. 깜빡이면 세우고 견인</p></div></div>',
+ ask:['엔진 경고등이 깜빡여요? <i>→ 실화일 수 있어요. 세우고 견인</i>','비 온 뒤나 세차한 뒤부터예요? <i>→ 점화 코일·플러그 쪽(물기)</i>','점화 플러그는 언제 바꾸셨어요? <i>→ 오래됐으면 플러그부터</i>','"쉭" 소리가 나요? <i>→ 공기가 새는 곳</i>'],
+ why:[['점화 코일·플러그가 닳음','4기통 엔진은 네 명이 번갈아 페달을 밟는 자전거예요. 한 명이 <b>쉬면</b> 박자가 어긋나 덜컹거려요.','<b class="q">왜 비 오면 심해져요?</b>코일 고무에 금이 가면 물기를 타고 <b>전기가 옆으로 새요</b>. 그래서 플러그까지 불꽃이 못 가요.<b class="q">어떻게 확인해요?</b>실화가 난 실린더의 코일을 <b>옆 실린더와 바꿔 끼워요</b>. 실화도 따라 옮겨 가면 그 코일이 범인, 그대로면 플러그·인젝터를 봐요.'],
+  ['인젝터가 막힘','분무기 구멍이 막히면 한 실린더에만 연료가 <b>적게</b> 들어가요. 그 실린더만 힘이 약해요.','<b class="q">어떻게 확인해요?</b>코일을 바꿔도 실화가 그 자리에 남으면 의심해요. 인젝터 작동 소리·저항, 분사량 검사로 봐요.'],
+  ['압축이 샘','연료와 불꽃이 있어도 실린더가 <b>꽉 눌러 주지 못하면</b> 힘이 약해요. 바람 새는 자전거 펌프와 같아요.','<b class="q">어떻게 확인해요?</b>코일·플러그·인젝터를 봐도 한 실린더에 실화가 남으면 <b>압축 압력</b>을 재서 다른 실린더와 비교해요.'],
+  ['공기가 샘','호스가 갈라지면 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>재지 못한 공기</b>가 들어와요. 연료는 잰 공기만큼만 주니 모자라요.','<b class="q">어디서 새요?</b><svg viewBox="0 0 360 260" font-family="inherit"><rect x="8" y="38" width="66" height="44" rx="6" fill="#eef2f7" stroke="#5b6475"/><text x="41" y="65" text-anchor="middle" font-size="15">필터</text><rect x="84" y="42" width="52" height="36" rx="6" fill="#e7efff" stroke="#2563eb" stroke-width="2"/><text x="110" y="66" text-anchor="middle" font-size="15" fill="#2563eb" font-weight="700">AFS</text><rect x="136" y="46" width="104" height="28" rx="12" fill="#f3f4f6" stroke="#5b6475"/><line x1="150" y1="47" x2="150" y2="73" stroke="#9ca3af"/><line x1="162" y1="47" x2="162" y2="73" stroke="#9ca3af"/><line x1="174" y1="47" x2="174" y2="73" stroke="#9ca3af"/><line x1="186" y1="47" x2="186" y2="73" stroke="#9ca3af"/><line x1="198" y1="47" x2="198" y2="73" stroke="#9ca3af"/><line x1="210" y1="47" x2="210" y2="73" stroke="#9ca3af"/><line x1="222" y1="47" x2="222" y2="73" stroke="#9ca3af"/><line x1="234" y1="47" x2="234" y2="73" stroke="#9ca3af"/><text x="188" y="34" text-anchor="middle" font-size="14" fill="#5b6475">고무 주름관</text><rect x="240" y="38" width="62" height="44" rx="6" fill="#fff" stroke="#5b6475"/><text x="271" y="65" text-anchor="middle" font-size="15">스로틀</text><line x1="271" y1="82" x2="271" y2="132" stroke="#5b6475" stroke-width="4"/><rect x="40" y="132" width="290" height="40" rx="8" fill="#fff7ed" stroke="#d97706"/><text x="185" y="158" text-anchor="middle" font-size="15">흡기 매니폴드</text><path d="M70 132 L70 104 L10 104" fill="none" stroke="#5b6475" stroke-width="3"/><text x="10" y="98" font-size="14" fill="#5b6475">진공 호스</text><rect x="60" y="204" width="250" height="44" rx="8" fill="#eef2f7" stroke="#5b6475"/><text x="185" y="231" text-anchor="middle" font-size="15">엔진(실린더)</text><line x1="185" y1="172" x2="185" y2="204" stroke="#5b6475" stroke-width="4"/><circle cx="188" cy="60" r="13" fill="#dc2626"/><text x="188" y="65" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">1</text><circle cx="70" cy="118" r="13" fill="#dc2626"/><text x="70" y="123" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">2</text><circle cx="292" cy="108" r="13" fill="#dc2626"/><text x="292" y="113" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">3</text><circle cx="210" cy="188" r="13" fill="#dc2626"/><text x="210" y="193" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">4</text></svg><ol><li><b>고무 주름관</b>: AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span> 뒤 관이 갈라지거나 클램프가 풀림</li><li><b>진공 호스</b>: 브레이크 부스터·크랭크실 환기·PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span> 호스가 빠지거나 갈라짐</li><li><b>스로틀 개스킷</b>: 스로틀과 매니폴드 사이</li><li><b>매니폴드 개스킷</b>: 매니폴드와 엔진 사이</li></ol>AFS 앞(필터 쪽)에서 들어온 공기는 AFS가 <b>재니까</b> 괜찮아요. AFS를 <b>지난 뒤</b>에 새야 연료가 모자라요. AFS 앞에서 새도 <b>걸러지지 않은 먼지</b>가 들어가니 고쳐요.<br><small>MAP <span class="ab">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서를 쓰는 차는 스로틀 뒤에서 새는 게 문제예요.</small><b class="q">왜 서 있을 때 더 떨려요?</b>컵 물에 물 한 숟갈을 더하면 확 묽어지지만, 양동이에 더하면 티가 안 나요. 서 있을 때는 공기가 <b>조금만</b> 들어가서 새는 공기의 영향이 커요.<b class="q">어떻게 확인해요?</b>"쉭" 소리를 듣고, 진단기의 연료 보정값(연료를 얼마나 더 주는지)이 서 있을 때 크게 올라가는지 봐요.']],
+ ord:'엔진 경고등 깜빡임(급한지) → 진단기로 실화 실린더 찾기 → 코일 바꿔 끼우기 → 플러그 → 인젝터 → 압축 → 공기 새는 곳',say:'엔진 한쪽이 일을 쉬는 것 같아요. 계속 타시면 더 비싼 부품까지 상할 수 있어요. 깜빡이면 세우고 견인을 부르시는 게 좋아요.'},
+{h:'신호 대기 때 떨리거나 시동이 꺼져요',g:'떨림·꺼짐',see:'달릴 때는 괜찮은데 서 있으면 회전수가 오르락내리락하거나 꺼져요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>공기가 새거나 센서가 이상하면 켜질 수 있어요. 스로틀에 때만 꼈으면 <b>안 켜지기도</b> 해요</p></div></div>',
+ ask:['에어컨을 켜면 더 심해요? <i>→ 그렇다면 스로틀 때·학습값 쪽</i>','차가울 때만 그래요? <i>→ WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>나 스로틀 쪽</i>','스로틀 청소를 한 뒤부터예요? <i>→ 학습값을 안 지웠을 수 있어요</i>','"쉭" 소리가 나요? <i>→ 공기가 새는 곳</i>'],
+ why:[['스로틀 밸브에 때가 낌','서 있을 때 밸브는 <b>아주 조금만</b> 열려요. 좁은 틈에 때가 끼면 공기가 모자라 꺼질 듯해요. 달릴 때는 크게 열려서 괜찮아요.','<b class="q">왜 에어컨을 켜면 더 심해요?</b>에어컨 콤프레서를 돌리느라 엔진에 <b>짐</b>이 하나 더 생겨요. ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 밸브를 더 열어 힘을 보태는데, 때 때문에 공기가 덜 들어오면 회전수가 툭 떨어져요.<b class="q">어떻게 확인해요?</b>밸브를 들여다보고, 진단기에서 서 있을 때 <b>밸브가 몇 % 열렸는지</b> 봐요. 평소보다 많이 열려 있으면 때를 의심해요.<br><small>예전 차는 스로틀 대신 ISA <span class="ab">(Idle Speed Actuator, 공회전 조절 밸브)</span>가 이 일을 했어요(교재).</small>'],
+  ['청소 뒤 학습값을 안 지움','ECM은 때가 낀 만큼 밸브를 <b>더 열도록 외워</b> 둬요. 청소해서 길이 넓어졌는데 그대로 더 열면 공기가 너무 많이 들어가요.','<b class="q">어떻게 해요?</b>진단기로 <b>학습값을 지우고</b>, 정해진 순서대로 공회전을 시켜 다시 배우게 해요. (교재: 각종 학습치 소거)'],
+  ['공기가 샘','틈으로 ECM이 모르는 공기가 들어와 연료가 모자라요. 서 있을 때 가장 티가 나요.','<b class="q">어디서 새요?</b>"떨려요" 카드의 그림을 봐요.<b class="q">어떻게 확인해요?</b>"쉭" 소리, 호스 갈라짐을 보고, 진단기의 연료 보정값이 서 있을 때만 크게 오르는지 봐요.'],
+  ['WTS가 엉뚱한 온도를 알림','차가운 엔진은 회전수를 <b>조금 높여</b> 돌려야 안 꺼져요. 그런데 WTS가 "따뜻해요"라고 거짓말하면 회전수를 안 올려 꺼질 듯해요.','<b class="q">어떻게 확인해요?</b>시동 전 차가울 때 진단기의 냉각수 온도가 <b>바깥 기온과 비슷한지</b> 봐요.'],
+  ['점화 부품이 약함','서 있을 때는 엔진이 천천히 돌아서 한 번 실화가 <b>크게 느껴져요</b>.','<b class="q">어떻게 확인해요?</b>진단기의 실화 횟수를 봐요. "떨려요" 카드와 같아요.']],
+ ord:'고장 코드 → 서 있을 때 센서값(밸브 열림·연료 보정·냉각수 온도) → 스로틀 때 → 공기 새는 곳 → 점화 부품',say:'서 있을 때만 그러면 공기 길(스로틀)이 좁아졌거나 공기가 새는 경우가 많아요. 진단기로 확인하고 청소가 필요하면 말씀드릴게요.'},
+{h:'밟아도 차가 안 나가요',g:'힘·시동',see:'페달을 밟아도 힘이 없거나 일정 속도 위로 안 올라가요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>켜졌으면 힘을 줄이는 <b>안전 모드</b>일 가능성이 커요</p></div></div>',
+ ask:['갑자기 그랬어요, 조금씩 그랬어요? <i>→ 갑자기면 안전 모드, 조금씩이면 막힘</i>','엔진 경고등이 같이 켜졌어요? <i>→ 켜졌으면 안전 모드일 가능성이 커요</i>','언덕이나 세게 밟을 때만 그래요? <i>→ 연료가 모자란 쪽</i>','시동을 다시 걸면 잠깐 괜찮아져요? <i>→ 안전 모드였을 수 있어요. 코드부터 봐요</i>','엔진 소리(회전수)만 커지고 속도는 안 붙어요? <i>→ 엔진이 아니라 변속기 쪽</i>'],
+ why:[['갑자기: 안전 모드','APS <span class="ab">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>나 TPS <span class="ab">(Throttle Position Sensor, 스로틀 위치 센서)</span> 신호가 이상하면 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>일부러 힘을 줄여요</b>. 차가 마음대로 튀어 나가는 것보다 느린 게 안전하니까요.','<b class="q">왜 신호가 두 개예요?</b>APS·TPS는 센서가 <b>두 개씩</b> 들어 있어요. 둘이 서로 다른 말을 하면 어느 쪽이 맞는지 몰라 힘을 줄여요. (교재: APS2는 APS1의 절반 전압)<b class="q">어떻게 확인해요?</b>고장 코드를 보고, 페달을 천천히 밟으며 두 신호가 <b>끊기거나 튀지 않고 짝을 맞춰</b> 변하는지 봐요. APS는 둘 다 오르고(2번이 1번의 절반), TPS는 하나가 오르면 하나는 내려가서 <b>합이 약 5V</b>예요(교재). 짝이 깨지는 순간이 안전 모드가 걸리는 순간이에요.'],
+  ['세게 밟을 때만: 연료가 모자람','연료 펌프가 약하거나 필터가 막히면, 조금 쓸 때는 버티다가 <b>많이 필요할 때</b> 모자라요.','<b class="q">어떻게 확인해요?</b>연료 압력계를 달고 <b>세게 밟거나 시운전할 때</b> 압력이 떨어지는지 봐요. 서 있을 때는 정상일 수 있어요.'],
+  ['조금씩: 배기가 막힘(촉매)','숨을 다 못 내쉬면 새 숨도 못 들이켜요. 배기가 막히면 새 공기가 덜 들어와 힘이 없어요.','<b class="q">어떻게 확인해요?</b>흡기관에 진공계를 달고 회전수를 <b>올린 채 유지</b>해 봐요. 정상이면 바늘이 곧 제자리로 돌아오는데, 배기가 막히면 <b>돌아오지 못하고 계속 떨어져요</b>. 산소센서 구멍으로 배기 압력을 재기도 해요.'],
+  ['회전수만 오름: 변속기 미끄러짐','엔진은 힘을 내는데 <b>바퀴까지 못 가요</b>. 헛도는 자전거 체인처럼 페달만 빨리 돌아요.','<b class="q">어떻게 확인해요?</b>달리며 회전수와 속도를 같이 봐요. 회전수만 오르면 변속기 코드·오일·입력과 출력 회전수를 봐요.'],
+  ['조금씩: 공기 필터 막힘','마스크를 두 겹 쓴 것처럼 숨쉬기가 힘들어요. 요즘 차는 연비보다 <b>힘</b>이 먼저 떨어져요.','<b class="q">왜 연비보다 힘이에요?</b>AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span>가 줄어든 공기를 그대로 재서 연료도 <b>그만큼 줄여요</b>. 비율(14.7)은 맞으니 연비는 거의 그대로고, 태우는 양이 줄어 힘이 떨어져요(미국 정부 연비 자료).<b class="q">어떻게 확인해요?</b>필터를 빼서 빛에 비춰 봐요. 빛이 거의 안 보이면 갈아요.']],
+ ord:'엔진 경고등·코드(안전 모드인지) → 회전수와 속도 비교(엔진이냐 변속기냐) → 공기 필터 → 연료 압력(밟을 때) → 배기 막힘',say:'차가 안전을 위해 힘을 줄였을 수 있어요. 진단기로 먼저 확인해 볼게요.',
+ tip:'달리다 갑자기 이러면 <b>비상등을 켜고</b> 안전한 곳으로 가시게 해요. 시동을 다시 걸면 잠깐 괜찮아질 수 있지만, 원인은 그대로예요.'},
+{h:'시동이 안 걸려요',g:'힘·시동',see:'키를 돌리거나 버튼을 눌러도 시동이 안 걸려요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_imm"/></svg><div><b class="n">이모빌라이저</b><p><b>깜빡이면</b> 차가 키를 못 알아보는 거예요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_fuel"/></svg><div><b class="n">연료 부족</b><p>기름이 바닥인지 먼저 봐요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>키만 켰을 때 켜지는 건 <b>정상</b>이에요. 고장인지는 코드로 봐요</p></div></div>',
+ ask:['"끼릭끼릭" 도는 소리는 나요? <i>→ 안 나면 배터리·시동 모터, 나면 연료·불꽃·CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span></i>','계기판 불이 어둡거나 "딱딱" 소리만 나요? <i>→ 배터리</i>','기어가 P에 있고 브레이크를 밟았어요? <i>→ 아니면 시동 조건. P에 있는데도 안 되면 인히비터 스위치</i>','열쇠 모양 불이 깜빡여요? <i>→ 이모빌라이저</i>','연료 바늘은 어디예요? <i>→ 바닥이면 연료</i>'],
+ why:[['안 돌아감: 배터리·시동 모터','시동 모터는 엔진을 돌리는 데 전기를 <b>가장 많이</b> 써요. 배터리가 약하면 불은 켜져도 엔진은 못 돌려요.','<b class="q">어떻게 확인해요?</b>배터리 전압을 재고, 시동 걸 때 전압이 얼마나 떨어지는지 봐요. 점프로 걸리면 배터리 쪽이에요.'],
+  ['안 돌아감: 시동 조건(인히비터 스위치)','실수로 기어가 D인 채 시동이 걸려 차가 튀어 나가지 않게, <b>P·N에서만</b> 시동 모터에 전기가 가요. 이걸 알려 주는 게 인히비터 스위치예요.','<b class="q">어떻게 확인해요?</b>N으로 바꿔 걸어 봐요. N에서는 걸리고 P에서 안 걸리면 스위치나 기어 레버 조정을 의심해요. 진단기에서 기어 위치가 맞게 보이는지도 봐요.'],
+  ['도는데 안 걸림: CKPS','엔진이 돌아도 CKPS가 신호를 안 주면 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>은 <b>"안 돈다"</b>고 생각해요. 그래서 연료도 불꽃도 안 줘요.','<b class="q">어떻게 확인해요?</b>돌릴 때 <b>진단기의 회전수</b>가 0이면 의심해요. 계기판 바늘은 원래 안 움직이는 차도 있어요.'],
+  ['도는데 안 걸림: 연료가 안 옴','키를 켜면 연료 펌프가 <b>약 2초 미리 돌아</b> 압력을 만들어 둬요(교재). 펌프가 안 돌면 연료가 없어요.','<b class="q">어떻게 확인해요?</b>키를 켤 때 뒷좌석 쪽 "윙" 소리를 들어 봐요. 소리가 작은 차도 있어 정비사가 <b>연료 압력</b>을 재서 확인해요.'],
+  ['도는데 안 걸림: 불꽃이 안 튐','연료가 와도 불이 없으면 안 타요.','<b class="q">어떻게 확인해요?</b><b>점화 시험기</b>를 꽂아 불꽃이 튀는지 보거나, 진단기·파형으로 점화 신호를 봐요. 플러그만 빼 놓고 엔진을 돌리면 감전·화재 위험이 있어요.'],
+  ['이모빌라이저·스마트키','차가 <b>키를 못 알아보면</b> 일부러 시동이 안 걸리게 막아요. 도난 방지 장치예요. 스마트키 건전지가 닳아도 못 알아봐요.','<b class="q">어떻게 확인해요?</b>열쇠 모양 불이 깜빡이는지 보고, <b>다른 키</b>로 해 봐요. 스마트키 건전지가 약하면 <b>키로 시동 버튼을 직접 눌러</b> 걸 수 있어요(현대 설명서).']],
+ ord:'P·브레이크, 열쇠 모양 불 → 엔진이 도는지 → 안 돌면 배터리 / 돌면 진단기 회전수 → 연료 압력 → 불꽃',say:'먼저 기어가 P에 있는지, 브레이크를 밟으셨는지 봐 주세요. 스마트키라면 키로 시동 버튼을 직접 눌러 보셔도 돼요. 그래도 안 되면 끼릭끼릭 도는 소리가 나는지 알려 주세요. 그것만 알아도 원인을 절반으로 줄일 수 있어요.',
+ tip:'엔진이 <b>도느냐 안 도느냐</b>가 첫 갈림길이에요. 안 돌면 전기, 돌면 "연료·불꽃·신호" 중 무엇이 빠졌는지 찾아요.'},
+{h:'달리다 시동이 꺼졌어요',g:'떨림·꺼짐',see:'주행 중 갑자기 꺼졌다가, 한참 뒤에 다시 걸리기도 해요.',
+ lamps:'<div class="lamp"><svg class="wi r"><use href="#i_bat"/></svg><div><b class="n">충전 (배터리)</b><p><b>꺼지기 전에</b> 켜졌으면 발전기·벨트 쪽이에요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>센서나 연료 쪽 고장이면 켜질 수 있어요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_fuel"/></svg><div><b class="n">연료 부족</b><p>기름이 떨어져서 꺼졌을 수도 있어요</p></div></div><p>시동이 꺼지면 여러 등이 <b>한꺼번에</b> 켜져요. 그건 정상이에요. <b>꺼지기 전에</b> 먼저 켜진 등이 단서예요.</p>',
+ ask:['바로 다시 걸렸어요, 식은 뒤에 걸렸어요? <i>→ 식은 뒤면 CKPS <span class="ab">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>·연료 펌프(열에 약해짐)</i>','계기판 불도 다 꺼졌어요? 시계가 처음으로 돌아갔어요? <i>→ 그렇다면 전기(배터리 단자·퓨즈)</i>','꺼지기 전에 울컥거렸어요? <i>→ 연료가 모자란 쪽</i>','충전 경고등이 먼저 켜졌어요? <i>→ 발전기·벨트</i>'],
+ why:[['CKPS가 열에 약해짐','센서 속 전자 부품이 낡으면 <b>뜨거울 때만</b> 신호가 끊겨요. 식으면 다시 돼요. 그래서 "한참 뒤 다시 걸림"이 단서예요.','<b class="q">어떻게 확인해요?</b>꺼진 순간에 진단기의 회전수 신호가 끊기는지 봐요. 차를 데운 뒤 다시 꺼지게 해 보거나, 커넥터를 살살 흔들어 봐요.'],
+  ['연료 펌프가 약해짐','연료가 끊기면 불이 꺼지듯 엔진도 꺼져요. 꺼지기 전에 <b>울컥거리는</b> 경우가 많아요.','<b class="q">어떻게 확인해요?</b>연료 압력계를 단 채 타 보며 압력이 뚝 떨어지는지 봐요.'],
+  ['전기가 끊김','계기판까지 꺼졌으면 엔진보다 <b>전기 길</b>이 끊긴 거예요. 배터리 단자가 헐겁거나, 퓨즈·시동 스위치 쪽일 수 있어요.','<b class="q">어떻게 확인해요?</b>배터리 단자를 흔들어 보고, 충전 전압을 재요. 충전 경고등이 먼저 켜졌다면 발전기·벨트를 봐요.']],
+ ord:'고장 코드·꺼질 때 기록 → 계기판도 꺼졌는지(전기) → CKPS → 연료 압력',say:'달리다 꺼지면 핸들이 무거워지고 브레이크도 덜 들어요. 비상등을 켜고, 브레이크는 평소보다 세게 밟고 핸들은 힘주어 돌려 안전한 곳에 세워 주세요. 다시 걸리더라도 또 꺼질 수 있어서 견인을 권해요.',
+ tip:'직접 몰고 오시라고 하지 말고 견인을 권해요. 고장이 <b>지금 안 보일 수</b> 있어서, 언제·어떻게 꺼졌는지 자세히 적어 두는 게 중요해요.'},
+{h:'기름을 너무 많이 먹어요',g:'연비·냄새·소리',see:'전보다 주유를 자주 해요. 검은 연기가 나기도 해요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>산소센서나 WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>가 이상하면 켜질 수 있어요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_tpm"/></svg><div><b class="n">타이어 공기압</b><p>공기가 적으면 바퀴가 잘 안 굴러 기름을 더 먹어요</p></div></div>',
+ ask:['언제부터 그랬어요, 갑자기예요? <i>→ 갑자기면 부품 고장, 조금씩이면 습관·계절</i>','짧은 거리를 자주 다니세요? <i>→ 엔진이 데워지기 전에 끝나요</i>','겨울에 히터가 미지근해요? <i>→ 서모스탯</i>','엔진 경고등이 켜져 있어요? <i>→ 산소센서·WTS 쪽</i>','휘발유 냄새도 나요? <i>→ 연료가 새는 곳부터</i>','검은 연기가 나요? <i>→ 연료가 너무 많이 들어감(WTS·산소센서·인젝터)</i>'],
+ why:[['차 말고 다른 이유','타이어 공기가 적으면 <b>바닥에 더 눌려</b> 잘 안 굴러요. 짧은 거리·겨울은 엔진이 차가운 시간이 길어 연료를 더 써요.','<b class="q">왜 차가우면 기름을 더 먹어요?</b>차가운 엔진에서는 연료가 잘 안 퍼져서 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 연료를 <b>일부러 더</b> 줘요. 짧게 다니면 이 시간만 계속 반복돼요.'],
+  ['서모스탯이 열린 채 고장','서모스탯은 엔진이 데워질 때까지 냉각수 길을 <b>막아 두는 문</b>이에요. 열린 채 고장 나면 엔진이 늘 미지근해요. WTS가 "아직 덜 데워졌어요"라고 계속 알리니, ECM이 차가운 엔진용으로 연료를 <b>더 주는 상태</b>를 더 오래 이어갈 수 있어요.','<b class="q">어떻게 확인해요?</b>달려도 온도 바늘이 <b>평소보다 낮게</b> 있고, 겨울에 히터가 미지근하면 의심해요. 진단기 냉각수 온도가 잘 안 올라가요.'],
+  ['WTS가 거짓말함','따뜻한데 "차가워요"라고 하면 ECM이 계속 연료를 더 줘요.','<b class="q">어떻게 확인해요?</b>진단기 냉각수 온도를 실제 온도(온도계)와 비교해요.'],
+  ['산소센서 신호가 틀어짐','산소센서는 연료가 알맞은지 <b>간 보는 혀</b>예요. 혀가 둔해지거나 틀린 맛을 알리면 ECM이 연료를 <b>잘못 맞춰요</b>. 예를 들어 늙은 센서가 늘 0.1V쯤("묽어요")만 보내면 ECM은 연료를 <b>계속 늘려요</b>.','<b class="q">어떻게 확인해요?</b>일반(지르코니아) 산소센서는 0.1~0.9V를 <b>빠르게 출렁여야</b> 정상이에요. 느리게 움직이거나 한쪽에 멈춰 있으면 의심해요. 요즘 많이 쓰는 광대역 센서는 출렁이지 않으니 차종 기준값으로 봐요.'],
+  ['연료가 샘','구멍 난 물통은 안 마셔도 줄어요. 휘발유 냄새가 같이 나면 먼저 봐요.','<b class="q">어떻게 확인해요?</b>"휘발유 냄새" 카드처럼 안전부터 챙기고 새는 곳을 봐요. 정상이면 시동을 꺼도 연료 압력이 한동안 <b>유지</b>돼요. <b>천천히</b> 떨어지면 인젝터가 새고, <b>확</b> 떨어지면 연료 펌프 체크 밸브 쪽이에요(교재).'],
+  ['점화 플러그가 닳음','불꽃이 약하면 연료가 <b>덜 타서</b> 낭비돼요.','<b class="q">어떻게 확인해요?</b>교체 주기를 보고, 빼서 전극이 닳았는지 봐요.']],
+ ord:'휘발유 냄새(새는지) → 운전 습관·공기압 → 고장 코드·센서값(냉각수 온도·산소센서) → 서모스탯 → 점화 플러그',say:'운전 거리나 공기압 때문일 수도 있어요. 간단한 것부터 보고 센서값을 확인해 볼게요.',
+ tip:'연비는 <b>같은 길·같은 방법</b>으로 재야 비교가 돼요. 주유할 때 "딸깍" 멈출 때까지 넣고 주행거리를 적어 두시라고 해요.<br>연기 색도 단서예요: <b>검정</b> = 연료가 많음, <b>파랑</b> = 엔진 오일이 탐, 따뜻해진 뒤에도 계속 나는 <b>하양</b> = 냉각수 의심.'},
+{h:'휘발유 냄새가 나요',g:'연비·냄새·소리',see:'차 안이나 주변에서 휘발유 냄새가 나요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>휘발유 <b>증기</b>가 새면 켜질 수 있어요. 액체 연료가 새도 <b>안 켜질 수</b> 있으니 냄새와 바닥을 꼭 봐요</p></div></div>',
+ ask:['바닥에 젖은 자국이 있어요? <i>→ 휘발유 냄새와 함께 젖었으면 연료가 새는 것일 수 있어요. 시동 금지</i>','주유 직후에만 나요? <i>→ 주유구 뚜껑·캐니스터</i>','주유할 때 "딸깍" 멈춘 뒤 더 넣으세요? <i>→ 캐니스터가 젖었을 수 있어요</i>','차 안에서 나요, 밖에서 나요? <i>→ 실내면 더 빨리 봐요</i>'],
+ why:[['연료가 샘','호스나 연결 부분에서 새면 뜨거운 배기관에 떨어져 <b>불이 날 수</b> 있어요.','<b class="q">어떻게 확인해요?</b>차를 들어 올려 연료 호스·연결부가 젖었는지 봐요. 엔진룸 연료 연결부도 봐요.'],
+  ['주유구 뚜껑 고무가 낡음','뚜껑 고무가 갈라지면 탱크 속 <b>휘발유 증기</b>가 새어 나와요. 엔진 경고등이 같이 켜지기도 해요.','<b class="q">어떻게 확인해요?</b>뚜껑 고무를 보고, 딸깍 소리 나게 잠기는지 봐요.'],
+  ['캐니스터가 젖음','캐니스터는 증기만 빨아들이는 <b>숯 통</b>이에요. "딸깍" 멈춘 뒤 더 넣으면 액체 휘발유가 넘어가 숯이 젖어요. 젖은 숯은 증기를 못 잡아요.','PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span>는 숯 통에 모인 증기를 엔진으로 보내 <b>태워 없애는 문</b>이에요. 이 문이 고장 나도 증기가 쌓여 냄새가 나요.<b class="q">왜 딸깍에서 멈춰요?</b>탱크 위쪽에 증기가 머물 <b>빈 공간</b>을 남기려는 거예요. 더 넣으면 그 공간이 없어져요.<b class="q">어떻게 확인해요?</b>캐니스터 주변 냄새·젖음을 보고, 증발가스 누설 코드를 봐요. 진단기로 PCSV를 <b>강제로 움직여</b> 딸깍 소리가 나는지 봐요.']],
+ ord:'새는 곳(안전) → 주유구 뚜껑 → 캐니스터·PCSV',say:'연료가 새면 위험하니 시동을 걸지 마시고, 저희가 견인을 도와드릴게요.',
+ tip:'바닥이 젖었거나 냄새가 <b>계속 심하면</b> 시동·담배 금지, 바로 견인이에요. 연기나 불이 보이면 <b>시동을 끄고 모두 차에서 멀리 피한 뒤 119</b>. 주유는 <b>딸깍에서 멈추시라고</b> 안내해요.'},
+{h:'언덕에서 "따다닥" 소리가 나요',g:'연비·냄새·소리',see:'언덕을 오르거나 세게 밟을 때 엔진에서 쇠 두드리는 소리가 나요.',
+ lamps:'<div class="lamp"><svg class="wi r"><use href="#i_oil"/></svg><div><b class="n">엔진 오일 압력</b><p>켜졌으면 노킹이 아니라 <b>오일 문제</b>일 수 있어요. 바로 세우고 시동을 꺼요</p></div></div><div class="lamp"><svg class="wi r"><use href="#i_temp"/></svg><div><b class="n">냉각수 온도</b><p>엔진이 너무 뜨거우면 노킹이 잘 생겨요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>노크 센서가 이상하면 켜질 수 있어요</p></div></div>',
+ ask:['어떤 휘발유를 넣으세요? 설명서에는 뭐라고 되어 있어요? <i>→ 고급 필수 차에 일반이면 연료</i>','힘을 줄 때만 나요? <i>→ 그렇다면 노킹</i>','살살 밟거나 서 있어도 나요? 오일 경고등은요? <i>→ 노킹이 아니라 엔진 속 부품 소리일 수 있어요</i>','온도 바늘이 평소보다 높아요? <i>→ 뜨거우면 노킹이 잘 생겨요</i>','주행거리가 많고 엔진 청소를 안 했어요? <i>→ 엔진 속 때</i>'],
+ why:[['노킹이 생김','점화 플러그 불꽃이 튄 뒤, 불길이 <b>끝까지 퍼지기 전에</b> 구석에 남은 연료가 <b>저절로 한꺼번에 터져요</b>. 이 충격이 실린더 벽을 망치처럼 때려 "따다닥" 소리가 나요.','<b class="q">왜 언덕에서 잘 나요?</b>세게 밟으면 실린더 속이 <b>더 눌리고 더 뜨거워져요</b>. 그러면 연료가 불꽃을 기다리지 못하고 터지기 쉬워요.<b class="q">엔진이 뜨거우면요?</b>속이 뜨거우면 연료가 더 쉽게 먼저 터져요. 그래서 온도 바늘도 같이 봐요.<b class="q">그냥 타면요?</b>심하면 피스톤이 상할 수 있어요(교재).<br><small>교재는 "조기 점화로 노킹이 생긴다"고 써요. 시험은 교재대로 써요.</small>'],
+  ['휘발유가 안 맞음','옥탄가는 <b>잘 참는 정도</b>예요. 고급 휘발유는 눌려도 잘 안 터져요. 고급이 필수인 차에 일반을 넣으면 노킹이 생기기 쉬워요.','<b class="q">어떻게 확인해요?</b>설명서나 주유구 안쪽 표시에서 <b>필수</b>인지 <b>권장</b>인지 봐요.'],
+  ['엔진 속에 때가 쌓임','때가 쌓이면 속이 좁아져 <b>더 눌리고</b>, 때가 뜨겁게 달아올라 불씨처럼 돼요.','<b class="q">어떻게 확인해요?</b>내시경으로 실린더 속을 보거나, 진단기의 점화 늦춤 값이 평소보다 큰지 봐요.'],
+  ['노킹이 아닌 소리','오일이 모자라 부품끼리 <b>부딪히는 소리</b>, 헐거운 덮개가 떠는 소리도 비슷하게 들려요. 이런 소리는 힘을 안 줘도 나는 경우가 많아요.','<b class="q">어떻게 확인해요?</b>오일 양과 오일 경고등 기록을 보고, 소리 나는 곳을 청진기로 찾아요. 오일 경고등이 켜졌으면 바로 시동을 꺼요.'],
+  ['노크 센서 이상','노크 센서는 엔진에 붙은 <b>청진기</b>예요. 소리를 못 들으면 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 점화를 늦추지 못해요.','<b class="q">어떻게 확인해요?</b>고장 코드를 보고, 센서 고정 볼트·커넥터를 봐요.']],
+ ord:'오일·온도 경고(위험한지) → 힘줄 때만 나는지 → 연료 종류 → 노크 센서·점화 늦춤 값 → 엔진 속 때',say:'엔진 속에서 연료가 제멋대로 터지는 소리일 수 있어요. 소리를 내 보려고 일부러 세게 밟지는 마시고, 오일이나 온도 경고등이 같이 켜지면 바로 세워 주세요.',
+ tip:'요즘 차는 노크 센서가 점화를 늦춰 <b>소리가 안 나도</b> 힘과 연비가 떨어질 수 있어요.'},
+{h:'냉각팬이 계속 돌아요',g:'연비·냄새·소리',see:'엔진이 뜨겁지 않은데 앞쪽 팬이 계속 "웅웅" 돌아요.',
+ lamps:'<div class="lamp"><svg class="wi r"><use href="#i_temp"/></svg><div><b class="n">냉각수 온도</b><p>켜졌으면 <b>진짜 과열</b>이에요. "온도 바늘" 카드를 봐요</p></div></div><div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>가 고장 나면 켜질 수 있어요</p></div></div>',
+ ask:['에어컨을 켰어요? <i>→ 켰으면 정상일 수 있어요</i>','시동을 끄고 곧 멈춰요? <i>→ 엔진이 식으면서 멈추면 정상, 다 식었는데도 계속이면 릴레이</i>','온도 바늘은 어디를 가리켜요? <i>→ 빨간 쪽이면 진짜 과열("온도 바늘" 카드), 평소 자리면 WTS·릴레이</i>','아침에 배터리가 약했던 적 있어요? <i>→ 밤새 팬이 돌았을 수 있어요(릴레이)</i>'],
+ why:[['정상: 에어컨·남은 열','에어컨을 켜면 에어컨 열을 식히려고 팬이 돌아요. 현대 설명서에도 <b>시동을 꺼도 팬이 돌 수 있다</b>고 적혀 있어요. 뜨거운 엔진의 남은 열을 식히는 거예요.','<b class="q">어떻게 구분해요?</b>엔진이 식으면 멈추는 게 정상이에요. 엔진이 다 식었는데도 돌거나, 다음 날 배터리가 약해졌으면 점검해요.'],
+  ['WTS 고장','온도를 모르면 ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>은 <b>"뜨거울지도 몰라"</b> 하고 팬을 계속 돌려요. 엔진이 과열되는 것보다 낫기 때문이에요.','<b class="q">어떻게 확인해요?</b>진단기의 냉각수 온도가 <b>말이 안 되는 값</b>(-40도, 아주 높음)인지, 고장 코드가 있는지 봐요.'],
+  ['팬 릴레이가 붙음','릴레이는 팬을 켜고 끄는 <b>스위치</b>예요. 접점이 붙어 버리면 시동을 꺼도 계속 돌아 배터리가 닳아요.','<b class="q">어떻게 확인해요?</b>시동을 끄고 오래 지나도 돌면 릴레이를 빼 봐요. 부품 번호가 <b>같은</b> 릴레이와 바꿔 봐요.']],
+ ord:'에어컨·엔진이 식었는지(정상인지) → 온도 바늘 → 진단기 냉각수 온도 → 팬 릴레이',say:'시동을 끈 뒤 엔진이 식으면서 멈추면 정상이에요. 식었는데도 계속 돌면 냉각수 온도 센서나 팬 스위치를 확인해 볼게요.',
+ tip:'팬은 <b>시동을 꺼도 갑자기 돌 수</b> 있어요. 손을 넣지 않게 해요.'},
+{h:'온도 바늘이 빨간 곳까지 올라갔어요',g:'경고등',see:'엔진이 너무 뜨거워요. 김이 나기도 해요.',
+ lamps:'<div class="lamp"><svg class="wi r"><use href="#i_temp"/></svg><div><b class="n">냉각수 온도</b><p>엔진이 너무 뜨거워요. 안전한 곳에 세워요</p></div></div><div class="lamp"><svg class="wi r"><use href="#i_bat"/></svg><div><b class="n">충전 (배터리)</b><p>같이 켜졌으면 <b>벨트</b>가 끊어졌을 수 있어요. 벨트가 발전기와 워터 펌프를 함께 돌리는 차가 많아요</p></div></div>',
+ ask:['안전한 곳에 세우셨어요? <i>→ 먼저 세우기</i>','김이 나거나 바닥에 물이 새요? (가까이 가지 말고 멀리서) <i>→ 그렇다면 냉각수가 샘. 시동 끄기</i>','막히는 길에서만 올라가고 달리면 내려가요? <i>→ 바람이 없을 때라 팬 쪽</i>','달릴 때도 올라가요? <i>→ 냉각수 양·서모스탯·워터 펌프 쪽</i>','냉각수가 자꾸 줄어드는데 새는 곳이 없어요? <i>→ 헤드 개스킷일 수 있어요</i>'],
+ why:[['냉각수가 모자라거나 샘','열을 옮겨 줄 물이 모자라요. 호스·라디에이터·워터 펌프에서 새요.','<b class="q">어떻게 확인해요?</b>식은 뒤 보조 탱크 양을 보고, 냉각수 압력 시험기로 눌러 새는 곳을 찾아요.'],
+  ['냉각팬이 안 돎','달릴 때는 바람이 저절로 들어와 식혀요. <b>서 있거나 막힐 때</b>는 팬이 바람을 만들어야 해요.','<b class="q">어떻게 확인해요?</b>온도가 오를 때 팬이 도는지, 퓨즈·릴레이·팬 모터를 봐요.'],
+  ['서모스탯이 닫힌 채 고장','서모스탯은 냉각수 길의 <b>문</b>이에요. 닫힌 채 고장 나면 뜨거운 물이 라디에이터로 못 가요.','<b class="q">어떻게 확인해요?</b>엔진이 뜨거운데 라디에이터 <b>아래 호스가 차가우면</b> 의심해요(데지 않게 조심).'],
+  ['워터 펌프·벨트 고장','냉각수를 돌리는 펌프가 서면 물이 <b>제자리</b>에 있어 식지 않아요.','<b class="q">어떻게 확인해요?</b>벨트가 끊어졌는지, 펌프 쪽에서 새거나 소리가 나는지 봐요.'],
+  ['헤드 개스킷 손상','개스킷은 <b>헤드와 블록 사이</b>에 끼우는 얇은 판이에요. 연소실(폭발하는 곳)과 냉각수 길 사이를 막아 줘요. 여기에 <b>틈</b>이 생기면 폭발 가스가 냉각수 길로 <b>새어 들어가</b> 거품이 생겨요. 거품이 냉각수를 밀어내 <b>냉각수가 줄고</b>, 거품은 열을 잘 못 옮겨서 과열돼요. 반대로 냉각수가 연소실로 새면 같이 타서 <b>흰 연기·단 냄새</b>가 나요.<svg id="f_hg" viewBox="0 0 360 335" style="width:100%;max-width:440px;display:block;margin:10px auto 0"></svg><div class="actl"><button data-pl="f_hg">⏸ 멈춤</button></div>','<b class="q">어떻게 확인해요?</b>보조 탱크에 <b>거품</b>이 계속 올라오는지, 배기에서 흰 연기·단 냄새가 나는지 봐요.']],
+ ord:'세우기 → 에어컨 끄기 → 김·새는 곳·팬 보기 → 견인 → (정비소) 냉각수 양·누수 → 팬 → 서모스탯 → 워터 펌프 → 개스킷',say:'먼저 안전한 곳에 세우고 에어컨을 꺼 주세요. 김이 나거나 새거나 팬이 안 돌면 시동을 끄시고 차에서 떨어져 계세요. 김이 없고 팬이 돌면 시동을 켠 채 보닛을 조심해 열어 식혀요. 냉각수 뚜껑은 뜨거울 때 열지 마세요. 온도가 안 내려가면 시동을 끄시고, 견인을 도와드릴게요.',
+ tip:'뜨거울 때 <b>찬 냉각수를 급하게 부으면</b> 엔진에 금이 갈 수 있어요(현대 설명서). 김도 안 나고 팬이 잘 돌면 <b>시동을 켠 채 보닛을 열어</b> 식혀요. 갑자기 끄면 더 뜨거워질 수 있어요. 그래도 안 내려가면 꺼요. <small>(현대 설명서)</small>'},
+{h:'달걀 썩는 냄새가 나요',g:'연비·냄새·소리',see:'배기가스에서 썩은 달걀 같은 냄새가 나요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>연료가 너무 많이 들어가거나 실화가 나면 켜질 수 있어요</p></div></div><div class="lamp"><svg class="wi r"><use href="#i_bat"/></svg><div><b class="n">충전 (배터리)</b><p>충전 장치가 고장 나면 켜질 수 있어요. 너무 충전될 때는 <b>안 켜질 수도</b> 있어 전압을 재요</p></div></div>',
+ ask:['차 안에서도 나요? <i>→ 배기가스가 들어오는 것. 창문을 다 열고 바로 점검(설명서). 머리가 아프거나 졸리면 세우고 내려 바깥 공기, 119·병원</i>','주유 뒤나 세게 밟은 뒤 잠깐만 났어요? <i>→ 연료·운전 조건 때문일 수 있어요</i>','엔진 경고등도 켜졌어요? <i>→ 엔진에 연료가 너무 많이 들어가거나(아래 설명), 불이 안 붙는 실화일 수 있어요</i>','힘이 없거나 떨려요? <i>→ 실화·촉매 막힘</i>','배기구가 아니라 배터리 근처(보통 보닛 안)에서 나요? <i>→ 배터리가 너무 충전되는 것</i>'],
+ why:[['촉매가 제대로 못 바꿈','휘발유 속 <b>황</b>이 타면 냄새나는 가스가 생겨요. 촉매가 일을 잘하면 냄새 안 나는 가스로 바꿔요.','<b class="q">어떻게 확인해요?</b>촉매 앞뒤 산소센서 값을 보고, 촉매 <b>앞뒤 온도</b>를 재요. 일을 하는 촉매는 뒤쪽이 더 뜨거워요.'],
+  ['배기가스가 새서 차 안으로 들어옴','배기관에 틈이 나면 가스가 <b>엉뚱한 곳</b>으로 새요. 진짜 위험한 건 배기가스 속 <b>일산화탄소</b>인데, 이건 <b>냄새가 없어요</b>. 그래서 다른 배기 냄새가 난다면 일산화탄소도 <b>같이 들어오고 있다</b>고 봐요. 많이 마시면 두통·졸음이 오고, 운전 중 졸음은 사고로 이어져요.','<b class="q">어떻게 확인해요?</b>차 밑 배기관 연결부와 부딪힌 흔적을 보고, 연결부 그을음을 찾아요.'],
+  ['배터리가 너무 충전됨','발전기가 전기를 <b>너무 많이</b> 보내면 배터리 속 액이 끓으면서 <b>황화수소</b>가 나와 같은 냄새가 나요(캐나다 산업안전보건센터).','<b class="q">어떻게 확인해요?</b>시동 켠 상태에서 충전 전압이 너무 높은지 재고, 배터리가 부풀었거나 뜨거운지 봐요.'],
+  ['연료가 너무 많이 들어감','기름통에 기름이 많다는 말이 <b>아니에요</b>. 엔진이 한 번에 태울 <b>공기에 비해</b> 연료를 너무 많이 뿌린다는 뜻이에요. 딱 맞는 양은 공기 14.7 : 연료 1이에요. 이보다 연료가 많으면 <b>농후</b>(진함)라고 해요. 라면에 물은 그대로인데 스프만 두 봉지 넣은 것과 같아요.','<b class="q">왜 많이 들어가요?</b>① <b>센서가 틀리게 알림</b><br>· 산소센서가 늘 "연료가 적어요"라고 함 → ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 연료를 계속 늘려요<br>· WTS <span class="ab">(Water Temperature Sensor, 냉각수온 센서)</span>가 따뜻한데 "차가워요"라고 함 → 차가운 엔진용으로 더 줘요<br>· AFS <span class="ab">(Air Flow Sensor, 흡입 공기량 센서)</span>가 공기를 실제보다 많이 잼 → 연료도 그만큼 많이 줘요<br>② <b>부품에서 더 들어감</b><br>· 인젝터가 꽉 안 닫혀 연료가 새요<br>· 연료 압력이 너무 높아 한 번에 많이 나와요<br>· PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 열린 채 고장 나 휘발유 증기가 더 들어와요<b class="q">그게 왜 달걀 냄새가 돼요?</b>① 연료가 많으면 타고 나서 <b>산소가 모자라요</b>.<br>② 덜 탄 가스가 촉매로 가요.<br>③ 산소가 모자란 촉매에서는 휘발유 속 황이 <b>황화수소</b>(달걀 썩는 냄새 가스)로 바뀌어 나와요.<b class="q">그냥 타면요?</b>기름을 더 먹고, 검은 연기가 나거나 점화 플러그가 그을려요. 덜 탄 연료가 촉매 안에서 타면 촉매가 <b>너무 뜨거워져</b> 상할 수 있어요.<b class="q">어떻게 확인해요?</b>진단기에서 연료 보정값·산소센서 값을 보고, 실화가 있는지 봐요. 원인을 고치지 않고 촉매만 바꾸면 또 상해요.']],
+ ord:'차 안으로 들어오는지(안전) → 고장 코드 → 실화·연료 보정값·산소센서 → 촉매 앞뒤 온도',say:'차 안에서도 냄새가 나면 창문을 다 열고 오셔서 바로 점검받으세요. 머리가 아프거나 졸리면 안전한 곳에 세우고 차에서 내려 바깥 공기를 쐬시고, 119나 병원에 도움을 청하세요. 밖에서만 났다면 배기가스를 깨끗하게 하는 장치를 점검해 볼게요.',
+ tip:'촉매는 비싸요. <b>왜 촉매가 상했는지</b>(실화·연료 과다)를 먼저 고쳐야 새 촉매도 오래가요.'},
+{h:'주유하고 나면 시동이 잘 안 걸려요',g:'힘·시동',see:'평소엔 괜찮은데 주유한 <b>직후</b>에만 시동이 한 번에 안 걸리거나, 걸려도 떨려요.',
+ lamps:'<div class="lamp"><svg class="wi y"><use href="#i_mil"/></svg><div><b class="n">엔진 경고등</b><p>증발가스 장치(PCSV <span class="ab">(Purge Control Solenoid Valve, 퍼지 밸브)</span> 등)가 이상하면 켜질 수 있어요</p></div></div>',
+ ask:['주유 직후에만 그러고, 조금 달리면 괜찮아요? <i>→ PCSV가 열린 채 고장일 수 있어요</i>','주유 안 하고 5~10분 세웠다 걸어도 그래요? <i>→ 주유보다 엔진이 뜨거울 때 생기는 문제(연료 압력·센서)일 수 있어요</i>','그 주유소에서 넣은 뒤로 계속 안 좋아요? <i>→ 물이 섞이는 등 연료가 나쁠 수 있어요</i>','주유할 때 딸깍 뒤에 더 넣으세요? <i>→ 캐니스터가 젖었을 수 있어요</i>','엔진 경고등도 켜졌어요? <i>→ 증발가스 쪽 고장 코드</i>'],
+ why:[['PCSV가 열린 채 고장','PCSV는 캐니스터에 모인 휘발유 증기를 엔진으로 보내는 <b>문</b>이에요. 원래 <b>따뜻해진 뒤 가속할 때만</b> 여는 문이라(시험용 증발가스 표) 시동 걸 때는 닫혀 있어야 해요. 그런데 열린 채 고장 나면 증기가 한꺼번에 들어가 <b>연료가 너무 진해져요</b>.','<b class="q">왜 주유 직후에만 그래요?</b>주유하는 동안 탱크에서 증기가 <b>가장 많이</b> 나와 캐니스터에 꽉 차요. 문이 열려 있으면 그게 시동 걸 때 쏟아져 들어가요. 촛불에 기름을 확 부으면 오히려 꺼지는 것과 같아요.<b class="q">왜 PCSV부터 의심해요?</b>배터리·점화 플러그·연료 펌프가 나쁘면 <b>평소에도</b> 시동이 잘 안 걸려요. 주유할 때 달라지는 것은 <b>증기 양</b>이라서 증기를 막는 문부터 봐요. 확정은 점검한 뒤에 해요.<b class="q">어떻게 확인해요?</b>전기를 안 준 PCSV에 <b>손 진공 펌프</b>를 대어 진공이 유지되는지(닫혀 있는지) 봐요. 휘발유 증기가 있어 입으로 불지 않아요. 진단기로 강제로 움직여 열고 닫히는지도 봐요.'],
+  ['캐니스터가 젖음','캐니스터는 휘발유 <b>증기만</b> 붙잡는 <b>숯 통</b>이에요. 딸깍 뒤에 더 넣으면 <b>액체 휘발유</b>가 증기 길로 넘어가 숯이 젖어요. 마른 스펀지는 물을 빨아들이지만, 흠뻑 젖은 스펀지는 더 못 빨아들이는 것과 같아요.','<b class="q">왜 시동이 안 걸려요?</b>① 젖은 숯은 주유할 때 나온 증기를 <b>더 못 붙잡아요</b>.<br>② 못 붙잡은 증기나 액체 휘발유가 PCSV 쪽으로 가요. 엔진에 들어가면 <b>연료가 너무 진해져요</b>.<br>③ 숯이 부서지면 <b>숯 가루</b>가 PCSV에 끼어 문이 덜 닫힐 수 있어요. 그러면 위의 PCSV 고장으로 이어져요.<b class="q">PCSV 고장과 어떻게 달라요?</b>증상만으로는 <b>구별하기 어려워요</b>. 딸깍 뒤에 더 넣는 습관이 있고 차 뒤쪽에서 휘발유 냄새가 나면 캐니스터도 같이 의심해요. PCSV가 잘 닫히면 시동 걸 때는 막아 주니 <b>둘 다</b> 확인해요.<b class="q">어떻게 확인해요?</b>캐니스터와 호스에 액체 휘발유가 있는지 봐요. PCSV 쪽 호스에 <b>숯 가루</b>가 있는지도 봐요. 새는 곳 검사에서는 정상으로 나올 수도 있어요.<b class="q">어떻게 고쳐요?</b>많이 젖었거나 숯이 부서졌으면 보통 캐니스터를 <b>바꿔요</b>. 숯 가루가 나왔으면 호스를 청소하고 PCSV도 같이 봐요. 주유 습관을 안 바꾸면 또 젖을 수 있어요.']],
+ ord:'주유 습관 묻기 → 고장 코드 → PCSV가 닫혀 있는지 → 캐니스터·호스(젖음, 숯 가루)',say:'주유한 직후에만 그렇다면 기름 증기를 엔진으로 보내는 밸브가 열린 채 고장 났을 수 있어요. 진단기로 확인해 볼게요.',
+ tip:'주유는 <b>딸깍에서 멈추시라고</b> 안내해요. 그래야 캐니스터가 안 젖어요.'}
+];
+$('sym').innerHTML=SYM.map(s=>`<div class="fold"><button aria-expanded="false">"${s.h}"</button><div class="fb">
+ <h4>현상</h4><p>${s.see}</p>
+ ${s.lamps?`<h4>이런 경고등이 켜질 수 있어요</h4><div class="lamps">${s.lamps}</div>`:''}
+ <h4>물어볼 것</h4><ul class="ask">${s.ask.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <h4>원인과 이유</h4>${s.why.map(w=>`<div class="cz"><b class="t">${w[0]}</b><p>${w[1]}</p>${w[2]?`<div class="ex">${w[2]}</div>`:''}</div>`).join('')}
+ <h4>보는 순서</h4><div class="ord">${s.ord}</div>
+ ${s.tip?`<div class="key">${s.tip}</div>`:''}
+ <h4>이렇게 안내해요</h4><div class="say2">"${s.say}"</div><button class="prt noprint" data-quiz="${s.g}">📝 이 증상 문제 풀기 →</button></div></div>`).join('');
+document.querySelectorAll('.fold>button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('on')));
+</script>
+<script src="lib/gas.js?v=1216b"></script>
+<script>
+const PG=['exam','adv','know','quizp'],SUB={exam:'base',adv:'sym'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+
+/* ---------- 점검 문제 (o 의 첫 번째가 정답). 새 문제는 반드시 맨 뒤에 붙인다 — 틀린 문제 기록이 번호로 저장됨 ---------- */
+const QZ=makeQuiz({box:'quiz',key:'gas',list:[
+{cat:"시험",g:"기본·공연비",q:"가솔린이 남김없이 다 타는 공기와 연료의 비율은?",o:["14.7 : 1", "12.7 : 1", "15.7 : 1", "10 : 1"],why:"공기 <b>14.7g</b>에 연료 <b>1g</b>이에요. 이론 공연비라고 해요."},
+{cat:"시험",g:"기본·공연비",q:"'14.7 : 1'에서 14.7은 무엇의 무게일까요?",o:["공기", "연료", "산소", "질소"],why:"앞이 <b>공기</b>, 뒤가 연료예요. 산소만이 아니라 공기 전체예요."},
+{cat:"시험",g:"기본·공연비",q:"람다(λ)가 1보다 <b>작으면</b> 어떤 상태일까요?",o:["연료가 많다 (농후)", "연료가 적다 (희박)", "딱 알맞다", "연료가 없다"],why:"λ는 <b>공기</b> 쪽 숫자라고 생각해요. 1보다 작으면 공기가 모자라고 <b>연료가 많아요</b>."},
+{cat:"시험",g:"기본·공연비",q:"연료가 모자란 상태는 λ가 1보다 크고 '희박'이라고 한다.",o:["O", "X"],why:"맞아요. 희박 = 묽음 = <b>λ &gt; 1</b>. 교재에 'λ &lt; 1'로 잘못 적힌 곳이 있으니 조심해요."},
+{cat:"시험",g:"기본·공연비",q:"연료가 많고 공기가 적은 상태를 '희박'이라고 한다.",o:["X", "O"],why:"연료가 많으면 <b>농후</b>(진함)예요."},
+{cat:"시험",g:"기본·공연비",q:"연료가 공기보다 너무 많이 섞인 상태를 두 글자로?",a:["농후", "농후상태", "농후하다", "리치"],why:"진하다는 뜻의 <b>농후</b>예요. 반대는 희박."},
+{cat:"시험",g:"기본·공연비",q:"공기를 250g 빨아들였어요. 알맞은 연료는 약 몇 g일까요?",o:["17g", "1.7g", "170g", "27g"],why:"250 ÷ 14.7 = <b>약 17g</b>이에요."},
+{cat:"시험",g:"기본·공연비",q:"공연비를 맞추는 방법으로 <b>틀린</b> 것은?",o:["연료량에 맞춰 공기를 섞는다", "공기량에 맞춰 연료를 섞는다", "14.7 : 1에 가깝게 맞춘다", "산소센서로 결과를 확인한다"],why:"가솔린 엔진은 <b>공기가 먼저</b>예요. 공기량을 알아내고 연료를 맞춰요."},
+{cat:"시험",g:"기본·공연비",q:"연료가 모자라면(희박) ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 어떻게 할까요?",o:["연료를 늘린다", "연료를 줄인다", "시동을 끈다", "공기를 막는다"],why:"모자라니까 <b>늘려요</b>. 많으면 줄이고요."},
+{cat:"시험",g:"기본·공연비",q:"기본 연료량을 정하는 센서 두 개는?",o:["AFS, CKPS", "산소센서, WTS", "노크 센서, 차속 센서", "WTS, 노크 센서"],why:"<b>공기가 얼마나</b> 들어오고 <b>얼마나 빨리</b> 도는지를 알아야 해요. AFS <span class=\"ab\">(Air Flow Sensor, 흡입 공기량 센서)</span> 대신 MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서를 쓰는 차도 있어요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span> · WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"시험",g:"기본·공연비",q:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>에 정보를 주는 <b>입력</b>이 <b>아닌</b> 것은?",o:["PCSV", "TPS", "WTS", "CKPS"],why:"<b>밸브</b>는 시키는 대로 움직이는 손발(출력)이에요. 센서는 눈·귀(입력).<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> · TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> · WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span> · CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"시험",g:"기본·공연비",q:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 움직이는 <b>출력</b>이 <b>아닌</b> 것은?",o:["차속 센서", "점화 코일", "인젝터", "연료 펌프"],why:"이름이 <b>센서</b>로 끝나면 입력이에요. 차속 센서가 시험에 자주 나와요."},
+{cat:"시험",g:"기본·공연비",q:"피드백 제어를 멈추는 때가 <b>아닌</b> 것은?",o:["냉각수가 충분히 따뜻할 때", "시동을 거는 순간", "연료를 잠깐 끊을 때", "세게 밟아 힘을 낼 때"],why:"<b>따뜻하면</b> 피드백을 해요. 멈추는 건 냉각수가 <b>차가울</b> 때예요."},
+{cat:"시험",g:"기본·공연비",q:"피드백 제어를 하는 까닭은?",o:["촉매가 일을 잘하게 하려고", "배터리를 빨리 채우려고", "엔진 소리를 작게 하려고", "점화 불꽃을 세게 하려고"],why:"14.7 : 1 근처로 맞춰야 <b>촉매</b>가 배기가스를 가장 잘 깨끗하게 해요."},
+{cat:"시험",g:"기본·공연비",q:"배터리 전압이 낮아지면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 인젝터 여는 시간을?",o:["늘린다", "줄인다", "그대로 둔다", "없앤다"],why:"전기가 약하면 인젝터가 <b>늦게 열려요</b>. 그만큼 시간을 늘려 줘요."},
+{cat:"시험",g:"기본·공연비",q:"엔진이 차가울 때 \"연료를 더 줘!\" 하고 알려 주는 센서는?",o:["WTS", "노크 센서", "차속 센서", "CKPS"],why:"<b>냉각수 온도</b>로 엔진이 차가운지 알아요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span> · CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"시험",g:"기본·공연비",q:"온도가 오르면 저항이 내려가는 부품(부특성 서미스터)을 <b>안 쓰는</b> 센서는?",o:["TPS", "WTS", "ATS", "오일 온도 센서"],why:"<b>온도</b> 센서들만 써요. TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>는 각도를 재요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span> · ATS <span class=\"ab\">(Air Temperature Sensor, 흡기온도 센서)</span>"},
+{cat:"시험",g:"기본·공연비",q:"엔진의 연료·점화·공기를 한꺼번에 관리하는 시스템의 영문 약어 세 글자는?",a:["EMS", "이엠에스"],why:"<b>EMS <span class=\"ab\">(Engine Management System, 엔진 관리 시스템)</span></b>예요."},
+{cat:"시험",g:"기본·공연비",q:"엔진 관리 시스템의 장점이 <b>아닌</b> 것은?",o:["연료를 더 많이 쓴다", "연비가 좋아진다", "유해가스가 줄어든다", "에너지를 알뜰히 쓴다"],why:"시험에는 '연료 소비 향상'이라는 말로 나와요. 연료를 더 쓴다는 뜻이라 <b>틀린</b> 보기예요."},
+{cat:"시험",g:"기본·공연비",q:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>직접 하지 않는</b> 일은?",o:["브레이크 힘 조절", "연료 양 조절", "점화 시기 조절", "공회전 조절"],why:"<b>브레이크</b>는 다른 장치가 맡아요."},
+{cat:"시험",g:"산소센서",q:"배기가스 속에 남은 산소를 재는 센서의 이름은?",a:["산소센서", "산소 센서", "O2센서", "O2 센서", "람다센서", "람다 센서"],why:"<b>산소센서</b>예요. 람다 센서라고도 해요."},
+{cat:"시험",g:"산소센서",q:"산소 차이로 전기를 <b>스스로</b> 만드는 산소센서 방식은?",a:["지르코니아", "지르코니아방식", "지르코니아형식", "산화지르코니아", "지르코니아식"],why:"<b>지르코니아</b>. '산소 발전기', '기전력'이라는 말이 나오면 이거예요."},
+{cat:"시험",g:"산소센서",q:"산소에 따라 <b>전기 저항</b>이 변하고, 5V를 받아서 쓰는 산소센서 방식은?",a:["티타니아", "티타니아방식", "티타니아형식", "산화티타니아", "티타니아식"],why:"<b>티타니아</b>. '저항', '5V 공급'이라는 말이 나오면 이거예요."},
+{cat:"시험",g:"산소센서",q:"지르코니아 산소센서가 제대로 일하는 온도는 약 몇 ℃?",o:["370℃", "100℃", "250℃", "1000℃"],why:"<b>370℃</b>쯤이에요. 그래서 히터로 빨리 데워요."},
+{cat:"시험",g:"산소센서",q:"연료가 <b>많을</b> 때(농후) 지르코니아 산소센서 전압은?",o:["약 0.9V", "약 0.1V", "약 0.5V", "약 5V"],why:"연료 <b>많</b> → 전압 <b>높</b>. 최대 1V 가까이 올라가요."},
+{cat:"시험",g:"산소센서",q:"지르코니아 산소센서가 0.1V를 내보내면 연료가 많은(농후) 상태다.",o:["X", "O"],why:"0.1V는 <b>희박</b>이에요. 연료가 적어 산소가 남은 거예요."},
+{cat:"시험",g:"산소센서",q:"산소센서는 차가울 때도 바로 정확하게 일한다.",o:["X", "O"],why:"<b>370℃</b>쯤 되어야 제대로 일해요."},
+{cat:"시험",g:"산소센서",q:"티타니아 산소센서에 주는 전압은?",o:["5V", "1V", "9V", "12V"],why:"<b>5V</b>를 받아서 써요. 스스로 전기를 못 만들어요."},
+{cat:"시험",g:"산소센서",q:"5V를 받아, 산소가 많으면 2.5V를 내는 것은 <b>지르코니아</b> 방식이다.",o:["X", "O"],why:"이건 <b>티타니아</b> 설명이에요. 이름만 바꿔 놓는 함정이 자주 나와요."},
+{cat:"시험",g:"산소센서",q:"산소센서 안에 히터가 있는 까닭은?",o:["빨리 데워 일찍 일하게 하려고", "배기관이 얼지 않게 하려고", "연료를 미리 데우려고", "촉매를 청소하려고"],why:"370℃가 되어야 일하니까 <b>빨리 데우는</b> 거예요."},
+{cat:"시험",g:"산소센서",q:"산소센서 히터를 조절하는 방식은?",o:["켜고 끄기를 빠르게 반복", "시동 뒤 끝까지 켜 두기", "저항을 손으로 바꾸기", "엔진 열만 모아서 쓰기"],why:"켜진 시간의 비율을 바꾸는 <b>PWM <span class=\"ab\">(Pulse Width Modulation, 켜진 시간 조절)</span> 제어</b>(듀티)예요."},
+{cat:"시험",g:"산소센서",q:"'B1S2'는 어디에 있는 산소센서일까요?",o:["1번 줄, 촉매 뒤", "1번 줄, 촉매 앞", "2번 줄, 촉매 뒤", "2번 줄, 촉매 앞"],why:"B는 실린더 <b>줄</b>, S는 <b>센서</b>. S1은 앞, <b>S2는 뒤</b>예요."},
+{cat:"시험",g:"산소센서",q:"촉매 <b>뒤</b>에 있는 산소센서가 하는 일은?",o:["촉매가 일하는지 감시", "연료 압력 재기", "노킹 찾기", "공기량 재기"],why:"정수기의 <b>나온 물</b>을 검사하는 거예요."},
+{cat:"시험",g:"산소센서",q:"뒤쪽 산소센서가 앞쪽과 <b>똑같이 출렁</b>거려요. 먼저 의심할 곳은?",o:["촉매", "앞 산소센서", "뒤 산소센서", "PCSV"],why:"촉매가 <b>거르지 못해서</b> 앞과 뒤가 같아진 거예요.<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>"},
+{cat:"시험",g:"산소센서",q:"산소센서는 흡기관에 달려 새 공기의 산소를 잰다.",o:["X", "O"],why:"<b>배기관</b>에 달려 타고 남은 산소를 재요."},
+{cat:"시험",g:"산소센서",q:"앞쪽 산소센서(0.1~0.9V)가 정상일 때 파형은?",o:["고르게 오르락내리락함", "0V에 붙어 일직선이 됨", "1V에 붙어 일직선이 됨", "계속 올라가기만 함"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 늘렸다 줄였다 하니까 <b>고르게 출렁</b>거려야 정상이에요."},
+{cat:"시험",g:"산소센서",q:"넓은 범위를 재는 <b>광역</b> 산소센서는 무엇으로 공연비를 알까요?",o:["펌핑 전류", "열막의 온도", "흡기관 진공", "엔진 떨림"],why:"<b>펌핑 전류</b>예요. 얼마나 진하고 묽은지까지 알아요."},
+{cat:"시험",g:"산소센서",q:"광역 산소센서는 농후할 때 펌핑 전류가 (+)로 나온다.",o:["X", "O"],why:"농후하면 <b>(−)</b>, 희박하면 (+), 딱 맞으면 0이에요."},
+{cat:"시험",g:"산소센서",q:"광역 산소센서는 리니어(직선처럼 변하는) 방식이다.",o:["O", "X"],why:"맞아요. 뚝 끊기지 않고 <b>완만하게</b> 변해요."},
+{cat:"시험",g:"산소센서",q:"고장 코드 '산소센서 신호값 낮음'이 떴어요. 있을 수 있는 일은?",o:["신호선이 차체(접지)에 닿음", "신호선에 12V가 걸림", "전압이 0.9V를 넘음", "타이어 공기가 빠짐"],why:"신호선이 차체(접지)에 닿으면 전압이 <b>0V</b> 근처에 머물러요."},
+{cat:"시험",g:"산소센서",q:"지르코니아 산소센서에서 <b>저항</b>을 재도 되는 곳은?",o:["히터 열선", "신호가 나오는 선", "배기관", "촉매"],why:"저항은 <b>히터</b>만 재요. 신호는 시동을 걸고 전압으로 봐요."},
+{cat:"시험",g:"산소센서",q:"교재에서 앞 산소센서 <b>히터 저항</b>의 정상값은?",o:["3.3~4.1Ω", "0.5~0.8Ω", "6.9~7.9Ω", "22~26Ω"],why:"교재 값은 <b>3.3~4.1Ω</b>이에요. 차마다 정비지침서를 봐요."},
+{cat:"시험",g:"공기·페달",q:"뜨거운 막이 바람에 <b>식는 정도</b>로 공기량을 재는 방식은?",o:["핫 필름", "베인", "칼만 와류", "MAP 센서"],why:"뜨거운 국을 후후 부는 것과 같아요. 요즘 <b>가장 많이</b> 써요.<br>MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span>"},
+{cat:"시험",g:"공기·페달",q:"공기량을 <b>간접</b>으로 재는 것은?",o:["MAP 센서", "핫 필름", "칼만 와류", "베인"],why:"간접은 <b>MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서 하나뿐</b>이에요. 나머지는 다 직접 재요."},
+{cat:"시험",g:"공기·페달",q:"AFS <span class=\"ab\">(Air Flow Sensor, 흡입 공기량 센서)</span>의 방식이 <b>아닌</b> 것은?",o:["티타니아", "칼만 와류", "베인", "핫 와이어"],why:"<b>티타니아</b>는 산소센서 방식이에요."},
+{cat:"시험",g:"공기·페달",q:"흡기관의 진공(빨아들이는 힘)을 재서 공기량을 계산하는 센서는?",a:["맵 센서", "맵센서", "MAP 센서", "MAP", "맵", "MAPS", "흡기압센서"],why:"<b>MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서</b>예요."},
+{cat:"시험",g:"공기·페달",q:"MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서 값과 <b>함께</b> 공기량 계산에 쓰는 것은?",o:["엔진 회전수와 배기량", "차 속도와 기어", "냉각수와 오일 온도", "핸들 각도와 브레이크"],why:"<b>회전수와 배기량</b>을 같이 계산해요."},
+{cat:"시험",g:"공기·페달",q:"세게 밟는 순간 MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서 전압은?",o:["올라간다", "내려간다", "변하지 않는다", "0V가 된다"],why:"스로틀 밸브가 열리면 빨아들이는 힘(진공)이 약해져서 전압이 <b>올라가요</b>."},
+{cat:"시험",g:"공기·페달",q:"공회전 때 MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span> 센서 전압은 약 얼마일까요? (교재)",o:["0.9~1.5V", "0.2~0.5V", "2~4V", "4~5V"],why:"공회전은 <b>0.9~1.5V</b>, 세게 밟으면 2~4V예요."},
+{cat:"시험",g:"공기·페달",q:"운전자가 <b>페달</b>을 밟은 정도를 알려 주는 센서의 영문 약어는?",a:["APS", "에이피에스"],why:"<b>APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span></b>예요. A = 액셀 페달."},
+{cat:"시험",g:"공기·페달",q:"<b>스로틀 밸브</b>가 열린 정도를 알려 주는 센서의 영문 약어는?",a:["TPS", "티피에스"],why:"<b>TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span></b>예요. T = 스로틀."},
+{cat:"시험",g:"공기·페달",q:"교재에서 APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span> 1번이 0.8V예요. 2번은 약 몇 V가 정상일까요?",o:["0.4V", "0.8V", "1.6V", "2.4V"],why:"2번은 1번의 <b>절반</b>이에요. '2배'라는 함정이 자주 나와요."},
+{cat:"시험",g:"공기·페달",q:"들어오는 공기가 뜨거우면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 연료를 늘린다.",o:["X", "O"],why:"뜨거운 공기는 <b>묽어요</b>. 공기가 적은 셈이라 연료를 <b>줄여요</b>. ATS <span class=\"ab\">(Air Temperature Sensor, 흡기온도 센서)</span>로 알아요."},
+{cat:"시험",g:"공기·페달",q:"TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>를 <b>두 개</b> 넣는 까닭은?",o:["서로 감시해 사고를 막으려고", "공기를 두 배로 넣으려고", "연료를 아끼려고", "부품값을 줄이려고"],why:"하나가 틀린 값을 보내면 차가 튀어 나갈 수 있어요. 그래서 <b>서로 감시</b>해요."},
+{cat:"시험",g:"공기·페달",q:"교재 파형에서 TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> 1번이 0.6V, 2번이 4.4V예요. 두 값을 더하면 항상 약?",o:["5V", "1V", "9V", "12V"],why:"이 방식은 하나가 오르면 하나가 내려가서 합이 <b>약 5V</b>예요."},
+{cat:"시험",g:"공기·페달",q:"페달을 <b>안 밟았을</b> 때 ETC <span class=\"ab\">(Electronic Throttle Control, 전자식 스로틀)</span> 모터의 듀티(켜진 시간 비율)는? (교재)",o:["20%", "50%", "80%", "100%"],why:"안 밟음 <b>20%</b>, 중간 50%, 끝까지 80~90%예요."},
+{cat:"시험",g:"공기·페달",q:"스로틀을 청소한 뒤 꼭 해야 하는 일은?",o:["학습값 초기화", "배터리 교환", "연료 필터 교환", "타이어 교체"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 때 낀 값을 외우고 있어서 <b>지워야</b> 해요. 안 지우면 회전수가 높아져요."},
+{cat:"시험",g:"공기·페달",q:"ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span>에 때(카본)가 끼면?",o:["공회전이 흔들리거나 시동이 꺼짐", "기름을 훨씬 덜 먹게 됨", "브레이크가 잘 안 들게 됨", "점화 코일 전압이 높아짐"],why:"공기 길이 막혀 <b>공회전이 불안</b>해져요."},
+{cat:"시험",g:"공기·페달",q:"ETC <span class=\"ab\">(Electronic Throttle Control, 전자식 스로틀)</span>가 달린 차에 <b>따로 없는</b> 부품은?",o:["ISA", "TPS", "APS", "CKPS"],why:"ETC가 <b>공회전까지</b> 맡아요.<br>ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span> · TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> · APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span> · CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"시험",g:"공기·페달",q:"TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>가 고장 나면 차는?",o:["안전을 위해 힘을 줄인다", "속도를 더 높인다", "라디오가 꺼진다", "연료를 최대로 뿌린다"],why:"<b>안전 모드</b>(페일 세이프)예요. 차가 튀어 나가지 않게 해요."},
+{cat:"시험",g:"공기·페달",q:"APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span> 전선이 끊어지면?",o:["밟아도 속도가 잘 안 오른다", "밟지 않아도 빨라진다", "회전수가 최고로 고정된다", "전압이 12V로 오른다"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 고장을 알아채고 <b>힘을 줄여요</b>. 안전을 위해서예요."},
+{cat:"시험",g:"회전·점화",q:"CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>의 방식이 <b>아닌</b> 것은?",o:["가변 저항 접점식", "홀 센서 방식", "인덕티브 방식", "광학식"],why:"홀, 인덕티브, 광학식 <b>3가지</b>예요. 가변 저항은 TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>에 써요."},
+{cat:"시험",g:"회전·점화",q:"돌기 60개 중 2개를 뺀 톤 휠. 돌기 <b>하나</b>의 각도는?",o:["6°", "1°", "10°", "19°"],why:"360° ÷ 60 = <b>6°</b>예요. 빠진 2개도 있다고 치고 나눠요."},
+{cat:"시험",g:"회전·점화",q:"1번 피스톤이 맨 위(상사점)인 곳은 참조점(빈자리)를 지나 몇 번째 돌기? (교재)",o:["19번째", "2번째", "30번째", "58번째"],why:"<b>19번째</b>예요. 빈자리가 상사점인 건 아니에요."},
+{cat:"시험",g:"회전·점화",q:"전원을 <b>안 줘도</b> 스스로 신호를 만드는 CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>는?",o:["인덕티브 방식", "홀 센서 방식", "광학식", "MAP 센서 방식"],why:"자석과 코일로 <b>전기를 만들어요</b>. 물결 모양 신호예요.<br>MAP <span class=\"ab\">(Manifold Absolute Pressure, 흡기관 압력)</span>"},
+{cat:"시험",g:"회전·점화",q:"<b>홀 센서</b> 방식의 신호 모양은?",o:["네모난 모양", "물결 모양", "뾰족한 산 모양", "평평한 일직선"],why:"켜짐·꺼짐만 있는 <b>디지털</b>(네모) 신호예요."},
+{cat:"시험",g:"회전·점화",q:"<b>1번 실린더</b>가 압축하는 때를 찾아 연료 순서를 정하게 돕는 센서는?",a:["캠축 위치 센서", "캠축위치센서", "캠축 포지션 센서", "CMPS", "CMP", "캠 센서", "캠센서", "캠축센서", "NO.1 TDC 센서"],why:"<b>CMPS <span class=\"ab\">(Camshaft Position Sensor, 캠축 위치 센서)</span></b>예요. 옛날에는 '1번 상사점 센서'라고도 불렀어요."},
+{cat:"시험",g:"회전·점화",q:"CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>는 엔진 맨 위 헤드 커버에 달려 있다.",o:["X", "O"],why:"<b>톤 휠 옆</b>(아래쪽)에 있어요. 위쪽은 CMPS <span class=\"ab\">(Camshaft Position Sensor, 캠축 위치 센서)</span>예요."},
+{cat:"시험",g:"회전·점화",q:"점화 코일이 하는 일은?",o:["낮은 전압을 아주 높게 올린다", "연료를 안개처럼 잘게 뿌린다", "공기의 양을 정확하게 잰다", "엔진 속 온도를 빠르게 낮춘다"],why:"<b>3만~4만V</b>로 올려야 점화 플러그에서 불꽃이 튀어요."},
+{cat:"시험",g:"회전·점화",q:"불이 안 붙은 실린더를 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 무엇으로 알까요?",o:["회전 속도의 변화", "배기가스의 냄새", "연료통의 압력", "냉각수의 온도"],why:"힘이 빠진 순간 <b>회전이 느려지는</b> 걸 CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>가 알아채요."},
+{cat:"시험",g:"회전·점화",q:"노킹이 생기면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은?",o:["점화를 늦춘다", "점화를 앞당긴다", "시동을 끈다", "공기를 더 넣는다"],why:"불을 조금 <b>늦게</b> 붙여요. '지각'이라고 해요."},
+{cat:"시험",g:"회전·점화",q:"노크 센서 속에서 떨림을 전기로 바꾸는 소자는?",a:["압전 소자", "압전소자", "피에조", "피에조 소자", "피에조소자", "압전"],why:"<b>압전 소자</b>(피에조)예요. 누르거나 흔들면 전기가 나와요."},
+{cat:"시험",g:"회전·점화",q:"속도를 줄일 때 시동이 꺼지지 않게(대시포트) 쓰는 신호는?",o:["차속 센서", "노크 센서", "산소센서", "WTS"],why:"<b>차 속도</b>를 보고 스로틀 밸브를 천천히 닫아요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"시험",g:"회전·점화",q:"발을 뗐을 때 연료를 끊는 까닭이 <b>아닌</b> 것은?",o:["엔진 힘을 키우려고", "연료를 아끼려고", "유해가스를 줄이려고", "촉매 과열을 막으려고"],why:"연료를 끊으면 힘이 커지지 않아요. 시험에는 <b>'출력 증가'</b>로 나와요."},
+{cat:"시험",g:"회전·점화",q:"시동은 안 걸고 키만 켜면 연료 펌프는?",o:["2초쯤 돌다 멈춘다", "계속 돈다", "전혀 안 돈다", "10분 동안 돈다"],why:"미리 압력을 만들려고 <b>2초</b>만 돌아요."},
+{cat:"시험",g:"회전·점화",q:"밸브가 <b>열려 있는 시간</b>을 바꾸는 장치는?",o:["CVVD", "CVVT", "CVVL", "VICS"],why:"끝 글자를 봐요. <b>D</b> = 시간(Duration), T = 때(Timing), L = 높이(Lift).<br>CVVD <span class=\"ab\">(Continuously Variable Valve Duration, 밸브 여는 시간 조절)</span> · CVVT <span class=\"ab\">(Continuously Variable Valve Timing, 밸브 시기 조절)</span> · CVVL <span class=\"ab\">(Continuously Variable Valve Lift, 밸브 높이 조절)</span> · VICS <span class=\"ab\">(Variable Intake Control System, 가변 흡기)</span>"},
+{cat:"시험",g:"회전·점화",q:"실린더 <b>안</b>에 연료를 바로 뿌리는 방식은?",o:["GDI", "MPI", "TBI", "ISA"],why:"<b>D</b>가 '직접(Direct)'이에요.<br>GDI <span class=\"ab\">(Gasoline Direct Injection, 가솔린 직접 분사)</span> · MPI <span class=\"ab\">(Multi Point Injection, 다점 분사)</span> · TBI <span class=\"ab\">(Throttle Body Injection, 스로틀 보디 분사)</span> · ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span>"},
+{cat:"시험",g:"회전·점화",q:"TBI <span class=\"ab\">(Throttle Body Injection, 스로틀 보디 분사)</span> 방식은 연료를 어디에 뿌릴까요?",o:["스로틀 밸브 쪽", "실린더 안", "배기관 안", "흡기 밸브 바로 앞"],why:"한꺼번에 뿌리는 <b>옛날 방식</b>이에요. 실린더 안은 GDI <span class=\"ab\">(Gasoline Direct Injection, 가솔린 직접 분사)</span>, 흡기 밸브 앞은 MPI <span class=\"ab\">(Multi Point Injection, 다점 분사)</span>예요."},
+{cat:"시험",g:"진단·숫자",q:"고장 코드 첫 글자가 <b>U</b>예요. 어디가 고장일까요?",o:["통신", "엔진", "하체", "차 몸통"],why:"통신은 N이 아니라 <b>U</b>예요."},
+{cat:"시험",g:"진단·숫자",q:"고장 코드 'P0105'에서 P가 뜻하는 것은? (한글로)",a:["파워트레인", "파워 트레인", "엔진", "엔진 변속기", "동력전달", "powertrain", "power train"],why:"<b>파워트레인</b>, 엔진·변속기 쪽이에요."},
+{cat:"시험",g:"진단·숫자",q:"고장 코드 P0131에서 P 다음의 <b>0</b>은 무슨 뜻일까요?",o:["표준으로 정한 공통 코드", "제작사가 따로 만든 코드", "예전에 났던 고장 코드", "고장이 없다는 표시"],why:"<b>0은 공통</b>, 1은 제작사 코드예요."},
+{cat:"시험",g:"진단·숫자",q:"고장 코드 P0131에서 <b>131</b>은?",o:["고장 내용의 번호", "차를 만든 해", "고장 난 날짜", "고장 난 횟수"],why:"<b>어떤 고장인지</b> 나타내는 번호예요."},
+{cat:"시험",g:"진단·숫자",q:"고장 코드를 뜻하는 영문 약어 세 글자는?",a:["DTC", "디티씨"],why:"<b>DTC <span class=\"ab\">(Diagnostic Trouble Code, 고장 코드)</span></b>예요."},
+{cat:"시험",g:"진단·숫자",q:"엔진에 이상이 있으면 켜지는 <b>경고등</b>의 영문 약어는?",a:["MIL", "엠아이엘", "밀"],why:"<b>MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span></b>이에요."},
+{cat:"시험",g:"진단·숫자",q:"진단기를 꽂는 구멍(커넥터)의 이름은?",o:["DLC", "DTC", "MIL", "ECM"],why:"L은 연결(Link)이에요. <b>DLC <span class=\"ab\">(Data Link Connector, 진단 커넥터)</span></b>.<br>DTC <span class=\"ab\">(Diagnostic Trouble Code, 고장 코드)</span> · MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span> · ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>"},
+{cat:"시험",g:"진단·숫자",q:"고장 코드를 지우고 시동을 걸었더니 <b>또</b> 떴어요. 무슨 뜻일까요?",o:["지금도 고장 나 있다", "지난 고장이다", "진단기가 고장이다", "차가 정상이다"],why:"지워도 다시 뜨면 <b>현재 고장</b>이에요. 안 뜨면 과거 고장으로 봐요. (달려 봐야 뜨는 고장도 있어요.)"},
+{cat:"시험",g:"진단·숫자",q:"'2 드라이빙 사이클' 항목은 언제 경고등이 켜질까요?",o:["두 번의 주행에서 거듭 찾을 때", "고장을 한 번 찾은 바로 그때", "시동을 두 번 껐다 켰을 때마다", "2km를 달릴 때마다"],why:"드라이빙 사이클은 시동→달리기→끄기 <b>한 번의 운행</b>이에요. 한 번 튄 값으로 켜면 괜한 경고가 많아서, 급하지 않은 항목은 <b>두 번의 운행</b>에서 거듭 나와야 켜요. 바로 위험한 고장(심한 실화 등)은 기다리지 않아요."},
+{cat:"시험",g:"진단·숫자",q:"진단기의 '강제 구동'은 무엇을 하는 걸까요?",o:["부품을 억지로 움직이기", "고장 코드를 모두 지우기", "지금 센서값 살펴보기", "시동을 강제로 끄기"],why:"밸브나 펌프를 <b>일부러 움직여</b> 고장인지 봐요."},
+{cat:"시험",g:"진단·숫자",q:"진단기의 '고장 상황 데이터'는?",o:["고장 난 그 순간의 센서값", "지금 이 순간의 센서값", "차의 수리 기록", "부품의 가격표"],why:"고장 난 <b>그때</b>를 사진처럼 찍어 둔 값이에요."},
+{cat:"시험",g:"진단·숫자",q:"공회전 때 인젝터가 열리는 시간은? (교재)",o:["0.72~1.0ms", "10~20ms", "30ms 이상", "0.1~0.3ms"],why:"신교재 값은 <b>0.72~1.0ms</b>예요. (구교재 연료장치는 2.5~6.0ms로 적어요.)"},
+{cat:"시험",g:"진단·숫자",q:"연료 보정값이 크게 <b>(+)</b>예요. 무슨 뜻일까요?",o:["희박해서 연료를 늘리는 중", "농후해서 연료를 줄이는 중", "아주 알맞은 상태", "엔진이 꺼진 상태"],why:"<b>더하기</b>는 연료를 더한다는 뜻이에요. 모자라니까 더하는 거죠."},
+{cat:"어드바이저",g:"경고등",q:"\"노란 엔진 경고등이 켜졌어요. 차는 평소랑 같아요.\" (깜빡이지 않음) 알맞은 안내는?",o:["빨리 점검을 예약하시라고 한다", "지금 세우고 견인하자고 한다", "신경 쓰지 말고 타시라고 한다", "엔진을 바꿔야 한다고 한다"],why:"바로 멈출 일은 아니어도 <b>미루면 안 돼요</b>. 떨리거나 깜빡이면 세우고 전화하시라고 해요."},
+{cat:"어드바이저",g:"경고등",q:"\"엔진 경고등이 <b>깜빡이고</b> 차가 덜덜 떨려요.\" 알맞은 안내는?",o:["안전한 곳에 세우고 견인을 권한다", "더 나빠지기 전에 빨리 달려오시라 한다", "가득 주유하면 괜찮아진다고 한다", "다음 달 정기점검 때 오시라고 한다"],why:"깜빡임은 <b>급한 신호</b>예요. 계속 타면 비싼 촉매가 상해요."},
+{cat:"어드바이저",g:"경고등",q:"엔진 경고등(MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>)이 깜빡일 때 계속 타면 안 되는 까닭은?",o:["안 탄 연료가 촉매를 망가뜨려서", "불빛 때문에 배터리가 금방 닳아서", "떨림 때문에 타이어가 빨리 닳아서", "에어컨 바람이 안 나와서"],why:"안 탄 연료가 <b>촉매 속에서 타면서</b> 촉매가 녹을 수 있어요."},
+{cat:"어드바이저",g:"경고등",q:"빨간 브레이크등과 노란 ABS <span class=\"ab\">(Anti-lock Brake System, 바퀴 잠김 방지 브레이크)</span>등이 <b>같이</b> 켜졌어요. 알맞은 안내는?",o:["급제동하지 말고 세운 뒤 견인을 부른다", "ABS만 고장이니 그냥 타도 된다고 한다", "브레이크를 세게 여러 번 밟으라고 한다", "노란색이 있으니 다음 달에 오라고 한다"],why:"같이 켜지면 앞뒤 브레이크 힘을 나누는 <b>EBD <span class=\"ab\">(Electronic Brake-force Distribution, 제동력 배분 장치)</span></b>도 안 될 수 있어 급제동 때 차가 불안정해요. 색 하나만 보지 말고 같이 켜진 등을 봐요."},
+{cat:"어드바이저",g:"경고등",q:"엔진 오일 경고등이 켜졌는데 오일 <b>양은 정상</b>이에요. 알맞은 안내는?",o:["\"압력 문제일 수 있으니 타지 마세요.\"", "\"양이 정상이니 계속 타셔도 돼요.\"", "\"오일을 더 부으면 바로 꺼져요.\"", "\"경고등 전구만 바꾸면 돼요.\""],why:"이 등은 오일 <b>압력</b>을 알려 줘요. 양이 맞아도 압력이 낮으면 엔진이 망가져요."},
+{cat:"어드바이저",g:"경고등",q:"주유구 뚜껑을 꼭 닫았는데 MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 <b>바로 안 꺼져요</b>. 알맞은 안내는?",o:["\"다시 잠갔는데도 안 꺼지면 점검해 볼게요.\"", "\"뚜껑 탓이 아니니 엔진을 바꿔요.\"", "\"바로 안 꺼지면 시동을 걸지 마세요.\"", "\"꺼질 때까지 주유를 더 하세요.\""],why:"설명서 안내: 뚜껑을 <b>딸깍</b> 소리 나게 다시 잠그고, 그래도 안 꺼지면 <b>점검</b>."},
+{cat:"어드바이저",g:"경고등",q:"\"경고등만 지워 주세요.\" 알맞은 대답은?",o:["\"원인이 남아 있으면 다시 켜져요. 먼저 찾아볼게요.\"", "\"네, 불이 꺼지면 고장도 다 고쳐진 거예요.\"", "\"지우면 달리다 차가 멈춰서 절대 안 돼요.\"", "\"불이 안 보이게 전구를 빼 드릴게요.\""],why:"지우기만 하면 <b>다시 켜지고</b>, 고장 기록까지 사라져요."},
+{cat:"어드바이저",g:"경고등",q:"진단기에 '산소센서 신호 낮음'이 떴어요. 가장 먼저 할 일은?",o:["전선과 연료 쪽도 같이 살핀다", "산소센서를 바로 주문한다", "촉매를 바로 바꾼다", "코드를 지우고 차를 내준다"],why:"코드는 <b>의심할 곳</b>일 뿐이에요. 화재경보기가 울린다고 경보기가 고장은 아니죠?"},
+{cat:"어드바이저",g:"경고등",q:"노란 엔진 경고등 때문에 <b>방문한</b> 고객에게 <b>가장 먼저</b> 물을 것은?",o:["\"계속 켜져 있나요, 깜빡이나요?\"", "\"차를 새 차로 사셨나요, 중고인가요?\"", "\"타이어는 언제, 어디서 바꾸셨어요?\"", "\"세차는 얼마나 자주 하세요?\""],why:"<b>깜빡임</b>이면 촉매가 상할 수 있는 급한 신호라, 이것부터 알아야 해요. (전화라면 먼저 안전한 곳에 세우게 해요)"},
+{cat:"어드바이저",g:"경고등",q:"\"어제는 켜졌는데 오늘은 꺼졌어요.\" 알맞은 안내는?",o:["\"기록이 남아 있을 수 있으니 확인해 볼게요.\"", "\"불이 꺼졌으면 다 나은 거라 괜찮아요.\"", "\"꺼졌다 켜졌으니 엔진을 바꾸셔야 해요.\"", "\"차를 오래 세워 두면 다시는 안 켜져요.\""],why:"꺼져도 <b>지난 고장 기록</b>이 남아 있을 수 있어요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"\"신호 대기 때만 떨리고 달리면 괜찮아요.\" 의심할 것은?",o:["스로틀 밸브의 때", "타이어 공기압", "브레이크 패드", "휠 밸런스"],why:"서 있을 때는 스로틀 밸브가 <b>조금만</b> 열려서 때의 영향이 커요. 코드를 먼저 읽고 봐요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"스로틀 밸브의 때가 달릴 때는 왜 티가 안 날까요?",o:["밸브가 크게 열려서", "때가 날아가서", "연료가 끊겨서", "바퀴가 빨리 돌아서"],why:"밸브가 <b>크게 열리면</b> 때가 조금 있어도 공기가 잘 지나가요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"스로틀 청소 뒤 \"회전수가 높아졌어요.\" 가장 먼저 의심할 까닭은?",o:["학습값을 안 지워서", "오일이 부족해서", "연료를 덜 넣어서", "타이어를 바꿔서"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>때 낀 값</b>을 외우고 있으면 밸브를 너무 많이 열어요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"차가 덜덜 떨리고 경고등이 깜빡여요. 가장 먼저 볼 부품은?",o:["점화 코일과 플러그", "에어컨 필터", "브레이크 오일", "와이퍼 모터"],why:"실린더 하나에 <b>불이 안 붙는</b> 거예요. 불을 붙이는 부품부터 봐요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"1번 실린더에 실화가 나서 1번과 2번 코일을 <b>바꿔 끼웠더니</b> 실화가 2번으로 옮겨 갔어요. 범인은?",o:["옮겨 간 코일", "2번 피스톤", "ECM", "연료 펌프"],why:"고장이 <b>코일을 따라갔으니</b> 그 코일이 문제예요. 바꿔도 1번 그대로면 플러그나 인젝터를 봐요.<br>ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>"},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"떨리는 차의 엔진룸에서 \"쉭~\" 바람 새는 소리가 나요. 의심할 것은?",o:["공기가 새는 호스", "닳은 타이어", "약한 배터리", "오래된 오일"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>모르는 공기</b>가 들어와 연료가 모자라게 돼요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"\"달리다 꺼졌는데 식으니까 다시 걸려요.\" 의심할 센서는?",o:["CKPS", "연료량 센서", "실내 온도 센서", "빗물 센서"],why:"<b>뜨거워지면</b> 신호가 끊기고 식으면 살아나는 경우가 있어요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"\"달리다 시동이 꺼졌어요. 내일 몰고 갈게요.\" 알맞은 대답은?",o:["\"위험하니 견인으로 오시는 게 좋아요.\"", "\"비상등 켜고 천천히 몰고 오세요.\"", "\"빨리 오시게 고속도로로 오세요.\"", "\"식으면 괜찮으니 더 타 보세요.\""],why:"꺼지면 핸들과 브레이크가 <b>무거워져요</b>. 안전이 먼저예요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"에어컨을 켜면 시동이 꺼질 듯 떨려요. 까닭은?",o:["에어컨만큼 공기를 더 못 넣어 줘서", "에어컨이 연료를 다 마셔 버려서", "찬 바람이 엔진을 너무 식혀서", "배기가스가 차 안으로 들어와서"],why:"에어컨은 엔진에 <b>짐을 하나 더</b> 얹는 거예요. 스로틀 밸브가 더 열려야 버텨요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"실린더 4개 중 1개에 불이 안 붙으면 왜 떨릴까요?",o:["세 개만 밀어 힘이 고르지 않아서", "연료통이 점점 가벼워져서", "바퀴 하나가 덜 돌게 돼서", "배터리가 같이 흔들려서"],why:"네 명이 들던 짐을 <b>세 명이</b> 드는 것과 같아요. 절뚝거려요."},
+{cat:"어드바이저",g:"힘·시동",q:"\"끼릭끼릭 <b>돌기는</b> 하는데 시동이 안 걸려요.\" 먼저 볼 쪽은?",o:["연료·불꽃·CKPS", "배터리·시동 모터", "타이어·휠", "에어컨·히터"],why:"엔진이 <b>돌면</b> 배터리는 괜찮은 편이에요. 연료와 불꽃을 봐요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"힘·시동",q:"\"딱딱 소리만 나고 엔진이 <b>안 돌아요</b>.\" 먼저 볼 것은?",o:["배터리", "인젝터", "산소센서", "공기 필터"],why:"엔진을 돌릴 <b>힘(전기)</b>이 없는 거예요. 배터리 → 시동 모터 순서예요."},
+{cat:"어드바이저",g:"힘·시동",q:"시동을 거는데 <b>진단기의 회전수가 0</b>이에요. 의심할 센서는?",o:["CKPS", "산소센서", "노크 센서", "차속 센서"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 엔진이 <b>도는 줄 몰라</b> 연료와 불꽃을 안 줘요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"힘·시동",q:"키를 켰는데 뒷좌석 쪽 \"윙\" 소리가 안 나요. 의심할 것은?",o:["연료 펌프", "점화 코일", "스로틀", "촉매"],why:"키를 켜면 연료 펌프가 <b>약 2초</b> 미리 도는 소리예요(교재). 소리가 작은 차도 있어 연료 압력으로 확인해요."},
+{cat:"어드바이저",g:"힘·시동",q:"갑자기 힘이 빠지고 <b>천천히만</b> 가요. 경고등도 켜졌어요. 무슨 상태일까요?",o:["안전 모드로 힘을 줄인 상태", "기름이 얼어붙은 상태", "주차 모드로 바뀐 상태", "브레이크가 식은 상태"],why:"페달이나 TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>가 이상하면 차가 <b>스스로 힘을 줄여요</b>."},
+{cat:"어드바이저",g:"힘·시동",q:"안전 모드를 고객에게 설명하는 말로 알맞은 것은?",o:["\"차가 스스로 힘을 줄인 거예요. 점검이 필요해요.\"", "\"많이 달려서 쉬는 거예요. 조금 있으면 나아요.\"", "\"엔진이 완전히 망가졌어요. 엔진을 바꿔야 해요.\"", "\"기름을 아끼려고 그래요. 그냥 타셔도 돼요.\""],why:"까닭을 알려 주고, <b>안전한 곳에 세워 점검</b>받게 해요."},
+{cat:"어드바이저",g:"힘·시동",q:"평소엔 괜찮은데 <b>고속에서 세게 밟을 때만</b> 힘이 없어요. 먼저 의심할 것은?",o:["연료가 모자람", "배터리가 약함", "타이어가 새것임", "오일이 새것임"],why:"<b>많이 필요할 때</b>만 모자라는 거예요. 연료 펌프와 필터를 봐요."},
+{cat:"어드바이저",g:"힘·시동",q:"힘이 조금씩 줄고, 공기 필터가 새까매요. 고객에게 할 말은?",o:["\"마스크를 두 겹 쓴 것과 같아요.\"", "\"무거운 신발을 신은 것과 같아요.\"", "\"상한 음식을 먹은 것과 같아요.\"", "\"안경을 안 쓴 것과 같아요.\""],why:"엔진도 <b>숨을 쉬어야</b> 힘이 나요."},
+{cat:"어드바이저",g:"힘·시동",q:"촉매가 <b>막히면</b> 왜 힘이 없을까요?",o:["내쉬지 못해 새 공기를 못 들이마셔서", "연료가 연료통으로 거꾸로 흘러가서", "배터리를 채울 전기가 모자라서", "바퀴가 잠겨 안 굴러가서"],why:"<b>내쉬는 길</b>이 막히면 들이마실 수도 없어요."},
+{cat:"어드바이저",g:"힘·시동",q:"P에 있고 브레이크도 밟았는데 시동이 안 걸린대요. 원인을 절반으로 줄이려면 무엇을 물을까요?",o:["\"끼릭끼릭 도는 소리가 나나요?\"", "\"차 색깔이 어떻게 되세요?\"", "\"앞으로 몇 년 타실 거예요?\"", "\"최근에 세차하셨나요?\""],why:"<b>도는지 안 도는지</b>만 알아도 전기 쪽인지 연료·불꽃·신호 쪽인지 절반으로 줄어요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"기름을 많이 먹고 <b>검은 연기</b>가 나요. 무슨 뜻일까요?",o:["연료가 너무 많이 들어간다", "연료가 너무 적게 들어간다", "냉각수가 타고 있다", "엔진 오일이 타고 있다"],why:"<b>검정 = 연료</b>, 파랑 = 오일이에요. 하양은 따뜻해진 뒤에도 계속 나면 냉각수를 의심해요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"머플러에서 <b>푸른 연기</b>가 계속 나요. 무엇이 타는 걸까요?",o:["엔진 오일", "냉각수", "휘발유", "에어컨 가스"],why:"<b>파랑 = 오일</b>이에요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"산소센서가 낡으면 왜 기름을 많이 먹을까요?",o:["연료를 알맞게 못 맞춰서", "바퀴가 무거워져서", "전기를 많이 써서", "브레이크가 걸려서"],why:"<b>간 보는 혀</b>가 둔해져서 양을 못 맞추는 거예요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>가 늘 \"차갑다\"고 거짓말하면?",o:["연료를 계속 더 뿌린다", "연료를 완전히 끊는다", "브레이크가 안 든다", "문이 안 열린다"],why:"차가울 때는 연료를 <b>더 주니까</b> 기름을 많이 먹어요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"\"휘발유 냄새가 나고 <b>바닥이 젖었어요</b>.\" 알맞은 안내는?",o:["시동 걸지 말고 견인하자고 한다", "창문을 열고 몰고 오라고 한다", "방향제를 두라고 한다", "주유를 더 하라고 한다"],why:"<b>불이 날 수 있어요</b>. 시동도 담배도 안 돼요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"주유기가 '딸깍' 멈춘 뒤 <b>더 넣는 습관</b>이 왜 나쁠까요?",o:["캐니스터가 젖어 고장 나서", "연료통이 부풀어 금세 터져서", "휘발유가 물로 바뀌어서", "엔진이 너무 차가워져서"],why:"휘발유 <b>증기</b>를 모으는 캐니스터에 액체가 들어가면 고장 나요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"언덕에서 힘을 줄 때만 \"따다닥\" 소리가 나요. 가장 의심되는 것은?",o:["노킹", "실화", "누유", "과충전"],why:"남은 연료가 <b>제멋대로</b> 터지는 노킹이에요. 힘을 줄 때 잘 나요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"노킹 소리로 온 고객에게 물어보면 좋은 것은?",o:["\"어떤 휘발유를 넣으세요?\"", "\"타이어는 언제 바꾸셨어요?\"", "\"와이퍼는 잘 움직여요?\"", "\"문은 잘 닫히나요?\""],why:"<b>고급을 넣어야 하는 차</b>에 일반을 넣으면 노킹이 생길 수 있어요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"엔진이 차가운데 <b>냉각팬이 계속</b> 돌아요. 에어컨도 껐어요. 의심할 것은?",o:["WTS", "산소센서", "노크 센서", "APS"],why:"온도를 모르면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>안전하게</b> 팬을 계속 돌려요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span> · APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"연비가 나빠진 고객. <b>가장 간단히</b> 먼저 볼 것은?",o:["타이어 공기압", "엔진 분해", "촉매 교환", "ECM 교환"],why:"<b>쉬운 것부터</b>. 공기압만 낮아도 기름을 더 먹어요.<br>ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>"},
+{cat:"어드바이저",g:"고객 설명",q:"\"산소센서가 뭐예요?\" 가장 쉬운 설명은?",o:["\"연료가 알맞은지 간 보는 혀예요.\"", "\"배기 산소 분압을 재는 소자예요.\"", "\"기전력을 내는 지르코니아예요.\"", "\"람다 값을 피드백하는 거예요.\""],why:"틀린 말은 아니어도 <b>고객이 못 알아들으면</b> 소용없어요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"촉매가 뭐예요?\" 가장 쉬운 설명은?",o:["\"나쁜 가스를 덜 나쁘게 바꿔 줘요.\"", "\"산화와 환원을 하는 장치예요.\"", "\"연료를 뿌리는 분무기예요.\"", "\"불꽃을 만드는 라이터예요.\""],why:"거르는 게 아니라 <b>바꿔 주는</b> 장치예요. 분무기는 인젝터, 라이터는 플러그예요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"점화 플러그가 뭐예요?\"",o:["\"불꽃을 튀기는 라이터예요.\"", "\"연료를 뿌리는 분무기예요.\"", "\"공기를 거르는 마스크예요.\"", "\"온도를 재는 체온계예요.\""],why:"<b>라이터</b>예요. 닳으면 불이 잘 안 붙어요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"인젝터 청소는 왜 해요?\"",o:["\"분무기가 막히면 고르게 못 뿌려요.\"", "\"라이터가 닳으면 불이 안 붙어요.\"", "\"마스크가 막히면 숨을 못 쉬어요.\"", "\"혀가 둔해지면 간을 못 봐요.\""],why:"인젝터는 <b>분무기</b>예요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"코드만 읽는데 진단비를 왜 받아요?\"",o:["\"진짜 원인을 찾아 헛돈을 막아 드리는 거예요.\"", "\"진단하는 기계가 비싸서 어쩔 수 없어요.\"", "\"다른 정비소에 가셔도 다 똑같이 받아요.\"", "\"진단비를 안 내시면 수리를 못 해 드려요.\""],why:"고객에게 <b>무엇이 좋은지</b>를 말해요."},
+{cat:"어드바이저",g:"고객 설명",q:"어드바이저가 <b>하면 안 되는</b> 말은?",o:["\"코드가 떴으니 이 부품이 확실해요.\"", "\"원인을 찾아서 알려 드릴게요.\"", "\"확인되면 먼저 전화 드릴게요.\"", "\"급한 것부터 말씀드릴게요.\""],why:"점검 전에 <b>단정하면</b> 안 돼요. 틀리면 믿음을 잃어요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"산소센서 안 바꾸고 타도 돼요?\" 알맞은 대답은?",o:["\"차는 가지만 기름값이 늘고 촉매까지 상할 수 있어요.\"", "\"달리다 폭발할 수 있으니 절대로 타시면 안 돼요.\"", "\"차가 굴러가기만 하면 아무 상관 없으니 그냥 타세요.\"", "\"며칠 타시면 저절로 나아요.\""],why:"겁주지도, 가볍게 넘기지도 말고 <b>사실대로</b> 말해요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"코일 하나가 고장인데 4개 다 바꿔야 해요?\"",o:["\"꼭은 아니에요. 주행거리를 보고 정해요.\"", "\"네, 무조건 4개 다 바꿔야 해요.\"", "\"하나만 바꾸면 엔진이 망가져요.\"", "\"고장 난 것도 안 바꿔도 돼요.\""],why:"<b>고객이 고르게</b> 해 드려요. 플러그는 같이 닳아서 보통 함께 바꿔요."},
+{cat:"어드바이저",g:"고객 설명",q:"\"고급 휘발유 넣으면 힘이 세져요?\" (일반 휘발유 차)",o:["\"일반용 차는 효과가 거의 없어요.\"", "\"네, 두 배로 세져요.\"", "\"엔진이 바로 망가져요.\"", "\"세 번에 한 번은 꼭 넣으세요.\""],why:"고급은 노킹이 <b>덜 생기는</b> 기름이지, 힘이 센 기름이 아니에요."},
+{cat:"어드바이저",g:"고객 설명",q:"접수증에 적기 가장 좋은 글은?",o:["\"신호 대기 때 떨림, 에어컨 켜면 심함\"", "\"차가 좀 이상하다고 빨리 봐 달라 함\"", "\"스로틀 고장으로 보임, 청소하면 됨\"", "\"손님이 급하다고 하심\""],why:"<b>언제, 어떻게</b> 그런지 고객 말 그대로 적어요. 원인을 미리 정하지 않아요."},
+{cat:"어드바이저",g:"고객 설명",q:"스로틀 청소를 권할 때 가장 쉬운 말은?",o:["\"스로틀 밸브에 낀 때를 닦아 드려요.\"", "\"흡기 계통 카본을 제거해 드려요.\"", "\"전자 제어 스로틀 밸브를 정비해 드려요.\"", "\"아이들 듀티를 낮춰 드리는 작업이에요.\""],why:"어려운 말 대신 <b>눈에 보이는 말</b>로 해요."},
+{cat:"상식",q:"삼원 촉매가 깨끗하게 하는 나쁜 가스 세 가지가 <b>아닌</b> 것은?",o:["이산화탄소", "일산화탄소", "탄화수소", "질소산화물"],why:"일산화탄소·탄화수소·질소산화물 <b>3가지</b>를 처리해요. 이산화탄소는 처리하고 <b>나오는</b> 가스예요."},
+{cat:"상식",q:"'옥탄가가 높다'는 무슨 뜻일까요?",o:["노킹이 잘 안 생긴다", "힘이 더 세다", "값이 더 싸다", "색이 더 진하다"],why:"옥탄가는 <b>노킹을 견디는</b> 정도예요."},
+{cat:"상식",q:"자동차 매연 규제가 시작된 계기가 된 일은?",o:["LA 스모그", "올림픽", "석유 값 하락", "자동차 경주"],why:"1943년 미국 <b>LA(로스앤젤레스)</b>의 누런 스모그예요. 시험에도 나와요."},
+{cat:"상식",q:"겨울 아침 머플러에서 하얀 김이 <b>잠깐</b> 나요.",o:["대개 수증기라 괜찮다", "엔진이 망가졌다", "연료가 샌다", "오일이 탄다"],why:"따뜻해진 뒤에도 <b>계속</b> 나오면 점검해요."},
+{cat:"상식",q:"실린더 <b>안</b>에 연료를 뿌리는 차는 왜 흡기 밸브에 때가 잘 낄까요?",o:["연료가 밸브를 씻어 주지 못해서", "밸브 개수가 두 배로 많아서", "더 더러운 연료를 써서", "엔진이 늘 차가워서"],why:"입구에 뿌리는 차는 <b>연료가 밸브를 씻어</b> 줘요."},
+{cat:"시험",g:"증발가스·밸브",q:"캐니스터가 하는 일은?",o:["휘발유 증기를 모아 둔다", "배기가스를 깨끗하게 한다", "엔진 오일을 식힌다", "흡입 공기를 거른다"],why:"속에 숯(활성탄)이 들어 있어 <b>휘발유 증기</b>를 붙잡아 둬요."},
+{cat:"시험",g:"증발가스·밸브",q:"연료 증발가스의 성분은? (교재)",o:["탄화수소", "일산화탄소", "질소산화물", "이산화탄소"],why:"휘발유가 증발한 것이라 <b>탄화수소<span class=\"ab\">HC (Hydrocarbon, 탄화수소)</span></b>예요."},
+{cat:"시험",g:"증발가스·밸브",q:"모아 둔 휘발유 증기를 <b>흡기관으로</b> 보내는 밸브는?",o:["PCSV", "CCV", "OCV", "ISA"],why:"<b>P</b>CSV의 P는 퍼지(Purge), '내보낸다'는 뜻이에요.<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> · CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span> · OCV <span class=\"ab\">(Oil Control Valve, 오일 밸브)</span> · ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"캐니스터로 <b>바깥 공기</b>가 들어오는 길을 여닫는 밸브는?",o:["CCV", "PCSV", "OCV", "스로틀 밸브"],why:"<b>CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span></b>예요. 새는지 검사할 때 닫아서 밀봉해요.<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> · OCV <span class=\"ab\">(Oil Control Valve, 오일 밸브)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"전기를 안 줬을 때 PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>와 CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>의 상태는?",o:["PCSV 닫힘, CCV 열림", "PCSV 열림, CCV 닫힘", "둘 다 열림", "둘 다 닫힘"],why:"<b>P</b>CSV는 평소 <b>닫힘</b>, <b>C</b>CV는 평소 <b>열림</b>이에요."},
+{cat:"시험",g:"증발가스·밸브",q:"PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>는 켜진 시간의 비율(듀티)이 클수록 많이 열린다.",o:["O", "X"],why:"맞아요. ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>듀티(%)</b>로 얼마나 열지 조절해요."},
+{cat:"시험",g:"증발가스·밸브",q:"PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 주로 <b>열리는</b> 때는?",o:["따뜻해진 뒤 가속할 때", "차가운 엔진을 막 켰을 때", "시동을 끄고 주차할 때", "발을 떼고 속도를 줄일 때"],why:"증기는 <b>진한 연료</b>예요. 차가울 때는 이미 연료를 더 주는 중이고, 공회전은 공기가 적어 증기 조금에도 확 진해져 떨려요. 따뜻할 때 가속하면 공기가 <b>많아</b> 묽게 섞이고, 산소센서가 보고 연료를 줄여 맞춰요. (교재: 흡입 공기량에 비례해 작동)"},
+{cat:"시험",g:"증발가스·밸브",q:"연료탱크 속 <b>압력</b>을 재는 센서는?",o:["FTPS", "TPS", "WTS", "APS"],why:"<b>FTPS <span class=\"ab\">(Fuel Tank Pressure Sensor, 연료탱크 압력 센서)</span></b>예요. F = 연료, T = 탱크.<br>TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> · WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span> · APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"새는지 검사할 때, 탱크 속을 빨아들이려면?",o:["PCSV 열고 CCV 닫기", "PCSV 닫고 CCV 열기", "둘 다 열기", "둘 다 닫기"],why:"엔진 쪽만 열고 바깥 공기는 <b>막아야</b> 속이 빨려요.<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> · CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"빨아들인 뒤 PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>와 CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>를 <b>둘 다 닫았어요</b>. 압력이 금방 돌아오면?",o:["어딘가 새고 있다", "아무 이상 없다", "연료가 가득하다", "배터리가 약하다"],why:"새는 틈으로 공기가 들어와서 <b>압력이 빨리 올라와요</b>."},
+{cat:"시험",g:"증발가스·밸브",q:"PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 <b>열린 채</b> 고장 나면 나타나기 쉬운 증상은?",o:["공회전이 떨린다", "브레이크가 밀린다", "핸들이 무거워진다", "에어컨이 안 나온다"],why:"필요 없을 때도 <b>증기가 계속</b> 들어와 공기와 연료의 비율이 깨져요."},
+{cat:"시험",g:"증발가스·밸브",q:"CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>가 <b>닫힌 채</b> 고장 나면 나타나기 쉬운 증상은?",o:["주유가 잘 안 된다", "엔진 소리가 커진다", "브레이크등이 안 꺼진다", "타이어가 빨리 닳는다"],why:"탱크 속 공기가 <b>빠져나갈 길</b>이 막혀 주유기가 자꾸 '딸깍' 멈춰요."},
+{cat:"시험",g:"증발가스·밸브",q:"차가 <b>뒤집혔을 때</b> 연료가 흘러나오지 않게 막는 것은?",o:["롤 오버 밸브", "스로틀 밸브", "흡기 밸브", "배기 밸브"],why:"영어 '롤 오버'가 <b>뒤집힌다</b>는 뜻이에요."},
+{cat:"시험",g:"증발가스·밸브",q:"연료 증발가스 장치는 디젤 차에 꼭 필요하다.",o:["X", "O"],why:"<b>가솔린</b> 차에만 필요해요. 휘발유는 가만히 둬도 잘 증발하지만, 경유는 <b>훨씬 덜</b> 증발해요. 주유소에서 휘발유 냄새는 확 나도 경유 냄새는 약한 것과 같아요."},
+{cat:"시험",g:"증발가스·밸브",q:"증발가스가 새면 계기판에 무엇이 켜질까요?",o:["<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_oil\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_bat\"/></svg>", "<svg class=\"wi y\"><use href=\"#i_tpm\"/></svg>"],why:"증발가스도 배기가스 문제로 봐서 <b>MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span></b>이 켜져요."},
+{cat:"시험",g:"증발가스·밸브",q:"연료를 세게 뿌려야 해서 <b>고압 연료 펌프</b>가 따로 있는 방식은?",o:["GDI", "MPI", "TBI", "기화기"],why:"실린더 안은 <b>압력이 높아서</b> 더 세게 뿌려야 해요.<br>GDI <span class=\"ab\">(Gasoline Direct Injection, 가솔린 직접 분사)</span> · MPI <span class=\"ab\">(Multi Point Injection, 다점 분사)</span> · TBI <span class=\"ab\">(Throttle Body Injection, 스로틀 보디 분사)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"엔진이 <b>천천히</b> 돌 때 VICS <span class=\"ab\">(Variable Intake Control System, 가변 흡기)</span>는 공기를 어디로 보낼까요?",o:["긴 길", "짧은 길", "배기관", "캐니스터"],why:"천천히 돌 때는 <b>긴 길</b>, 빨리 돌 때는 <b>짧은 길</b>이에요."},
+{cat:"시험",g:"증발가스·밸브",q:"CVVT <span class=\"ab\">(Continuously Variable Valve Timing, 밸브 시기 조절)</span>가 밸브 때를 바꿀 때 <b>오일</b>을 보내는 밸브는?",o:["OCV", "CCV", "PCSV", "ISA"],why:"<b>O</b>CV의 O가 오일이에요.<br>OCV <span class=\"ab\">(Oil Control Valve, 오일 밸브)</span> · CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span> · PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> · ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span>"},
+{cat:"어드바이저",g:"경고등 그림",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>은 어느 것일까요?",o:["<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_oil\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_bat\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_temp\"/></svg>"],why:"<b>노란 엔진 모양</b>이 MIL이에요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>이 등이 켜졌어요. 무슨 뜻일까요?",o:["엔진 전자제어에 고장이 있다", "엔진 오일이 부족하다", "배터리가 충전되지 않는다", "타이어 공기압이 낮다"],why:"<b>MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span></b>이에요. 진단기로 코드를 읽어 원인을 찾아요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>시동을 걸기 전, 키만 켰더니 이 등이 켜졌어요.",o:["정상이다", "엔진이 고장이다", "오일이 없다", "연료가 없다"],why:"전구가 살아 있는지 보여 주는 거예요. 요즘 차는 <b>약 3초 뒤</b>, 교재는 <b>시동을 걸면</b> 꺼진다고 써요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_oil\"/></svg>달리다가 이 등이 켜졌어요. 알맞은 안내는?",o:["안전한 곳에 세우고 시동을 끈다", "가까운 정비소까지 달려간다", "며칠 뒤에 점검을 받는다", "워셔액을 채우고 계속 달린다"],why:"<b>엔진 오일 압력</b> 경고등이에요. 계속 달리면 엔진이 망가질 수 있어요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_temp\"/></svg>이 등이 켜졌어요. <b>하면 안 되는</b> 것은?",o:["냉각수 뚜껑을 바로 연다", "안전한 곳에 세운다", "에어컨을 끈다", "김이 나는지 본다"],why:"뚜껑을 열면 <b>뜨거운 물이 솟아 화상</b>을 입어요. 팬에도 손대지 않아요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_bat\"/></svg>달리다가 이 등이 켜졌어요. 무슨 문제일까요?",o:["배터리 충전이 안 된다", "엔진 오일이 새고 있다", "브레이크액이 모자란다", "에어백이 고장 났다"],why:"<b>발전기나 벨트</b>를 의심해요. 시동이 꺼질 수 있으니 안전한 곳에 세우고 견인을 권해요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_brk\"/></svg>이 등이 켜졌어요. <b>가장 먼저</b> 볼 것은?",o:["주차 브레이크가 걸려 있는지", "타이어 공기압이 낮은지", "엔진 오일이 부족한지", "주유구 뚜껑이 열렸는지"],why:"주차 브레이크를 <b>풀어도</b> 켜져 있으면 운전하면 안 돼요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_abs\"/></svg>이 등만 켜졌어요. 알맞은 설명은?",o:["급제동 때 바퀴가 잠길 수 있다", "브레이크가 전혀 듣지 않는다", "주차 브레이크가 걸려 있다", "브레이크등이 켜지지 않는다"],why:"<b>보통 브레이크는 돼요</b>. 바퀴 잠김을 막는 장치만 고장 난 거예요. 빨간 브레이크등까지 켜지면 더 위험해요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_air\"/></svg>이 등이 켜졌어요. 무슨 문제일까요?",o:["에어백이 안 터질 수 있다", "안전띠를 안 맨 사람이 있다", "뒷좌석 문이 덜 닫혀 있다", "의자 열선이 켜져 있다"],why:"<b>에어백</b>이나 안전띠를 당겨 주는 장치 고장이에요. 미루지 말고 점검해요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_tpm\"/></svg>이 등이 켜졌어요. 가장 먼저 볼 것은?",o:["타이어 공기압", "엔진 오일", "냉각수 양", "점화 플러그"],why:"<b>TPMS <span class=\"ab\">(Tire Pressure Monitoring System, 타이어 공기압 감시)</span></b>예요. 공기압부터 보고, 못이 박혔는지도 봐요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_vdc\"/></svg>눈길에서 이 등이 <b>깜빡였어요</b>.",o:["미끄러짐을 막는 중이다", "엔진이 고장 났다", "타이어가 터졌다", "연료가 부족하다"],why:"<b>VDC <span class=\"ab\">(Vehicle Dynamic Control, 차체 자세 제어)</span></b>가 일하는 중이에요. 계속 <b>켜져</b> 있으면 고장이에요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi r\"><use href=\"#i_mdps\"/></svg>이 등이 켜지면 무엇이 달라질까요?",o:["핸들이 무거워질 수 있다", "에어컨이 안 나올 수 있다", "브레이크등이 안 켜질 수 있다", "시동이 안 꺼질 수 있다"],why:"<b>MDPS <span class=\"ab\">(Motor Driven Power Steering, 전동 핸들)</span></b>, 전동 핸들 고장이에요. 깜빡여도 고장이에요. 안전한 곳에 세우고 점검을 권해요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_imm\"/></svg>시동이 안 걸리고 이 등이 깜빡여요. 무슨 뜻일까요?",o:["차가 키를 못 알아본다", "연료가 모자란다", "엔진 오일이 부족하다", "문이 덜 닫혔다"],why:"<b>이모빌라이저</b>예요. 다른 키가 있으면 써 봐요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi b\"><use href=\"#i_high\"/></svg>이 파란 등은 무슨 뜻일까요?",o:["상향등이 켜져 있다", "엔진이 차갑다", "안개등이 고장이다", "에어컨이 켜졌다"],why:"고장이 아니에요. 앞차가 눈부시니 <b>안 쓸 때는 꺼요</b>."},
+{cat:"어드바이저",g:"경고등 그림",q:"이 중 <b>가장 급한</b> 것은?",o:["<svg class=\"wi r\"><use href=\"#i_oil\"/></svg>", "<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>", "<svg class=\"wi y\"><use href=\"#i_fuel\"/></svg>", "<svg class=\"wi b\"><use href=\"#i_high\"/></svg>"],why:"<b>빨간색</b>이 가장 급해요. 오일이 안 돌면 엔진이 금방 망가져요."},
+{cat:"어드바이저",g:"경고등 그림",q:"고장이 <b>아닌</b> 것은?",o:["<svg class=\"wi g\"><use href=\"#i_fog\"/></svg>", "<svg class=\"wi r\"><use href=\"#i_bat\"/></svg>", "<svg class=\"wi y\"><use href=\"#i_abs\"/></svg>", "<svg class=\"wi y\"><use href=\"#i_mil\"/></svg>"],why:"<b>초록색</b>은 켜져 있다는 표시예요. 이건 안개등이에요."},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 <b>깜빡이고</b> 덜덜 떨려요. 가장 의심되는 문제는?",o:["실화(불이 안 붙음)", "증발가스가 새는 것", "워셔액이 없는 것", "공기압이 낮은 것"],why:"불이 안 붙은 연료가 <b>촉매를 상하게</b> 해서 급하다고 깜빡여요."},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌는데 차는 멀쩡하고, <b>어제 주유</b>했대요. 먼저 볼 것은?",o:["주유구 뚜껑", "점화 코일", "촉매", "타이어"],why:"뚜껑이 덜 닫히면 <b>휘발유 증기가 새서</b> MIL이 켜질 수 있어요."},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌고 <b>기름을 많이</b> 먹는대요. 의심할 부품은?",o:["산소센서", "에어백", "와이퍼", "안개등"],why:"산소센서가 이상하면 <b>연료 양을 못 맞춰요</b>."},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌고 \"주유할 때 자꾸 <b>딸깍 멈춰요</b>.\" 의심할 부품은?",o:["CCV", "TPS", "CKPS", "노크 센서"],why:"CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>가 막히면 탱크 속 공기가 <b>빠질 길</b>이 없어요.<br>TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> · CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌고 <b>공회전이 떨려요</b>. 주유한 뒤엔 시동도 잘 안 걸려요. 의심할 부품은?",o:["PCSV", "APS", "WTS", "에어백"],why:"PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 <b>열린 채</b> 고장 나면 휘발유 증기가 너무 많이 들어와요.<br>APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span> · WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"어드바이저",g:"경고등 원인",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌고 촉매 성능이 떨어졌다는 코드가 떴어요. 촉매를 바꾸기 <b>전에</b> 꼭 볼 것은?",o:["실화처럼 촉매를 망가뜨린 원인", "뒷바퀴 타이어의 공기압과 닳은 정도", "에어컨 필터가 더러워진 정도", "와이퍼 고무가 닳은 정도"],why:"원인을 안 고치면 <b>새 촉매도 또 망가져요</b>."},
+{cat:"어드바이저",g:"접수·보증",q:"고치다가 <b>다른 고장</b>을 찾았어요. 어떻게 할까요?",o:["금액을 알리고 허락을 받는다", "급하니까 먼저 고쳐 놓는다", "고친 뒤 명세서에만 적는다", "말하지 않고 그냥 둔다"],why:"고객이 <b>허락한 것만</b> 고쳐요. 법으로 정해져 있어요."},
+{cat:"어드바이저",g:"접수·보증",q:"고치기 <b>전에</b> 고객에게 주는 것은?",o:["견적서", "명세서", "보험증서", "자동차등록증"],why:"<b>전에는 견적서, 뒤에는 명세서</b>예요."},
+{cat:"어드바이저",g:"접수·보증",q:"무상수리를 할 때는 견적서를 안 줘도 된다.",o:["O", "X"],why:"맞아요. 무상수리와 오일 교환 같은 <b>가벼운 일</b>은 안 줘도 돼요."},
+{cat:"어드바이저",g:"접수·보증",q:"어떤 부품을 쓸지(새 부품·중고·재생) 누가 고를까요?",o:["고객", "정비사", "부품 가게", "보험사"],why:"정비소는 고를 수 있게 <b>알려 줘야</b> 해요."},
+{cat:"어드바이저",g:"접수·보증",q:"새 차(8개월, 1만 km)를 잘못 고쳐 고장이 났어요. 무상 기간은 며칠?",o:["90일", "60일", "30일", "7일"],why:"차령 <b>1년 미만 또는 2만 km 이내</b>면 정비한 날부터 <b>90일</b>이에요."},
+{cat:"어드바이저",g:"접수·보증",q:"5년 된 차(9만 km)를 잘못 고쳐 고장이 났어요. 무상 기간은 며칠?",o:["30일", "60일", "90일", "1년"],why:"차령 <b>3년 이상 또는 6만 km 이상</b>이면 정비한 날부터 <b>30일</b>이에요. 새 차일수록 길어요."},
+{cat:"어드바이저",g:"접수·보증",q:"무상 기간 안에 생긴 고장은 무엇이든 다 무료다.",o:["X", "O"],why:"<b>정비를 잘못해서</b> 생긴 고장만 무료예요."},
+{cat:"어드바이저",g:"접수·보증",q:"4년 된 현대 휘발유차(7만 km)의 <b>촉매</b>가 고장 났어요. 먼저 할 일은?",o:["배출가스 부품 보증을 조회한다", "새 촉매 값을 바로 받는다", "중고 촉매를 바로 주문한다", "보증이 끝났다고 말한다"],why:"촉매는 <b>7년 또는 12만 km</b>까지 보증될 수 있어요."},
+{cat:"어드바이저",g:"접수·보증",q:"휘발유 <b>승용차(일반 기준)</b> 산소센서의 배출가스 부품 보증은?",o:["5년 또는 8만 km", "1년 또는 1만 km", "7년 또는 12만 km", "20년 또는 30만 km"],why:"촉매·ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 <b>7년/12만</b>, 산소센서 등은 <b>5년/8만</b>이에요. 차마다 다르니 조회해요."},
+{cat:"어드바이저",g:"접수·보증",q:"차가 리콜 대상인지 어디서 볼까요?",o:["자동차리콜센터", "주유소", "운전면허시험장", "보험사 앱"],why:"<b>car.go.kr</b>에서 차 번호로 찾아요. 리콜이면 무료예요."},
+{cat:"어드바이저",g:"접수·보증",q:"\"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌는데 내일 검사예요. 코드만 지워 주세요.\" 알맞은 대답은?",o:["\"원인을 고치고 받으시는 게 좋아요.\"", "\"지우면 무조건 합격하니 걱정 마세요.\"", "\"MIL은 검사와 아무 상관이 없어요.\"", "\"검사를 안 받으셔도 괜찮아요.\""],why:"지워도 <b>고친 게 아니라</b> 다시 켜질 수 있어요. 합격은 검사소가 정해요."},
+{cat:"어드바이저",g:"접수·보증",q:"\"달리는데 경고등이 켜졌어요!\" 전화가 왔어요. <b>가장 먼저</b> 할 말은?",o:["\"안전한 곳에 먼저 세워 주세요.\"", "\"지금 사진을 찍어 보내 주세요.\"", "\"차 번호를 불러 주세요.\"", "\"몇 년 된 차인가요?\""],why:"<b>안전이 먼저</b>예요. 사진은 세운 다음이에요."},
+{cat:"어드바이저",g:"접수·보증",q:"고속도로에서 차가 멈췄대요. 알맞은 안내는?",o:["비상등 켜고 가드레일 밖으로", "차 안에서 안전띠 매고 기다리기", "차 뒤에 서서 손 흔들기", "갓길에서 직접 고쳐 보기"],why:"뒤차가 <b>부딪힐 수</b> 있어요. 한국도로공사 1588-2504에 도움을 청해요."},
+{cat:"어드바이저",g:"접수·보증",q:"진단비는 언제 말하는 게 좋을까요?",o:["진단하기 전에", "수리가 끝난 뒤에", "고객이 따질 때", "말하지 않는다"],why:"말없이 받은 돈 때문에 <b>다툼</b>이 많이 생겨요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"배기가스에서 <b>달걀 썩는 냄새</b>가 나요. 의심할 것은?",o:["촉매", "워셔액", "타이어", "에어컨 필터"],why:"촉매가 휘발유 속 <b>황</b>을 제대로 못 바꾸면 나는 냄새예요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"요즘 가솔린차에서 공기 필터가 막히면 <b>가장 잘</b> 나타나는 것은?",o:["힘이 떨어진다", "기름값이 두 배가 된다", "브레이크가 밀린다", "핸들이 무거워진다"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 공기량에 맞춰 연료를 줄여서 <b>연비보다 힘</b>이 떨어져요. (미국 정부 연비 자료)"},
+{cat:"어드바이저",g:"힘·시동",q:"\"밟으면 엔진 소리만 커지고 속도가 안 붙어요.\" 먼저 의심할 곳은?",o:["변속기 쪽(미끄러짐)", "점화 쪽(플러그 마모)", "산소센서 쪽(신호)", "주유구 쪽(뚜껑)"],why:"엔진은 힘을 내는데 <b>바퀴까지 못 가는</b> 거예요. 회전수와 속도를 같이 봐요."},
+{cat:"어드바이저",g:"힘·시동",q:"주유한 <b>직후에만</b> 시동이 잘 안 걸려요. 의심할 부품은?",o:["PCSV", "CKPS", "노크 센서", "APS"],why:"PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 열린 채 고장 나면 주유 때 생긴 증기가 <b>한꺼번에</b> 들어가 연료가 너무 진해져요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span> · APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>"},
+{cat:"어드바이저",g:"힘·시동",q:"기어가 P인데 시동 모터가 안 돌고, N에서는 돌아요. 의심할 것은?",o:["인히비터 스위치", "연료 펌프", "산소센서", "촉매"],why:"P·N에서만 시동 모터에 전기가 가게 하는 스위치예요."},
+{cat:"어드바이저",g:"힘·시동",q:"스마트키 건전지가 다 닳아 시동이 안 걸려요. 알맞은 안내는?",o:["키로 시동 버튼을 직접 눌러 보시라고 한다", "차 배터리를 새로 사 오시라고 한다", "시동 모터를 바꿔야 한다고 말씀드린다", "견인만 방법이라고 말씀드린다"],why:"키를 버튼에 대면 가까이서 알아봐요(현대 설명서)."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"코일·플러그·인젝터를 봐도 한 실린더만 계속 실화가 나요. 다음에 볼 것은?",o:["압축 압력", "타이어 공기압", "에어컨 냉매", "휠 밸런스"],why:"실린더가 <b>꽉 눌러 주지 못하면</b> 연료와 불꽃이 있어도 힘이 약해요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"\"달리다 꺼졌는데 계기판도 다 꺼지고 시계가 처음으로 돌아갔어요.\" 먼저 볼 곳은?",o:["배터리 단자·퓨즈", "CKPS와 그 커넥터", "인젝터와 연료 압력", "점화 플러그와 코일"],why:"계기판까지 꺼졌으면 엔진보다 <b>전기가 끊긴</b> 거예요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"겨울에 히터가 미지근하고 온도 바늘이 평소보다 낮아요. 기름도 많이 먹어요. 의심할 것은?",o:["서모스탯이 열린 채 고장", "냉각팬이 안 도는 고장", "노크 센서 신호 고장", "주유구 뚜껑 덜 닫힘"],why:"엔진이 늘 <b>미지근해서</b> ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 연료를 더 줘요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"\"차 <b>안에서</b> 배기가스 냄새가 나요.\" 알맞은 안내는?",o:["창문을 다 열고 달려 바로 점검받으시라고 한다", "창문을 닫고 내부 순환 버튼을 켜시라고 한다", "다음 달 정기 점검 때 같이 보자고 말씀드린다", "냄새가 다 빠질 때까지 계속 타시라고 한다"],why:"설명서 안내: <b>창문을 다 연 상태로 주행</b>하고 <b>즉시 점검</b>. 위험한 일산화탄소는 <b>냄새가 없어서</b>, 배기 냄새가 나면 같이 들어오고 있다고 봐요. 머리가 아프거나 졸리면 세우고 내려요. 냄새가 나면 이미 들어오고 있는 거예요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"\"언덕에서 따다닥 소리가 나요.\" 이 중 <b>바로 세우게</b> 해야 하는 경우는?",o:["오일 경고등도 같이 켜졌다", "고급 휘발유를 안 넣었다", "힘줄 때만 난다", "주행거리가 많다"],why:"오일이 모자라 부품끼리 <b>부딪히는</b> 소리일 수 있어요. 노킹이 아닐 수 있어요."},
+{cat:"시험",g:"기본·공연비",q:"공연비 그래프에서 <b>CO <span class=\"ab\">(Carbon monoxide, 일산화탄소)</span></b>가 가장 많은 쪽은?",o:["진할 때(농후)", "14.7일 때", "조금 묽을 때", "아주 묽을 때"],why:"산소가 모자라 연료가 <b>덜 타서</b> 생겨요."},
+{cat:"시험",g:"기본·공연비",q:"공연비 그래프에서 <b>NOx <span class=\"ab\">(Nitrogen Oxides, 질소산화물)</span></b>가 가장 많은 곳은?",o:["14.7보다 조금 묽을 때", "14.7보다 아주 진할 때", "14.7보다 아주 묽을 때", "딱 14.7일 때"],why:"산소가 <b>남고</b> 불이 <b>아주 뜨거울</b> 때 질소까지 타요. 교재 그래프에서는 약 16이에요."},
+{cat:"시험",g:"기본·공연비",q:"HC <span class=\"ab\">(Hydrocarbon, 탄화수소)</span>는 혼합기가 묽을수록 계속 줄어든다.",o:["X", "O"],why:"너무 묽으면 <b>불이 잘 안 붙어</b> 타지 않은 연료가 나가서 다시 늘어요(교재)."},
+{cat:"시험",g:"기본·공연비",q:"14.7을 맞추는 가장 큰 까닭은?",o:["촉매가 세 가스를 함께 줄이게", "연료를 가장 많이 아끼게", "엔진 힘을 가장 세게 내게", "엔진 소리를 가장 줄이게"],why:"14.7 근처에서만 촉매가 CO <span class=\"ab\">(Carbon monoxide, 일산화탄소)</span>·HC <span class=\"ab\">(Hydrocarbon, 탄화수소)</span>·NOx <span class=\"ab\">(Nitrogen Oxides, 질소산화물)</span>를 <b>한꺼번에</b> 줄여요."},
+{cat:"시험",g:"공기·페달",q:"ETC <span class=\"ab\">(Electronic Throttle Control, 전자식 스로틀)</span>가 달린 차에서 TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span>가 하는 일은?",o:["모터가 시킨 만큼 열었는지 확인", "페달을 얼마나 밟았는지 측정", "공기 온도를 측정", "연료 압력을 측정"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 모터에 <b>시키고</b>, TPS로 <b>진짜 열린 만큼</b> 확인해요. 페달은 APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>예요."},
+{cat:"시험",g:"공기·페달",q:"ETC <span class=\"ab\">(Electronic Throttle Control, 전자식 스로틀)</span> 차에 ISA <span class=\"ab\">(Idle Speed Actuator, 공회전 조절 밸브)</span>가 필요 없는 까닭은?",o:["모터가 스로틀을 직접 조금 열어서", "공회전을 아예 안 해서", "APS가 공기를 대신 넣어서", "터보가 공기를 넣어서"],why:"예전엔 닫힌 스로틀 <b>옆길</b>을 ISA가 열었어요. ETC는 스로틀 자체를 조금 열어요.<br>APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"터보가 돌 때 증발가스를 2차 퍼지 라인으로 보내는 부품은?",o:["듀얼 퍼지 이젝터", "CCV", "롤 오버 밸브", "FTPS"],why:"터보가 공기를 밀어 넣으면 흡기관에 <b>진공이 없어</b> PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> 길로 못 빨아요. 그래서 이젝터를 써요(교재).<br>CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span> · FTPS <span class=\"ab\">(Fuel Tank Pressure Sensor, 연료탱크 압력 센서)</span>"},
+{cat:"시험",g:"증발가스·밸브",q:"터보가 돌 때 1차 퍼지 라인(PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span> 라인)으로 증기를 못 보내는 까닭은?",o:["흡기관에 진공이 안 생겨서", "연료탱크가 비어서", "PCSV가 고장 나서", "캐니스터가 꽉 차서"],why:"증기는 흡기관의 <b>빨아들이는 힘</b>으로 들어가요. 터보는 공기를 밀어 넣어 그 힘이 없어져요."},
+{cat:"시험",g:"증발가스·밸브",q:"VICS <span class=\"ab\">(Variable Intake Control System, 가변 흡기)</span>가 천천히 달릴 때 <b>긴 길</b>을 쓰는 까닭은?",o:["공기가 박자 맞춰 밀고 들어와서", "공기를 덜 넣어 연료를 아끼려고", "흡기 소리를 줄여 조용하게 하려고", "촉매를 빨리 데워 주려고"],why:"공기도 무게가 있어 달려오던 힘으로 <b>더 밀고</b> 들어와요. 느린 박자에는 긴 길이 맞아요."},
+{cat:"시험",g:"증발가스·밸브",q:"VICS <span class=\"ab\">(Variable Intake Control System, 가변 흡기)</span>의 가변 밸브를 움직이는 힘은? (교재)",o:["진공", "오일 압력", "연료 압력", "배기가스"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span> → 솔레노이드 밸브 → <b>진공</b> → 흡기관 속 가변 밸브예요."},
+{cat:"어드바이저",g:"경고등",q:"엔진이 과열돼 세우고 에어컨을 껐어요. <b>김이 나고</b> 냉각수가 새요. 다음은?",o:["시동을 끄고 견인을 부른다", "시동을 켠 채 냉각수 뚜껑을 연다", "찬물을 라디에이터에 급하게 붓는다", "창문을 열고 정비소까지 달린다"],why:"김·누수·팬 고장이 있으면 <b>시동을 끄고 견인</b>해요. 셋 다 없고 팬이 잘 돌면 시동을 켠 채 식혀요(현대 설명서)."},
+{cat:"어드바이저",g:"경고등",q:"과열로 세웠는데 김도 안 나고 <b>팬도 잘 돌아요</b>. 알맞은 안내는?",o:["시동을 켠 채 보닛을 열어 식힌다", "바로 시동을 끄고 차를 떠난다", "냉각수 뚜껑을 열어 뜨거운 김을 뺀다", "찬물을 엔진 위에 바로 부어 식힌다"],why:"갑자기 끄면 물이 안 돌아 <b>더 뜨거워질 수</b> 있어요. 김·누수가 없으면 시동을 켠 채 보닛을 열어 식혀요(현대 설명서). 그래도 안 내려가면 꺼요."},
+{cat:"어드바이저",g:"경고등",q:"엔진이 뜨거울 때 찬 냉각수를 빨리 부으면 빨리 식어서 좋다.",o:["X", "O"],why:"뜨거운 엔진에 찬물을 급히 부으면 <b>금이 갈 수</b> 있어요(현대 설명서). 식은 뒤 천천히 넣어요."},
+{cat:"어드바이저",g:"경고등",q:"막히는 길에서만 온도 바늘이 오르고, 달리면 내려가요. 먼저 의심할 것은?",o:["냉각팬 쪽", "주유구 뚜껑", "산소센서", "이모빌라이저"],why:"달릴 때는 바람이 저절로 들어와 식혀요. <b>서 있을 때만</b> 뜨거우면 바람을 만드는 팬을 봐요."},
+{cat:"어드바이저",g:"경고등",q:"엔진은 뜨거운데 라디에이터 <b>아래 호스가 차가워요</b>. 의심할 것은?",o:["서모스탯이 닫힌 채 고장", "서모스탯이 열린 채 고장", "냉각팬 릴레이 붙음", "WTS 단선"],why:"문(서모스탯)이 닫혀 있어 뜨거운 물이 라디에이터로 <b>못 가는</b> 거예요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"어드바이저",g:"경고등",q:"새는 곳이 없는데 냉각수가 줄고, 보조 탱크에 <b>거품</b>이 계속 올라와요. 의심할 것은?",o:["헤드 개스킷 손상", "서모스탯 열림 고장", "냉각팬 고장", "연료 펌프 약함"],why:"폭발 가스가 냉각수 길로 <b>새어 들어가</b> 거품이 생겨요."},
+{cat:"어드바이저",g:"경고등",q:"<svg class=\"wi y\"><use href=\"#i_tpm\"/></svg>이 등이 약 1분 <b>깜빡이다가</b> 계속 켜져요. 무슨 뜻일까요?",o:["TPMS 장치 자체 고장", "타이어 공기압이 낮음", "엔진 오일 부족", "워셔액 부족"],why:"처음부터 켜지면 공기압 부족, <b>깜빡이다 켜지면</b> TPMS <span class=\"ab\">(Tire Pressure Monitoring System, 타이어 공기압 감시)</span> 고장이에요(현대 설명서)."},
+{cat:"어드바이저",g:"경고등",q:"<svg class=\"wi y\"><use href=\"#i_vof\"/></svg>이 등이 켜졌어요. 먼저 해 볼 것은?",o:["VDC 버튼을 다시 누른다", "엔진 오일을 바로 보충한다", "타이어 공기를 조금 뺀다", "배터리를 새것으로 바꾼다"],why:"운전자가 VDC <span class=\"ab\">(Vehicle Dynamic Control, 차체 자세 제어)</span>를 <b>꺼 둔</b> 거예요. 다시 눌러도 안 꺼지면 점검해요."},
+{cat:"어드바이저",g:"경고등",q:"정비를 받은 <b>바로 다음 날</b> MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜졌어요. 먼저 볼 곳은?",o:["작업한 곳 근처 커넥터·호스", "네 바퀴 타이어 공기압", "앞 유리 와이퍼 고무", "운전석 에어백 커버"],why:"작업하며 뺐던 커넥터·호스가 <b>덜 꽂혔을</b> 수 있어요. 코드가 가리키는 곳이 작업한 곳 근처인지 봐요."},
+{cat:"어드바이저",g:"경고등",q:"코드를 지우기 <b>전에</b> 꼭 할 일은?",o:["코드와 그때 기록을 적어 둔다", "배터리 단자를 먼저 떼어 둔다", "촉매를 먼저 새것으로 바꾼다", "연료를 가득 채워 시험한다"],why:"지우면 고장 난 순간의 기록도 사라질 수 있어요. <b>먼저 적어 두고</b> 지워요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"AFS <span class=\"ab\">(Air Flow Sensor, 흡입 공기량 센서)</span>를 쓰는 차에서 공기가 새면 <b>연료가 모자라는</b> 곳은?",o:["AFS를 지난 뒤 호스·개스킷", "공기 필터 앞쪽 입구", "배기 머플러 끝부분", "실내 에어컨 필터의 덮개 안쪽"],why:"AFS 앞 공기는 AFS가 <b>재니까</b> 연료가 맞아요. <b>지난 뒤</b>에 새야 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 모르는 공기가 들어가요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"공기가 새면 왜 <b>서 있을 때</b> 더 떨릴까요?",o:["들어가는 공기가 적어 새는 공기 몫이 커서", "서 있으면 연료가 훨씬 더 많이 나와서", "서 있으면 AFS가 잠깐 꺼져 버려서", "서 있으면 촉매가 금방 식어 버려서"],why:"컵 물에 한 숟갈은 티가 나고 양동이엔 안 나요. 공회전은 <b>컵</b>이에요.<br>AFS <span class=\"ab\">(Air Flow Sensor, 흡입 공기량 센서)</span>"},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"비 오는 날이나 세차한 뒤에만 덜덜 떨려요. 의심할 것은?",o:["점화 코일 고무에 간 금", "연료 펌프의 힘이 약해짐", "촉매가 안쪽부터 막힘", "서모스탯이 열린 채 고장"],why:"금 간 틈으로 물기를 타고 <b>전기가 옆으로 새서</b> 불꽃이 약해져요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"차가운 아침에만 시동 뒤 꺼질 듯해요. 진단기 냉각수 온도가 <b>80도</b>로 나와요. 의심할 것은?",o:["WTS가 따뜻하다고 잘못 알림", "서모스탯이 닫힌 채 고장", "연료 탱크가 너무 가득 참", "노크 센서 신호선 끊김"],why:"차가운데 \"따뜻해요\"라고 하면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>회전수를 안 올려</b> 꺼질 듯해요. 차가울 때는 바깥 기온과 비슷해야 해요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"페달을 밟을 때 <b>TPS <span class=\"ab\">(Throttle Position Sensor, 스로틀 위치 센서)</span> 두 신호</b>는 보통 어떻게 움직여요? (교재)",o:["하나는 오르고 하나는 내려 합이 약 5V", "둘 다 같은 전압으로 똑같이 오른다", "둘 다 같은 전압으로 함께 내려간다", "1번만 움직이고 2번은 그대로다"],why:"ETC <span class=\"ab\">(Electronic Throttle Control, 전자식 스로틀)</span>의 TPS는 <b>서로 반대</b>로 움직여요. 짝이 깨지면 안전 모드가 걸려요. (APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>는 둘 다 오르고 2번이 절반)"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"시동을 끄고 엔진이 다 식었는데도 팬이 돌고, 아침에 배터리가 방전됐어요. 의심할 것은?",o:["팬 릴레이가 붙음", "남은 열을 식히는 정상 작동", "주유구 뚜껑 덜 닫힘", "공기 필터 막힘"],why:"릴레이 접점이 붙으면 스위치가 <b>안 꺼져서</b> 밤새 팬이 돌아요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"배기구가 아니라 <b>배터리 근처</b>에서 달걀 썩는 냄새가 나요. 의심할 것은?",o:["배터리가 너무 많이 충전됨", "타이어 공기압이 많이 낮음", "워셔액이 바닥까지 부족함", "와이퍼 고무가 심하게 닳음"],why:"전기가 너무 많이 들어가면 배터리 액이 끓어 <b>황화수소</b>가 나와요. 충전 전압을 재요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"휘발유 냄새가 진하고 차에서 <b>연기</b>가 보여요. 가장 먼저 할 일은?",o:["모두 차에서 멀리 피하고 119에 신고", "시동을 다시 걸어 엔진을 확인한다", "차 안에 남아 냄새를 더 맡아 본다", "트렁크 짐부터 하나씩 꺼낸다"],why:"사람이 먼저예요. 불이 붙을 수 있어 <b>멀리 피해요</b>."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"설명서에 고급 휘발유가 <b>필수</b>인 차에 일반을 넣었어요. 생기기 쉬운 것은?",o:["노킹", "냉각팬 고장", "주유구 고장", "TPMS 경고"],why:"고급유는 눌려도 잘 안 터지는 기름이에요. 일반유는 <b>먼저 터지기</b> 쉬워요.<br>TPMS <span class=\"ab\">(Tire Pressure Monitoring System, 타이어 공기압 감시)</span>"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"요즘 차에서 노킹 소리가 <b>안 나는데도</b> 힘과 연비가 떨어질 수 있는 까닭은?",o:["노크 센서가 점화를 늦춰서", "연료 펌프가 잠깐씩 멈춰서", "촉매가 일을 쉬고 있어서", "APS 신호가 끊겨 버려서"],why:"ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 노킹을 듣고 점화를 <b>늦춰</b> 소리를 막는 대신 힘이 줄어요.<br>APS <span class=\"ab\">(Accelerator Position Sensor, 가속 페달 위치 센서)</span>"},
+{cat:"어드바이저",g:"접수·보증",q:"지금 법에서 차령 2년·4만 km 차를 잘못 고쳤다면 무상 기간은 정비일부터 60일이다.",o:["O", "X"],why:"시행규칙 134조예요. 교재 서식의 <b>80일</b>은 옛 기준이에요."},
+{cat:"시험",g:"산소센서",q:"<b>희박</b>할 때(산소 많음) 티타니아 산소센서 전압은? (교재)",o:["높아진다(약 2.5V)", "낮아진다(약 0.1V)", "변하지 않는다", "0V로 떨어진다"],why:"티타니아는 산소가 많으면 저항이 커져 전압이 <b>높아져요</b>. 지르코니아와 <b>반대</b>예요."},
+{cat:"시험",g:"산소센서",q:"티타니아 산소센서도 지르코니아처럼 <b>농후</b>할 때 전압이 높다.",o:["X", "O"],why:"<b>반대</b>예요. 티타니아는 농후하면 낮고 희박하면 높아요. 지르코니아만 \"연료 많 → 높\"이에요."},
+{cat:"시험",g:"산소센서",q:"산소가 <b>많아지면 저항이 커지는</b> 산소센서는?",o:["티타니아", "지르코니아", "광역(람다)", "노크 센서"],why:"티타니아는 <b>저항</b>이 변하는 센서예요. 그래서 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 5V를 줘야 해요."},
+{cat:"시험",g:"산소센서",q:"광역(람다) 산소센서가 <b>λ=1</b>일 때 펌핑 전류는?",o:["0A", "+1.38A", "−2.22A", "2.54A"],why:"딱 맞으면 퍼낼 것도 넣을 것도 없어 <b>0</b>이에요. 농후 (−), 희박 (+). (실제 단위는 mA, 교재는 A로 적음)"},
+{cat:"시험",g:"산소센서",q:"교재 표에서 앞 산소센서 펌핑 전류가 <b>−2.22A</b>일 때는?",o:["λ=0.65 (농후)", "λ=2.42 (희박)", "λ=1 (딱 맞음)", "시동 전 키만 켬"],why:"<b>(−)</b>는 농후예요. 교재 값: λ=0.65 −2.22A, λ=2.42 +1.38A. (실제 단위는 mA)"},
+{cat:"시험",g:"산소센서",q:"오실로스코프로 <b>티타니아</b> 산소센서 파형을 볼 때 전압 축은? (교재)",o:["5V", "1V", "0.5V", "12V"],why:"티타니아는 5V를 받아 쓰니 <b>5V</b>, 지르코니아는 최대 1V라 <b>1V</b>로 맞춰요."},
+{cat:"시험",g:"산소센서",q:"지르코니아 산소센서는 약 몇 V를 기준으로 오르내릴까요? (교재)",o:["0.45V", "2.5V", "5V", "0V"],why:"0.1~0.9V의 가운데쯤인 <b>0.45V</b>를 기준으로 반복해요."},
+{cat:"시험",g:"산소센서",q:"지르코니아·티타니아(바이너리) 센서는 얼마나 진한지까지 정확히 알려 준다.",o:["X", "O"],why:"바이너리는 \"진하다·묽다\"만 알려요. <b>얼마나</b>까지 아는 건 광역(리니어) 센서예요."},
+{cat:"시험",g:"산소센서",q:"지르코니아 센서가 <b>농후</b>할 때 전압이 높은 까닭은?",o:["안팎의 산소 차이가 커서", "배기 속 산소가 아주 많아서", "ECM이 5V를 더 보내 줘서", "센서 히터가 더 뜨거워져서"],why:"농후하면 배기 속 산소가 거의 없어 바깥 공기와 <b>차이가 커요</b>. 차이가 클수록 전기를 많이 만들어요.<br>ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>"},
+{cat:"시험",g:"산소센서",q:"광역(람다) 산소센서의 실제 펌핑 전류는 수 mA(천분의 1A) 크기다.",o:["O", "X"],why:"보쉬 광역 센서 자료는 약 −2~+2<b>mA</b>예요. 교재 표는 A로 적혀 있어요. 시험 보기가 A면 교재대로 골라요."},
+{cat:"시험",g:"증발가스·밸브",q:"CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>가 닫힌 채 고장 났을 때 주유기가 자꾸 일찍 멈추는 까닭은?",o:["탱크 속 공기가 빠질 길이 막혀서", "엔진 오일이 탱크로 넘어가서", "점화 플러그 불꽃이 약해져서", "산소센서 히터가 끊어져서"],why:"기름이 들어가는 만큼 탱크 속 공기가 <b>캐니스터·CCV로 빠져야</b> 해요. 막히면 주유기가 \"가득\"이라고 착각해요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"차 안에서 배기가스 냄새가 나고 <b>머리가 아프고 졸려요</b>. 알맞은 안내는?",o:["세우고 내려 바깥 공기, 119 연락", "창문 열고 정비소까지 그대로 달린다", "창문 닫고 내부 순환 버튼을 켠다", "다음 달 정기 점검 때 오시라 한다"],why:"증상이 있으면 이미 일산화탄소를 마신 거예요. <b>운전을 멈추고</b> 바깥 공기·의료 도움부터예요."},
+{cat:"어드바이저",g:"경고등",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>은 켜졌는데 차는 멀쩡해요. 센서가 고장 났는데도 잘 달리는 까닭은?",o:["ECM이 정해진 값으로 대신 달려서", "센서는 시동 걸 때만 쓰는 부품이라서", "다른 바퀴의 센서가 대신 일해서", "경고등이 늘 잘못 켜지는 것이라서"],why:"운전은 되지만 <b>연비나 배기가스가 나빠져요</b>. 그래서 점검은 받아야 해요.<br>ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>"},
+{cat:"어드바이저",g:"경고등",q:"MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>이 켜진 차를 보는 순서로 알맞은 것은?",o:["깜빡임 → 코드 → 확인 → 수리 → 시운전", "부품 교환 → 코드 → 깜빡임 → 시운전", "코드 지우기 → 부품 교환 → 확인", "시운전 → 부품 교환 → 코드 → 확인"],why:"<b>급한지(깜빡임)</b>부터 봐요. 코드가 가리키는 곳을 <b>확인한 뒤</b> 고치고, 코드를 지우고 다시 타 봐요."},
+{cat:"어드바이저",g:"경고등",q:"과열된 차의 벨트가 끊어져 있어요. 온도가 오른 까닭은?",o:["워터 펌프가 못 돌아 물이 제자리라서", "냉각팬이 너무 세게 돌고 있어서", "연료가 너무 적게 들어가서", "타이어가 잘 안 굴러가서"],why:"벨트로 도는 워터 펌프가 서면 냉각수가 <b>돌지 못해</b> 엔진이 안 식어요."},
+{cat:"어드바이저",g:"경고등",q:"과열된 차의 냉각수가 어디서 새는지 정비소에서 찾는 방법은?",o:["식은 뒤 압력 시험기로 눌러 본다", "뜨거울 때 뚜껑을 열어 들여다본다", "찬물을 빨리 부어 넘치게 해 본다", "에어컨을 세게 틀고 기다려 본다"],why:"<b>식은 뒤</b>에 해요. 눌러서 압력을 주면 새는 곳이 드러나요."},
+{cat:"어드바이저",g:"경고등",q:"헤드 개스킷에 틈이 생겨 냉각수가 연소실로 새면 배기구에서 무엇이 나올까요?",o:["흰 연기와 단 냄새", "푸른 연기와 기름 냄새", "검은 연기와 휘발유 냄새", "연기 없이 달걀 냄새"],why:"냉각수가 <b>같이 타서</b> 흰 연기·단 냄새가 나요. 푸른색은 엔진 오일, 검은색은 연료가 많은 거예요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_fuel\"/></svg>이 등이 켜졌어요. 알맞은 안내는?",o:["주유를 하시라고 한다", "시동을 끄고 견인을 부른다", "엔진 오일을 채우시라고 한다", "연료 펌프를 바꾸자고 한다"],why:"<b>연료 부족</b> 등이에요. 고장이 아니라 기름이 얼마 없다는 뜻이에요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_epb\"/></svg>이 등이 켜졌어요. 무슨 뜻일까요?",o:["전자식 주차 브레이크에 고장이 있다", "주차 브레이크가 잘 걸려 있다", "타이어 공기가 모자란다", "안전띠를 매지 않았다"],why:"<b>EPB <span class=\"ab\">(Electric Parking Brake, 전자식 주차 브레이크)</span></b> 고장 등이에요. 점검을 받아야 해요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi y\"><use href=\"#i_wash\"/></svg>이 등이 켜졌어요. 알맞은 안내는?",o:["워셔액을 채우시라고 한다", "냉각수를 채우시라고 한다", "브레이크액을 채우시라고 한다", "시동을 바로 끄시라고 한다"],why:"<b>워셔액</b>(앞 유리 닦는 물)이 모자라요."},
+{cat:"어드바이저",g:"경고등 그림",q:"<svg class=\"wi g\"><use href=\"#i_tail\"/></svg>이 초록 등은 무슨 뜻일까요?",o:["미등이 켜져 있다", "상향등이 고장 났다", "안개등이 고장 났다", "배터리가 다 됐다"],why:"초록·파랑은 <b>켜져 있다</b>는 표시예요. 고장이 아니에요."},
+{cat:"어드바이저",g:"경고등 원인",q:"고장 코드 P0171(연료가 모자람, 희박)이 떴어요. 볼 것은?",o:["공기 새는 호스·연료 압력", "주유구 뚜껑·캐니스터·CCV", "에어백·안전띠·충돌 센서", "타이어 공기압·휠 센서"],why:"AFS <span class=\"ab\">(Air Flow Sensor, 흡입 공기량 센서)</span>도 같이 봐요. 공기를 <b>적게 재도</b> 연료를 적게 줘서 묽어져요.<br>CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>"},
+{cat:"어드바이저",g:"경고등 원인",q:"고장 코드 P0300이 떴고 차가 덜덜 떨려요. 무슨 고장일까요?",o:["실화(불이 안 붙음)", "증발가스가 샘", "촉매 성능이 떨어짐", "타이어 공기압이 낮음"],why:"<b>P0300은 실화</b> 코드예요. 점화 코일·플러그·인젝터를 봐요."},
+{cat:"어드바이저",g:"경고등 원인",q:"고장 코드 P0455(증발가스가 많이 샘)가 떴어요. 가장 먼저 볼 것은?",o:["주유구 뚜껑", "점화 플러그", "엔진 오일", "배터리 단자"],why:"가장 쉬운 <b>뚜껑</b>부터 봐요. 그다음 호스·PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>·CCV <span class=\"ab\">(Canister Close Valve, 캐니스터 차단 밸브)</span>를 봐요."},
+{cat:"어드바이저",g:"경고등 원인",q:"촉매 성능 코드 P0420은 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 무엇을 보고 알아챌까요?",o:["뒤 산소센서도 앞처럼 출렁이는 것", "엔진 오일의 양이 줄어든 것", "배터리 전압이 낮아진 것", "바퀴가 도는 속도가 다른 것"],why:"촉매가 일을 잘하면 뒤쪽은 <b>잔잔해요</b>. 뒤도 출렁이면 촉매를 의심해요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"실화가 난 실린더의 코일을 옆과 바꿨는데 실화가 <b>그 자리에 그대로</b>예요. 다음에 볼 것은?",o:["플러그와 인젝터", "방금 옮긴 그 코일", "주유구 뚜껑", "냉각팬 릴레이"],why:"실화가 따라가지 않았으니 <b>코일은 범인이 아니에요</b>."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"인젝터 하나가 막히면 왜 떨릴까요?",o:["그 실린더만 연료가 적어 힘이 약해서", "모든 실린더에 연료가 너무 많아서", "냉각수가 엔진을 돌지 못해서", "배터리 전기가 모두 빠져나가서"],why:"분무기 구멍이 막힌 것과 같아요. 확인은 <b>작동 소리·저항·분사량</b>으로 해요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"점화가 약한 차가 신호 대기 때 더 크게 떨리는 까닭은?",o:["천천히 돌아 한 번 실화가 크게 느껴져서", "서 있으면 점화 플러그가 저절로 꺼져서", "서 있을 때는 연료를 아예 안 뿌려서", "브레이크가 엔진을 붙잡고 있어서"],why:"빨리 돌면 다음 폭발이 금방 와서 티가 덜 나요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"달리다 <b>울컥울컥하더니</b> 시동이 꺼졌어요. 계기판은 켜져 있었어요. 먼저 의심할 쪽은?",o:["연료가 모자란 쪽(연료 펌프)", "전기가 끊긴 쪽(배터리 단자)", "타이어 공기가 빠진 쪽", "브레이크액이 모자란 쪽"],why:"연료가 끊기면 꺼지기 전에 <b>울컥거리는 경우가 많아요</b>. 연료 압력계를 달고 타 보며 확인해요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"충전 경고등이 먼저 켜지고 나서 달리다 시동이 꺼졌어요. 먼저 볼 것은?",o:["발전기와 벨트", "인젝터와 연료 필터", "스로틀 밸브의 때", "촉매와 산소센서"],why:"발전기가 전기를 못 만들면 <b>배터리가 다 닳은 뒤</b> 꺼져요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"공기가 새는지 진단기로 볼 때, 서 있을 때 크게 올라가는 값은?",o:["연료 보정값", "타이어 공기압", "차의 속도", "배터리 온도"],why:"새는 공기만큼 묽어져서 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>연료를 더 줘요</b>. \"쉭\" 소리도 같이 들어 봐요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"덜덜 떨리는 차를 보는 순서로 알맞은 것은?",o:["실화 실린더 찾기 → 코일 → 플러그 → 인젝터", "압축 재기 → 엔진 분해 → 코일 → 플러그", "촉매 교환 → 인젝터 → 실화 실린더 찾기", "연료통 청소 → 압축 재기 → 코일"],why:"<b>어느 실린더인지</b> 먼저 찾고, 바꿔 보기 쉬운 코일부터 봐요. 압축은 뒤쪽이에요."},
+{cat:"어드바이저",g:"떨림·꺼짐",q:"WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>가 온도를 바르게 알리는지 보는 쉬운 방법은?",o:["시동 전 식었을 때 바깥 기온과 비교한다", "달리는 중에 냉각수 뚜껑을 열어 본다", "에어컨을 켜고 바람 세기를 느껴 본다", "연료를 가득 넣고 무게를 재어 본다"],why:"밤새 식은 엔진은 <b>바깥 기온과 비슷</b>해야 해요."},
+{cat:"어드바이저",g:"힘·시동",q:"엔진은 잘 도는데 시동이 안 걸려요. 불꽃이 튀는지 안전하게 보는 방법은?",o:["점화 시험기를 꽂아서 본다", "플러그를 빼 놓고 엔진을 돌려 본다", "코일을 손으로 잡고 느껴 본다", "연료를 뿌리고 불이 붙나 본다"],why:"플러그만 빼 놓고 돌리면 <b>감전·화재 위험</b>이 있어요."},
+{cat:"어드바이저",g:"힘·시동",q:"점프(다른 배터리를 연결)하니 시동이 바로 걸렸어요. 의심할 쪽은?",o:["배터리", "CKPS", "연료 펌프", "점화 플러그"],why:"전기를 보태니 돌았어요. <b>배터리가 약한 쪽</b>이에요.<br>CKPS <span class=\"ab\">(Crankshaft Position Sensor, 크랭크축 위치 센서)</span>"},
+{cat:"어드바이저",g:"힘·시동",q:"연료 펌프 소리가 잘 안 들리는 차예요. 정비사가 확실하게 확인하는 방법은?",o:["연료 압력을 잰다", "주유구 냄새를 맡는다", "타이어 공기압을 잰다", "경고등을 지워 본다"],why:"소리가 원래 작은 차도 있어서 <b>압력</b>으로 확인해요."},
+{cat:"어드바이저",g:"힘·시동",q:"배기가 막혔는지 진공계로 봤어요. 회전수를 올려 유지할 때 막힌 차의 바늘은?",o:["계속 떨어진다", "곧 제자리로 돌아온다", "전혀 움직이지 않는다", "끝까지 올라가 멈춘다"],why:"정상이면 곧 돌아와요. 막히면 내쉬지 못해 <b>진공이 계속 줄어요</b>."},
+{cat:"어드바이저",g:"힘·시동",q:"공기 필터를 갈 때가 됐는지 쉽게 보는 방법은?",o:["빛에 비춰 본다", "물에 담가 본다", "냄새를 맡아 본다", "무게를 재어 본다"],why:"빛이 <b>거의 안 보이면</b> 갈아요."},
+{cat:"어드바이저",g:"힘·시동",q:"세게 밟을 때만 힘이 없어요. 서 있을 때 연료 압력은 정상이에요. 다음에 할 일은?",o:["세게 밟을 때의 압력도 재 본다", "연료 쪽은 정상이라고 끝낸다", "연료통을 바로 새것으로 바꾼다", "타이어 네 개를 모두 바꾼다"],why:"조금 쓸 때는 버티다가 <b>많이 필요할 때</b> 모자랄 수 있어요."},
+{cat:"어드바이저",g:"힘·시동",q:"시동이 안 걸리는 차를 보는 순서로 알맞은 것은?",o:["P·브레이크 → 엔진이 도는지 → 연료·불꽃", "연료 펌프 교환 → 엔진이 도는지 → P 확인", "점화 코일 교환 → 배터리 → 엔진이 도는지", "엔진 분해 → 연료·불꽃 → P·브레이크"],why:"쉬운 것부터 봐요. <b>엔진이 도느냐</b>가 첫 갈림길이에요."},
+{cat:"어드바이저",g:"힘·시동",q:"주유할 때마다 \"딸깍\" 뒤에 더 넣었고, 주유하면 시동이 잘 안 걸려요. 의심할 것은?",o:["휘발유에 젖은 캐니스터", "물기가 묻은 점화 코일", "열린 채 고장 난 서모스탯", "공기가 빠진 타이어"],why:"액체 휘발유가 넘어가면 젖은 숯이 증기를 <b>더 못 붙잡아</b> 엔진 쪽으로 갈 수 있어요. PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>가 잘 닫히는지도 같이 봐요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"짧은 거리만 자주 다니면 왜 기름을 더 먹을까요?",o:["차가울 때 연료를 더 주기 때문에", "짧게 다니면 타이어가 점점 작아져서", "배터리가 연료를 대신 태워 없애서", "엔진이 너무 뜨거워진 채로 달려서"],why:"엔진이 <b>데워지기 전에</b> 끝나는 일이 되풀이돼요. 겨울도 같아요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"점화 플러그가 닳으면 왜 연비가 나빠질까요?",o:["불꽃이 약해 연료가 덜 타서", "플러그가 연료를 빨아들여서", "타이어가 바닥에 더 눌려서", "냉각수가 너무 빨리 식어서"],why:"다 타지 못한 연료는 <b>힘이 되지 못하고</b> 나가요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"시동을 끄니 연료 압력이 <b>천천히</b> 떨어져요. 의심할 것은? (교재)",o:["새는 인젝터", "연료 펌프 체크 밸브", "막힌 공기 필터", "낡은 점화 코일"],why:"<b>천천히면 인젝터</b>, 확 떨어지면 연료 펌프 체크 밸브 쪽이에요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"휘발유 냄새가 나는데 바닥은 안 젖었어요. 뚜껑을 보니 고무가 갈라졌어요. 새는 것은?",o:["탱크 속 휘발유 증기", "엔진 속 냉각수", "배기관 속 매연", "에어컨 속 가스"],why:"고무가 갈라지면 <b>증기</b>가 새요. 경고등이 같이 켜지기도 해요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"휘발유 냄새가 나는 차를 보는 순서로 알맞은 것은?",o:["새는 곳 → 주유구 뚜껑 → 캐니스터·PCSV", "캐니스터·PCSV → 주유구 뚜껑 → 새는 곳", "주유구 뚜껑 → 시운전 → 새는 곳", "점화 플러그 → 캐니스터 → 새는 곳"],why:"불이 날 수 있으니 <b>안전(새는 곳)부터</b> 봐요.<br>PCSV <span class=\"ab\">(Purge Control Solenoid Valve, 퍼지 밸브)</span>"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"엔진 속에 때가 쌓이면 왜 노킹이 잘 생길까요?",o:["속이 좁아져 더 눌리고 때가 달아올라서", "때가 연료를 모두 빨아들여 버려서", "때 때문에 엔진이 너무 차가워져서", "때가 바퀴로 가는 힘을 막아서"],why:"더 눌리고 더 뜨거우면 연료가 <b>저절로 터지기</b> 쉬워요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"노크 센서가 고장 나 소리를 못 들으면 ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 무엇을 못 할까요?",o:["점화를 늦추는 일", "문을 잠그는 일", "타이어 공기를 재는 일", "브레이크를 거는 일"],why:"노크 센서는 엔진의 <b>청진기</b>예요. 못 들으면 노킹을 막지 못해요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"시동을 껐는데 팬이 돌다가 엔진이 식으니 멈췄어요. 알맞은 안내는?",o:["남은 열을 식힌 거라 정상일 수 있다고 한다", "팬 릴레이가 붙었으니 바로 바꾸자고 한다", "위험하니 손으로 팬을 잡아 멈추시라고 한다", "엔진이 망가졌으니 견인하자고 한다"],why:"<b>식은 뒤 멈추면</b> 정상이에요. 다 식었는데도 돌면 릴레이를 봐요. 손은 넣지 않아요."},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"팬이 계속 도는 차의 진단기 냉각수 온도가 -40도예요. 의심할 것은?",o:["WTS", "에어컨", "점화 코일", "연료 펌프"],why:"말이 안 되는 온도예요. ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 온도를 모르니 <b>과열을 막으려고</b> 팬을 돌려요.<br>WTS <span class=\"ab\">(Water Temperature Sensor, 냉각수온 센서)</span>"},
+{cat:"어드바이저",g:"연비·냄새·소리",q:"배기구에서 달걀 썩는 냄새가 나고 MIL <span class=\"ab\">(Malfunction Indicating Lamp, 고장 경고등)</span>도 켜졌어요. 먼저 의심할 것은?",o:["연료가 너무 많거나 실화", "타이어 공기가 모자람", "워셔액이 모자람", "에어컨 필터가 막힘"],why:"원인을 안 고치고 <b>촉매만 바꾸면 또 상해요</b>."},
+{cat:"어드바이저",g:"고객 설명",q:"\"점화 코일이 뭐예요?\" 가장 쉬운 설명은?",o:["\"라이터에 센 전기를 보내 줘요.\"", "\"연료를 안개처럼 뿌려 줘요.\"", "\"나쁜 가스를 바꿔 주는 장치예요.\"", "\"엔진을 식혀 주는 물통이에요.\""],why:"플러그가 <b>라이터</b>라면 코일은 거기에 <b>센 전기</b>를 보내는 부품이에요."},
+{cat:"어드바이저",g:"접수·보증",q:"수리가 끝난 뒤 고객에게 주는 것은?",o:["명세서", "견적서", "리콜 통지서", "보험 증권"],why:"고치기 <b>전에 견적서</b>, 고친 <b>뒤에 명세서</b>예요. 무엇을 했는지와 무상 기간도 알려요."},
+{cat:"어드바이저",g:"접수·보증",q:"2년 된 차인데 7만 km를 탔어요. 무상 정비 기간 칸이 서로 달라요. 어떻게 할까요?",o:["혼자 정하지 않고 선임자에게 확인한다", "무조건 가장 긴 기간으로 약속한다", "무상 기간이 없다고 잘라 말한다", "고객에게 직접 정하시라고 한다"],why:"나이로는 60일 칸, 거리로는 30일 칸이에요. 잘못 약속하지 않게 <b>확인</b>해요."},
+{cat:"어드바이저",g:"접수·보증",q:"휘발유 승용차(일반 기준) 촉매의 배출가스 부품 보증은?",o:["7년 또는 12만 km", "5년 또는 8만 km", "3년 또는 6만 km", "1년 또는 2만 km"],why:"<b>촉매·ECM <span class=\"ab\">(Engine Control Module, 엔진 컴퓨터)</span>은 7년·12만 km</b>, 산소센서·인젝터 등은 5년·8만 km예요. 둘 중 먼저 되는 쪽까지예요. 차마다 다를 수 있어 꼭 조회해요."},
+{cat:"어드바이저",g:"접수·보증",q:"전화로 \"무슨 등인지 모르겠어요\" 하세요. 차는 이미 세웠어요. 알맞은 부탁은?",o:["\"경고등 사진을 찍어 보내 주세요.\"", "\"달리면서 다시 한번 봐 주세요.\"", "\"꺼질 때까지 시동을 걸어 보세요.\"", "\"보닛을 열고 부품을 만져 보세요.\""],why:"<b>색과 모양</b>을 알아야 급한지 알 수 있어요. 깜빡이는지도 같이 물어요."},
+
+]});
+</script>
+</body>
+</html>

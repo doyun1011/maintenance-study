@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파형 읽기 · 요약표 (A4 인쇄)</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1d2330;background:#f3f4f7;font-size:9.5pt;line-height:1.3}
+.page{max-width:190mm;margin:12px auto;background:#fff;padding:8mm}
+h1{font-size:15pt;margin:0 0 2mm}
+.sub{font-size:9pt;color:#5b6475;margin:0 0 3mm}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #b9c0cc;padding:0.9mm 1.4mm;vertical-align:top}
+th{background:#eef1f6;font-size:9.5pt}
+td.c{text-align:center;white-space:nowrap}
+.g td{background:#f7f8fb;font-weight:700;font-size:9.5pt}
+.def{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 4mm;font-size:9.5pt;margin:0 0 3mm;border:1px solid #b9c0cc;border-radius:2mm;padding:2mm 3mm}
+.def b{display:inline-block;min-width:16mm}
+.note{font-size:8.5pt;color:#5b6475;margin:2mm 0 0}
+.btn{position:fixed;right:12px;bottom:12px;padding:10px 16px;border-radius:10px;border:0;background:#1d2330;color:#fff;font-size:15px}
+small{color:#5b6475}
+@media print{body{background:#fff}.page{margin:0;padding:0;max-width:none}.btn,.back{display:none}}
+.back{display:block;max-width:190mm;margin:10px auto 0;font-size:14px}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 웹 페이지로</a>
+<div class="page">
+<h1>파형 읽기 요약표</h1>
+<p class="sub">값은 모두 학원 실습 출력물 그대로. 빈칸은 출력물에도 비어 있는 칸.</p>
+
+<div class="def">
+  <div><b>최대·최소</b> 화면 속 파형의 가장 높은·낮은 <b style="min-width:0">전압</b></div>
+  <div><b>P-P</b> 최대 전압 − 최소 전압 (위아래 높이)</div>
+  <div><b>1사이클</b> 같은 모양이 다시 시작되기 전까지 한 덩어리</div>
+  <div><b>주파수</b> 1초 동안 1사이클이 몇 번 (Hz)</div>
+  <div><b>듀티(−)</b> 1사이클 중 낮은 전압 구간의 시간 비율</div>
+  <div><b>듀티(+)</b> 1사이클 중 높은 전압 구간의 시간 비율</div>
+</div>
+
+<table>
+<tr><th style="width:17%">파형</th><th style="width:22%">차종 · 조건</th><th style="width:33%">출력물 값</th><th>한 줄 요점</th></tr>
+<tr class="g"><td colspan="4">위치·압력 센서</td></tr>
+<tr><td>TPS1 · TPS2</td><td>i30 1.6 MPI<br><small>600ms/칸</small></td><td>공회전 0.995 / 4.007V<br>급가속 2.072 / 2.931V</td><td>반대로 움직임, 합 ≈ 5V</td></tr>
+<tr><td>TPS (1채널)</td><td>쏘나타 LF 2.0 MPI</td><td>공회전 0.423V · 급가속 4.180V</td><td>차마다 값이 다름</td></tr>
+<tr><td>APS1 · APS2</td><td>i30 1.6 MPI<br><small>600ms/칸</small></td><td>공회전 0.747 / 0.383V<br>급가속 3.950 / 1.995V</td><td>APS2 ≈ APS1의 절반 (감시용)</td></tr>
+<tr><td>MAP</td><td>쏘나타 LF<br><small>600ms/칸</small></td><td>공회전 1.464V · 급가속 4.563V<br>급감속 0.960V</td><td>공기 꽉 참 ↑ · 진공 셈 ↓</td></tr>
+<tr><td>산소센서</td><td>쏘나타 LF<br><small>웜업 후 공회전, 1V·600ms</small></td><td>최대 0.828V(농후)<br>최소 0.061V(희박) · 듀티(−) 53%</td><td>시험: 듀티 50%쯤 맞춤</td></tr>
+<tr class="g"><td colspan="4">회전 속도 센서</td></tr>
+<tr><td>CKPS</td><td>쏘나타 LF<br><small>15ms/칸</small></td><td>최대 4.647V(커서 A) · 최소 0.176V<br>주파수 1.0kHz · 듀티(−) 52%</td><td>참조점 = 톱니 빠진 자리, 엔진 1사이클(2바퀴) 동안 2번</td></tr>
+<tr><td>CMPS</td><td>쏘나타 LF<br><small>150ms/칸</small></td><td>최대 5.623V · 최소 0.035V<br>주파수 6.9Hz</td><td>캠 1바퀴 = 크랭크 2바퀴</td></tr>
+<tr><td>펄스제너레이터 A · B</td><td>EQ900 3.3 T-GDI<br><small>5V DC, 6ms/칸, 공회전</small></td><td>A: 3.493 / 1.617V, P-P 1.876V, 268.2Hz<br>B: 3.118 / 1.963V, P-P 1.155V, 359.8Hz</td><td>자동변속기 회전 속도</td></tr>
+<tr class="g"><td colspan="4">ECU가 접지로 켜는 부품 · 서지는 '피크'로</td></tr>
+<tr><td>인젝터</td><td>쏘나타 LF<br><small>60V, 1ms/칸</small></td><td>공급 13.50V · 접지 0.946V<br>피크(역기전력) 46.97V · 분사시간 <small>빈칸(교재 2.5~6.0ms)</small></td><td>접지 붙은 동안 분사</td></tr>
+<tr><td>점화코일 1차</td><td>쏘나타 LF<br><small>300V, 1ms/칸</small></td><td>공급 12.89V · 피크(서지) 272.5V<br><small>드웰·점화전압·점화시간 빈칸<br>교재: 드웰 2~6ms, 점화전압 25~35V, 점화시간 1~1.7ms</small></td><td>접지 떼는 순간 불꽃<br>드웰 = 1차 코일에 자기장 모으는 시간</td></tr>
+<tr class="g"><td colspan="4">통신</td></tr>
+<tr><td>LIN</td><td>G80 3.8 GDI<br><small>key ON, 20V, 2ms/칸</small></td><td>최대 11.1V(열성) · 최소 0.7V(우성)<br>1.4kHz · 듀티(−) 31%</td><td>쉴 때 배터리 쪽, 신호 때 0V 쪽</td></tr>
+<tr><td>B-CAN</td><td>G80<br><small>100㎲/칸</small></td><td>Hi: 약 0V → 4.19V<br>Low: 약 4.8V → 0.74V</td><td>Hi·Low 반대, 차이로 읽음</td></tr>
+<tr><td>C-CAN</td><td>G80<br><small>200㎲/칸</small></td><td>Hi: 약 2.3V → 3.61V<br>Low: 약 2.3V → 1.61V</td><td>쉴 때 차이 0V, 신호 때 약 2V</td></tr>
+</table>
+<p class="note">교재: (구) 엔진점화장치정비 p63, (구) 연료장치정비 p76, (신) 가솔린 전자제어장치 정비 p87·p96. 주파수를 재려면 화면에 사이클을 몇 개 넣어야 하는지는 확인 중(보류).</p>
+</div>
+<button class="btn" onclick="print()">인쇄</button>
+</body>
+</html>

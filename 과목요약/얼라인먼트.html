@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휠·타이어·얼라인먼트 요약</title>
+<link rel="stylesheet" href="lib/edu.css?v=1212p">
+<link rel="stylesheet" href="lib/sum.css?v=1212ps2">
+<style>.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.cz .ex ol,.cz .ex ul{margin:4px 0;padding-left:20px}.cz .ex svg{display:block;width:100%;height:auto;background:#fff;border-radius:8px;margin:4px 0}.cz .ex table{font-size:14px;margin:4px 0}</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>휠·타이어·얼라인먼트</h1>
+  <p>시험 전 요약</p>
+</header>
+<style>#nav{gap:4px;padding-left:6px;padding-right:6px}#nav button{padding:6px 8px;font-size:13.5px}</style>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="adv">어드바이저용</button>
+  <button data-p="know">상식</button>
+  <button data-p="quizp">점검 문제</button>
+  <button data-p="blankp">백지 노트</button>
+</nav>
+
+<main>
+<!-- ================= 시험용 ================= -->
+<div class="page" id="exam">
+<div class="snav"><button data-s="angle">각도·조향</button><button data-s="tire">타이어</button><button data-s="vib">진동·밸런스</button><button data-s="work">정비·용어</button></div>
+
+<!-- 각도·조향 -->
+<div class="sec" id="exam-angle">
+<section class="card">
+  <h2>각도 4개 <small>어디서 보는지로 구분해요</small></h2>
+  <div class="g4">
+    <div class="ang"><svg id="s_cam" viewBox="0 0 200 150"></svg><h3>캠버<small>앞에서</small></h3><p>바퀴 위쪽이 <b>바깥</b>으로 기울면 (+)</p><p class="job">핸들이 가벼워져요</p><a href="../얼라인먼트_시뮬레이터/camber.html">움직여 보기</a></div>
+    <div class="ang"><svg id="s_cas" viewBox="0 0 200 150"></svg><h3>캐스터<small>옆에서</small></h3><p>조향축 위쪽이 <b>뒤</b>로 기울면 (+)</p><p class="job">똑바로 가고, 핸들이 돌아와요</p><a href="../얼라인먼트_시뮬레이터/index.html">움직여 보기</a></div>
+    <div class="ang"><svg id="s_toe" viewBox="0 0 200 150"></svg><h3>토<small>위에서</small></h3><p>두 바퀴 <b>앞쪽</b>이 좁으면 토인</p><p class="job">옆으로 미끄러지며 닳는 걸 막아요</p><a href="../얼라인먼트_시뮬레이터/m/toe.html">움직여 보기</a></div>
+    <div class="ang"><svg id="s_kp" viewBox="0 0 200 150"></svg><h3>킹핀<small>앞에서</small></h3><p>조향축 위쪽이 <b>안쪽</b>으로 기운 각도</p><p class="job">핸들이 돌아오고, 충격이 덜해요</p><a href="../얼라인먼트_시뮬레이터/sai.html">움직여 보기</a></div>
+  </div>
+  <p class="cond">그림은 기울기를 크게 그렸어요. 빨간 점선 = 똑바로 선 기준선</p>
+</section>
+
+<section class="card">
+  <h2>핸들은 왜 저절로 돌아올까? <small>복원력</small></h2>
+  <svg class="fig" id="f_cas" viewBox="0 0 360 226"></svg>
+  <p class="lead">쇼핑카트 앞바퀴는 어느 쪽을 보고 있든, 밀면 <b>저절로 똑바로</b> 서죠? 앞바퀴도 같아요.</p>
+  <ol class="steps">
+    <li><b>캐스터</b>: 조향축을 땅까지 이은 점(<b style="color:var(--L)">끄는 점</b>)이 타이어가 <b style="color:var(--R)">닿는 점</b>보다 <b>앞</b>에 있어요. 달리면 바퀴가 뒤에서 끌려오면서 똑바로 서요.</li>
+    <li><b>킹핀 경사각</b>: 핸들을 돌리면 차 앞쪽이 <b>살짝 들려요</b>. 차 무게가 다시 내려오려고 하면서 바퀴를 가운데로 돌려놔요.</li>
+    <li><b>타이어</b>: 돌 때 비틀린 고무가 <b>펴지려는 힘</b>도 도와요.</li>
+  </ol>
+  <div class="key"><b>시험에서는</b> '직진성·방향성'이 같이 나오면 <b>캐스터</b>. '복원력'만 묻는데 캐스터가 없으면 <b>킹핀 경사각</b>을 찾아요.</div>
+  <h3>캐스터가 달라지면</h3>
+  <table class="vt">
+    <tr><td>너무 크면</td><td>잘 돌아오지만 핸들이 <b>무거워요</b></td></tr>
+    <tr><td>너무 작으면</td><td>핸들이 가볍고 <b>잘 안 돌아와요</b></td></tr>
+    <tr><td>좌우가 다르면</td><td><b>캐스터가 작은 쪽</b>으로 쏠려요</td></tr>
+  </table>
+  <p class="cond">핸들이 안 돌아오는 원인(교재): 캐스터 부족, 토 불량, 조향 너클·기어 휨, 핸들 축 조인트가 굳음</p>
+</section>
+
+<section class="card">
+  <h2>최소회전반경 <span class="star">★2</span></h2>
+  <p class="lead">핸들을 끝까지 꺾고 돌 때, <b style="color:var(--L)">바깥쪽 앞바퀴</b>가 그리는 원의 <b>반지름</b>이에요.</p>
+  <svg class="fig" id="f_turn" viewBox="0 0 340 306"></svg>
+  <p class="cond" style="text-align:center">왼쪽으로 도는 차를 위에서 본 그림 (r은 크게 그렸어요)</p>
+  <div class="def">R = L ÷ sinα + r<small>기준: 12m 이하</small></div>
+  <table class="vt">
+    <tr><td>R</td><td>최소회전반경 (도는 중심 ~ 바깥쪽 앞바퀴)</td></tr>
+    <tr><td>L</td><td><b>축거</b>: 앞바퀴 중심 ~ 뒷바퀴 중심</td></tr>
+    <tr><td>α</td><td><b>바깥쪽</b> 앞바퀴가 꺾인 각도</td></tr>
+    <tr><td>r</td><td>타이어 접지면 중심 ~ 킹핀 거리</td></tr>
+  </table>
+  <h3>풀어 보기</h3>
+  <p>축거 2.8m, 바깥쪽 앞바퀴 30°, r 0.2m</p>
+  <ol class="steps">
+    <li>sin30° = <b>0.5</b> (sin 값은 보통 문제에서 알려 줘요)</li>
+    <li>2.8 ÷ 0.5 = <b>5.6</b></li>
+    <li>5.6 + 0.2 = <b>5.8m</b> → 12m 이하라서 양호</li>
+  </ol>
+  <div class="key"><b>자주 틀리는 곳</b><br>· 안쪽 각도도 같이 주면 <b>버려요</b>. 왼쪽으로 돌 때 바깥쪽은 <b>오른쪽</b> 앞바퀴예요<br>· 마지막에 <b>r 더하기</b>를 빼먹지 않아요<br>· 단위가 mm면 <b>m로</b> 바꿔요 (2,800mm = 2.8m)</div>
+  <h3>안쪽 바퀴가 더 꺾이는 이유 <small class="ab">애커먼 장토식</small></h3>
+  <p>돌 때 안쪽 바퀴는 <b>더 작은 원</b>을 그려요. 두 바퀴가 같은 중심을 돌아야 옆으로 안 미끄러지니까, 안쪽을 더 많이 꺾어요.</p>
+</section>
+
+<section class="card">
+  <h2>헷갈리는 짝 <small><span class="star">★숫자</span> = 모의고사에 나온 횟수</small></h2>
+  <div class="pair"><b>시미 ↔ 킥백</b> <span class="star">★8</span>
+    <div><b>시미</b>: 어떤 속도에서 바퀴와 핸들이 좌우로 <b>계속 떨림</b>. 휠 불균형, 조향장치 유격</div>
+    <div><b>킥백</b>: 턱을 넘을 때 핸들이 <b>한 번 툭</b> 튐</div></div>
+  <div class="pair"><b>캠버·토 ↔ 캐스터</b> <span class="star">★3</span>
+    <div><b>캠버·토</b>: 틀어지면 타이어 한쪽이 닳아요</div>
+    <div><b>캐스터</b>: 마모에는 거의 영향이 없고, 직진성·복원력에 영향을 줘요</div></div>
+  <div class="pair"><b>AGCS</b> <span class="ab">(Active Geometry Control System, 능동 선회 제어 서스펜션)</span> <span class="star">★2</span>
+    <div>캠버가 아니라 <b>뒷바퀴 토</b>를 조절해요</div></div>
+  <div class="pair"><b>언더스티어 ↔ 오버스티어</b> <span class="star">★2</span>
+    <div><b>언더</b>: 생각보다 <b>덜</b> 돌아 바깥으로 밀림</div>
+    <div><b>오버</b>: 생각보다 <b>더</b> 돌아 안쪽으로 파고듦</div>
+    <div><small>앞이 먼저 미끄러지면 언더, 뒤가 먼저 미끄러지면 오버가 돼요. 오버가 더 위험한 이유는 어드바이저용 → 설명·질문 → '새 타이어 2개는 앞? 뒤?'에 있어요.</small></div></div>
+  <div class="pair"><b>셋백 ↔ 스러스트각</b> <span class="star">★2</span>
+    <div><b>셋백</b>: 같은 축의 한쪽 바퀴가 <b>앞이나 뒤로 처짐</b></div>
+    <div><b>스러스트각</b>: <b>뒷바퀴</b>가 가리키는 방향이 차 중심선과 어긋남</div></div>
+</section>
+<button class="prt nx" data-go="exam/tire">다음: 타이어 →</button>
+</div>
+
+<!-- 타이어 -->
+<div class="sec" id="exam-tire">
+<section class="card">
+  <h2>타이어 속 구조</h2>
+  <svg class="fig" id="f_tire" viewBox="0 0 340 284"></svg>
+  <table class="vt">
+    <tr><td>트레드</td><td>땅에 <b>닿는 면</b>. 홈이 물을 빼고 미끄럼을 막아요</td></tr>
+    <tr><td>숄더</td><td>트레드와 옆면을 잇는 <b>어깨</b></td></tr>
+    <tr><td>사이드월</td><td><b>옆면</b>. 굽었다 펴지며 승차감을 좋게 해요</td></tr>
+    <tr><td>카커스</td><td>모양을 지키는 <b>뼈대</b></td></tr>
+    <tr><td>벨트</td><td>트레드와 카커스 사이 <b>보강층</b> (레이디얼)</td></tr>
+    <tr><td>비드</td><td>휠 림에 <b>끼우는 테두리</b>. 속에 강철선이 있어요</td></tr>
+    <tr><td>이너 라이너</td><td>공기가 안 새게 막는 <b>안쪽 고무</b></td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>타이어 종류 <small>레이디얼 ↔ 바이어스</small></h2>
+  <p class="lead">타이어 속에는 <b>뼈대 실</b>이 들어 있어요. 실이 놓인 <b>방향</b>이 달라요.</p>
+  <svg class="fig" id="f_rb" viewBox="-10 0 380 442"></svg>
+  <ul><li><b>레이디얼</b>: 자전거 <b>바퀴살</b>처럼 곧게 뻗어요</li><li><b>바이어스</b>: <b>철망</b>처럼 비스듬히 엇갈려요</li></ul>
+  <table class="vt">
+    <tr><th></th><th>레이디얼</th><th>바이어스</th></tr>
+    <tr><td>뼈대 실</td><td>중심선과 <b>90°</b></td><td><b>약 40°</b>로 엇갈림</td></tr>
+    <tr><td>좋은 점</td><td>고속 안정, 오래 감, 연비</td><td>충격·무거운 짐에 강함</td></tr>
+    <tr><td>나쁜 점</td><td><b>충격 흡수가 나쁨</b>, 저속에서 핸들이 무거움</td><td>열이 나고 빨리 닳음</td></tr>
+    <tr><td>이유</td><td>단단한 <b>벨트</b>가 트레드를 꽉 잡아요. 그래서 안정되지만 충격은 그대로 와요</td><td>실이 <b>여러 겹</b>이라 튼튼해요. 대신 겹끼리 비벼져 열이 나요</td></tr>
+    <tr><td>쓰는 곳</td><td>요즘 승용차</td><td>농기계·건설기계</td></tr>
+  </table>
+  <p><b>튜브리스</b>: 속에 튜브가 없는 타이어. 못이 박혀도 공기가 <b>천천히</b> 새요. 대신 림이 휘면 공기가 새기 쉬워요.</p>
+</section>
+
+<section class="card">
+  <h2>타이어 숫자 읽기</h2>
+  <div class="def">215 / 55 R 17 94 V</div>
+  <table class="vt">
+    <tr><td>215</td><td>타이어 <b>폭</b> 215mm</td></tr>
+    <tr><td>55</td><td><b>편평비</b> 55% (옆면 높이가 폭의 55%)</td></tr>
+    <tr><td>R</td><td><b>레이디얼</b>(Radial) 구조</td></tr>
+    <tr><td>17</td><td><b>휠(림) 지름</b> 17인치</td></tr>
+    <tr><td>94</td><td><b>하중 지수</b>: 타이어 1개가 버티는 무게 (94 = 670kg)</td></tr>
+    <tr><td>V</td><td><b>속도 기호</b>: 타이어가 견디는 최고 속도 (V = 시속 240km)</td></tr>
+  </table>
+  <p class="cond">속도 기호: S 180 · T 190 · U 200 · <b>H 210</b> · <b>V 240</b> km/h (H가 U보다 빨라요)</p>
+  <h3>편평비 계산</h3>
+  <div class="def">높이 ÷ 폭 × 100</div>
+  <svg class="fig" id="f_ap" viewBox="-2 0 376 286"></svg>
+  <p class="cond">높이는 타이어 전체 높이가 아니에요. <b>휠 끝에서 땅에 닿는 면까지</b>, 옆면 높이예요.</p>
+  <div class="pair"><b>거꾸로 높이 구하기</b><div>폭 × 편평비 ÷ 100<br>215/55 타이어 → 215 × 55 ÷ 100 = <b>약 118mm</b></div></div>
+  <h3>옆면 높이에 따라 왜 달라지나요?</h3>
+  <p>옆면은 공기가 든 <b>방석</b>이에요. 높으면 두꺼운 방석, 낮으면 얇은 방석이에요.</p>
+  <svg class="fig" id="f_side" viewBox="0 0 360 420"></svg>
+  <table class="vt">
+    <tr><th>옆면</th><th>높으면 (편평비 큼)</th><th>낮으면 (편평비 작음)</th></tr>
+    <tr><td>승차감</td><td><b>푹신해요</b></td><td><b>딱딱해요</b></td></tr>
+    <tr><td>소음</td><td>조용한 편</td><td>큰 편</td></tr>
+    <tr><td>핸들 반응</td><td>한 박자 <b>늦어요</b></td><td><b>바로</b> 따라와요</td></tr>
+    <tr><td>코너·제동</td><td>덜 안정적</td><td><b>좋아요</b></td></tr>
+    <tr><td>휠 손상</td><td>적어요</td><td><b>잘 상해요</b></td></tr>
+  </table>
+  <div class="pair"><b>왜 승차감이 달라요?</b><div>턱을 밟으면 옆면이 <b>눌리면서 충격을 삼켜요</b>. 낮으면 눌릴 곳이 적어서 충격과 소리가 차로 그대로 올라와요.</div></div>
+  <div class="pair"><b>왜 핸들 반응이 달라요?</b><div>핸들을 돌리면 <b>옆면이 먼저 옆으로 휘고</b> 나서 차가 돌아요. 낮으면 덜 휘어서 바로 돌아요.</div></div>
+  <div class="pair"><b>왜 제동이 달라요?</b><div>옆면이 낮은 타이어는 보통 <b>폭이 넓어</b> 땅에 넓게 닿아요. 고무 종류와 길 상태에 따라 달라질 수는 있어요.</div></div>
+  <div class="pair"><b>왜 휠이 상해요?</b><div>턱과 휠 사이가 <b>가까워서</b>, 세게 밟으면 휠이 타이어를 찍어요. 휠이 휘거나 옆면에 혹이 나요.</div></div>
+</section>
+
+<section class="card">
+  <h2>트레드 무늬</h2>
+  <div class="g4">
+    <div class="ang"><svg id="t_rib" viewBox="0 0 120 90"></svg><h3>리브</h3><p>둘레 방향 홈. <b>옆으로 덜 미끄러지고</b> 조향이 쉬움</p></div>
+    <div class="ang"><svg id="t_lug" viewBox="0 0 120 90"></svg><h3>러그</h3><p>가로 홈. <b>끄는 힘</b>이 좋아 트럭·버스용</p></div>
+    <div class="ang"><svg id="t_rl" viewBox="0 0 120 90"></svg><h3>리브 러그</h3><p>가운데 리브 + 양옆 러그. <b>대부분의 길</b>에 무난</p></div>
+    <div class="ang"><svg id="t_blk" viewBox="0 0 120 90"></svg><h3>블록</h3><p>조각 무늬. 모래·자갈에 강하지만 <b>시끄러움</b></p></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>닳은 모양 → 원인과 이유</h2>
+  <div class="wl">
+    <div><svg id="w_c" viewBox="0 0 120 100"></svg><div><b>가운데</b> → <i>공기압 많음</i><p>빵빵해져 <b>가운데만</b> 땅에 닿아요.</p></div></div>
+    <div><svg id="w_s" viewBox="0 0 120 100"></svg><div><b>양쪽 끝</b> → <i>공기압 부족</i><p>가운데가 주저앉아 <b>양 끝</b>에 무게가 실려요. 급하게 도는 운전도 원인이에요.</p></div></div>
+    <div><svg id="w_o" viewBox="0 0 120 100"></svg><div><b>한쪽만</b> → <i>캠버·토 불량</i><p>바퀴가 기울거나 비뚤어져 <b>한쪽만</b> 눌리고 끌려요. 하체 부품이 상해도 그래요.</p></div></div>
+    <div><svg id="w_f" viewBox="0 0 120 100"></svg><div><b>깃털 모양</b> → <i>토 불량</i><p>비스듬히 <b>끌려서</b> 닳아요. 손으로 쓸면 한쪽은 매끈, 반대쪽은 까끌해요. 타이로드·너클 손상도 원인이에요.</p></div></div>
+    <div><svg id="w_d" viewBox="0 0 120 100"></svg><div><b>대각선</b> → <i>토 불량, 하체 손상</i><p>바퀴가 비뚤어진 채 <b>튀면서</b> 닳아요.</p></div></div>
+    <div><svg id="w_p" viewBox="0 0 120 100"></svg><div><b>움푹움푹</b> → <i>휠 불균형, 쇼크 업소버</i><p>바퀴가 통통 튀어 <b>닿는 곳만</b> 닳아요.</p></div></div>
+    <div><svg id="w_l" viewBox="0 0 120 100"></svg><div><b>한 군데만</b> → <i>급제동, 브레이크 디스크 불량</i><p>바퀴가 멈춘 채 끌려 <b>그 자리만</b> 닳아요.</p></div></div>
+  </div>
+  <p class="cond">빨간 곳 = 많이 닳은 곳. 교체 한계는 홈 깊이 <b>1.6mm</b></p>
+</section>
+
+<section class="card">
+  <h2>공기압과 위험한 현상</h2>
+  <table class="vt">
+    <tr><td>너무 높으면</td><td>통통 튀고, 땅에 닿는 면이 줄어 <b>잘 안 멈춰요</b>. 작은 충격에도 상해요</td></tr>
+    <tr><td>너무 낮으면</td><td><b>연비가 나빠지고</b> 핸들이 무거워요. 휠이 바닥에 부딪혀 상할 수 있어요</td></tr>
+  </table>
+  <div class="pair"><b>스탠딩 웨이브</b>
+    <div><b>원인</b>: 공기압이 낮은 채 <b>고속</b>으로 달림</div>
+    <div><b>이유</b>: 눌린 곳이 펴지기 전에 또 눌려서 물결처럼 일그러져요. 열이 나고 <b>터질 수 있어요</b></div>
+    <div><b>막으려면</b>: 공기압을 <b>규정대로</b> 맞추고, 속도를 줄여요. 레이디얼 타이어가 유리해요<br><small>시험 보기에는 "공기압을 10~15% 높인다"가 나오기도 해요</small></div></div>
+  <div class="pair"><b>수막현상</b> <span class="ab">(하이드로플레이닝)</span>
+    <div><b>원인</b>: <b>빗길</b>을 빠르게 달림, 홈이 얕은 타이어, 낮은 공기압</div>
+    <div><b>이유</b>: 홈이 물을 다 못 빼서 타이어가 <b>물 위에 떠요</b>. 핸들과 브레이크가 잘 안 들어요</div>
+    <div><b>막으려면</b>: 속도를 줄이고, 닳은 타이어를 바꾸고, 공기압을 맞춰요</div></div>
+</section>
+<button class="prt nx" data-go="exam/vib">다음: 진동·밸런스 →</button>
+</div>
+
+<!-- 차체 진동 -->
+<div class="sec" id="exam-vib">
+<section class="card">
+  <h2>스프링 위 진동 4개 <small>차체가 움직여요</small></h2>
+  <div class="g4">
+    <div class="ang"><svg id="v_bo" viewBox="0 0 200 150"></svg><h3>바운싱<small>옆에서</small></h3><p><b>위아래</b>로 출렁</p><p class="job">움푹 파인 길을 지날 때</p></div>
+    <div class="ang"><svg id="v_pi" viewBox="0 0 200 150"></svg><h3>피칭<small>옆에서</small></h3><p><b>앞뒤</b>로 끄덕</p><p class="job">방지턱, 급제동·급출발</p></div>
+    <div class="ang"><svg id="v_ro" viewBox="0 0 200 150"></svg><h3>롤링<small>앞에서</small></h3><p><b>좌우</b>로 기우뚱</p><p class="job">커브, 좌우가 다른 길</p></div>
+    <div class="ang"><svg id="v_ya" viewBox="0 0 200 150"></svg><h3>요잉<small>위에서</small></h3><p>좌우로 <b>돌아감</b></p><p class="job">커브에서 뒤가 미끄러질 때</p></div>
+  </div>
+  <div class="actl"><button class="vpause">⏸ 멈춤</button></div>
+</section>
+<section class="card">
+  <h2>스프링 아래 진동 3개 <small>바퀴·차축이 움직여요</small></h2>
+  <div class="g4">
+    <div class="ang"><svg id="v_ho" viewBox="0 0 200 150"></svg><h3>휠 홉<small>앞에서</small></h3><p>두 바퀴가 <b>같이</b> 위아래</p><p class="job">바운싱의 짝</p></div>
+    <div class="ang"><svg id="v_tr" viewBox="0 0 200 150"></svg><h3>휠 트램프<small>앞에서</small></h3><p>두 바퀴가 <b>번갈아</b> 위아래</p><p class="job">롤링의 짝</p></div>
+    <div class="ang"><svg id="v_wi" viewBox="0 0 200 150"></svg><h3>와인드업<small>옆에서</small></h3><p>차축이 <b>앞뒤로 비틀림</b></p><p class="job">피칭의 짝</p></div>
+  </div>
+  <div class="actl"><button class="vpause">⏸ 멈춤</button></div>
+</section>
+<section class="card">
+  <h2>축으로 외우기 <small>시험에 축 이름이 나와요</small></h2>
+  <table class="vt">
+    <tr><th>축</th><th>스프링 위</th><th>스프링 아래</th></tr>
+    <tr><td>X축 (앞뒤)</td><td><b>롤링</b></td><td><b>휠 트램프</b></td></tr>
+    <tr><td>Y축 (좌우)</td><td><b>피칭</b></td><td><b>와인드업</b></td></tr>
+    <tr><td>Z축 (위아래)</td><td><b>바운싱</b>(이동)<br><b>요잉</b>(회전)</td><td><b>휠 홉</b>(이동)</td></tr>
+  </table>
+  <p>X축은 차를 앞뒤로 꿰뚫은 <b>꼬치</b>예요. 꼬치를 돌리면 차가 좌우로 기울어요 → <b>롤링</b></p>
+  <div class="key">진동이 크면 타이어가 빨리 닳고, 닳은 타이어는 진동을 더 키워요.</div>
+</section>
+<section class="card">
+  <h2>정적 불균형 ↔ 동적 불균형 <small>휠 밸런스</small></h2>
+  <p class="lead">바퀴 무게가 한쪽으로 쏠린 거예요. <b>빨리 돌수록</b> 더 세게 떨려요. 속도가 2배면 흔드는 힘은 <b>4배</b>예요. 정적 불균형은 멈춰 있어도 <b>찾을</b> 수 있지만, 운전자가 <b>느끼는</b> 건 둘 다 빨리 달릴 때예요.</p>
+  <div class="g4">
+    <div class="ang"><svg id="b_st" viewBox="0 0 200 150"></svg><h3>정적<small>옆에서</small></h3><p>무거운 곳이 <b>한 군데</b></p><p class="job">바퀴가 <b>위아래</b>로 튀어요</p></div>
+    <div class="ang"><svg id="b_dy" viewBox="0 0 200 150"></svg><h3>동적<small>위에서</small></h3><p>안쪽·바깥쪽이 <b>대각선</b>으로 무거움</p><p class="job">바퀴가 <b>좌우</b>로 떨려요</p></div>
+  </div>
+  <div class="actl"><button class="vpause">⏸ 멈춤</button></div>
+  <p class="cond">빨간 점 = 무거운 곳 (흐린 점은 아래쪽에 있을 때)</p>
+  <table class="vt">
+    <tr><th></th><th>정적 불균형</th><th>동적 불균형</th></tr>
+    <tr><td>드러날 때</td><td><b>멈춰 있어도</b> 드러나요. 무거운 쪽이 아래로 와서 멈춰요</td><td><b>돌 때만</b> 드러나요. 멈춰 있으면 균형이 맞아 보여요</td></tr>
+    <tr><td>이유</td><td>무거운 곳이 바깥으로 튀어 나가려다, 위로 올 때 바퀴를 <b>들어 올려요</b></td><td>안쪽과 바깥쪽이 서로 <b>반대로</b> 당겨, 바퀴가 좌우로 비틀려요</td></tr>
+    <tr><td>떨림 이름</td><td><b>휠 트램핑</b><br>(통통 튐)</td><td><b>시미</b><br>(핸들이 떨림)</td></tr>
+    <tr><td>고치기</td><td>무거운 곳의 <b>반대편</b>에 무게추</td><td><b>안쪽과 바깥쪽</b> 두 곳에 무게추</td></tr>
+  </table>
+  <h3>무게추 붙이는 자리</h3>
+  <div class="g4">
+    <div class="ang"><svg id="b_s2" viewBox="0 0 200 150"></svg><h3>정적<small>앞에서</small></h3><p>반대편 <b>한 곳</b><br><small>(가운데, 또는 안팎에 반씩)</small></p></div>
+    <div class="ang"><svg id="b_d2" viewBox="0 0 200 150"></svg><h3>동적<small>앞에서</small></h3><p>안팎 <b>두 곳</b></p></div>
+  </div>
+  <p class="cond">실제 바퀴는 두 가지가 섞여 있는 경우가 많아요. 기계가 안쪽(INNER)·바깥쪽(OUTER)에 붙일 무게를 알려 줘요.</p>
+  <h3>왜 생기나요?</h3>
+  <ul><li>붙여 둔 <b>무게추가 떨어짐</b></li><li>타이어를 <b>새로 끼우거나</b> 때운 뒤 안 맞춤</li><li>타이어가 <b>고르지 않게 닳음</b>, 휠이 휨</li><li>휠 안쪽에 <b>진흙·눈</b>이 붙음</li></ul>
+  <h3>맞추는 순서</h3>
+  <ol class="steps">
+    <li><b>헌 무게추</b>와 홈에 낀 <b>돌</b>을 빼고, 기계에 바퀴를 단단히 끼워요</li>
+    <li>휠 <b>치수</b>를 재서 입력해요</li>
+    <li><b>덮개를 내리고</b> 돌려서 재요</li>
+    <li>표시된 자리에 <b>무게추</b>를 붙여요</li>
+    <li>다시 돌려 안쪽·바깥쪽이 <b>정상</b>인지 확인해요</li>
+  </ol>
+  <div class="key"><b>서술형으로 나오면</b> (교재 평가 문제: "동적 평형과 정적 평형의 차이점과 조정 방법")<br>정적 평형은 바퀴가 <b>멈춰 있을 때</b>의 균형으로, 안 맞으면 <b>위아래</b>로 튄다. 동적 평형은 바퀴가 <b>돌 때</b>의 균형으로, 안 맞으면 <b>좌우</b>로 떨린다(시미). 휠 밸런스 기계로 재서 정적은 무거운 곳 <b>반대편</b>에, 동적은 <b>안쪽과 바깥쪽</b>에 무게추를 붙여 조정한다.</div>
+</section>
+<button class="prt nx" data-go="exam/work">다음: 정비·용어 →</button>
+</div>
+
+<!-- 정비·용어 -->
+<div class="sec" id="exam-work">
+<section class="card">
+  <h2>측정과 조정 순서</h2>
+  <ul>
+    <li><b>재기 전</b>: 하체 유격 확인 → 공기압 맞추기 → 핸들 똑바로</li>
+    <li><b>조정</b>: <b>뒷바퀴 먼저</b> → 앞바퀴. 캠버·캐스터를 바꾸면 토가 달라져서 <b>토는 맨 마지막</b>이에요. 핸들이 똑바르면 좌우 타이로드를 같은 양만큼, 삐뚤면 한쪽은 늘리고 한쪽은 줄여요</li>
+    <li><b>맥퍼슨</b>은 스트럿 쪽, <b>더블 위시본</b>은 주로 위쪽 암에서 캠버를 조정해요 (조정이 안 되는 차도 있어요)</li>
+    <li><b>캐스터</b>는 대부분 조정 못 해요. <b>킹핀·셋백</b>이 틀어지면 하체·차체 수리 쪽이에요. <b>스러스트각</b>은 뒷바퀴 토부터 맞춰 봐요 (교재는 셋 다 판금으로 봐요)</li>
+    <li><b>공차 체결</b>(1G 조임, G = Gravity(중력) → 차 무게가 실린 상태): <b>고무 부싱</b>이 있는 하체 볼트는 바퀴를 <b>땅에 내린 상태</b>에서 마지막으로 조임. 부싱이 비틀리지 않게 하려고요</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>숫자</h2>
+  <table class="vt">
+    <tr><td>타이어 교체</td><td>홈 깊이 <b>1.6mm</b></td></tr>
+    <tr><td>최소회전반경</td><td><b>12m</b> 이하</td></tr>
+    <tr><td>구 교재 값</td><td>캠버 0.5~1.5° · 캐스터 1~3°<br>토인 2~6mm · 킹핀 7~9°<br><small>실제 값은 차마다 정비지침서를 봐요</small></td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>한 줄 용어</h2>
+  <ul>
+    <li><b>TPMS</b> <span class="ab">(Tire Pressure Monitoring System, 타이어 공기압 경고 장치)</span> <span class="star">★4</span>: 공기압이 낮아지면 경고 (종류에 따라 온도도 재요)</li>
+    <li><b>ABS</b> <span class="ab">(Anti-lock Brake System, 잠김 방지 브레이크)</span> <span class="star">★2</span>: 급제동 때 바퀴가 잠기지 않게 → 멈추면서도 핸들로 피할 수 있어요</li>
+    <li><b>사이드슬립 시험기</b>: 바퀴가 옆으로 미끄러지는 양을 재요</li>
+  </ul>
+  <div class="warnb"><b>교재 주의</b>: 신교재 60쪽(파일로는 72번째 쪽)의 "앞−뒤가 0보다 크면 토인"은 반대로 적힌 것 같아요. <b>앞이 좁아야 토인</b>이에요.</div>
+</section>
+<button class="prt nx" data-go="quizp">점검 문제 풀러 가기 →</button>
+</div>
+</div>
+
+<!-- ================= 어드바이저용 ================= -->
+<div class="page" id="adv">
+<div class="snav"><button data-s="sym">증상별</button><button data-s="look">타이어 보는 법</button><button data-s="talk">설명·질문</button></div>
+
+<div class="sec" id="adv-sym">
+<button class="prt noprint" data-go="quizp">📝 읽기 힘들면 문제로 익히기 →</button>
+<div class="key" style="margin:0">접수할 때 세 가지: <b>언제</b>(속도·상황) · <b>어느 쪽</b>(방향) · <b>무슨 일 뒤에</b>(사고·교환)</div>
+<section class="card">
+  <h2>고객 말 → 원인과 이유 <small>눌러서 펼쳐요</small></h2>
+  <div id="sym"></div>
+</section>
+</div>
+
+<div class="sec" id="adv-look">
+<button class="prt noprint" data-quiz="타이어 상태 보기">📝 이 내용 문제 풀기 →</button>
+<section class="card">
+  <h2>① 생산 연도 보기</h2>
+  <p>옆면에서 <b>DOT</b> <span class="ab">(Department of Transportation, 미국 교통부 표시)</span> 글자를 찾고, <b>끝 네 자리</b>를 봐요.</p>
+  <svg class="fig" id="f_dot" viewBox="0 0 340 124"></svg>
+  <table class="vt">
+    <tr><td>앞 두 자리</td><td>그해 <b>몇 번째 주</b> (23 = 6월쯤)</td></tr>
+    <tr><td>뒤 두 자리</td><td><b>연도</b> (24 = 2024년)</td></tr>
+  </table>
+  <ul>
+    <li>네 자리가 안 보이면 <b>반대쪽 옆면</b>에 있을 수 있어요</li>
+    <li><b>6년</b>이 지났으면 안 탔어도 교환을 권해요 (현대·기아 설명서 기준)</li>
+    <li><b>이유</b>: 고무는 가만히 둬도 굳고 갈라져요. 홈이 남아도 미끄럽고 터질 수 있어요</li>
+  </ul>
+  <div class="talk"><div class="say2">"홈은 남아 있지만 2018년에 만든 타이어예요. 고무가 굳어 빗길에서 미끄러질 수 있어서 교환을 권해 드려요."</div></div>
+</section>
+<section class="card">
+  <h2>② 얼마나 닳았는지 보기</h2>
+  <svg class="fig" id="f_gr" viewBox="0 0 340 156"></svg>
+  <p class="cond" style="text-align:center">그림의 노란 턱 = 마모 한계 표시 (실제로는 검은 고무, 높이 1.6mm)</p>
+  <ol class="steps">
+    <li>옆면의 <b>△</b> 또는 <b>TWI</b> <span class="ab">(Tread Wear Indicator, 마모 한계 표시)</span>를 찾아요</li>
+    <li>그 줄을 따라가면 홈 안에 <b>볼록한 턱</b>이 있어요. 바닥면과 <b>높이가 같으면 바로 교환</b></li>
+    <li><b>안쪽·가운데·바깥쪽</b> 세 곳을 봐요. 안쪽은 서서 안 보이니 핸들을 꺾어서 봐요</li>
+  </ol>
+  <p><b>깊이 게이지가 없으면</b>: 100원 동전을 홈에 거꾸로 꽂아요. 이순신 장군 모자가 <b>절반 넘게 보이면</b> 교환할 때예요. 대략 보는 방법이에요. 1.6mm는 홈 안의 <b>턱</b>으로, 3mm나 2.4mm는 <b>깊이 게이지</b>로 봐요.</p>
+  <table class="vt"><tr><td><b>3mm</b></td><td>교환을 <b>권하기 시작</b>해요 (한국타이어)</td></tr><tr><td><b>2.4mm</b></td><td><b>고속도로</b>를 타면 교환 (현대 설명서)</td></tr><tr><td><b>1.6mm</b></td><td>무조건 교환. <b>가장 많이 닳은 곳</b>을 재요</td></tr></table>
+  <div class="pair"><b>왜 3mm부터 권하나요?</b><div>홈이 얕으면 <b>빗물을 못 빼요</b>. 한국타이어 시험에서는 1.6mm 타이어가 젖은 길 시속 100km에서 새 타이어보다 <b>약 2배</b> 더 가서 멈췄어요.</div></div>
+</section>
+<section class="card">
+  <h2>③ 다친 곳 보기</h2>
+  <svg class="fig" id="f_fix" viewBox="0 0 340 120"></svg>
+  <div class="pair"><b>바닥의 작은 구멍</b> → 때울 수 있어요<div>바닥은 두껍고 덜 휘어요. 보통 지름 <b>6mm 이하</b>만 때워요. 타이어를 떼어 속이 멀쩡한지 보고, 구멍을 <b>메우고 안쪽도 덮는</b> 게 기준이에요. 밖에서 지렁이(고무 심)만 꽂으면 속이 상한 걸 몰라요.</div></div>
+  <div class="pair"><b>때운 자리와 겹친 구멍</b> → 교환<div>튼튼하게 붙지 못해요.</div></div>
+  <div class="pair"><b>수리 키트(액체)를 넣고 옴</b> → 떼어서 확인, 교환이 기본<div>정비소까지 오는 <b>임시</b>예요. 기아 설명서는 시속 <b>80km 이하</b>, <b>200km 안에</b> 교환하라고 해요. (차마다 다르니 그 차 설명서를 봐요)</div></div>
+  <div class="pair"><b>옆면·어깨에 구멍</b> → 작아도 교환<div>달릴 때 <b>계속 굽었다 펴지는</b> 곳이에요. 때워도 버티지 못해요. 살짝 긁힌 거라면 얼마나 깊은지부터 봐요.</div></div>
+  <div class="pair"><b>옆면에 혹</b> → 바로 교환<div>속 뼈대(카커스)가 끊어져 공기가 밀고 나온 거예요. <b>언제든 터질 수 있어요.</b> 전화로 물으면 <b>몰고 오지 말고 견인</b>을 권해요. 턱이나 구멍에 세게 부딪히면 생겨요.</div></div>
+  <div class="pair"><b>잔금이 많음</b> → 연도 확인<div>고무가 늙은 거예요. 깊게 갈라졌으면 교환해요.</div></div>
+  <div class="pair"><b>펑크 난 채로 달림</b> → 떼어서 확인<div>옆면 속이 눌려 상해요. 겉이 멀쩡해도 <b>속을 보고</b>, 상했으면 교환해요.</div></div>
+</section>
+<section class="card">
+  <h2>④ 닳은 모양을 고객 말로</h2>
+  <table class="vt">
+    <tr><td>가운데</td><td>"바람이 많이 들어가 가운데만 닿았어요."<br><b>권할 것</b>: 공기압 맞추기</td></tr>
+    <tr><td>양쪽 끝</td><td>"바람이 부족해서 양 끝으로 버텼어요."<br><b>권할 것</b>: 공기압 맞추기, 새는 곳 확인</td></tr>
+    <tr><td>한쪽</td><td>"바퀴가 살짝 기울거나 비뚤어져 한쪽만 닳았어요."<br><b>권할 것</b>: 하체 점검 → 얼라인먼트</td></tr>
+    <tr><td>움푹움푹</td><td>"바퀴가 통통 튀면서 닳았어요."<br><b>권할 것</b>: 휠 밸런스, 쇼크 업소버 점검</td></tr>
+  </table>
+</section>
+</div>
+
+<div class="sec" id="adv-talk">
+<button class="prt noprint" data-quiz="고객 설명">📝 이 내용 문제 풀기 →</button>
+<section class="card">
+  <h2>작업을 고객 말로 설명하기</h2>
+  <table class="vt">
+    <tr><th>작업·부품</th><th>무슨 일 → 안 하면</th></tr>
+    <tr><td>얼라인먼트</td><td>네 바퀴 <b>방향</b>을 바로잡아요<br>→ 쏠리고 타이어 한쪽만 닳아요</td></tr>
+    <tr><td>휠 밸런스</td><td>바퀴 <b>무게</b>를 고르게 맞춰요<br>→ 빨리 달릴 때 떨려요</td></tr>
+    <tr><td>타이로드 엔드</td><td>핸들 힘을 바퀴에 전하는 <b>관절</b>이에요<br>→ 핸들이 헐렁해요. 심하면 빠져서 위험해요</td></tr>
+    <tr><td>볼 조인트</td><td>바퀴를 잡은 쇠(너클)와 하체 팔(로어암)을 잇는 <b>관절</b>이에요<br>→ 덜컹거려요. 심하면 빠져서 위험해요</td></tr>
+    <tr><td>로어암 부싱</td><td>하체 뼈대 사이의 <b>고무</b>예요<br>→ 찢어지면 덜컹거리고 쏠려요</td></tr>
+    <tr><td>쇼크 업소버</td><td>출렁임을 <b>잡아 줘요</b><br>→ 계속 출렁이고 멈추는 거리가 늘어요</td></tr>
+    <tr><td>허브 베어링</td><td>바퀴가 <b>부드럽게 돌게</b> 해요<br>→ "웅~" 소리가 나요</td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>자주 받는 질문</h2>
+  <div class="pair"><b>펑크, 때울 수 있어요?</b><div><b>바닥(트레드)</b>의 작은 구멍만 돼요. <b>옆면·어깨</b>는 작아도 교환이에요.</div></div>
+  <div class="pair"><b>얼라인먼트는 언제 봐요?</b><div>딱 정해진 주기는 없어요. 보통 <b>1만~2만 km나 1년</b>에 한 번 보고, 쏠리거나 한쪽만 닳으면 바로 봐요. 타이어 교환·하체 수리·사고 뒤에도 봐요.</div></div>
+  <div class="pair"><b>밸런스랑 얼라인먼트, 뭐가 달라요?</b><div><b>밸런스</b>는 바퀴 무게 맞추기(떨림), <b>얼라인먼트</b>는 바퀴 방향 맞추기(쏠림·편마모)예요.</div></div>
+  <div class="pair"><b>타이어 2개만 바꿔도 돼요?</b><div><b>4개를 함께</b> 바꾸는 게 가장 좋아요(현대 설명서). 2개만 바꾼다면 같은 축(앞 2개 또는 뒤 2개)을 <b>함께</b> 바꾸고, 새것은 보통 <b>뒤</b>에 끼워요. 네 바퀴 굴림 차는 앞뒤 지름이 다르면 구동 부품에 무리가 가서 <b>4개</b>를 권하기도 해요.</div></div>
+  <div class="pair"><b>새 타이어 2개는 앞? 뒤?</b><div>교재는 <b>앞</b>이라고 해요(시험은 교재대로). 타이어 회사(미쉐린 등)는 <b>뒤</b>를 권해요. 닳은 타이어는 빗길에서 먼저 미끄러지는데, <b>뒤가 미끄러지면</b> 차가 돌아 버려 바로잡기 어렵거든요.</div><div><b>왜 뒤가 미끄러지면 더 위험해요?</b> 이것 하나만 기억해요.<br><b>뒤가 밖으로 빠지면 = 차 머리가 안쪽을 봐요 = 핸들을 더 꺾은 것과 같아요.</b></div><div><small>해 보기: 휴대폰을 책상에 놓고 윗부분을 차 머리라고 생각해요. 아랫부분을 오른쪽으로 밀면 머리는 왼쪽을 봐요.</small></div><div><b>왼쪽으로 꺾는 중에 뒤가 미끄러지면</b><ol><li>뒤가 오른쪽(바깥)으로 빠져요.</li><li>머리가 왼쪽을 더 봐요. 핸들을 더 꺾은 것과 같아요.</li><li>더 꺾였으니 더 세게 돌아요. 뒤가 더 빠져요.</li><li>다시 1번으로. <b>저절로 점점 커져요.</b></li></ol></div><div><b>왼쪽으로 꺾는 중에 앞이 미끄러지면</b><ol><li>머리가 오른쪽(바깥)으로 밀려요.</li><li>차가 덜 꺾인 것과 같아요.</li><li>덜 꺾였으니 덜 돌고, 바퀴를 옆으로 미는 힘도 줄어요.</li><li>앞바퀴가 다시 땅을 잡아요. <b>저절로 멈춰요.</b></li></ol></div><div><b>한 줄 정리</b>: 앞이 미끄러지면 덜 꺾인 차가 되어 스스로 진정되고, 뒤가 미끄러지면 더 꺾인 차가 되어 스스로 더 돌아요. 앞이 미끄러져도 바깥으로 밀려 나갈 수 있으니 안전한 건 아니에요. 다만 돌지 않고, 속도를 줄이면 다시 잡혀요.</div></div>
+  <div class="pair"><b>공기압은 얼마로 넣어요?</b><div><b>운전석 문 안쪽 스티커</b>에 있어요. 단위는 psi <span class="ab">(pound per square inch)</span>. 타이어 옆면 숫자는 최대값이라 따르지 않아요. 달리기 전, <b>식었을 때</b> 재요. 달린 직후에는 <b>4~6psi</b> 높게 나오니 <b>빼지 않아요</b>.</div></div>
+  <div class="pair"><b>타이어 위치는 왜 바꿔요?</b><div>FF <span class="ab">(Front engine Front wheel drive, 앞 엔진 앞바퀴 굴림)</span> 차는 앞바퀴가 힘을 전하고 방향도 바꾸고, 멈출 때도 더 많이 일해서 <b>앞이 먼저</b> 닳아요. 바꿔 끼우면 고르게 닳아요.</div></div>
+  <div class="pair"><b>타이어를 갈고 나갈 때 할 말은?</b><div>"조금 타신 뒤 <b>휠 너트</b>를 다시 확인해 드릴게요." 달리면서 느슨해질 수 있어요. 나가기 전에는 <b>정해진 힘</b>에 맞춰 조였는지 확인해요.</div></div>
+  <div class="pair"><b>휠을 큰 걸로 바꾸고 싶어요 (인치업)</b><div>바퀴 전체 크기를 그대로 두려고 <b>옆면이 낮은</b> 타이어를 끼워요. 멋있고 핸들 반응이 빨라지지만, <b>딱딱하고 시끄럽고 휠이 잘 상해요</b>. 전체 크기가 달라지면 <b>속도계도 틀려요</b>. 타이어가 차체 밖으로 튀어나오거나 브레이크·흙받기(펜더)에 닿으면 안 돼요.<br><small>예: 205/55R16(옆면 113mm, 전체 지름 약 632mm) → 215/45R17(옆면 97mm, 약 625mm). 약 1% 차이라 거의 같아요</small></div></div>
+  <div class="pair"><b>더 싼 타이어로 바꿔도 돼요?</b><div>크기가 같아도 <b>버틸 수 있는 무게·속도</b>(예: 94V)가 원래 것보다 낮으면 권하지 않아요.</div></div>
+</section>
+<section class="card">
+  <h2>접수부터 출고까지 <small>꼭 지킬 것</small></h2>
+  <button class="prt noprint" data-quiz="접수·견적">📝 이 내용 문제 풀기 →</button>
+  <ol class="steps">
+    <li><b>접수</b>: 고객 말을 <b>그대로</b> 적어요. 원인을 미리 정하지 않아요<br><small>"시속 100km쯤 핸들이 떨림, 브레이크 밟을 땐 괜찮음"</small></li>
+    <li><b>타 봐도 되는지</b>: 핸들이 헛돌거나 혹이 난 차는 타 보기 전에 <b>들어 올려서</b> 안전부터 봐요. 혹이 난 타이어는 <b>갈기 전에 타지 않아요</b></li>
+    <li><b>견적서</b>: 일하기 <b>전</b>에 예상 금액을 적어 줘요</li>
+    <li><b>부품 고르기</b>: 새것·중고·재생품 중에 고를 수 있다고 알려요</li>
+    <li><b>추가 작업</b>: 견적에 없던 일은 <b>먼저 전화해 동의</b>를 받아요</li>
+    <li><b>명세서</b>: 끝난 <b>뒤</b>에 실제로 한 일과 금액을 적어 줘요</li>
+    <li><b>사후관리 안내</b>: 정비 잘못으로 다시 고장 나면 무료로 봐 주는 기간을 알려요</li>
+  </ol>
+  <table class="vt">
+    <tr><th>차 나이 · 달린 거리</th><th>무료로 봐 주는 기간 (정비한 날부터)</th></tr>
+    <tr><td>1년 미만 또는 2만 km 이내</td><td><b>90일</b></td></tr>
+    <tr><td>3년 미만 또는 6만 km 이내</td><td><b>60일</b></td></tr>
+    <tr><td>3년 이상 또는 6만 km 이상</td><td><b>30일</b></td></tr>
+  </table>
+  <p class="cond">자동차관리법 제58조, 시행규칙 제134조. 두 칸에 걸치는 차나 바뀐 내용은 일할 때 한 번 더 확인해요.</p>
+  <div class="pair"><b>고칠 게 여러 개일 때</b><div><b>지금 꼭(안전) · 곧 · 지켜보기</b> 세 단계로 나눠 말해요. 고르는 건 고객이에요.</div></div>
+</section>
+<section class="card">
+  <h2>확인한 자료 <small>눌러서 원문 보기</small></h2>
+  <ul>
+    <li><a href="https://ownersmanual.hyundai.com/full_webhelp/NE1/2025/ko_KR/id23C5H0S50XW.html" target="_blank" rel="noopener">현대 설명서: 옆면이 낮은(저편평비) 타이어</a></li>
+    <li><a href="https://ownersmanual.hyundai.com/full_webhelp/NX4/2026/ko_KR/idb0250f87d44.html" target="_blank" rel="noopener">현대 설명서: 전동식 핸들이 잠깐 무거울 때</a></li>
+    <li><a href="https://delphiautoparts.com/gbr/en/toolbox/brake-judder" target="_blank" rel="noopener">델파이: 브레이크 떨림과 디스크 두께</a> (영어)</li>
+    <li><a href="https://www.vehicleservicepros.com/tsbs/article/53093917/fixing-mazda-vibrating-floor" target="_blank" rel="noopener">마쓰다 정비 사례: 가속할 때 떨림과 등속 조인트</a> (영어)</li>
+    <li><a href="https://www.vehicleservicepros.com/service-repair/article/53089679/wheel-bearing-tech" target="_blank" rel="noopener">정비 잡지: 허브 베어링이 상하는 이유</a> (영어)</li>
+    <li><a href="https://www.lesschwab.com/article/tires/tire-cupping-causes-warning-signs-and-how-to-prevent-it.html" target="_blank" rel="noopener">레슈왑 타이어: 울퉁불퉁 닳는 이유</a> (영어)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tire_uniformity" target="_blank" rel="noopener">위키백과: 타이어가 고르지 않을 때</a> (영어)</li>
+    <li><a href="https://saemobilus.sae.org/content/2007-01-3641" target="_blank" rel="noopener">미국 자동차공학회: 주차할 때 핸들 힘</a> (영어)</li>
+    <li><a href="https://static.nhtsa.gov/odi/tsbs/2020/MC-10172142-0001.pdf" target="_blank" rel="noopener">현대 정비 지침: 쏠림·얼라인먼트</a> (2020, 영어)</li>
+    <li><a href="https://static.nhtsa.gov/odi/tsbs/2020/MC-10183960-0001.pdf" target="_blank" rel="noopener">현대 정비 지침: 바퀴 떨림</a> (2020, 영어)</li>
+    <li><a href="https://static.nhtsa.gov/odi/tsbs/2013/MC-10090440-5448.pdf" target="_blank" rel="noopener">기아 정비 지침: 쏠림</a> (2013, 영어)</li>
+    <li><a href="https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf" target="_blank" rel="noopener">도요타 정비 지침: 쏠림</a> (2020, 영어)</li>
+    <li><a href="https://ownersmanual.hyundai.com/full_webhelp/CN8/2027/ko_KR/maint-vehicle_inspect_maint-tire_and_wheel_insp.html" target="_blank" rel="noopener">현대 설명서: 타이어 및 휠</a></li>
+    <li><a href="https://ownersmanual.kia.com/full_webhelp/CK/2023/ko_KR/topics/chapter5_7_1.html" target="_blank" rel="noopener">기아 설명서: 타이어 수리 키트</a></li>
+    <li><a href="https://www.ustires.org/tire-care-safety/tire-repair-basics" target="_blank" rel="noopener">미국 타이어협회: 펑크 수리 기준</a> (영어)</li>
+    <li><a href="https://www.michelin.ca/en/mixingTires.html" target="_blank" rel="noopener">미쉐린: 새 타이어 2개는 뒤에</a> (영어)</li>
+    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290943" target="_blank" rel="noopener">자동차관리법 시행규칙</a></li>
+  </ul>
+</section>
+</div>
+</div>
+
+<!-- ================= 상식 ================= -->
+<div class="page" id="know">
+<section class="card">
+  <h2>알아 두면 좋은 것</h2>
+  <ul>
+    <li><b>1.6mm</b>보다 닳은 채 타면 과태료 대상이 될 수 있어요 (교재: 100만 원 이하. 법에 정한 최고 금액이에요)</li>
+    <li><b>TPMS</b> <span class="ab">(Tire Pressure Monitoring System, 타이어 공기압 경고 장치)</span>: 새로 나오는 모델은 2013년, 모든 새 승용차는 2015년부터 의무예요 (3.5톤 이하 승합·화물차도)</li>
+    <li><b>TMK</b> <span class="ab">(Tire Mobility Kit, 타이어 수리 키트)</span>는 임시용이에요. 쓴 뒤에는 정비소에 들러요. 속에 넣은 액체 때문에 공기압 센서가 잘못 알릴 수도 있어요</li>
+    <li><b>스페어타이어</b>가 없는 차가 많아진 이유: 가벼워져 연비가 좋고, 트렁크가 넓어져요</li>
+    <li><b>런플랫 타이어</b>: 펑크가 나도 정해진 거리까지 달릴 수 있어요</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>휠 재질</h2>
+  <table class="vt">
+    <tr><td>스틸</td><td>싸고 튼튼하지만 <b>무거워요</b>. 버스·트럭</td></tr>
+    <tr><td>알루미늄</td><td>가볍고 브레이크 열을 잘 식혀요. <b>가장 많이</b> 써요. 큰 충격에 깨질 수 있어요</td></tr>
+    <tr><td>마그네슘</td><td>제일 가볍지만 비싸고 <b>잘 부식</b>돼요. 경주용</td></tr>
+  </table>
+</section>
+<section class="card">
+  <h2>타이어 소리</h2>
+  <table class="vt">
+    <tr><td>패턴 소음</td><td>홈에 갇힌 공기가 빠지며 나는 소리. <b>빠를수록</b> 커요</td></tr>
+    <tr><td>스퀼</td><td>급출발·급커브 때 "<b>끼익</b>"</td></tr>
+    <tr><td>험</td><td>곧게 달릴 때 일정하게 나는 소리</td></tr>
+    <tr><td>럼블</td><td><b>거친 길</b>에서 나는 소리</td></tr>
+  </table>
+</section>
+</div>
+
+<!-- ================= 점검 문제 ================= -->
+<div class="page" id="quizp">
+<section class="card" id="quiz"></section>
+<button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+
+<div class="page noprint" id="blankp">
+<section class="card" id="blankList"></section>
+</div>
+</main>
+
+<script src="lib/edu.js?v=1212p"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+/* ---------- 어드바이저: 증상별 (why = [원인, 이유]) ---------- */
+const SYM=[
+{h:'차가 한쪽으로 쏠려요',see:'곧은 길인데 핸들을 한쪽으로 <b>잡고 있어야</b> 똑바로 가요.',
+ ask:['어느 쪽으로 쏠리세요?','항상 그래요, 브레이크 밟을 때만 그래요?','어느 길에서나 그래요, 특정한 길에서만 그래요?','타이어를 바꾸거나 턱에 부딪힌 적 있으세요?'],
+ why:[['좌우 공기압이 달라요','공기가 적은 바퀴는 더 눌려서 잘 안 굴러요. 그래서 <b>공기가 적은 쪽</b>으로 쏠려요.'],
+  ['좌우 캠버가 달라요','기울어진 바퀴는 기운 쪽으로 굴러가려고 해요. <b>(+)캠버가 더 큰 쪽</b>으로 쏠려요. 앞바퀴 좌우 차이가 <b>0.5° 이상</b>이면 의심해요.'],
+  ['좌우 캐스터가 달라요','똑바로 서려는 힘이 좌우가 달라져요. <b>캐스터가 작은 쪽</b>으로 쏠려요.'],
+  ['차 높이가 좌우 달라요','스프링이 한쪽만 처지면 차가 기울어요. 그러면 <b>캠버·캐스터가 좌우 달라져서</b> 쏠려요. 짐을 한쪽에 많이 실어도 그래요. 얼라인먼트 전에 차 높이부터 봐요.'],
+  ['한쪽 브레이크가 덜 풀려요','캘리퍼가 굳으면 그 바퀴만 잡혀 있어요. <b>잡힌 쪽</b>으로 쏠리고, 그 휠이 더 뜨거워요.'],
+  ['타이어 자체 문제','타이어 <b>하나</b>의 안쪽과 바깥쪽 지름이 다른 거예요. 종이컵을 굴린 것처럼 <b>지름이 작은 쪽</b>으로 휘어 가요. 앞바퀴 <b>좌우를 바꿔</b> 끼웠더니 쏠리는 방향이 바뀌거나 쏠림이 없어지면 타이어 때문이에요. (회전 방향이 정해진 타이어는 바꾸지 않아요) 타이어 속 벨트가 비스듬히 감긴 탓에 생기는 쏠림(플라이 스티어)도 있어요. 이건 좌우를 바꿔도 방향이 안 바뀔 수 있어요.','<b class="q">왜 작은 쪽으로 휘나요?</b><svg id="f_cone" viewBox="0 0 360 250"></svg><ol><li>큰 쪽과 작은 쪽은 <b>한 몸</b>이라 똑같이 한 바퀴 돌아요.</li><li>그런데 큰 쪽은 둘레가 길어서 한 바퀴에 <b>더 멀리</b> 가요. (지름이 1mm 크면 약 3mm 더)</li><li>한쪽만 앞서가니 <b>작은 쪽</b>으로 휘어요.</li></ol><b class="q">왜 지름이 달라져요?</b>만들 때 속의 강철 띠(벨트)가 한쪽으로 치우쳤거나, 한쪽만 많이 닳아서예요.<b class="q">좌우를 바꾸면 왜 방향도 바뀌어요?</b>왼쪽에서 바깥을 보던 작은 쪽이, 오른쪽에 끼우면 <b>오른쪽 바깥</b>을 봐요. 그래서 반대로 쏠려요.'],
+  ['길이 기울었어요','빗물이 빠지게 길 가장자리가 낮은 곳이 많아요. <b>다른 길</b>에서도 확인해요.']],
+ ord:'공기압·타이어 → 시운전(증상 확인) → 하체 손상·브레이크 걸림 → 앞 타이어 좌우 바꿔 다시 타 보기 → 차 높이·얼라인먼트 → 수리 뒤 다시 시운전(고쳐졌나 확인)',say:'공기압과 타이어부터 확인하고, 이상이 없으면 바퀴 정렬을 측정해 볼게요.',tip:'처음 시운전은 고치기 전에 <b>증상을 직접 확인</b>하는 거예요. 어느 쪽으로, 언제(항상·브레이크 밟을 때) 쏠리는지 보고 다음에 볼 곳을 정해요. 타기 전에는 <b>타이어 상태와 공기압</b>을 맞춰요. 부딪힌 뒤이거나 쏠림이 심하면 하체·브레이크부터 <b>들어 올려</b> 봐요(안전). 공기압이 다르면 그것만으로 쏠려서 시운전이 소용없어져요. 브레이크 걸림은 타고 난 뒤 <b>한쪽 휠만 뜨거운지</b> 보면 알기 쉬워요. 하나를 바꿀 때마다 <b>다시 타 보고</b>, 고쳐지면 거기서 끝내요. 시운전은 <b>평평한 길을 왕복</b>하고, 핸들을 가볍게 잡고 시속 약 65km로 달려요. <b>6초 안에</b> 차로 한쪽 끝에서 반대쪽 끝(약 1m)까지 가면 쏠림이에요(현대 정비 지침의 시험 방법). 그보다 천천히 흐르는 건 정상 범위예요. <b>차로 유지·차로 이탈 방지 보조는 꺼요</b>. <b>앞바퀴 토</b>만 틀어지면 쏠리기보다 핸들이 비뚤고 타이어가 닳아요.'},
+{h:'달리면 핸들이 떨려요',see:'어떤 속도가 되면 핸들이 좌우로 "드드드" 떨려요.',
+ ask:['시속 몇 km쯤에서 떨리세요?','브레이크 밟을 때도 떨려요?','핸들만 떨려요, 차 전체가 떨려요?'],
+ why:[['휠 밸런스가 안 맞아요','세탁기 탈수할 때 빨래가 한쪽에 뭉치면 덜컹거리죠? 바퀴도 무게가 치우치면 <b>빨리 돌 때</b> 떨려요. 특정 속도에서만 떨리면 먼저 봐요. <b>통통 튀면</b> 정적 불균형, <b>핸들이 좌우로 떨리면</b> 동적 불균형 쪽이에요. 타이어를 새로 끼웠거나 무게추가 떨어졌을 때 생겨요.'],
+  ['휠·타이어가 둥글지 않아요','휘거나 튀어나온 곳이 한 바퀴 돌 때마다 흔들어요. <b>느린 속도</b>에서도 느껴질 수 있어요.'],
+  ['타이어가 고르지 않게 눌려요','무게가 맞아도 <b>유난히 단단한 곳</b>이 있거나 살짝 둥글지 않으면 떨려요. 바퀴를 눌러 가며 돌리는 <b>로드 포스 검사</b>로 찾아요.','<b class="q">왜 떨리나요?</b><svg id="f_rfv" viewBox="0 0 360 236"></svg><ol><li>타이어는 차 무게에 <b>눌린 채</b> 굴러요.</li><li>말랑한 곳이 땅에 닿으면 <b>많이</b> 눌리고, 단단한 곳이 닿으면 <b>덜</b> 눌려요.</li><li>그래서 한 바퀴 돌 때마다 바퀴 가운데가 <b>올라갔다 내려갔다</b> 해요. 빨리 달리면 이게 떨림이 돼요.</li></ol><b>한 군데만 딱딱한 공</b>을 굴리는 것과 같아요.<b class="q">휠 밸런스를 봤는데 왜 못 찾아요?</b>밸런스 기계는 바퀴를 <b>공중에서</b> 돌려요. 땅에 눌러 봐야 알 수 있어요.'],
+  ['오래 세워 뒀어요 (플랫 스폿)','바닥이 눌려 평평해진 거예요. <b>처음 몇 분만</b> 떨리고 따뜻해지면 대개 풀려요.'],
+  ['브레이크 디스크 두께가 달라요','디스크에 두꺼운 곳과 얇은 곳이 있어, 잡는 힘이 <b>세졌다 약해졌다</b> 해요. <b>밟을 때만</b> 떨려요. 디스크를 끼우는 면에 녹이 남아 있어도 생겨요.','<b class="q">얇은 곳이 걸릴 때는 안 떨리나요?</b>얇은 곳 <b>한 군데만</b> 보면 안 떨려요. 떨림은 세게 ↔ 약하게가 <b>계속 바뀌는 것</b>이에요.<svg id="f_dtv" viewBox="0 0 360 300"></svg><ul><li><b>두꺼운 곳</b>: 패드를 밀어내서 <b>세게</b> 잡혀요.</li><li><b>얇은 곳</b>: 패드가 안으로 들어가며 <b>약하게</b> 잡혀요.</li></ul>시속 100km면 바퀴가 1초에 약 14번 돌아요. 세게·약하게도 그만큼 빨리 바뀌니까 <b>드르륵</b> 하나로 느껴져요. 페달도 같이 떨려요.<b class="q">디스크가 전부 얇아지면?</b>고르게 얇으면 <b>안 떨려요</b>. 대신 너무 얇으면 교환해야 해요. 떨림은 <b>머리카락보다 작은 두께 차이</b>로도 생겨요.'],
+  ['조향·하체 관절이 헐거워요','볼 조인트나 타이로드 엔드가 닳으면 작은 떨림도 <b>커져서</b> 핸들로 올라와요.'],
+  ['등속 조인트가 닳았어요','엔진 힘을 바퀴에 전하는 <b>꺾이는 관절</b>이에요. <b>가속할 때</b> 차가 좌우로 떨리고 발을 떼면 괜찮아지면 의심해요.','<b class="q">왜 가속할 때만 떨리나요?</b><svg id="f_cv" viewBox="0 0 360 250"></svg><ol><li>안쪽 관절에는 <b>롤러 3개</b>가 있어요. 홈을 따라 미끄러지며 힘을 전해요.</li><li>오래 쓰면 홈이 <b>파여요</b>.</li><li>가속하면 롤러가 홈 벽에 <b>세게 눌려</b> 파인 곳에 걸려요. 걸렸다 빠졌다 하면서 축을 흔들어요.</li><li>발을 떼면 누르는 힘이 줄어 <b>잠잠해져요</b>.</li></ol><b>레일이 파인 서랍</b>을 힘줘 밀면 덜컥덜컥 걸리는 것과 같아요.<b class="q">안쪽과 바깥쪽은 증상이 달라요</b>안쪽 관절(엔진 쪽) = <b>가속할 때 떨림</b>. 바깥쪽 관절(바퀴 쪽) = <b>핸들을 꺾고 출발할 때 "딱딱" 소리</b>.<b class="q">왜 핸들을 끝까지 꺾고 출발할 때만 "딱딱" 해요?</b><svg id="f_cvo" viewBox="0 0 360 456"></svg><div class="actl"><button class="vpause">⏸ 멈춤</button></div><ol><li>바깥쪽 관절은 바퀴 바로 옆에 있어서, 핸들을 꺾는 만큼 <b>접혀요</b>.</li><li>많이 접힐수록 속 쇠구슬이 홈을 따라 <b>끝까지</b> 오가요. 바퀴가 한 바퀴 돌 때마다 한 번씩 오가요.</li><li>관절을 감싼 <b>주름 고무(부트)</b>가 찢어지면 속 기름(그리스)이 빠지고 흙·물이 들어가요. 그러면 홈 끝이 <b>닳아요</b>.</li><li>출발할 때는 엔진 힘이 세게 걸려요. 그 상태로 구슬이 닳은 곳을 지나면 걸렸다 넘어가며 <b>"딱"</b> 해요. 바퀴가 돌 때마다 되풀이돼서 "딱딱딱"이에요.</li><li>똑바로 가면 거의 안 접혀서 구슬이 닳은 곳까지 안 가요. 그래서 <b>조용해요</b>.</li></ol><b class="q">다른 소리와 어떻게 달라요?</b><ul><li><b>등속 조인트(바깥쪽)</b>: "딱딱" <b>끊기는</b> 소리, 꺾고 힘줄 때</li><li><b>허브 베어링</b>: "웅~" <b>이어지는</b> 소리, 빨라질수록 커짐</li><li><b>쇼크 업소버</b>: 턱 넘을 때 출렁임·쿵</li></ul><b class="q">어떻게 확인해요?</b>넓은 곳에서 핸들을 끝까지 꺾고 천천히 원을 돌며 들어 봐요. 차를 들어 올려 <b>주름 고무가 찢어졌는지</b>, 주변에 <b>기름이 튀었는지</b> 봐요. 소리가 나기 전에 찢어진 고무를 일찍 찾으면 고무만 바꿔도 되는 경우가 있어요.']],
+ ord:'공기압·타이어 눈으로 보기·휠 너트 → 휠 밸런스 → 휠·타이어 휨, 로드 포스 → 하체 유격 (밟을 때만 떨리면 브레이크부터)',say:'어느 속도에서 떨리시나요? 특정 속도에서만 그러면 휠 밸런스부터 볼게요.',tip:'타이어·휠 작업 직후 떨리면 <b>휠 너트 조임</b>부터 봐요. 핸들이 떨리면 <b>앞바퀴</b>, 의자나 바닥이 떨리면 <b>뒷바퀴</b>를 먼저 의심해요.'},
+{h:'핸들이 잘 안 돌아와요',see:'커브를 돈 뒤 손에 힘을 빼도 핸들이 가운데로 잘 안 와요.',
+ ask:['양쪽 다 그래요, 한쪽만 그래요?','최근에 하체를 고치거나 부딪힌 적 있으세요?'],
+ why:[['캐스터가 부족해요','캐스터는 옆에서 볼 때 바퀴를 잡는 축이 <b>뒤로 누운 정도</b>예요. 모자라면 바퀴를 끌어서 똑바로 세우는 힘이 <b>약해져요</b>. (쇼핑카트 바퀴 원리)'],
+  ['토가 틀어졌어요','바퀴가 비스듬히 끌리면 그 힘이 돌아오는 힘을 방해해요. 교재 표에도 원인으로 나와요.'],
+  ['조향 관절이 뻑뻑해요','볼 조인트나 핸들 축 조인트가 굳으면, 돌아오려는 힘이 있어도 <b>걸려요</b>.'],
+  ['부딪혀서 휘었어요','너클이나 조향 기어가 휘면 각도가 바뀌어요. <b>한쪽만</b> 안 돌아올 때 의심해요.']],
+ ord:'하체·조향 관절 → 얼라인먼트 측정 → 휜 부품 확인',say:'최근에 부딪히거나 턱을 세게 넘은 적 있으세요? 하체를 같이 살펴볼게요.'},
+{h:'핸들이 무거워요',see:'주차할 때나 천천히 갈 때 핸들 돌리기가 힘들어요.',
+ ask:['갑자기 무거워졌어요, 서서히 그랬어요?','계기판에 핸들 모양 경고등이 있어요?','타이어를 바꾼 뒤부터예요?'],
+ why:[['공기압이 부족해요','타이어가 눌려 땅에 닿는 면이 넓어져요. 돌릴 때 <b>더 문질러져요</b>.'],
+  ['규격이 다른 타이어예요','원래보다 넓은 타이어는 땅에 더 많이 닿아요.'],
+  ['캐스터가 너무 커요','똑바로 서려는 힘이 세서 <b>달릴 때</b> 핸들을 꺾기 힘들어요. 주차할 때는 영향이 <b>작아요</b>.','<b class="q">거의 서 있을 때도 무거워지나요?</b><b>조금</b>은 무거워져요. 하지만 이유가 달라요.<table class="vt"><tr><th></th><th>무거운 이유</th><th>캐스터 영향</th></tr><tr><td>달릴 때</td><td>바퀴가 뒤로 끌리며 <b>똑바로 서려는 힘</b></td><td><b>큼</b></td></tr><tr><td>멈췄을 때</td><td>타이어를 땅에 <b>비비는 힘</b>. 끌리는 힘은 없어요</td><td><b>작음</b></td></tr></table>멈췄을 때 캐스터가 크면, 핸들을 꺾을 때 차 앞쪽이 기울고 들리느라 힘이 <b>조금 더</b> 들어요. 요즘 차는 핸들을 도와주는 장치가 있어 거의 못 느껴요.<br><b>주차할 때만</b> 무거우면 공기압·타이어·도와주는 장치부터 봐요. (시험에서는 캐스터 과대 = 핸들이 무겁다)'],
+  ['유압식: 오일 부족·벨트 미끄러짐','오일 펌프가 만드는 <b>도와주는 힘</b>이 줄어요.'],
+  ['전동식: MDPS <span class="ab">(Motor Driven Power Steering, 전동식 핸들)</span> 고장','모터가 안 도와줘요. 전압이 낮거나 센서·모터가 상했을 때예요. <b>경고등</b>이 켜지는 경우가 많아요.'],
+  ['고장이 아닌데 잠깐 무거울 때 (전동식)','전동식은 <b>모터</b>가 핸들 돌리는 힘을 보태 줘요. 모터가 잠깐 덜 도와주면, 고장이 아니어도 무거워요.','<b class="q">① 시동 건 직후 약 3초</b>차가 핸들 장치를 <b>스스로 점검</b>하는 중이라 아직 안 도와줘요. 컴퓨터를 켜고 잠깐 기다리는 것과 같아요. 몇 초 뒤 가벼워지면 정상이에요.<b class="q">② 세워 놓고 핸들을 끝까지 계속 돌릴 때</b>모터에 <b>무리가 가지 않게</b> 힘을 줄여요. 잠시 쉬면 돌아와요.<b class="q">③ 배터리가 약할 때</b>모터가 쓸 <b>전기가 모자라요</b>. 충전하면 돌아오지만, 배터리는 점검해요.<b class="q">고장으로 봐야 할 때</b><b>핸들 경고등</b>이 켜져 있거나, 몇 초가 지나도 <b>계속</b> 무거우면 점검해요.'],
+  ['조향 관절·기어가 뻑뻑해요','기름이 마르거나 휘어서 부드럽게 안 움직여요.']],
+ ord:'공기압 → 타이어 규격 → 경고등·진단기·전압(전동식) / 오일·벨트(유압식) → 하체 → 얼라인먼트',say:'공기압만 낮아도 무거워질 수 있어서, 간단한 것부터 확인할게요.',tip:'달리다 <b>갑자기</b> 무거워졌다면 운전하지 말고 견인을 권해요.'},
+{h:'핸들이 헐렁하고 가벼워요',see:'핸들을 조금 돌려도 차가 바로 반응하지 않거나, 너무 가볍게 돌아가요.',
+ ask:['핸들이 노는 느낌이에요, 가벼운 느낌이에요?','하체에서 덜컹 소리가 나요?'],
+ why:[['노는 느낌: 조향 부품이 닳았어요 (유격)','유격은 부품 사이의 <b>틈</b>이에요. 핸들을 돌려도 그 틈만큼은 바퀴가 안 움직여요. <b>타이로드 엔드·볼 조인트</b>, 조향 기어, 핸들 축 조인트에 생겨요.','<b class="q">노는 느낌은 유격 때문만인가요?</b><b>거의 유격</b>이에요. 다만 틈이 없어도 비슷하게 느껴질 때가 있어요.<ul><li><b>앞 타이어 공기압 부족</b>: 옆면이 먼저 휘어서 차가 늦게 돌아요.</li><li><b>하체 고무(부싱)가 찢어짐</b>: 고무가 먼저 밀려서 바퀴가 늦게 따라와요.</li></ul><b class="q">어떻게 구별해요?</b>차를 세우고 핸들을 좌우로 <b>살살</b> 돌려 봐요. (시동을 켜고 바퀴를 똑바로 둔 채)<ul><li>바퀴가 <b>안 따라오는 구간</b>이 크다 → <b>유격</b></li><li>바로 따라오는데 <b>달릴 때만</b> 늦다 → 타이어·부싱</li></ul>차마다 정한 기준 안의 아주 작은 유격은 정상이에요.'],
+  ['가벼운 느낌: 공기압이 너무 높아요','땅에 닿는 면이 줄어 <b>가볍게</b> 돌아가요.'],
+  ['가벼운 느낌: 캐스터 부족, (+)캠버가 큼','똑바로 서려는 힘이 줄거나 돌리는 힘이 덜 들어요.']],
+ ord:'하체 유격 → 공기압 → 얼라인먼트',say:'핸들 연결 부분에 틈이 생겼을 수 있어요. 안전과 관련된 곳이라 들어 올려서 확인할게요.',tip:'유격이 심하면 관절이 <b>빠질 수 있어요</b>. 먼저 봐야 해요.'},
+{h:'똑바로 가는데 핸들이 비뚤어요',see:'차는 곧게 가는데 핸들 가운데가 돌아가 있어요.',
+ ask:['얼라인먼트나 하체 수리 뒤부터예요?','턱이나 구멍에 부딪힌 적 있으세요?'],
+ why:[['토 조정 때 가운데를 안 맞췄어요','좌우 타이로드를 <b>다르게</b> 돌리면 바퀴는 맞아도 핸들이 돌아가요.'],
+  ['타이로드나 너클이 휘었어요','부딪힌 쪽 바퀴 방향이 바뀌어, 핸들을 꺾어야 똑바로 가요.'],
+  ['뒷바퀴 방향이 틀어졌어요 (스러스트각)','스러스트각은 뒷바퀴가 미는 방향이 <b>차 정면과 어긋난 정도</b>예요. 뒷바퀴가 비스듬히 밀어서, 핸들을 <b>살짝 꺾은 채</b>로 가게 돼요.']],
+ ord:'사고·수리 이력 → 하체 휨 → 네 바퀴 얼라인먼트',say:'뒷바퀴 방향 때문일 수도 있어서, 네 바퀴를 다 측정해 볼게요.',tip:'얼라인먼트는 (뒤를 조정할 수 있는 차라면) <b>뒷바퀴 → 핸들 가운데 고정 → 앞바퀴</b> 순서로 맞춰요. 전동식 핸들은 정비 지침에 따라 끝나고 진단기로 <b>핸들 가운데(조향각 영점)</b>를 차에 알려 줘요. 쏠림도 있으면 <b>쏠림부터</b> 고쳐요.'},
+{h:'타이어 한쪽만 닳아요',see:'타이어 안쪽이나 바깥쪽만 유난히 닳았어요. 안쪽은 서서 보면 안 보여요.',
+ ask:['안쪽이에요, 바깥쪽이에요?','얼라인먼트를 본 지 얼마나 됐어요?'],
+ why:[['안쪽이 닳음','바퀴 위가 안으로 누웠거나(−캠버), 앞이 벌어졌어요(<b>토아웃</b>).'],
+  ['바깥쪽이 닳음','바퀴 위가 밖으로 누웠거나(+캠버), 앞이 모였어요(<b>토인</b> 과다). 급하게 도는 운전도 원인이에요.'],
+  ['손으로 쓸면 까끌까끌','토가 틀어져 비스듬히 <b>끌린</b> 자국이에요.'],
+  ['하체 부품이 닳음','부싱이나 볼 조인트가 헐거우면 달릴 때 각도가 바뀌어요. 이건 <b>부품부터</b> 바꾸고 얼라인먼트를 봐야 해요.']],
+ ord:'공기압·닳은 곳 보기 → 하체 유격 점검·수리 → 타이어 교환(많이 닳았으면) → 얼라인먼트(맨 마지막)',say:'타이어만 바꾸면 새 타이어도 똑같이 닳을 수 있어요. 정렬을 같이 보시는 게 좋아요.'},
+{h:'차가 통통 튀거나 출렁여요',see:'작은 턱에도 튀거나, 턱을 넘은 뒤 계속 출렁여요.',
+ ask:['딱딱하게 튀어요, 출렁출렁해요?','타이어 바람을 최근에 넣으셨어요?'],
+ why:[['딱딱하게 튐: 공기압이 높아요','타이어가 충격을 못 먹고 <b>공처럼</b> 튀어요.'],
+  ['계속 출렁임: 쇼크 업소버가 약해요','스프링 움직임을 잡아 주지 못해요. 바퀴가 땅에서 떠 <b>멈추는 거리</b>도 늘어요. 기름이 <b>흘러내린</b> 자국을 봐요. 겉에 살짝 밴 정도는 괜찮은 경우도 있어요.'],
+  ['"쿵" 소리: 스프링·마운트 손상','부러지거나 고무가 찢어져 쇠끼리 부딪혀요.']],
+ ord:'공기압 → 눈으로 보기(쇼크 업소버 기름 자국·스프링·고무) → 눌러 보기·시운전',say:'공기압을 먼저 보고, 쇼크 업소버에서 기름이 새는지 확인해 볼게요.'},
+{h:'공기압 경고등이 켜졌어요',see:'TPMS <span class="ab">(Tire Pressure Monitoring System, 타이어 공기압 경고 장치)</span> 경고등이 켜진 거예요.',
+ ask:['계속 켜져 있어요, 깜빡이다가 켜졌어요?','갑자기 추워진 날이에요?','타이어나 센서를 바꾸셨어요?'],
+ why:[['계속 켜져 있음: 공기압 부족','펑크, 밸브 샘, 오래 안 넣음 중 하나일 수 있어요. 한 바퀴만 많이 낮으면 <b>펑크</b>부터 봐요.'],
+  ['추운 날 켜짐','공기는 <b>식으면 줄어요</b>. 기온이 10℃ 내려가면 대략 1~2psi <span class="ab">(pound per square inch)</span> 낮아져요. 맞춰 넣고 <b>몇 분 달리면</b> 꺼져요. 초기화 버튼을 눌러야 하는 차도 있어요.'],
+  ['1분쯤 깜빡이다 켜짐: <b>장치 고장</b>','센서 배터리가 다 됐거나 신호가 안 잡혀요. 센서는 보통 통째로 바꿔요.'],
+  ['타이어·센서 교환 뒤 켜짐','새 센서를 차에 <b>등록</b>하지 않았을 수 있어요. <b>예비 타이어</b>나 센서 없는 휠을 끼워도 켜져요.'],
+  ['수리 키트를 쓴 뒤 켜짐','타이어에 넣은 액체가 센서를 방해할 수 있어요.']],
+ ord:'네 바퀴 공기압 재기 → 펑크 확인 → 진단기로 센서 확인',say:'네 바퀴 공기압을 재 볼게요. 한 바퀴만 낮으면 새는 곳부터 찾고, 그래도 켜지면 센서를 확인할게요.',tip:'달리는 중에 켜졌다는 전화에는 <b>"속도를 줄이고 안전한 곳에 세우세요"</b>. 갑자기 난 펑크는 경고등이 <b>늦게 켜질 수</b> 있어요.'},
+{h:'달리면 "웅~" 소리가 나요',see:'속도가 빨라질수록 낮은 소리가 커져요.',
+ ask:['핸들을 꺾으면 소리가 달라져요?','타이어를 바꾸거나 위치를 바꾼 적 있어요?'],
+ why:[['허브 베어링이 상했어요','허브 베어링은 <b>도는 바퀴</b>와 <b>안 도는 차</b> 사이에 낀 <b>쇠구슬 부품</b>이에요. 인라인스케이트 바퀴 속 구슬과 같아요.','<b class="q">어디에 있나요?</b><b>네 바퀴 한가운데</b>에 하나씩 있어요.<svg id="f_hb0" viewBox="0 0 360 136"></svg>바퀴를 반으로 잘라 보면 이렇게 생겼어요.<svg id="f_hb1" viewBox="0 0 360 350"></svg><ul><li><b style="color:#2563eb">파랑</b> = 도는 부분 (휠·디스크·허브)</li><li><b style="color:#5b6475">회색</b> = 안 도는 부분 (너클, 차에 붙어 있음)</li><li><b style="color:#d64545">빨강</b> = 둘 사이의 <b>허브 베어링</b></li></ul><b class="q">왜 "웅~" 소리가 나요?</b><svg id="f_hb2" viewBox="0 0 360 250" style="cursor:pointer"></svg><ol><li>틈을 막는 고무가 상해 <b>물·흙</b>이 들어가거나, 속 <b>기름(그리스)</b>이 말라요. 턱에 세게 부딪혀도 상해요.</li><li>쇠구슬이 구르는 길이 <b>파여요</b>.</li><li>구슬이 파인 곳을 지날 때마다 떨려요. 빨리 돌면 떨림이 이어져 <b>"웅~"</b> 하고 들려요.</li></ol><b class="q">왜 핸들을 꺾으면 소리가 달라져요?</b><svg id="f_hb3" viewBox="0 0 360 250"></svg><b>오른쪽</b>으로 꺾으면 차가 왼쪽으로 쏠려 <b>왼쪽 베어링</b>이 세게 눌려요. 그래서 그때 소리가 커지면 <b>왼쪽</b>부터 봐요. 왼쪽으로 꺾을 때 커지면 오른쪽부터 봐요.<b class="q">소리가 비슷한데, 타 보고 어떻게 알아요?</b>소리 자체가 아니라 <b>조건을 바꿔 가며 소리가 어떻게 변하는지</b>로 구분해요. 고객과 <b>같이</b> 타는 건 고객이 "이 소리예요" 하고 짚어 주게 하려는 거예요. 엉뚱한 소리를 고치는 일을 막아요.<ol><li><b>바닥이 다른 길</b>로 달려 봐요. 소리가 바로 바뀌면 타이어, 그대로면 베어링 쪽이에요.</li><li>같은 속도로 <b>핸들을 좌우로 살짝</b> 꺾어 봐요(차로 바꾸기·완만한 커브). 한쪽으로 꺾을 때 커지고 반대쪽에서 작아지면 베어링이에요. 타이어 소리는 꺾어도 크게 안 바뀌어요.</li><li>안전한 곳에서 <b>기어를 중립</b>에 두고 굴러가 봐요. 소리가 같으면 바퀴 쪽(타이어·베어링), 바뀌거나 사라지면 엔진·변속기 쪽이에요.</li><li><b>속도만</b> 바꾸는 건 구분이 안 돼요. 둘 다 빨라질수록 커져요.</li></ol><small>바퀴마다 작은 마이크를 붙이고 타서 어느 바퀴가 우는지 듣는 장비(섀시 청진기)를 쓰는 곳도 있어요.</small><b class="q">어떻게 확인해요?</b>그래도 애매하면 차를 들어 올려 바퀴를 손으로 <b>돌려 보고</b>(거칠거나 소리. 처음 상했을 때는 흔들림 없이 소리만 날 수 있어요), 위아래를 잡고 <b>흔들어 봐요</b>(유격).<b class="q">그냥 타면 안 되나요?</b>안 돼요. 바퀴가 점점 흔들리고, 심하면 <b>바퀴가 빠질 수</b> 있어요.'],
+  ['타이어가 울퉁불퉁 닳았어요','튀어나온 곳이 땅을 때려요. 길이 바뀌면 소리도 <b>바뀌는</b> 편이에요.','<b class="q">왜 길이 바뀌면 타이어 소리만 바뀌어요?</b>타이어 소리는 <b>타이어가 땅에 닿는 곳</b>에서 나요. 무늬 덩어리(블록)가 바닥을 계속 두드리고, 홈 속 공기가 눌렸다 빠지며 소리가 나요. 바닥(거친 아스팔트·매끈한 아스팔트·콘크리트)이 바뀌면 두드리는 느낌이 바뀌어 소리도 <b>바로</b> 바뀌어요.<br>허브 베어링은 바퀴 안쪽에서 돌아서 <b>땅에 안 닿아요</b>. 그래서 바닥이 바뀌어도 소리가 그대로예요. 대신 <b>속도</b>가 오르면 커지고, <b>핸들을 꺾으면</b> 달라져요.<br><small>브레이크 소리는 밟을 때 나요. 길바닥과는 상관없어요.</small><b class="q">공기압도 봐요</b>공기가 부족하면 땅에 닿는 면이 넓어져 소리가 커지고, 가장자리가 빨리 닳아요.<b class="q">쇼크 업소버(쇼바) 문제인가요?</b><b>대표 원인</b>이지만 그것만은 아니에요.<svg id="f_cup" viewBox="0 0 360 410"></svg><ul><li><b>쇼크 업소버 약함</b>: 바퀴가 통통 튀어 <b>땅을 때린 곳</b>만 닳음<br><small>같이 나타나는 것: 턱 넘고 계속 출렁임</small></li><li><b>휠 밸런스 불량</b>: <b>무거운 쪽</b>이 돌 때마다 땅을 세게 누름<br><small>같이 나타나는 것: 빨리 달리면 떨림</small></li><li><b>하체 유격</b>: 바퀴를 꽉 못 잡아 <b>흔들리며</b> 닳음<br><small>같이 나타나는 것: 덜컹 소리</small></li><li><b>토 불량</b>: 비스듬히 <b>끌려</b> 무늬 조각의 한쪽만 닳음<br><small>같이 나타나는 것: 손으로 쓸면 까끌</small></li><li><b>위치 교환 안 함</b>: 같은 자리에서 같은 곳만 <b>계속</b> 닳음<br><small>뒷바퀴에 흔해요</small></li></ul><b>타이어만 바꾸면 또 닳아요.</b> 쇼크 업소버·하체·휠 밸런스·얼라인먼트를 같이 봐요.<b class="q">어떻게 확인해요?</b><ol><li><b>공기압</b>을 재요.</li><li>타이어 표면을 손으로 <b>앞뒤로 쓸어 봐요</b>. 한쪽으로만 걸리면(톱니 모양) 고르지 않게 닳은 거예요.</li><li>앞뒤 타이어 <b>위치를 바꿔</b> 타 봐요. 소리 나는 자리가 <b>따라 옮겨 가면</b> 타이어 탓, 그대로면 베어링을 의심해요.</li></ol>'],
+  ['타이어 무늬 소리','블록 무늬나 겨울용 타이어는 원래 소리가 커요.']],
+ ord:'공기압·타이어 마모 → 시운전(증상 확인, 핸들 꺾어 보기) → 허브 베어링 → 수리 뒤 다시 시운전',say:'타이어 소리와 베어링 소리가 비슷해서, 같이 타 보고 확인해도 될까요?',tip:'소리가 아주 크거나 바퀴가 흔들리는 느낌이면 타 보기 전에 <b>들어 올려</b> 유격부터 봐요(안전). 핸들을 꺾을 때 소리가 커지는 쪽은 <b>어느 바퀴인지 짐작하는 단서</b>예요. 들어 올려 돌려 보고 흔들어 봐서 확인해요. <b>"딱딱" 끊기는 소리</b>가 핸들을 꺾고 출발할 때 나면 베어링이 아니라 <b>등속 조인트</b>예요("떨려요" 카드에 그림이 있어요).'}
+];
+const SG=['쏠려요','떨려요','핸들 이상','핸들 이상','핸들 이상','핸들 이상','타이어 닳음','소리·출렁임','공기압·경고등','소리·출렁임'];
+$('sym').innerHTML=SYM.map((s,i)=>`<div class="fold"><button aria-expanded="false">"${s.h}"</button><div class="fb">
+ <h4>현상</h4><p>${s.see}</p>
+ <h4>물어볼 것</h4><ul>${s.ask.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <h4>원인과 이유</h4>${s.why.map(w=>`<div class="cz"><b class="t">${w[0]}</b><p>${w[1]}</p>${w[2]?`<div class="ex">${w[2]}</div>`:''}</div>`).join('')}
+ <h4>보는 순서</h4><div class="ord">${s.ord}</div>
+ ${s.tip?`<div class="key">${s.tip}</div>`:''}
+ <h4>이렇게 안내해요</h4><div class="say2">"${s.say}"</div><button class="prt noprint" data-quiz="${SG[i]}">📝 이 증상 문제 풀기 →</button><button class="prt noprint" data-blank="${i}">✍️ 이 증상 백지 노트 →</button></div></div>`).join('');
+document.querySelectorAll('.fold>button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('on')));
+</script>
+<script src="lib/blank.js?v=1212p"></script>
+<script>
+/* ---------- 백지 복습: 타자로 쓸 때 자동 표시할 단어 (SYM 순서·개수와 같게) ---------- */
+const BKW=[
+{ask:[['어느쪽','방향','왼쪽','오른쪽'],['브레이크','밟을','항상'],['길','도로'],['타이어','턱','부딪']],
+ why:[['공기압','공기','바람'],['캠버'],['캐스터'],['스프링','차높이','차고','처짐','처져'],['캘리퍼','브레이크','끌림','고착','덜풀','걸림'],['타이어','지름','코니시티'],['기울','경사','배수','길']],
+ ord:[['공기압','타이어'],['시운전','타보'],['하체','브레이크'],['바꿔','교환','위치'],['얼라인먼트','정렬'],['다시','고쳐']]},
+{ask:[['시속','속도','km','키로'],['브레이크','밟을'],['핸들만','차전체','전체','의자','바닥']],
+ why:[['밸런스','균형'],['휨','휘','둥글','런아웃','변형'],['로드포스','단단','고르지','눌려'],['플랫','세워','오래'],['디스크'],['유격','관절','볼조인트','타이로드','헐거'],['등속','cv','드라이브샤프트','구동축']],
+ ord:[['공기압','너트','눈으로'],['밸런스'],['휨','휘','로드포스','런아웃'],['유격','하체']]},
+{ask:[['양쪽','한쪽'],['하체','부딪','수리','고치','사고','턱']],
+ why:[['캐스터'],['토'],['뻑뻑','고착','굳','조인트'],['휘','휨','너클','부딪']],
+ ord:[['하체','관절','조인트'],['얼라인먼트','측정'],['휜','휨','부품']]},
+{ask:[['갑자기','서서히','언제'],['경고등','경고'],['타이어','교환','바꾼']],
+ why:[['공기압','공기','바람'],['규격','넓은','광폭','사이즈'],['캐스터'],['오일','벨트','유압'],['mdps','모터','전동'],['시동','3초','과부하','보호','배터리','잠깐'],['뻑뻑','관절','기어','고착']],
+ ord:[['공기압'],['규격','타이어'],['경고등','오일','진단기','전압'],['하체'],['얼라인먼트']]},
+{ask:[['노는','가벼운','가볍'],['덜컹','소리']],
+ why:[['유격','틈','타이로드','볼조인트'],['공기압','공기','바람'],['캐스터','캠버']],
+ ord:[['유격','하체'],['공기압'],['얼라인먼트']]},
+{ask:[['얼라인먼트','수리','정비','언제부터'],['턱','구멍','부딪','사고']],
+ why:[['가운데','센터','토조정','타이로드'],['휘','휨','너클'],['스러스트','뒷바퀴','추진']],
+ ord:[['사고','이력','수리'],['휨','휘','하체'],['네바퀴','4바퀴','얼라인먼트']]},
+{ask:[['안쪽','바깥'],['얼라인먼트','언제','얼마']],
+ why:[['토아웃','부의캠버','−캠버','-캠버','마이너스','네거티브'],['토인','정의캠버','+캠버','플러스','포지티브','급하게','코너'],['까끌','깃털','쓸'],['부싱','볼조인트','하체','유격']],
+ ord:[['공기압','닳은'],['유격','하체'],['타이어','교환'],['얼라인먼트']]},
+{ask:[['딱딱','출렁','튀'],['공기','바람']],
+ why:[['공기압','공기','바람'],['쇼크','쇼바','업소버','댐퍼'],['스프링','마운트','쿵']],
+ ord:[['공기압'],['쇼크','쇼바','업소버','누유','스프링','고무','마운트','눈으로'],['눌러','시운전','타보']]},
+{ask:[['계속','깜빡'],['추운','추워','기온','날씨'],['센서','타이어','교환','바꾸']],
+ why:[['부족','펑크','낮','샘'],['추','기온','온도','겨울'],['깜빡','고장','신호'],['등록','예비','스페어'],['키트','액체','실란트']],
+ ord:[['공기압'],['펑크','새는'],['진단기','센서']]},
+{ask:[['꺾','핸들','회전'],['타이어','위치','바꾼']],
+ why:[['베어링'],['울퉁','움푹','컵','편마모'],['무늬','패턴','겨울','블록']],
+ ord:[['타이어','마모'],['시운전','꺾'],['베어링']]}];
+BLANK.init({key:'blank_align',data:SYM,kw:BKW,list:'blankList',
+ showCard:i=>{
+  openPage('adv/sym',true);const f=document.querySelectorAll('#sym .fold')[i];
+  if(f&&!f.classList.contains('on'))f.querySelector('button').click();if(f)window.scrollTo(0,f.getBoundingClientRect().top+scrollY-70)}});
+/* ① 카드를 펼치면 '개념 읽음' */
+document.querySelectorAll('#sym .fold').forEach((f,i)=>f.querySelector('button').addEventListener('click',()=>{if(f.classList.contains('on'))BLANK.read(i)}));
+
+</script>
+<script src="lib/align.js?v=1212p"></script>
+<script>
+/* ---------- 탭 (주소: #/exam, #/exam/tire …) ---------- */
+const PG=['exam','adv','know','quizp','blankp'],SUB={exam:'angle',adv:'sym'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+
+/* ---------- 점검 문제 (o 의 첫 번째가 정답). 새 문제는 반드시 맨 뒤에 붙인다 — 틀린 문제 기록이 번호로 저장됨 ---------- */
+const QZ=makeQuiz({box:'quiz',key:'align',list:[
+ {cat:'시험',q:'어떤 속도에서 바퀴와 핸들이 좌우로 계속 떨리는 현상은?',a:['시미','쉬미','shimmy','시미 현상'],why:'<b>시미</b>예요. 휠 불균형이나 조향장치 유격이 주된 원인이에요. 턱에서 한 번 툭 튀는 건 킥백이에요.'},
+ {cat:'시험',q:'핸들을 놓으면 저절로 가운데로 돌아오게 하는 각도는?',o:['캐스터','캠버','토','셋백'],why:'<b>캐스터</b>예요. 조향축을 땅까지 이은 점이 타이어가 닿는 점보다 앞에 있어서, 달리면 바퀴가 끌려오며 똑바로 서요. 쇼핑카트 앞바퀴와 같아요. 킹핀 경사각도 도와요.'},
+ {cat:'시험',q:'앞에서 봤을 때 바퀴 위쪽이 바깥으로 기운 상태는?',a:['정의 캠버','정캠버','양의 캠버','플러스 캠버','+캠버','포지티브 캠버','캠버+','정의캠버','정(+)의 캠버'],why:'<b>정(+)의 캠버</b>예요. 포지티브 캠버, 양의 캠버도 같은 말이에요. 안쪽으로 기울면 부(−)의 캠버예요.'},
+ {cat:'시험',q:'위에서 봤을 때 두 바퀴의 앞쪽이 뒤쪽보다 좁은 상태는?',a:['토인','toe in','toein'],why:'<b>토인</b>이에요. 앞쪽이 넓으면 토아웃이에요.'},
+ {cat:'시험',q:'옆에서 봐야 알 수 있는 각도는?',o:['캐스터','캠버','토','킹핀 경사각'],why:'<b>앞</b>에서 = 캠버·킹핀, <b>옆</b>에서 = 캐스터, <b>위</b>에서 = 토예요.'},
+ {cat:'시험',q:'타이어 마모에 거의 영향을 주지 않는 각도는?',o:['캐스터','캠버','토'],why:'<b>캐스터</b>는 마모에 거의 영향이 없어요. 한쪽이 닳으면 캠버와 토를 의심해요.'},
+ {cat:'시험',q:'AGCS(Active Geometry Control System)가 조절하는 것은?',o:['뒷바퀴 토','앞바퀴 토','뒷바퀴 캠버','앞바퀴 캐스터'],why:'<b>뒷바퀴 토</b>예요. 캠버라고 나오면 틀린 보기예요.'},
+ {cat:'시험',q:'코너에서 핸들을 돌린 것보다 덜 돌아 바깥으로 밀리는 현상은?',a:['언더스티어','언더 스티어','언더스티어링','understeer'],why:'<b>언더스티어</b>예요. 더 돌아 안쪽으로 파고들면 오버스티어예요.'},
+ {cat:'시험',q:'축거 2.8m, 바깥쪽 앞바퀴 각도 30°, r 0.2m일 때 최소회전반경은? (sin30° = 0.5)',o:['5.8m','5.4m','5.6m','1.6m'],why:'R = L ÷ sinα + r = 2.8 ÷ 0.5 + 0.2 = <b>5.8m</b>. r을 더하는 걸 잊지 마세요.'},
+ {cat:'시험',q:'같은 축의 한쪽 바퀴가 다른 쪽보다 뒤로 처진 정도를 뜻하는 말은?',a:['셋백','set back','셋 백','세트백'],why:'<b>셋백</b>이에요. 대개 사고나 큰 충격으로 하체·차체가 틀어져 생겨요. 교재에서는 조정이 아니라 판금(차체 수리)으로 고친다고 해요.'},
+ {cat:'시험',q:'타이어 가운데만 많이 닳았다면?',o:['공기압이 많음','공기압이 부족함','캠버가 틀어짐','캐스터가 틀어짐'],why:'공기압이 <b>많으면</b> 가운데가 볼록해져 가운데만 닳아요. 부족하면 양쪽 끝이 닳아요.'},
+ {cat:'시험',q:'타이어가 움푹움푹 파이듯 닳았다면 의심할 것은?',o:['쇼크 업소버·휠 불균형','공기압 과다','공기압 부족','캐스터 좌우 차이'],why:'바퀴가 통통 튀면서 닿는 곳만 닳은 거예요. <b>쇼크 업소버</b>와 <b>휠 밸런스</b>를 봐요.'},
+ {cat:'시험',q:'앞바퀴 토와 뒷바퀴 토 중 먼저 맞추는 것은?',o:['뒷바퀴 토','앞바퀴 토','순서는 상관없다'],why:'<b>뒷바퀴 토 → 앞바퀴 토</b> 순서예요. 뒷바퀴가 가리키는 방향을 기준으로 앞을 맞추거든요.'},
+ {cat:'시험',q:'고무 부싱이 있는 하체 볼트를, 바퀴가 땅에 닿은 상태에서 마지막으로 조이는 것을 뭐라고 하나요?',a:['공차 체결','공차체결','공차 조임','1G 조임','1G 체결','1G조임'],why:'<b>공차 체결</b>(1G 조임)이에요. 들어 올린 채 조이면 내렸을 때 고무 부싱이 비틀려요.'},
+ {cat:'시험',q:'휠의 정적 불균형이 있을 때 주로 나타나는 움직임은?',o:['위아래로 튐','좌우로 떨림','앞뒤로 밀림'],why:'<b>정적</b> 불균형은 위아래(휠 트램핑), <b>동적</b> 불균형은 좌우(시미)예요.'},
+ {cat:'시험',q:'타이어 공기압을 지켜보다 낮아지면 경고하는 장치의 영어 약자는?',a:['TPMS','티피엠에스'],why:'<b>TPMS</b>(Tire Pressure Monitoring System, 타이어 공기압 경고 장치)예요. 종류에 따라 타이어 속 온도도 재요.'},
+
+ {cat:'어드바이저',g:'쏠려요',q:'"차가 한쪽으로 쏠려요." 가장 먼저 확인하기 좋은 것은?',o:['좌우 타이어 공기압','캐스터 측정값','차체 프레임 휨','쇼크 업소버 교환'],why:'간단한 <b>공기압</b>부터 봐요. 그다음 타이어 마모 → 브레이크 걸림 → 얼라인먼트 순서예요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"시속 100km쯤에서 핸들이 떨려요." 먼저 의심할 것은?',o:['휠 밸런스','캐스터','파워오일','배터리'],why:'특정 속도에서 떨리면 <b>휠 밸런스</b>부터 의심해요. 그다음 휠·타이어 휨, 조향장치 유격이에요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'고객 타이어 옆면(사이드월)에 작은 못이 박혔어요. 안내는?',o:['교환해야 해요','때울 수 있어요','키트로 계속 타도 돼요','공기압만 낮추면 돼요'],why:'<b>옆면은 작아도 교환</b>이에요. 때울 수 있는 건 바닥(트레드) <b>가운데</b>의 작은 구멍이에요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'한쪽만 닳은 타이어를 새것으로 바꾸려는 고객에게 같이 권할 점검은?',o:['휠 얼라인먼트','엔진오일','배터리','에어컨 필터'],why:'원인을 그대로 두면 새 타이어도 똑같이 닳아요. <b>얼라인먼트</b>를 같이 권해요.'},
+ {cat:'어드바이저',g:'떨려요',q:'떨림을 잡으려고 바퀴의 무게 균형을 맞추는 작업은?',a:['휠 밸런스','휠밸런스','밸런스','휠 발란스','발란스','휠 밸런싱','밸런싱'],why:'<b>휠 밸런스</b>는 무게(떨림), <b>얼라인먼트</b>는 방향(쏠림·편마모)이에요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"핸들이 무거워요." 먼저 볼 것으로 알맞은 것은? (서서히 그랬고, 경고등은 없어요)',o:['타이어 공기압','타이어 생산일','와이퍼','휠 색상'],why:'<b>공기압이 낮으면</b> 핸들이 무거워져요. 쉬운 것부터 확인하고, 그다음 진단기로 <b>고장 기록</b>(전동식)이나 <b>파워오일</b>(유압식), 하체·얼라인먼트를 봐요.'},
+
+ {cat:'상식',q:'215/55R17에서 55는 무엇인가요?',a:['편평비','평편비','편평률'],why:'<b>편평비</b>예요. 타이어 <b>옆면 높이</b>가 폭의 55%라는 뜻이에요.'},
+ {cat:'상식',q:'215/55R17에서 17은?',o:['휠 지름(인치)','타이어 폭','최고 속도','생산 주차'],why:'<b>휠 지름 17인치</b>예요. 215는 폭(mm)이에요.'},
+ {cat:'상식',q:'타이어를 꼭 교체해야 하는 홈 깊이(마모 한계)는 몇 mm인가요?',a:['1.6','1.6mm','1.6 mm','1.6밀리'],why:'<b>1.6mm</b>예요. 옆면 △ 표시를 따라가면 홈 안에 볼록한 턱이 있어요.'},
+ {cat:'상식',q:'편평비가 낮은(얇은) 타이어의 장점은?',o:['코너링이 좋다','승차감이 좋다','값이 싸다','펑크가 안 난다'],why:'옆면이 덜 출렁여 <b>코너링</b>이 좋아요. 대신 승차감은 딱딱해요.'},
+ {cat:'상식',q:'공기압이 낮은 채 고속으로 달려 타이어가 물결처럼 일그러지는 현상은?',a:['스탠딩 웨이브','스탠딩웨이브','standing wave'],why:'<b>스탠딩 웨이브</b>예요. 심하면 타이어가 터질 수 있어 고속도로 전에 공기압을 확인해요.'},
+ {cat:'상식',q:'급제동 때 바퀴가 잠기지 않게 해 핸들이 듣도록 돕는 장치는?',a:['ABS','에이비에스'],why:'<b>ABS</b>(Anti-lock Brake System, 잠김 방지 브레이크)예요. 바퀴가 잠기면 핸들을 돌려도 차가 미끄러져요.'},
+ /* ---- 12-10 추가 ---- */
+ {cat:'시험',q:'차체가 위아래로 출렁이는 진동은?',a:['바운싱','bouncing','바운스'],why:'<b>바운싱</b>이에요. 바퀴가 같이 위아래로 튀면 스프링 아래 진동인 휠 홉이에요.'},
+ {cat:'시험',q:'방지턱을 넘을 때처럼 차 앞뒤가 번갈아 끄덕이는 진동은?',a:['피칭','pitching'],why:'<b>피칭</b>이에요. 좌우 방향 축(Y축)을 중심으로 움직여요.'},
+ {cat:'시험',q:'앞에서 봤을 때 차체가 좌우로 기우는 진동은?',o:['롤링','요잉','피칭','바운싱'],why:'<b>롤링</b>이에요. 앞뒤 방향 축(X축)을 중심으로 돌아요. 요잉은 위에서 봤을 때 좌우로 도는 거예요.'},
+ {cat:'시험',q:'위에서 봤을 때 차체가 좌우로 돌아가는 진동은?',o:['요잉','롤링','피칭','휠 홉'],why:'<b>요잉</b>이에요. 위아래 방향 축(Z축)을 중심으로 돌아요.'},
+ {cat:'시험',q:'스프링 아래 진동이 아닌 것은?',o:['피칭','휠 홉','휠 트램프','와인드업'],why:'<b>피칭</b>은 차체(스프링 위) 진동이에요. 스프링 아래는 휠 홉, 휠 트램프, 와인드업이에요.'},
+ {cat:'시험',q:'롤링과 휠 트램프는 어느 축을 중심으로 도나요?',o:['X축 (앞뒤 방향)','Y축 (좌우 방향)','Z축 (위아래 방향)'],why:'<b>X축</b>이에요. 차를 앞뒤로 꿰뚫은 꼬치를 돌린다고 생각해요.'},
+ {cat:'시험',q:'최소회전반경은 어느 바퀴가 그리는 원의 반지름인가요?',o:['바깥쪽 앞바퀴','안쪽 앞바퀴','바깥쪽 뒷바퀴','안쪽 뒷바퀴'],why:'<b>바깥쪽 앞바퀴</b>예요. 가장 큰 원을 그려요.'},
+ {cat:'시험',q:'축거 3m, 바깥쪽 앞바퀴 30°, 안쪽 앞바퀴 40°, r 0.3m일 때 최소회전반경은? (sin30° = 0.5, sin40° = 0.64)',o:['6.3m','6.0m','5.0m','3.3m'],why:'안쪽 각도 40°는 <b>함정</b>이에요. 3 ÷ 0.5 + 0.3 = <b>6.3m</b>'},
+ {cat:'시험',q:'돌 때 안쪽 바퀴를 바깥쪽보다 더 많이 꺾어 같은 중심을 돌게 하는 원리는?',a:['애커먼 장토식','애커먼','애커먼 장토','애커먼의 원리','애커먼 장토의 원리','애커만 장토식','애커만'],why:'<b>애커먼 장토식</b>이에요. 두 바퀴가 옆으로 미끄러지지 않게 해요.'},
+ {cat:'시험',q:'캐스터 말고, 핸들이 저절로 돌아오도록 돕는 각도는?',o:['킹핀 경사각','캠버','토','스러스트각'],why:'<b>킹핀 경사각</b>이에요. 핸들을 돌리면 차 앞쪽이 살짝 들리고, 무게로 다시 내려오려 하면서 가운데로 돌아와요.'},
+ {cat:'시험',q:'타이어의 모양을 지키는 뼈대는?',o:['카커스','트레드','비드','이너 라이너'],why:'<b>카커스</b>예요. 비드는 휠에 끼는 테두리, 이너 라이너는 공기를 막는 안쪽 고무예요.'},
+ {cat:'시험',q:'타이어에서 휠 림에 끼워지는 테두리 부분은?',a:['비드','bead','비드부'],why:'<b>비드</b>예요. 속에 강철선이 들어 있어 림에 단단히 붙어요.'},
+ {cat:'시험',q:'레이디얼 타이어의 특징이 아닌 것은? (교재 기준)',o:['충격 흡수가 좋다','고속에서 안정적이다','스탠딩 웨이브가 잘 안 생긴다','트레드가 덜 변형된다'],why:'보강층이 단단해서 <b>충격 흡수는 나빠요</b>. 나머지는 장점이에요.'},
+ {cat:'시험',q:'타이어 폭 200mm, 옆면 높이 110mm이면 편평비는?',o:['55%','50%','60%','110%'],why:'옆면 높이 ÷ 폭 × 100 = 110 ÷ 200 × 100 = <b>55%</b>'},
+ {cat:'시험',q:'215/55R17 94V에서 V는?',o:['최고 속도 기호','하중 지수','타이어 폭','휠 모양'],why:'<b>속도 기호</b>예요. V는 시속 240km까지 견뎌요. 94는 하중 지수(670kg)예요.'},
+ {cat:'시험',q:'빗길에서 타이어가 물 위에 떠서 미끄러지는 현상은?',a:['수막현상','수막','하이드로플레이닝','하이드로 플래닝','hydroplaning'],why:'<b>수막현상</b>(하이드로플레이닝)이에요. 속도를 줄이고 홈이 깊은 타이어를 써요.'},
+ {cat:'시험',q:'손으로 쓸면 한쪽만 까끌한 깃털 모양으로 닳았어요. 의심할 것은?',o:['토 조정 불량','공기압 과다','공기압 부족','캐스터 부족'],why:'바퀴가 비스듬히 끌려서 닳은 거예요. <b>토</b>를 봐요.'},
+ {cat:'시험',q:'둘레 방향으로 홈이 있어 옆으로 덜 미끄러지고 조향이 쉬운 트레드 무늬는?',o:['리브','러그','블록'],why:'<b>리브</b>예요. 러그는 가로 홈이라 끄는 힘이 좋고, 블록은 모래·자갈길에 강해요.'},
+
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'타이어 옆면 DOT 줄의 끝 네 자리가 2324예요. 언제 만들었나요?',o:['2024년 23번째 주','2023년 24번째 주','2024년 3월 23일','2023년 4월 2일'],why:'앞 두 자리는 <b>주</b>, 뒤 두 자리는 <b>연도</b>예요. 2024년 6월쯤이에요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'공기압 경고등이 1분쯤 깜빡이다가 계속 켜져 있어요. 먼저 의심할 것은?',o:['경고 장치 고장','타이어 편마모','휠 밸런스 불량','얼라인먼트 불량'],why:'깜빡이다 켜지면 TPMS(Tire Pressure Monitoring System, 타이어 공기압 경고 장치) <b>장치 자체</b>를 의심해요. 처음부터 계속 켜져 있으면 공기압부터 봐요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"브레이크를 밟을 때만 핸들이 떨려요." 먼저 의심할 것은?',o:['브레이크 디스크','휠 밸런스','캐스터','타이어 생산 연도'],why:'<b>디스크 두께</b>가 고르지 않으면 패드가 두꺼운 곳마다 세게 물려요. 안 밟아도 떨리면 휠 밸런스부터 봐요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'타이어 옆면이 혹처럼 부풀었어요. 안내는?',o:['바로 교환해야 해요','공기압을 낮추고 타요','때워서 써요','앞뒤를 바꿔 끼워요'],why:'속 뼈대(카커스)가 끊어진 거예요. 언제든 터질 수 있어 <b>바로 교환</b>이에요. 몰고 오지 말고 <b>견인</b>을 권해요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'왼쪽 앞 브레이크가 덜 풀려 있으면 차는 어느 쪽으로 쏠리나요?',o:['왼쪽','오른쪽','쏠리지 않는다'],why:'<b>잡혀 있는 쪽</b>(왼쪽)으로 쏠려요. 그 휠이 더 뜨거워요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'쏠리는 차의 앞 타이어 좌우를 바꿔 끼웠더니 쏠리는 방향도 바뀌었어요. 원인은?',o:['타이어','캠버','캐스터','조향 기어'],why:'문제가 타이어를 <b>따라다니니까</b> 타이어 때문이에요. (도는 방향이 정해진 타이어는 바꾸지 않아요) 방향이 그대로면 브레이크 끌림·얼라인먼트를 봐요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"웅~" 소리가 속도를 낼수록 커지고, 핸들을 꺾으면 소리가 달라져요. 의심할 것은?',o:['허브 베어링','배터리','공기압 센서','쇼크 업소버'],why:'핸들을 꺾어 한쪽에 무게가 실릴 때 소리가 달라지면 <b>허브 베어링</b>을 의심해요.'},
+ {cat:'상식',q:'내 차에 맞는 공기압은 어디에 적혀 있나요?',o:['운전석 문 안쪽 스티커','타이어 옆면의 최대값','계기판 속도계','휠 가운데'],why:'<b>운전석 문 안쪽 스티커</b>예요. 타이어 옆면 숫자는 최대값이라 따르지 않아요.'},
+ {cat:'시험',q:'바퀴를 손으로 돌렸다 놓으면 늘 무거운 쪽이 아래로 와서 멈춰요. 어떤 불균형인가요?',a:['정적 불균형','정적 불평형','정적','정적 언밸런스','스태틱 언밸런스'],why:'<b>정적 불균형</b>이에요. 멈춰 있어도 드러나요. 달리면 위아래로 튀어요.'},
+ {cat:'시험',q:'동적 불균형에 대한 설명으로 맞는 것은?',o:['바퀴가 돌 때만 드러난다','멈춰 있어도 드러난다','공기압을 맞추면 없어진다','캐스터를 조정해 고친다'],why:'<b>돌 때만</b> 드러나요. 바퀴가 좌우로 떨려요(시미).'},
+ {cat:'시험',q:'정적 불균형을 고치려면 무게추를 어디에 붙이나요?',o:['무거운 곳의 반대편','무거운 곳','휠 한가운데'],why:'<b>반대편</b>에 붙여야 무게가 맞아요. 동적 불균형은 안쪽과 바깥쪽 두 곳에 붙여요.'},
+ {cat:'시험',q:'동적 불균형일 때 주로 나타나는 현상은?',o:['시미','휠 트램핑','피칭','스탠딩 웨이브'],why:'<b>시미</b>(좌우 떨림)예요. 정적 불균형은 위아래로 튀는 휠 트램핑이에요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"타이어를 새로 끼운 뒤부터 빨리 달리면 핸들이 떨려요." 먼저 볼 것은?',o:['휠 밸런스','캐스터','파워오일','배터리'],why:'타이어를 끼우면 무게 균형이 달라져요. <b>휠 밸런스</b>를 다시 재 봐요. 무게추가 떨어졌는지도 봐요.'},
+ /* ---- 12-10 어드바이저 상황 문제 ---- */
+ {cat:'어드바이저',g:'쏠려요',q:'"차가 자꾸 오른쪽으로 가요." 원인을 좁히려면 먼저 무엇을 물어볼까요?',o:['브레이크를 밟을 때만 그런지','엔진오일을 언제 갈았는지','시동이 잘 걸리는지 여부','에어컨을 켰을 때만 그런지'],why:'<b>밟을 때만</b> 쏠리면 브레이크, <b>늘</b> 쏠리면 공기압·타이어·바퀴 각도를 먼저 의심해요. 질문 하나로 절반이 걸러져요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'왼쪽 앞 타이어만 공기가 적어요. 차는 어느 쪽으로 쏠릴까요?',o:['왼쪽','오른쪽','쏠리지 않는다'],why:'공기가 적은 바퀴는 더 눌려서 <b>잘 안 굴러요</b>. 왼쪽이 뒤처지니 차가 왼쪽으로 가요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'"브레이크를 밟을 때만 한쪽으로 쏠려요." 먼저 의심할 것은?',o:['좌우 브레이크 힘 차이','휠 밸런스','허브 베어링','타이어 생산 연도'],why:'좌우가 다른 힘으로 잡히면 <b>더 세게 잡히는 쪽</b>으로 쏠려요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'달리고 나니 한쪽 앞 휠만 유난히 뜨거워요. 그쪽으로 쏠리기도 해요. 왜 그럴까요?',o:['브레이크가 덜 풀려서','공기압이 높아서','바퀴 무게가 안 맞아서','캠버가 달라서'],why:'패드가 계속 디스크를 <b>문질러서</b> 열이 나요. 손대지 말고, <b>계속 타지 말고 점검</b>받게 안내해요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'왼쪽 앞바퀴는 위가 바깥으로 기울었고(캠버 +1°), 오른쪽은 똑바로예요(0°). 어느 쪽으로 쏠리기 쉬울까요?',o:['왼쪽','오른쪽','쏠리지 않는다'],why:'기울어진 바퀴는 <b>기운 쪽</b>으로 굴러가려고 해요. (+)캠버가 더 큰 왼쪽으로 쏠려요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'캐스터(바퀴를 똑바로 세우는 각도)가 왼쪽 2°, 오른쪽 4°예요. 어느 쪽으로 쏠리기 쉬울까요?',o:['왼쪽','오른쪽','쏠리지 않는다'],why:'캐스터가 작으면 똑바로 서려는 힘도 약해요. <b>약한(작은) 쪽</b>으로 쏠려요. 캠버는 (+)쪽으로 <b>큰</b> 쪽, 캐스터는 <b>작은</b> 쪽!'},
+ {cat:'어드바이저',g:'쏠려요',q:'한 길에서는 오른쪽으로 쏠리는데 다른 길에서는 똑바로 가요. 먼저 의심할 원인은?',o:['길이 기울어서','캐스터가 달라서','타이어가 닳아서','브레이크가 덜 풀려서'],why:'빗물이 빠지게 길 가장자리를 낮게 만든 곳이 많아요. 차 고장이 아닐 수 있으니 <b>다른 길</b>에서도 확인해요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'브레이크와 상관없이 늘 쏠리는 차예요. 보는 순서로 알맞은 것은?',o:['공기압·타이어 → 브레이크 걸림 → 얼라인먼트','얼라인먼트 → 공기압·타이어 → 브레이크 걸림','얼라인먼트 → 브레이크 걸림 → 공기압·타이어'],why:'<b>쉬운 것부터</b>, 얼라인먼트는 <b>나중</b>이에요. 타이어나 브레이크가 원인인데 각도만 바꾸면 못 고쳐요. 밟을 때만 쏠리거나 휠이 뜨거우면 <b>브레이크부터</b> 봐요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'쏠린다는 고객에게 가장 알맞은 안내는?',o:['"공기압과 타이어부터 보고, 괜찮으면 바퀴 정렬을 재 볼게요."','"말씀만 들어도 얼라인먼트네요. 바로 맞춰 드릴게요."','"타이어가 오래돼서 그래요. 네 개 다 바꾸시는 게 좋아요."','"길 때문에 원래 다 조금씩 쏠려요. 그냥 타셔도 괜찮아요."'],why:'보기 전에 <b>단정하지 않아요</b>. 틀리면 믿음을 잃어요. 무엇을, 어떤 순서로 볼지 말해 주면 안심해요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'빈칸 채우기: 앞바퀴 좌우 공기압이 다르면, 차는 공기가 (　　) 바퀴 쪽으로 쏠려요.',a:['적은','낮은','부족한','모자란'],why:'공기가 <b>적은</b> 쪽이에요. 눌려서 잘 안 구르니까요.'},
+
+ {cat:'어드바이저',g:'떨려요',q:'고객이 "차가 떨려요"라고만 해요. 원인을 가장 잘 좁혀 주는 질문은?',o:['"시속 몇 km에서요? 브레이크 밟을 때도요?"','"차를 언제 사셨어요? 중고로 사신 건가요?"','"타이어는 어느 회사 거예요? 비싼 건가요?"','"엔진오일은 언제 가셨어요? 합성유인가요?"'],why:'<b>언제 떨리는지</b>가 답이에요. 특정 속도 = 휠 밸런스, 밟을 때 = 브레이크 디스크, 가속할 때 = 등속 조인트부터 의심해요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"핸들은 괜찮은데 의자랑 바닥이 떨려요." 어디를 먼저 볼까요?',o:['뒷바퀴','앞바퀴','핸들 축','배터리'],why:'핸들은 앞바퀴와 이어져 있어요. 핸들이 멀쩡하고 <b>의자·바닥</b>이 떨리면 뒷바퀴를 먼저 봐요.'},
+ {cat:'어드바이저',g:'떨려요',q:'핸들이 떨리면 앞바퀴와 뒷바퀴 중 어디를 먼저 의심하나요?',a:['앞바퀴','앞','앞쪽','전륜','앞 바퀴','앞타이어'],why:'<b>앞바퀴</b>예요. 핸들과 이어져 있어서 떨림이 손으로 올라와요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"천천히 가도 덜덜거려요. 빨라지면 더 심해요." 먼저 의심할 것은?',o:['휠이 휘거나 타이어가 부푼 것','휠 밸런스만 조금 틀어진 것','캐스터가 큰 것','공기압 경고등 고장'],why:'휠 밸런스는 <b>빨리 돌 때</b> 떨려요. 느려도 덜덜거리면 바퀴가 <b>둥글지 않은지</b> 봐요. 타이어에 혹이 있으면 위험해요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"가속할 때만 떨리고 발을 떼면 괜찮아요." 의심할 것은?',o:['등속 조인트','브레이크 디스크','휠 밸런스','쇼크 업소버'],why:'<b>등속 조인트</b>는 엔진 힘을 바퀴에 전하는 관절이에요. 힘이 실리는 가속 때 떨려요.'},
+ {cat:'어드바이저',g:'떨려요',q:'휠 밸런스가 안 맞으면 왜 빨리 달릴 때 떨릴까요?',o:['무거운 쪽이 튀어 나가려는 힘이 커져서','타이어 공기가 조금씩 새어 나와서','핸들을 도와주는 힘이 점점 약해져서','브레이크가 저절로 살짝 잡혀서'],why:'세탁기가 <b>탈수할 때</b> 덜컹거리는 것과 같아요. 빨리 돌수록 세져요.'},
+ {cat:'어드바이저',g:'떨려요',q:'휠 밸런스를 맞췄는데 같은 속도에서 또 떨려요. 다음으로 볼 것은?',o:['휠·타이어 휨, 헐거운 관절','공기압을 최대로 올려 보기','트레드 무늬와 생산 연도','에어컨 벨트와 배터리'],why:'휠 밸런스 다음은 <b>휠·타이어 휨, 하체 유격(헐거운 관절)</b>이에요. 브레이크를 밟을 때만 떨리면 브레이크부터 봐요.'},
+ {cat:'어드바이저',g:'떨려요',q:'"떨려서 왔어요. 얼라인먼트 보면 되죠?" 알맞은 답은?',o:['"떨림은 보통 바퀴 무게부터 봐요. 얼라인먼트는 방향이에요."','"네, 얼라인먼트만 맞추면 떨림은 바로 없어져요."','"아니요, 떨리는 건 타이어가 낡은 거라 바꾸셔야 해요."'],why:'<b>떨림 = 무게</b>(휠 밸런스), <b>쏠림·편마모 = 방향</b>(얼라인먼트)이에요.'},
+ {cat:'어드바이저',g:'떨려요',q:'떨리는 때와 먼저 볼 것이 잘못 짝지어진 것은?',o:['브레이크 밟을 때 – 캐스터','시속 100km쯤 – 휠 밸런스','가속할 때 – 등속 조인트','느린 속도에서도 – 휠·타이어 휨'],why:'브레이크를 밟을 때 떨리면 <b>브레이크 디스크</b>를 봐요.'},
+
+ {cat:'어드바이저',g:'핸들 이상',q:'"커브를 돈 뒤 핸들이 가운데로 잘 안 와요." 어떤 각도가 부족할 때 그럴까요?',o:['캐스터','토','캠버','편평비'],why:'<b>캐스터</b>는 쇼핑카트 바퀴처럼 끌려오며 똑바로 서게 해요. 모자라면 잘 안 돌아와요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'보도블록에 세게 부딪힌 뒤 핸들이 왼쪽에서만 잘 안 돌아와요. 의심할 것은?',o:['너클·로어암 같은 하체 부품이 휨','타이어 공기압이 조금 높음','휠 밸런스 추가 떨어짐','브레이크 패드가 닳음'],why:'부딪힌 뒤 + <b>한쪽만</b> 이상하면 휜 부품을 의심해요. 그래서 "부딪힌 적 있으세요?"를 꼭 물어요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'공기압이 낮으면 왜 핸들이 무거워질까요?',o:['땅에 닿는 면이 넓어져서','타이어가 더 딱딱해져서','바퀴가 위로 들려서','브레이크가 살짝 잡혀서'],why:'눌린 타이어는 땅에 <b>더 많이 문질러져요</b>. 반대로 공기압이 너무 높으면 가벼워져요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"달리다가 갑자기 핸들이 무거워졌어요." 전화로 어떻게 안내할까요?',o:['"안전한 곳에 세우세요. 견인을 불러 드릴게요."','"천천히 운전해서 오시면 바로 봐 드릴게요."','"공기를 넣어 보시고 며칠 지켜봐 주세요."'],why:'<b>갑자기</b> 무거워졌다면 핸들을 도와주는 장치가 고장 났을 수 있어요. 위험하니 운전하지 않게 해요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'핸들이 무겁고 계기판에 느낌표(!)가 붙은 빨간·노란 핸들 모양 경고등이 켜졌어요. 의심할 것은?',o:['전동식 핸들 장치','휠 밸런스 불량','쇼크 업소버 누유','브레이크 디스크'],why:'<b>MDPS</b>(Motor Driven Power Steering, 전동식 핸들) 고장을 의심해요. 모터가 안 도와줘서 무거워요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"더 넓은 타이어로 바꾸고 나서 핸들이 무거워요." 흔한 이유는?',o:['땅에 더 넓게 닿아서','공기가 빨리 빠져서','캐스터가 없어져서','휠이 가벼워서'],why:'넓은 타이어는 돌릴 때 <b>더 많이 문질러져요</b>. 고장이 아닐 수 있지만, 차에 맞는 규격인지와 공기압은 확인해요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"핸들이 헐렁해요. 조금 돌려도 차가 바로 안 움직여요." 의심할 것은?',o:['핸들과 바퀴를 잇는 관절','바퀴를 받치는 베어링','출렁임을 잡는 쇼크 업소버','브레이크 디스크와 패드'],why:'<b>타이로드 엔드·볼 조인트</b> 같은 관절이 닳아 틈이 생긴 거예요. 핸들을 돌려도 틈만큼은 헛돌아요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'핸들이 헐렁한 차를 먼저 점검해야 하는 이유는?',o:['관절이 빠질 수 있어서','연비가 나빠져서','타이어가 빨리 닳아서','소리가 커져서'],why:'타이로드 엔드나 볼 조인트가 <b>빠지면 핸들이 안 들어요</b>. 안전과 바로 이어져요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'부품 사이에 생긴 헐거운 틈을 정비에서는 뭐라고 하나요?',a:['유격','유극','간극'],why:'<b>유격</b>이에요. "하체 유격을 본다"는 관절이 헐거운지 흔들어 본다는 뜻이에요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"얼라인먼트를 보고 나서 핸들이 비뚤어졌어요. 차는 똑바로 가요." 먼저 의심할 원인은?',o:['핸들 가운데를 안 맞추고 조정함','공기압을 규정보다 높게 넣음','휠 밸런스 추를 잘못 붙임','쇼크 업소버에서 기름이 샘'],why:'좌우 타이로드를 <b>다르게</b> 돌리면 바퀴는 맞아도 핸들이 돌아가요. 핸들을 가운데 두고 다시 맞추고, 전동식이면 진단기로 핸들 가운데(조향각 영점)도 다시 알려 줘요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'앞바퀴 각도는 정상인데 핸들이 비뚤어요. 어디를 볼까요?',o:['뒷바퀴 방향','브레이크 패드','타이어 무늬','허브 베어링'],why:'뒷바퀴가 비스듬히 밀면 핸들을 <b>살짝 꺾은 채</b>로 가야 해요(스러스트각). 그래서 네 바퀴를 다 재요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"핸들이 비뚤다"와 "차가 쏠린다"를 바르게 구별한 것은?',o:['비뚤다 = 핸들만 돌아감, 쏠린다 = 차가 옆으로 감','비뚤다 = 차가 옆으로 감, 쏠린다 = 핸들만 돌아감','둘은 같은 말이다'],why:'고객은 섞어서 말해요. <b>"차는 똑바로 가는데 핸들만 돌아가 있나요?"</b> 하고 물으면 구별돼요.'},
+
+ {cat:'어드바이저',g:'타이어 닳음',q:'타이어 가운데만 닳은 고객에게 알맞은 설명은?',o:['"바람이 많아서 가운데만 땅에 닿았어요."','"바람이 부족해서 양 끝으로 버텼어요."','"바퀴가 기울어서 한쪽만 닳았어요."'],why:'빵빵하면 <b>가운데가 볼록</b>해져요. 공기압을 재 보고 맞춰 드려요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'타이어 양쪽 끝이 닳았어요. 권할 것은?',o:['공기압 맞추고 새는 곳 확인','휠 밸런스 다시 맞추기','캐스터 각도 조정하기','공기압을 조금 빼 주기'],why:'공기가 <b>부족</b>했을 가능성이 커요. 가운데가 주저앉아 양 끝으로 버텨요. 왜 부족했는지(펑크·밸브 샘)도 같이 봐요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'타이어 양쪽 끝이 닳았어요. 공기압이 많은지 부족한지, 어느 쪽을 먼저 의심할까요?',a:['부족','부족하다','부족함','부족한','낮다','낮음','적다','모자라다','부족한 것'],why:'<b>부족</b>해요. 가운데가 주저앉아 양 끝에 무게가 실려요. 가운데만 닳으면 반대로 많은 거예요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'앞 타이어 안쪽만 닳았어요. 바퀴는 어떤 상태일까요?',o:['위가 안으로 누웠거나, 앞이 벌어졌다','위가 밖으로 누웠거나, 앞이 모였다','공기압이 너무 높다','바퀴 무게가 안 맞다'],why:'−캠버(위가 안으로) 또는 <b>토아웃</b>(앞이 벌어짐)이에요. 바깥쪽이 닳으면 그 반대예요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'얼라인먼트는 정상인데 앞 타이어 바깥쪽이 닳아요. 무엇을 물어볼까요?',o:['커브를 빠르게 도는 편인지','고속도로를 자주 타는지','주차를 지하에 하는지','차에 짐을 안 싣는지'],why:'급하게 돌면 <b>바깥쪽 어깨</b>에 무게가 실려 닳아요. 운전 습관도 원인이에요. 공기압도 같이 봐요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'고객이 "겉은 멀쩡한데요?"라고 해요. 안쪽만 닳은 앞 타이어를 어떻게 보여 줄까요?',o:['핸들을 꺾어 안쪽이 보이게 한다','공기압 수치를 재서 보여 준다','바깥쪽 사진을 찍어서 보여 준다','생산 연도 네 자리를 보여 준다'],why:'안쪽은 <b>서서 보면 안 보여요</b>. 직접 눈으로 보면 말이 필요 없어요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'하체 관절이 헐거운데 얼라인먼트만 맞추면 어떻게 될까요?',o:['달리면 각도가 다시 틀어진다','타이어가 더 오래 버틴다','관절의 틈이 저절로 줄어든다','핸들이 가벼워질 뿐 괜찮다'],why:'헐거우면 맞춰 놔도 <b>움직여요</b>. 그래서 <b>부품 먼저, 얼라인먼트 나중</b>이에요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'타이어가 움푹움푹 닳았어요. 함께 권할 점검은?',o:['휠 밸런스와 쇼크 업소버','공기압 경고등과 센서','캐스터와 핸들 오일','브레이크 오일과 패드'],why:'바퀴가 <b>통통 튀면서</b> 닿는 곳만 닳은 거예요. 튀게 만드는 것을 봐요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'"타이어만 싸게 바꿔 주세요." 한쪽만 닳은 차예요. 알맞은 안내는?',o:['"원인을 안 고치면 새 타이어도 똑같이 닳을 수 있어요."','"네, 새 타이어로 바꾸면 한쪽만 닳는 건 바로 없어져요."','"얼라인먼트를 같이 안 하시면 타이어 작업도 못 해요."'],why:'<b>손해를 알려 주고</b> 고르게 해요. 강요도, 침묵도 좋지 않아요.'},
+
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'타이어 생산 연도를 찾을 때 먼저 찾는 세 글자는?',a:['DOT','디오티'],why:'<b>DOT</b>(Department of Transportation, 미국 교통부 표시)예요. 그 줄의 <b>끝 네 자리</b>를 봐요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'끝 네 자리가 0519예요. 언제 만든 타이어일까요?',o:['2019년 5번째 주','2005년 19번째 주','2019년 5월 19일','5월 19일'],why:'앞 두 자리는 <b>주</b>, 뒤 두 자리는 <b>연도</b>예요. 2019년 1월 말~2월 초예요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'옆면을 봤는데 끝 네 자리가 안 보여요. 어떻게 할까요?',o:['반대쪽 옆면을 본다','휠 안쪽 무게추를 본다','운전석 문 스티커를 본다','홈 깊이를 잰다'],why:'네 자리는 <b>한쪽 옆면에만</b> 있을 수 있어요. 안쪽을 보면 나와요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'"홈이 많이 남았는데 왜 바꿔요?" 2018년에 만든 타이어예요. 알맞은 답은?',o:['"고무가 굳고 갈라져서 미끄럽고 터질 수 있어요."','"홈이 남아 있으면 몇 년이 지나도 괜찮긴 해요."','"오래되면 홈이 남아도 공기가 저절로 많아져요."'],why:'고무는 <b>가만히 둬도 늙어요</b>. 딱딱한 지우개가 잘 안 지워지는 것과 같아요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'안 탔어도 교환을 권하는 것은 만든 지 몇 년이 지났을 때인가요? (현대·기아 설명서 기준)',a:['6년','6','육년','6년 이상'],why:'<b>6년</b>이에요. 홈이 남아 있어도 권해요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'홈 속 볼록한 턱과 타이어 바닥면의 높이가 같아졌어요. 안내는?',o:['바로 교환해야 해요','1년 더 타도 돼요','공기압만 올리면 돼요','앞뒤를 바꿔 끼워요'],why:'턱 높이가 <b>1.6mm</b>예요. 같아졌다면 마모 한계까지 닳은 거예요. 고속도로를 타면 <b>2.4mm</b>부터 바꿔요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'100원 동전을 거꾸로 꽂았더니 이순신 장군 모자가 거의 다 보여요. 뜻은?',o:['홈이 얕다, 교환할 때다','홈이 깊다, 더 타도 된다','공기압이 높다','타이어가 새것이다'],why:'모자가 보인다는 건 <b>홈에 덜 잠겼다</b>는 뜻이에요. 절반 넘게 보이면 교환할 때예요. 대략 보는 방법이에요. 한계(1.6mm)는 홈 속 턱으로, 정확한 깊이는 깊이 게이지로 봐요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'홈이 3mm 남았어요. 한계(1.6mm) 전인데도 교환을 권하는 이유는?',o:['빗길에서 멈추는 거리가 길어져서','공기가 옆면으로 빨리 새어 나와서','휠이 빗물에 녹슬기 쉬워서','핸들이 무거워져 돌리기 힘들어서'],why:'홈이 얕으면 <b>빗물을 못 빼요</b>. 타이어가 물 위에 뜨기 쉬워요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'바닥(트레드) 한가운데에 4mm짜리 못 구멍이 났어요. 안내는?',o:['속이 괜찮으면 때울 수 있어요','작아도 무조건 교환해야 해요','공기만 넣고 타면 돼요','휠까지 바꿔야 해요'],why:'바닥 <b>가운데</b>의 <b>6mm 이하</b> 구멍은 보통 때울 수 있어요. 타이어를 떼어 <b>안쪽</b>을 확인하고, 구멍을 <b>메우고 안쪽도 덮어요</b>.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'"작은 구멍인데 옆면은 왜 못 때워요?" 알맞은 답은?',o:['"달릴 때 계속 굽었다 펴져서 때운 곳이 못 버텨요."','"옆면은 고무가 두꺼워서 못이 깊게 박혀 안 빠져요."','"때울 수는 있는데 시간이 오래 걸려서 안 해요."'],why:'<b>움직이는 곳</b>이라서예요. 무릎에 붙인 반창고가 잘 떨어지는 것과 같아요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'펑크 난 채로 한참 달려온 차예요. 겉은 멀쩡해요. 어떻게 할까요?',o:['떼어서 속을 확인한다','겉이 멀쩡하니 때운다','공기만 넣어 준다','앞뒤를 바꿔 끼운다'],why:'바람 없이 달리면 옆면 <b>속</b>이 눌려 상해요. 겉만 보고는 몰라요. 상했으면 교환이에요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'타이어 옆면에 잔금이 많아요. 다음에 확인할 것은?',o:['금의 깊이와 생산 연도','휠 밸런스와 무게추','공기압 센서와 배터리','타이어 무늬와 폭'],why:'잔금은 고무가 <b>늙었다</b>는 표시예요. 혹이 있는지도 보고, 깊게 갈라졌으면 교환을 권해요.'},
+
+ {cat:'어드바이저',g:'공기압·경고등',q:'갑자기 추워진 아침에 공기압 경고등이 켜졌어요. 먼저 할 일은?',o:['네 바퀴 공기압을 잰다','센서를 바꾼다','타이어를 바꾼다','얼라인먼트를 본다'],why:'공기는 <b>식으면 줄어요</b>. 재 보고 맞춰 넣어요. 한 바퀴만 많이 낮으면 펑크를 의심해요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'네 바퀴를 재니 36, 35, 36, 22예요. 무엇을 의심할까요?',o:['한 바퀴 펑크','추운 날씨','센서 네 개 고장','휠 밸런스'],why:'날씨 때문이면 네 바퀴가 <b>같이</b> 낮아져요. <b>하나만</b> 낮으면 새는 곳부터 찾아요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'타이어와 센서를 바꾼 뒤 경고등이 안 꺼져요. 공기압은 정상이에요. 확인할 것은?',o:['새 센서를 등록했는지','휠 밸런스를 봤는지','타이어가 몇 년식인지','캠버가 맞는지'],why:'새 센서는 <b>번호가 달라요</b>. 진단기로 등록해 줘야 알아보는 차가 많아요. 달리면 스스로 알아보는 차도 있어요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'"타이어 옆면에 적힌 최대 공기압으로 넣어 주세요." 알맞은 안내는?',o:['"운전석 문 안쪽 스티커 값이 이 차에 맞아요."','"네, 많이 넣을수록 연비가 좋아지고 안전해요."','"네, 타이어에 적힌 숫자가 제일 정확해요."'],why:'옆면 숫자는 타이어가 버티는 <b>최대값</b>이에요. 너무 넣으면 통통 튀고 가운데만 닳아요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'공기압은 언제 재야 정확한가요?',o:['달리기 전, 식었을 때','고속도로를 달린 직후','한낮에 뜨거울 때','아무 때나 같다'],why:'달리면 타이어가 뜨거워져 <b>공기가 부풀어요</b>. 실제보다 높게 나와요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'공기를 맞췄는데 경고등이 바로 안 꺼져요. 알맞은 안내는?',o:['"보통 몇 분 달리면 꺼져요. 안 꺼지면 다시 볼게요."','"센서가 고장 난 거라 네 개 다 바꾸셔야 해요."','"경고등은 원래 며칠 켜져 있어요. 그냥 타세요."'],why:'달려야 새 공기압을 <b>다시 읽는</b> 차가 많아요. <b>초기화 버튼</b>이 있는 차는 나가기 전에 눌러 줘요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'공기가 식으면 타이어 공기압은 높아질까요, 낮아질까요?',a:['낮아진다','낮아져요','낮아','낮아짐','줄어든다','내려간다','떨어진다'],why:'<b>낮아져요</b>. 그래서 겨울 아침에 경고등이 자주 켜져요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'공기압 경고등이 처음부터 계속 켜짐 / 1분쯤 깜빡이다 켜짐. 바르게 짝지은 것은?',o:['계속 = 공기압 부족, 깜빡 = 장치 고장','계속 = 장치 고장, 깜빡 = 공기압 부족','둘 다 공기압 부족'],why:'<b>깜빡이면 장치</b>, <b>그냥 켜지면 공기</b>예요. 접수할 때 꼭 물어봐요.'},
+
+ {cat:'어드바이저',g:'소리·출렁임',q:'"턱을 넘고 나면 차가 계속 출렁거려요." 의심할 것은?',o:['쇼크 업소버','허브 베어링','등속 조인트','휠 밸런스'],why:'<b>쇼크 업소버</b>는 출렁임을 잡아 주는 부품이에요. 약해지면 스프링이 계속 흔들려요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'쇼크 업소버가 새는지 눈으로 볼 때 찾는 것은?',o:['기름 자국','물방울','녹 가루','고무 가루'],why:'속에 <b>기름</b>이 들어 있어요. 겉에 기름이 <b>흘러 젖어 있으면</b> 새는 거예요. 살짝 밴 정도는 괜찮은 경우도 있어요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"출렁거리긴 해도 탈 만해요. 안 고치면 어떻게 돼요?" 알맞은 답은?',o:['"바퀴가 땅에서 떠서 멈추는 거리가 늘어요."','"승차감만 조금 나쁘고 안전과는 상관없어요."','"공기압이 저절로 빠져요."'],why:'승차감만의 문제가 아니라 <b>안전</b> 문제예요. 이 말을 해 줘야 고객이 이해해요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"어제 바람을 넣고 나서 작은 턱에도 통통 튀어요." 먼저 볼 것은?',o:['공기압이 높은지','쇼크 업소버가 새는지','스프링이 부러졌는지','베어링이 상했는지'],why:'공기가 많으면 타이어가 <b>공처럼</b> 튀어요. "무슨 일 뒤에" 생겼는지가 힌트예요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"턱을 넘을 때 쿵 소리가 나요." 의심할 것은?',o:['스프링·마운트 손상','타이어 편마모','공기압 센서 고장','휠 밸런스 불량'],why:'부러지거나 고무가 찢어져 <b>쇠끼리 부딪히는</b> 소리예요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"웅~" 소리가 길바닥이 바뀔 때마다 달라져요. 어느 쪽을 먼저 의심할까요?',o:['타이어','허브 베어링','브레이크','배터리'],why:'타이어 소리는 <b>땅에 닿는 곳</b>에서 나서, 바닥이 바뀌면 소리도 바뀌어요. 허브 베어링은 땅에 안 닿아서 바닥과 상관없고, <b>핸들을 꺾을 때</b> 달라져요. 타이어가 웅웅거리는 흔한 원인은 <b>울퉁불퉁하게 닳음</b>(쇼크 업소버·토·위치 교환 안 함), <b>공기압 부족</b>, 소리가 큰 <b>무늬</b>(겨울용·블록)예요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"겨울용 타이어로 바꾸고 소리가 커졌어요." 알맞은 안내는?',o:['"무늬 때문에 커질 수 있어요. 다른 이상도 같이 볼게요."','"베어링이 상한 소리예요. 바로 바꾸시는 게 좋아요."','"공기압을 최대로 넣으면 조용해져요. 넣어 드릴게요."'],why:'겨울용은 무늬가 조각조각이라 <b>원래 시끄러워요</b>. 그래도 확인은 해 드려요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'바퀴가 부드럽게 돌게 하고, 상하면 "웅~" 소리가 나는 부품은?',a:['허브 베어링','베어링','휠 베어링','휠베어링','허브베어링'],why:'<b>허브 베어링</b>이에요. 바퀴를 받치는 쇠구슬이 거칠어지면 소리가 나요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"웅~" 소리가 난다는 고객에게 가장 알맞은 안내는?',o:['"타이어 소리와 비슷해서, 같이 타 보고 확인할게요."','"들어 보니 베어링이네요. 양쪽 다 바꿔 드릴게요."','"그 정도 소리는 다 나요. 신경 안 쓰셔도 돼요."'],why:'두 소리가 비슷해서 <b>타 봐야</b> 알아요. 고객이 말한 소리를 같이 듣는 게 가장 확실해요. 타면서 <b>바닥이 다른 길</b>로 가 보고(바로 바뀌면 타이어), 같은 속도로 <b>핸들을 좌우로 살짝</b> 꺾어 봐요(한쪽에서 커지면 베어링). 그래도 애매하면 들어 올려 바퀴를 돌려 보고 흔들어 봐요.'},
+
+ {cat:'어드바이저',g:'고객 설명',q:'증상을 접수할 때 꼭 물어볼 세 가지는?',o:['언제 · 어느 쪽 · 무슨 일 뒤에','연식 · 주행거리 · 차 색상','연비 · 주유소 · 엔진오일','보험 · 할부 · 사고 과실'],why:'<b>언제</b>(속도·상황), <b>어느 쪽</b>(방향), <b>무슨 일 뒤에</b>(사고·교환). 이 셋이면 원인이 확 좁혀져요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"얼라인먼트가 뭐예요?" 가장 쉬운 설명은?',o:['"네 바퀴 방향을 바로잡는 거예요."','"캠버·캐스터·토를 규정값으로 조정하는 거예요."','"바퀴 무게를 고르게 맞추는 거예요."'],why:'두 번째도 맞는 말이지만 고객에게는 어려워요. <b>어려운 말 없이</b> 한 문장으로. 무게를 맞추는 건 휠 밸런스예요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"밸런스랑 얼라인먼트, 뭐가 달라요?" 알맞은 답은?',o:['밸런스는 무게(떨림), 얼라인먼트는 방향(쏠림)','밸런스는 방향(쏠림), 얼라인먼트는 무게(떨림)','이름만 다르고 같은 작업'],why:'<b>떨리면 밸런스, 쏠리면 얼라인먼트</b>로 기억해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"타이로드 엔드를 바꿔야 한다고요? 그게 뭐예요?" 알맞은 설명은?',o:['"핸들과 바퀴를 잇는 관절이에요. 빠지면 위험해요."','"출렁임을 잡아 주는 거예요. 없으면 계속 튀어요."','"바퀴가 잘 돌게 하는 거예요. 상하면 소리가 나요."'],why:'<b>무엇인지 + 안 하면 어떻게 되는지</b>, 두 마디면 돼요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'로어암 부싱을 고객에게 쉽게 설명하면?',o:['하체 뼈대 사이의 고무','바퀴를 돌리는 모터','타이어 속 강철선','핸들에 달린 센서'],why:'찢어지면 <b>덜컹거리고 쏠려요</b>. 고무라서 시간이 지나면 갈라져요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"얼라인먼트는 보통 얼마나 자주 봐요?"',o:['1만~2만 km나 1년마다','1천~2천 km나 한 달마다','10만 km나 10년마다','쏠릴 때 말고는 안 봄'],why:'딱 정해진 주기는 없지만 <b>이 정도마다</b> 권해요. 쏠리거나 한쪽만 닳으면 바로, 타이어 교환·하체 수리·<b>사고 뒤</b>에도 봐요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"타이어 2개만 바꿔도 돼요?" 알맞은 답은?',o:['"앞 2개나 뒤 2개, 같은 축은 함께 바꾸세요."','"왼쪽 앞뒤 2개처럼, 같은 쪽을 함께 바꾸세요."','"많이 닳은 것 하나만 먼저 바꾸셔도 괜찮아요."'],why:'같은 축의 좌우가 다르면 <b>쏠리거나 미끄러지기</b> 쉬워요. 새것 2개는 보통 <b>뒤</b>에 끼워요. 네 바퀴 굴림 차는 4개를 바꿔야 할 수도 있어 먼저 확인해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'네 바퀴 굴림 차는 왜 타이어 4개를 같이 바꾸라고 하기도 하나요?',o:['앞뒤 지름이 달라 구동 부품이 힘들어서','차가 무거워서 공기가 빨리 새서','공기압 센서를 4개 다 바꿔야 해서','핸들이 무거워져 돌리기 힘들어서'],why:'새 타이어는 닳은 것보다 <b>지름이 커요</b>. 앞뒤가 도는 수가 달라져 부품이 힘들어해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"타이어 위치는 왜 바꿔 끼워요?" 앞바퀴 굴림 차예요.',o:['앞 타이어가 먼저 닳아서','뒤 타이어가 먼저 늙어서','공기가 앞에서만 새서','휠이 녹슬어서'],why:'앞바퀴는 <b>힘을 전하고 방향도 바꾸고</b>, 멈출 때도 더 많이 일해요. 바꿔 끼우면 네 개가 고르게 닳아요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'새 타이어 2개를 현장에서 뒤에 끼우라고 하기도 하는 이유는?',o:['뒤가 미끄러지면 차가 돌아 버려서','뒤 타이어가 앞보다 빨리 닳아서','뒤쪽이 앞보다 훨씬 무거워서','뒤에 새것을 끼우면 조용해서'],why:'<b>뒤가 미끄러지면 바로잡기 어려워요</b>. 미쉐린 같은 타이어 회사도 뒤를 권해요. 다만 교재에는 <b>앞</b>이라고 적혀 있으니 시험은 교재대로 답해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'고객이 "이거 얼라인먼트 문제 맞죠?" 하고 확신해요. 알맞은 답은?',o:['"그럴 수도 있어요. 확인하고 말씀드릴게요."','"네, 맞아요. 바로 얼라인먼트 해 드릴게요."','"아니에요. 그건 얼라인먼트랑 상관없어요."'],why:'맞장구도 부정도 <b>점검한 뒤에</b> 해요. 고객 말은 받아 주고, 확인하겠다고 해요.'},
+ /* ---- 12-11 제조사 자료로 보강한 문제 ---- */
+ {cat:'어드바이저',g:'쏠려요',q:'쏠리는지 타 보며 확인하려고 해요. 출발 전에 꺼 둘 것은?',o:['차로 유지·차로 이탈 방지 보조','에어컨','전조등','라디오'],why:'<b>차로 유지·차로 이탈 방지 보조</b>는 차가 차선을 지키려고 핸들을 움직이는 기능이에요. 켜 두면 쏠림이 가려지거나 다르게 느껴져요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'쏠림을 확인하기에 알맞은 길은?',o:['평평하고 곧은 길','가장자리가 낮은 국도','커브가 많은 산길','바람이 센 다리 위'],why:'길이나 바람 때문에 쏠리는 걸 빼고 봐야 해요. <b>같은 길을 반대 방향으로도</b> 달려 봐요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'같은 길을 왕복했어요. 갈 때는 오른쪽, 올 때는 왼쪽으로 쏠려요. 먼저 의심할 것은?',o:['길의 기울기나 바람','앞 타이어 한쪽 불량','왼쪽 브레이크 걸림','좌우 캠버 차이'],why:'차가 문제라면 보통 <b>어느 길에서나 같은 쪽</b>으로 쏠려요. 방향이 뒤집히면 <b>옆바람</b>이나 <b>한쪽으로 기운 길</b> 탓이기 쉬워요. 참고로 가운데가 높은 보통 길에서는 갈 때도 올 때도 오른쪽으로 쏠릴 수 있어요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'바퀴 각도를 쟀더니 <b>앞바퀴 토</b>만 틀어졌어요. 고객이 가장 느끼기 쉬운 것은?',o:['핸들이 비뚤거나 타이어가 닳음','브레이크를 밟을 때마다 떨림','턱을 넘을 때마다 나는 쿵 소리','한쪽으로 계속 쏠리는 느낌'],why:'<b>앞바퀴 토</b>는 좌우가 나눠 가져서 차가 대체로 똑바로 가요. 대신 핸들이 비뚤고 타이어가 닳아요. 쏠림은 좌우 <b>캠버·캐스터 차이</b>부터 봐요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'차가 쏠리는데 핸들도 비뚤어요. 무엇부터 고칠까요?',o:['쏠림','핸들 비뚤어짐','아무거나 먼저'],why:'<b>쏠림부터</b>예요. 쏠림을 고치면 핸들도 같이 바로잡히는 일이 있어요.'},
+ {cat:'어드바이저',g:'쏠려요',q:'공기압, 브레이크, 얼라인먼트 값이 모두 정상인데 쏠려요. 다음에 해 볼 것은?',o:['앞 타이어 좌우를 바꿔 본다','각도를 정상 밖으로 조정한다','쇼크 업소버를 새로 바꾼다','공기압을 최대까지 넣는다'],why:'<b>타이어가 원인</b>일 수 있어요. 그런데 각도를 억지로 바꾸면 이번엔 타이어가 이상하게 닳아요. (회전 방향이 정해진 타이어는 좌우를 바꾸지 않아요)'},
+
+ {cat:'어드바이저',g:'떨려요',q:'"며칠 세워 뒀더니 처음 몇 분만 떨리고 괜찮아져요." 먼저 떠올릴 것은?',o:['타이어 바닥이 잠깐 눌린 것','브레이크 디스크가 닳은 것','등속 조인트가 닳은 것','휠이 휘어 버린 것'],why:'오래 서 있으면 땅에 닿은 곳이 <b>평평하게 눌려요</b>(플랫 스폿). 달려서 따뜻해지면 대개 풀려요. 계속 떨리면 점검해요.'},
+ {cat:'어드바이저',g:'떨려요',q:'정적 불균형(무게가 한쪽으로 쏠림)은 바퀴가 멈춰 있어도 찾을 수 있어요. 그런데 왜 운전자는 빨리 달릴 때 느낄까요?',o:['느릴 때는 흔드는 힘이 작아서','느릴 때는 무게가 고르게 돼서','느릴 때는 공기압이 높아져서','느릴 때는 핸들이 잠겨 있어서'],why:'무거운 쪽이 튀어 나가려는 힘은 <b>속도가 2배면 4배</b>가 돼요. 그래서 <b>찾는 건 멈춰서도</b> 되지만, <b>느끼는 건 빨리 달릴 때</b>예요.'},
+ {cat:'어드바이저',g:'떨려요',q:'휠 밸런스를 정확히 맞췄는데도 떨려요. 바퀴를 <b>눌러 가며</b> 돌려 보는 검사는 무엇을 찾을까요?',o:['눌리는 정도가 고르지 않은 곳','타이어 공기가 새어 나오는 곳','타이어 홈이 가장 얕은 곳','공기압 센서가 달려 있는 곳'],why:'타이어가 <b>고르게 눌리지 않으면</b> 무게가 맞아도 덜컹거려요. 이 검사를 <b>로드 포스</b> 검사라고 해요.'},
+ {cat:'어드바이저',g:'떨려요',q:'브레이크 디스크를 바꿨는데 얼마 뒤부터 밟을 때 떨려요. 왜 그럴 수 있을까요?',o:['끼우는 면의 녹을 안 닦고 끼워서','휠 무게추를 하나 더 붙여서','타이어 공기압을 낮게 맞춰서','새 디스크라 원래 떨려서'],why:'녹이나 먼지가 끼면 디스크가 <b>살짝 기울어</b> 돌아요. 그러면 두께가 고르지 않게 닳아 떨려요.'},
+ {cat:'어드바이저',g:'떨려요',q:'떨림을 확인하러 온 차예요. 시운전 전에 먼저 할 일은?',o:['공기압과 바퀴를 살핀다','무게추를 모두 떼어 낸다','타이어 위치를 바꾼다','얼라인먼트부터 맞춘다'],why:'공기압이 틀리거나 무게추가 떨어졌거나 <b>휠에 흙이 붙어</b> 있을 수 있어요. 타이어 작업 직후라면 <b>휠 너트</b>가 제대로 조였는지도 봐요. 눈으로 볼 수 있는 것부터 봐요.'},
+
+ {cat:'어드바이저',g:'핸들 이상',q:'"시동을 건 직후에만 핸들이 무겁고 금방 괜찮아져요." 전동식 핸들 차예요. 알맞은 설명은?',o:['"시동 때 스스로 점검하느라 그럴 수 있어요."','"핸들 모터가 고장 났네요. 바로 바꾸셔야 해요."','"공기압이 모자라서 그래요. 바로 넣어 드릴게요."'],why:'현대 설명서에 <b>시동 직후 잠깐</b>은 무거울 수 있다고 나와요. 계속 무겁거나 경고등이 켜지면 점검해요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"주차하며 핸들을 여러 번 돌렸더니 무거워졌어요. 좀 쉬니 괜찮아요." 전동식 핸들이에요. 이유는?',o:['모터를 보호하려고 힘을 줄여서','핸들 오일이 다 새어 버려서','타이어 공기가 빠져서','볼 조인트가 빠져서'],why:'계속 돌리면 모터에 무리가 가요. 그래서 <b>잠깐 덜 도와줘요</b>. 쉬면 돌아와요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'배터리가 약해진 차가 핸들도 무거워졌어요. 왜 그럴까요?',o:['핸들 모터에 줄 전기가 모자라서','타이어 공기가 같이 줄어들어서','핸들 오일이 차가워져 굳어서','바퀴 각도가 저절로 틀어져서'],why:'전동식 핸들은 <b>전기로</b> 도와줘요. 배터리와 충전 장치를 먼저 보고, 경고등이 켜졌거나 계속 무거우면 핸들 장치도 점검해요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'전동식 핸들 차의 얼라인먼트를 봤어요. 정비 지침에 흔히 나오는 마지막 작업은?',o:['핸들 가운데를 차에 알려 주기','브레이크 오일 새로 채우기','공기압 센서 새로 바꾸기','휠 무게추 다시 붙이기'],why:'진단기로 "여기가 <b>똑바른 위치</b>"라고 알려 줘요(조향각 영점 맞추기). 현대·기아 정비 지침에 있어요. 차마다 다르니 그 차 지침을 봐요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'네 바퀴 얼라인먼트를 볼 때 어느 바퀴부터 맞출까요?',o:['뒷바퀴','앞바퀴','왼쪽 바퀴'],why:'<b>뒷바퀴가 차를 미는 방향</b>이 기준이에요. (뒤를 조정할 수 있는 차라면) 뒤를 맞추고, 핸들을 가운데로 고정한 뒤 앞을 맞춰요.'},
+
+ {cat:'어드바이저',g:'타이어 닳음',q:'바깥쪽 홈은 넉넉한데 안쪽은 홈이 거의 없어요. 타이어를 더 타도 될까요?',o:['안 된다, 가장 닳은 곳을 본다','된다, 남은 쪽이 있으면 괜찮다','된다, 공기를 더 넣으면 괜찮다'],why:'<b>가장 많이 닳은 곳</b>이 기준이에요. 현대 설명서도 한쪽만 닳은 타이어는 바로 바꾸라고 해요.'},
+ {cat:'어드바이저',g:'타이어 닳음',q:'한쪽만 닳은 타이어를 바꾸고 얼라인먼트도 하려고 해요. 하체 관절도 헐거워요. 알맞은 순서는?',o:['하체 관절 → 타이어 → 얼라인먼트','얼라인먼트 → 타이어 → 하체 관절','타이어 → 얼라인먼트 → 하체 관절'],why:'얼라인먼트는 <b>맨 마지막</b>이에요. 먼저 맞추면 부품을 바꾸면서 다시 틀어져요.'},
+
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'고속도로를 자주 타는 고객이에요. 홈이 2.2mm 남았어요. 알맞은 안내는?',o:['"고속도로를 타시면 지금 바꾸시는 게 좋아요."','"1.6mm까지는 빗길 고속도로도 걱정 없어요."','"홈보다 공기압이 중요하니 공기만 넣을게요."'],why:'현대 설명서는 <b>고속도로를 달리면 2.4mm</b>부터 바꾸라고 해요. 1.6mm는 마지막 한계예요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'"그냥 밖에서 지렁이(고무 심)만 꽂아 주세요." 왜 타이어를 떼어 보는 게 좋을까요?',o:['속이 상했는지 볼 수 있어서','휠 밸런스를 안 봐도 돼서','구멍이 저절로 작아져서','공기를 더 많이 넣을 수 있어서'],why:'미국 타이어협회는 떼어서 <b>속을 확인</b>하고, 구멍을 <b>메우고 안쪽도 덮으라고</b> 해요. 밖에서만 막으면 속이 상한 걸 몰라요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'못이 바닥과 옆면 사이 <b>모서리(어깨)</b>에 박혔어요. 안내는?',o:['교환을 권해요','때워서 계속 써요','공기만 채워 줘요'],why:'어깨도 <b>많이 휘는 곳</b>이라 때워도 못 버텨요. 때울 수 있는 건 바닥뿐이에요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'예전에 때운 자리에 겹쳐서 또 구멍이 났어요. 안내는?',o:['교환을 권해요','위에 한 번 더 때워요','지렁이를 두 개 꽂아요'],why:'때운 곳이 <b>서로 겹치면 안 돼요</b>. 튼튼하게 붙지 못해요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'"차에 있던 수리 키트로 액체를 넣고 왔어요." 알맞은 안내는?',o:['"임시예요. 떼어서 확인하고, 교환을 권해 드려요."','"잘하셨어요. 이제 그대로 계속 타셔도 돼요."','"한 통 더 넣으면 오래가요. 더 넣어 드릴게요."'],why:'수리 키트는 정비소까지 오는 <b>임시</b>예요. 기아 설명서는 시속 80km를 넘지 말고 <b>200km 안에</b> 타이어를 바꾸라고 해요. 액체가 묻은 <b>공기압 센서</b>도 같이 봐요. (차마다 다를 수 있어요)'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'타이어 옆면에 OUTSIDE라고 적혀 있어요. 이 글자는 어느 쪽으로 와야 할까요?',o:['차 바깥쪽','차 안쪽','어느 쪽이든 괜찮다'],why:'안팎 무늬가 다른 타이어예요. OUTSIDE가 <b>바깥에서 보이게</b> 끼워요. 거꾸로 끼우면 제 성능이 안 나와요.'},
+
+ {cat:'어드바이저',g:'공기압·경고등',q:'고속도로를 막 달려온 차예요. 공기압이 규정보다 5psi 높아요. 어떻게 할까요?',o:['식은 뒤에 다시 잰다','지금 바로 5psi를 뺀다','공기압 센서를 바꾼다','타이어를 새로 바꾼다'],why:'달린 직후에는 <b>4~6psi</b> 높게 나와요. 이때 빼면 식은 뒤에는 <b>모자라요</b>. (psi: pound per square inch, 공기압 단위)'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'"고속도로인데 공기압 경고등이 켜졌어요!" 전화로 어떻게 안내할까요?',o:['"속도를 줄이고 비상등을 켜고, 휴게소 같은 안전한 곳에 세워 확인하세요."','"목적지까지 그대로 가셔서 천천히 보세요."','"지금 바로 브레이크를 세게 밟아 세우세요."'],why:'바람이 빠진 채 빨리 달리면 <b>터질 수 있어요</b>. 하지만 급브레이크나 급핸들도 위험해요. 천천히 안전한 곳에 세워요. 갓길에 섰다면 차 밖 가드레일 뒤로 피하고 긴급출동을 불러요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'예비 타이어로 바꿔 끼운 뒤 공기압 경고등이 켜졌어요. 흔한 이유는?',o:['예비 타이어에 센서가 없어서','예비 타이어가 너무 무거워서','휠 밸런스를 안 맞춰서','얼라인먼트를 안 봐서'],why:'임시 예비 타이어에는 센서가 없는 경우가 많아 차가 <b>공기압을 못 읽어요</b>. 원래 바퀴를 고쳐 끼우고 <b>조금 달리면</b> 꺼지는 차가 많아요(조건은 차마다 설명서). 안 꺼지면 점검해요.'},
+ {cat:'어드바이저',g:'공기압·경고등',q:'"경고등이 안 켜졌으니 펑크는 아니죠?" 알맞은 답은?',o:['"바로 안 켜질 수도 있어요. 직접 재 볼게요."','"네, 안 켜졌으면 펑크는 절대 아니에요."','"네, 펑크가 나면 무조건 먼저 켜져요."'],why:'못에 찔린 것처럼 <b>갑자기 난 손상</b>은 바로 못 알아챌 수 있어요. 눈으로 보고 직접 재요.'},
+
+ {cat:'어드바이저',g:'소리·출렁임',q:'"웅~" 소리가 핸들을 <b>오른쪽</b>으로 꺾을 때 커져요. 어느 쪽 베어링을 먼저 볼까요?',o:['왼쪽','오른쪽','뒤쪽만'],why:'오른쪽으로 돌면 차 무게가 <b>왼쪽으로 쏠려요</b>. 무게가 실린 쪽 베어링이 더 크게 울어요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'"핸들을 끝까지 꺾고 출발하면 딱딱 소리가 나요." 먼저 의심할 것은?',o:['등속 조인트','허브 베어링','쇼크 업소버','휠 밸런스'],why:'<b>등속 조인트</b>는 엔진 힘을 바퀴에 전하는 관절이에요. 핸들을 끝까지 꺾으면 바퀴 쪽 관절이 가장 많이 접혀서, 속 쇠구슬이 홈 <b>끝까지</b> 오가요. 주름 고무(부트)가 찢어져 홈 끝이 닳았으면, 출발할 때 힘이 걸린 채 구슬이 닳은 곳에 걸려 <b>"딱딱"</b> 해요. 베어링은 "웅~" 이어지는 소리라 달라요. (그림: 떨려요 카드 → 등속 조인트)'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'쇼크 업소버 겉에 기름이 <b>옅게</b> 묻어 있어요. 흘러내리지는 않아요. 알맞은 안내는?',o:['"지금은 괜찮을 수 있어요. 더 확인해 볼게요."','"기름이 보이니 네 개를 모두 바꾸셔야 해요."','"기름이 많을수록 부드러우니 그냥 두세요."'],why:'겉에 <b>살짝 밴 정도</b>는 괜찮은 경우가 있어요. <b>흘러내려 젖으면</b> 새는 거예요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'차 한쪽을 손으로 눌렀다 놓았어요. 쇼크 업소버가 약하다고 의심할 움직임은?',o:['두세 번 넘게 계속 출렁인다','한 번 올라오고 바로 멈춘다','눌러도 거의 안 움직인다'],why:'멀쩡하면 <b>한 번 올라온 뒤 곧</b> 멈춰요. 간단히 보는 방법이라, 기름 자국과 시운전도 같이 봐요.'},
+ {cat:'어드바이저',g:'소리·출렁임',q:'앞쪽 쇼크 업소버(스트럿)를 새로 바꿨어요. 같이 권할 것은?',o:['얼라인먼트','엔진오일 교환','배터리 교환','공기압 센서 교환'],why:'앞쪽 스트럿은 <b>바퀴를 잡고 있는 부품</b>이에요. 풀었다 조이면 바퀴 각도가 달라질 수 있어요.'},
+
+ {cat:'어드바이저',g:'고객 설명',q:'"타이어, 꼭 네 개 다 바꿔야 해요?" 알맞은 답은?',o:['"네 개가 가장 좋고, 어려우면 같은 축 두 개요."','"한 개씩 닳을 때마다 바꾸시는 게 제일 좋아요."','"아무 두 개나 바꾸셔도 차이가 전혀 없어요."'],why:'현대 설명서는 <b>네 개를 함께</b> 바꾸라고 해요. 두 개만 바꾼다면 <b>앞 두 개나 뒤 두 개</b>로, 새것은 보통 <b>뒤</b>에 끼워요. 네 바퀴 굴림 차는 먼저 설명서를 확인해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'타이어를 갈고 나가는 고객에게 꼭 할 말은?',o:['"조금 타신 뒤 휠 너트를 다시 확인해 드릴게요."','"공기압은 앞으로 일 년 동안 안 보셔도 돼요."','"새 타이어니까 빗길에서 마음껏 달리셔도 돼요."'],why:'달리면 너트가 <b>느슨해질 수 있어요</b>. 현대·기아 설명서도 조금 달린 뒤 조임을 다시 보라고 해요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'고객이 말한 증상이 점검할 때는 안 나타나요. 가장 좋은 방법은?',o:['고객과 함께 타고 확인한다','이상 없다고 하고 돌려보낸다','의심 가는 부품을 모두 바꾼다'],why:'고객만 아는 <b>소리·속도·길</b>이 있어요. 타도 안전한지 먼저 보고, 같이 타면 "이 소리요!" 하고 바로 알 수 있어요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"얼라인먼트를 봤는데 뭐가 달라진 거예요?" 가장 좋은 답은?',o:['조정 전·후 측정표를 보여 준다','숫자는 어려우니 좋아졌다고만 한다','타 보시면 안다고 하고 보낸다'],why:'<b>전·후 숫자</b>를 나란히 보여 주면 믿음이 생겨요. 빨간 칸이 초록 칸이 됐다고 짚어 줘요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'길이 기울어서 쏠리는 차예요. 고객에게 어떻게 말할까요?',o:['"길 영향 같아요. 같이 타 보며 보여 드릴게요."','"얼라인먼트를 하면 이 길에서도 안 쏠려요."','"기분 탓이에요. 차에는 아무 문제 없어요."'],why:'길 때문이면 <b>각도를 바꿔도 못 고쳐요</b>. 고객의 느낌을 무시하지 말고, 다른 길에서 같이 확인해요.'},
+
+ {cat:'어드바이저',g:'접수·견적',q:'떨린다는 고객이에요. 정비사에게 가장 도움이 되는 접수 메모는?',o:['"시속 100km쯤 핸들 떨림, 브레이크 밟을 땐 괜찮음"','"차가 떨린다고 하심. 전체 점검 바람"','"휠 밸런스 불량. 바로 작업 바람"'],why:'<b>고객 말 그대로</b>, 언제·어디가 떨리는지 적어요. 원인을 미리 정해 적으면 다른 고장을 놓쳐요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'일을 시작하기 전에 예상 금액을 적어 고객에게 주는 것은?',o:['점검·정비 견적서','점검·정비 명세서','자동차 등록증','보험 증권'],why:'<b>견적서</b>는 하기 전, <b>명세서</b>는 끝난 뒤예요. 둘 다 법(자동차관리법)에 나와요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'정비가 끝난 뒤, 실제로 한 일과 금액을 적어 주는 것은 점검·정비 (　　)예요.',a:['명세서','정비명세서','점검·정비 명세서','정비 명세서'],why:'<b>명세서</b>예요. 무슨 부품을 쓰고 얼마가 들었는지 적어요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'작업하다 보니 견적에 없던 부품도 바꿔야 해요. 먼저 할 일은?',o:['먼저 알리고 동의를 받는다','일단 바꾸고 계산할 때 말한다','필요한 거니 알아서 바꾼다'],why:'<b>먼저 전화</b>해요. 견적서 양식에도 "동의한 것만 돈을 낸다"고 적혀 있어요. 나중에 말하면 다툼이 돼요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'부품 종류에 대해 고객에게 꼭 알려 줘야 하는 것은?',o:['새것·중고·재생품을 고를 수 있다','가장 비싼 부품이 언제나 안전하다','부품은 정비소가 알아서 정한다'],why:'고객이 <b>고를 수 있게</b> 알려야 해요(자동차관리법 제58조). 값과 품질 차이를 같이 말해 줘요. 새것에는 순정품 말고 인증받은 대체부품도 있어요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'나온 지 5년 되고 10만 km 달린 차예요. <b>정비 잘못으로</b> 다시 고장 났다면, 정비한 지 며칠까지 무료로 봐 줘야 할까요?',o:['30일','7일','60일','90일'],why:'오래 탄 차는 <b>30일</b>이에요. 새 차일수록 길어요(60일, 90일). 자동차관리법 시행규칙 제134조예요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'점검하니 고칠 것이 다섯 가지예요. 어떻게 말하는 게 좋을까요?',o:['급한 것부터 나눠서 말한다','다섯 가지를 오늘 다 하라고 한다','부담스러울 테니 싼 것만 말한다'],why:'<b>지금 꼭(안전) · 곧 · 지켜보기</b> 세 단계로 나눠요. 다 알려 주되, 고르는 건 고객이에요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'약속한 시간보다 늦어질 것 같아요. 알맞은 행동은?',o:['알게 된 바로 전화한다','고객이 물어볼 때 말한다','다 끝난 뒤에 사과한다'],why:'고객은 <b>모르고 기다리는 게</b> 가장 힘들어요. 이유와 새 시간을 먼저 알려요.'},
+ {cat:'어드바이저',g:'타이어 상태 보기',q:'"타이어 옆에 혹이 났는데 지금 몰고 갈까요?" 전화로 어떻게 안내할까요?',o:['"몰지 마세요. 견인을 불러 드릴게요."','"공기를 조금 빼고 천천히 오세요."','"고속도로만 아니면 몰고 오셔도 돼요."'],why:'혹은 속 뼈대가 끊어진 거라 <b>언제든 터질 수 있어요</b>. 공기를 빼면 더 눌려서 위험해요.'},
+ {cat:'어드바이저',g:'핸들 이상',q:'"핸들이 헛돌아요. 같이 타 보고 확인해요." 고객이 이렇게 말해요. 먼저 할 일은?',o:['들어 올려 안전부터 본다','고객과 바로 같이 타 본다','고객 혼자 먼저 타 보게 한다'],why:'관절이 빠지기 직전일 수도 있어요. 위험한 증상은 <b>안전을 확인한 뒤에만</b> 타 봐요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'원래 타이어는 94V예요. 고객이 크기가 같은 더 싼 88H를 골랐어요. 알맞은 안내는?',o:['"버티는 무게와 속도가 낮아 끼우면 안 돼요."','"크기만 같으면 아무거나 끼우셔도 괜찮아요."','"숫자가 작을수록 더 튼튼하고 조용해요."'],why:'94·88은 <b>버틸 수 있는 무게</b>, V·H는 <b>버틸 수 있는 속도</b>예요. 원래 것보다 낮으면 안 돼요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'얼라인먼트를 했는데 측정표에 빨간 칸(기준 밖)이 하나 남았어요. 어떻게 할까요?',o:['왜 남았는지와 다음 방법을 설명한다','고객이 묻지 않으면 말하지 않는다','기계 오류라고 하고 그냥 넘어간다'],why:'그 차에서 <b>조정이 안 되는 각도</b>거나 부품이 휜 걸 수 있어요. 먼저 말해야 믿음을 잃지 않아요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'차를 맡으면서 고객과 함께 확인해 두면 좋은 것은?',o:['흠집, 경고등, 주행거리','차의 색과 처음 산 가격','고객의 직업과 차 산 이유'],why:'나중에 "<b>이 흠집 원래 없었는데요?</b>" 하는 다툼을 막아요. 사진을 찍어 두면 더 좋아요.'},
+ {cat:'어드바이저',g:'접수·견적',q:'타이어를 갈고 차를 내주기 전, 휠 너트는 어떻게 확인할까요?',o:['정해진 힘으로 조였는지 본다','손으로 흔들어 안 빠지면 된다','세게 조일수록 좋으니 끝까지 조인다'],why:'약하면 <b>풀리고</b>, 너무 세면 볼트가 <b>상해요</b>. 힘을 재는 공구(토크 렌치)로 맞춰요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"휠을 큰 걸로 바꿨더니 승차감이 딱딱해졌어요." 이유는?',o:['옆면이 낮아져 충격을 덜 삼킨다','타이어 속 공기가 더 빨리 빠진다','휠이 커져 무게 균형이 틀어진다'],why:'옆면은 <b>공기 방석</b>이에요. 큰 휠에는 옆면이 낮은 타이어를 끼우니 방석이 얇아져요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'휠을 키울 때 옆면이 낮은 타이어를 끼우는 이유는?',o:['바퀴 전체 크기를 그대로 두려고','타이어를 더 오래 쓰려고','공기를 더 많이 넣으려고','승차감을 푹신하게 하려고'],why:'휠이 커진 만큼 옆면을 <b>낮춰야</b> 전체 지름이 같아요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'휠·타이어를 바꿔 바퀴 전체 지름이 달라지면 생기는 일은?',o:['속도계가 실제와 달라진다','브레이크액이 줄어든다','캐스터가 저절로 맞춰진다'],why:'속도는 <b>바퀴가 도는 횟수</b>로 계산해요. 지름이 달라지면 한 바퀴에 가는 거리도 달라져요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'옆면이 낮은 타이어는 왜 핸들 반응이 빠를까요?',o:['옆면이 옆으로 덜 휘어서','타이어가 더 가벼워서','땅에 닿는 면이 좁아서','공기가 더 많이 들어서'],why:'핸들을 돌리면 <b>옆면이 먼저 휘고</b> 나서 차가 돌아요. 낮으면 덜 휘어요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'같은 구멍을 같은 속도로 밟았어요. 휠이 더 잘 상하는 쪽은?',o:['옆면이 낮은 타이어','옆면이 높은 타이어','둘 다 똑같다'],why:'땅과 휠 사이가 <b>가까워서</b> 휠이 타이어를 찍어요. 휠이 휘거나 옆면에 혹이 나요.'},
+ {cat:'어드바이저',g:'고객 설명',q:'"조용하고 편한 게 제일 좋아요." 이 차에 끼울 수 있는 규격이 둘이면, 어느 쪽을 권할까요?',o:['옆면이 높은 타이어','옆면이 낮은 타이어','어느 쪽이든 똑같다'],why:'옆면이 높으면 <b>두꺼운 방석</b>이에요. 충격을 더 삼켜요. 소리는 무늬와 제품에 따라서도 달라요.'},
+ {cat:'시험',q:'편평비가 높은 타이어의 특징이 아닌 것은?',o:['코너링과 제동이 좋다','승차감이 좋다','소음이 적다','휠이 덜 상한다'],why:'코너링과 제동은 편평비가 <b>낮은</b> 쪽이 좋아요. 높으면 옆면이 많이 휘어요.'},
+ {cat:'시험',q:'편평비가 낮은 타이어의 특징은?',o:['코너링이 좋고 소음이 크다','승차감이 좋고 조용하다','옆면이 두껍고 폭이 좁다','휠이 잘 상하지 않는다'],why:'옆면이 <b>낮고 폭이 넓어</b> 코너링이 좋아요. 대신 충격과 소리가 그대로 전해져요.'},
+]});
+</script>
+</body>
+</html>

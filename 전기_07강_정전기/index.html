@@ -1,0 +1,166 @@
+﻿<!doctype html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07강 정전기 — 전기가 흐르지 않고 머무는 것</title>
+<link rel="stylesheet" href="lib/edu.css">
+<style>
+body{word-break:keep-all}
+header{padding:18px 10px;text-align:center}
+header h1{font-size:clamp(16px,4.55vw,23px);letter-spacing:-.055em}
+header p,details p,footer{font-size:16px}
+header p{margin-top:5px;opacity:.9}
+main{max-width:560px;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{padding:16px 14px}
+.card h2{font-size:20px;letter-spacing:-.04em}
+h2 span{color:#2358bd;margin-right:9px}
+p{margin:8px 0}
+svg{display:block;width:100%;background:#f3f7fc;border-radius:14px}
+button,summary{font:inherit;font-weight:700;min-height:46px;cursor:pointer;touch-action:manipulation}
+button{border:1px solid #ced7e4;background:white;border-radius:10px;color:#33445e;padding:0 2px}
+button[aria-pressed=true]{background:#1d2d47;color:white;border-color:#1d2d47}
+.pick{display:flex;gap:5px;margin:10px 0}
+.pick button{flex:1;letter-spacing:-.04em}
+.playrow,label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.playrow{color:#526079;margin:6px 0}
+.playrow button{width:94px;color:#194eb0}
+#note{margin-bottom:0}
+label{font-weight:bold;min-height:50px}
+input[type=range]{min-width:0;flex:1;height:46px;margin:0;background:linear-gradient(#bcd1ef,#bcd1ef) center/100% 6px no-repeat;color:#245dca;outline-offset:1px}
+input:focus-visible{outline:2px solid}
+output{width:50px;text-align:right}
+#ratio,.formula{text-align:center;font-weight:bold;font-size:19px;padding:9px;margin:5px 0}
+#ratio{color:#134fa7;background:#eaf3ff;border-radius:10px}
+.formula{border-top:1px solid var(--line);padding-bottom:0}
+.center{text-align:center;color:#495872}
+summary{display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'▾'}details[open] summary:after{content:'▴'}
+details.card{padding-block:5px}
+footer{color:#546176;text-align:center;padding:4px 12px 28px}
+</style></head><body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<header><h1>07강 정전기 — 전기가 흐르지 않고 머무는 것</h1>
+<p>강의를 보며 그림을 눌러 멈춰 보세요.</p></header>
+<main>
+<section class="card">
+<h2><span>01</span>대전 · 풍선에 머리카락이 붙는 이유</h2>
+<p>문지르면 머리카락의 전자(−)가 풍선으로 넘어가요. 서로 다른 전하를 띠면 끌어당겨요.</p>
+<svg id="rub" viewBox="0 0 340 218" role="img" aria-label="머리카락에서 풍선으로 전자가 이동해 머리카락은 양전하, 풍선은 음전하를 띱니다"></svg>
+<div class="playrow"><span id="rubHint">그림을 누르면 멈춰요</span><button id="rubPlay">Ⅱ 멈춤</button></div>
+<div class="pick" id="types"><button>마찰대전</button><button>박리대전</button><button>유동대전</button><button>분무대전</button></div>
+<p id="note" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2><span>02</span>정전유도와 정전차폐</h2>
+<div class="pick" id="modes"><button>정전유도</button><button>정전차폐</button></div>
+<p id="explain"></p>
+<svg id="rod" viewBox="0 0 340 205" role="img" aria-label="음전하를 띤 공이 다가올 때 금속 막대 속 전자의 분포"></svg>
+<div class="playrow"><span id="rodHint">그림을 누르면 멈춰요</span><button id="rodPlay">Ⅱ 멈춤</button></div>
+</section>
+<section class="card">
+<h2><span>03</span>쿨롱의 법칙</h2>
+<div class="pick" id="sign"><button>같은 부호 (+ +)</button><button>다른 부호 (+ −)</button></div>
+<svg id="force" viewBox="0 0 340 166" role="img" aria-label="두 전하 사이의 힘을 화살표 길이로 표시"></svg>
+<label>왼쪽 전하량<input id="q" type="range" min="1" max="2" step="0.5" value="2"><output id="qv"></output></label>
+<label>거리<input id="r" type="range" min="1" max="2" step="0.5" value="2"><output id="rv"></output></label>
+<p id="ratio" aria-live="polite"></p>
+<p class="center">1배일 때와 비교한 힘이에요.</p>
+<p class="formula">F = k · Q₁ · Q₂ / r²</p>
+<div class="center">F 힘의 크기 · k 상수<br>Q₁, Q₂ 두 전하량의 크기 · r 거리</div>
+</section>
+<details class="card"><summary>자세히</summary>
+<p><b>유전체</b>는 전기장을 걸면 내부의 (+)와 (−)가 조금씩 어긋나는 절연체예요. 이를 분극이라 해요.</p>
+<p><b>유전율 ε</b>은 물질이 전기장에 얼마나 반응하는지 나타내요.<br>ε = 진공 유전율(ε₀) × 비유전율(εₛ)</p>
+<b>시험 포인트</b>
+<p>① 힘은 <b>거리의 제곱</b>에 반비례해요.<br>② 정전유도 때 <b>가까운 쪽은 반대 전하</b>예요.</p>
+</details></main>
+<footer>강의 영상 대조 전 시안 — 강의 순서·강조 내용과 다를 수 있음</footer>
+<script src="lib/edu.js"></script>
+<script>
+const blue='#215bc6',red='#c93e28',ink='#263951';
+function labelAt(x,y,t,c){return svgText(x,y,t,{size:20,bold:true,col:c||ink})}
+function dot(x,y,plus,r){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(plus?red:blue)+'"/><path transform="translate('+x+' '+y+')" d="M-'+r*.5+' 0H'+r*.5+(plus?' M0 -'+r*.5+'V'+r*.5:'')+'" stroke="white" stroke-width="'+Math.max(2.5,r*.18)+'" stroke-linecap="round"/>';
+}
+function choose(id,fn){
+ const buttons=$(id).children;
+ for(let i=0;i<buttons.length;i++)buttons[i].onclick=function(){
+ for(let j=0;j<buttons.length;j++)buttons[j].setAttribute('aria-pressed',i===j?'true':'false');
+ fn(i)};
+ buttons[0].click();
+}
+function scene(id,draw){
+ const opts={svg:id,play:id+'Play',hint:id+'Hint',caps:[''],dur:[16],draw:[draw]};
+ ['prev','next','cap','dots'].forEach(function(k){
+ const el=document.createElement('div');el.hidden=true;el.id=id+k;document.body.appendChild(el);opts[k]=el.id});
+ const player=makeScenes(opts),tick=EDU_AN[id];
+ let last=0;
+ EDU_AN[id]=function(t){
+ if(!player.state.play)return;
+ tick(t);last=t-player.state.t0;
+ };
+ $(id).onclick=$(opts.play).onclick=function(){
+ player.toggle();if(!player.state.play){player.state.pe=last/1000;document.getElementById(opts.hint).textContent='누르면 이어서 재생돼요'}
+ };
+ return player;
+}
+choose('types',function(i){
+ $('note').textContent=['마찰대전은 문지를 때 전기를 띠는 거예요.','박리대전은 테이프처럼 붙은 것을 떼어 낼 때 전기를 띠는 거예요.','유동대전은 액체가 관 속을 흐르며 전기를 띠는 거예요.','분무대전은 액체를 안개처럼 뿌릴 때 물방울이 전기를 띠는 거예요.'][i];
+});
+function hair(t){
+ const x=kf(t,[[0,246],[3,195],[8,195],[12,241]]),y=99+18*Math.sin(t*2.35)*ease((t-2)/2)*ease((9-t)/2);
+ const lift=ease((t-8)/4);
+ let g='<defs><radialGradient id="shine" cx=".3" cy=".25" r=".8"><stop stop-color="#c5eaff"/><stop offset="1" stop-color="#6fa9f6"/></radialGradient></defs>'+
+ '<path d="M1 218V136Q0 68 66 71Q116 73 111 145L122 162L110 166Q111 199 73 195V218" fill="#ffdbb9"/><path d="M0 160V103C6 26 120 27 133 111Q91 113 65 91Q61 132 0 160" fill="#523c3c"/><path d="M83 140q9 8 17 -2M92 178q8 4 15 -3" stroke="#523c3c" stroke-width="3" fill="none"/>';
+ for(let i=0;i<7;i++)g+='<path d="M35 '+(83+i*4)+' Q87 '+(32+i*9)+' '+(138+lift*47)+' '+(74+i*9-lift*5)+'" stroke="'+(i%2?'#875847':'#523c3c')+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+ g+='<g transform="translate('+x+' '+y+')"><path d="M0 72q-18 18 -12 42" stroke="#4a75ab" stroke-width="2" fill="none"/><path d="M0 64l-8 13h16Z" fill="#427ccb"/><path d="M0 69C-24 69 -61 26 -61 -7A61 61 0 0 1 61 -7C61 26 24 69 0 69" fill="url(#shine)" stroke="#4581cf" stroke-width="2"/><path d="M-42 -26q6 -16 22 -21" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/></g>';
+ for(let i=0;i<3;i++){
+ const u=ease((t-3-i*1.5)/2.1),a=110+lift*40,b=70+i*30;
+ if(u>.32)g+='<g opacity="'+Math.min(1,(u-.32)*5)+'">'+dot(a,b,true,12)+'</g>';
+ if(t>2+i*1.5)g+=dot(a+(x-24-a)*u,b+(y-99)*u,false,12);
+ }
+ return g+labelAt(68,27,lift>.4?'머리카락 (+)':'머리카락',lift>.4?red:ink)+labelAt(280,201,lift>.4?'풍선 (−)':'풍선',blue);
+}
+scene('rub',hair);
+let shield=false;
+function induction(t){
+ const u=kf(t,[[0,0],[5,1],[10,1],[15,0]]);
+ let g=labelAt(66,28,'대전체',blue)+dot(27+68*u,105,false,23);
+ if(shield)g+='<rect x="128" y="46" width="205" height="119" rx="13" fill="#fff" stroke="#52647a" stroke-width="10"/>';
+ g+=labelAt(232,28,shield?'금속 상자':'금속 막대')+'<rect x="148" y="68" width="164" height="74" rx="15" fill="#dce4ed" stroke="#899bb2" stroke-width="2"/>';
+ const v=shield?0:u;
+ for(let i=0;i<4;i++){
+ const x=170+i*40;
+ g+=dot(x,89,true,11)+dot(x+[40,28,16,4][i]*v,121,false,11);
+ }
+ if(shield)return g+labelAt(230,193,'막대는 그대로');
+ return g+(u>.82?labelAt(169,178,'가까운 쪽 +',red)+labelAt(282,178,'먼 쪽 −',blue):labelAt(219,178,u<.05?'고르게 분포':'전자 이동 '+(t<8?'→':'←'),blue));
+}
+const rodPlayer=scene('rod',induction);
+choose('modes',function(i){
+ shield=!!i;
+ $('explain').textContent=shield?'닫힌 금속 상자로 감싸면 바깥 전하가 안쪽 막대의 전자를 밀지 못해요.':'전기를 띤 물체(대전체)가 다가오면 금속 막대 속 전자(−)가 밀려나요. 멀어지면 다시 고르게 퍼져요.';
+ rodPlayer.go(0);$('rod').innerHTML=induction(0);
+});
+let attract=false;
+function force(){
+ const q=+$('q').value,r=+$('r').value,d=62*r,L=29*q/(r*r);
+ let g=labelAt(170,28,attract?'흡인력 · 서로 당겨요':'반발력 · 서로 밀어요');
+ for(let s=-1;s<=1;s+=2){
+ const x=170+s*d,dir=s*(attract?-1:1),h=Math.min(10,L*.6);
+ g+=dot(x,94,s<0||!attract,s<0?20+6*(q-1):20);
+ g+='<path transform="translate('+x+' 52) scale('+dir+' 1)" fill="#087562" d="M0 -3H'+(L-h)+'V-7L'+L+' 0L'+(L-h)+' 7V3H0Z"/>';
+ }
+ $('force').innerHTML=g+'<path stroke="#70839e" stroke-width="2" d="M'+(170-d)+' 130v12m0 -6h'+2*d+'m0 -6v12"/>'+labelAt(170,160,'거리 '+r+'배');
+ $('qv').textContent=q+'배';$('rv').textContent=r+'배';
+ $('ratio').innerHTML='전하량 '+q+'배 → 힘 '+q+'배<br>거리 '+r+'배 → 힘 '+['1배','4/9배','1/4배'][(r-1)*2];
+}
+$('q').oninput=$('r').oninput=force;
+choose('sign',function(i){attract=!!i;force()});
+</script></body></html>
+
+
+
+

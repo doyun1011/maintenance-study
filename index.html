@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정비 공부 모음</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#1c2230; --sub:#5b6375; --line:#e3e6ee; --bg:#f4f5f8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break:keep-all; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px 40px; }
+  h1 { font-size:26px; padding:22px 0 12px; }
+  #q { width:100%; font:inherit; font-size:17px; min-height:50px; padding:0 16px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); }
+  h2 { font-size:19px; margin:26px 0 10px; }
+  h2 small { font-size:14px; font-weight:400; color:var(--sub); margin-left:8px; }
+  .grid { display:grid; gap:10px; grid-template-columns:1fr; }
+  .card { position:relative; display:flex; gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; }
+  .card img, .card .ph { width:116px; height:87px; object-fit:cover; border-radius:9px; border:1px solid var(--line); flex:none; background:#eceef3; }
+  .card .ph { display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .card b { display:block; font-size:17px; line-height:1.35; }
+  .card p { font-size:14px; color:var(--sub); line-height:1.4; margin-top:2px; }
+  /* 제목 링크가 카드 전체를 덮는다. PDF 버튼만 그 위에 올린다. */
+  .go { color:inherit; text-decoration:none; }
+  .go::after { content:""; position:absolute; inset:0; border-radius:14px; }
+  .tags { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:6px; }
+  .tags span, .tags .pdf { font-size:12px; background:#eef1fa; color:#34448a; border-radius:6px; padding:1px 7px; }
+  .tags .pdf { position:relative; z-index:1; display:inline-flex; align-items:center; min-height:34px; padding:0 12px; font-size:13px; font-weight:700; text-decoration:none; border:1px solid #c9d2f0; }
+  .card.off { opacity:.62; }
+  .folders { display:grid; gap:12px; grid-template-columns:1fr 1fr; margin-top:18px; }
+  .folders { margin-top:30px; }
+  .folders { max-width:880px; margin-left:auto; margin-right:auto; }
+  .folder { position:relative; display:block; aspect-ratio:1.1/1; max-height:190px; width:100%; color:#fff; text-decoration:none; }
+  .folder .tab { position:absolute; left:0; top:-14px; width:48%; height:20px; border-radius:10px 10px 0 0; background:var(--c); }
+  .folder .body { position:absolute; inset:0; border-radius:4px 16px 16px 16px; background:linear-gradient(160deg,var(--c),var(--c2)); padding:16px 14px; box-shadow:0 6px 14px rgba(20,30,60,.16); overflow:hidden; }
+  .folder .body::after { content:""; position:absolute; left:0; right:0; bottom:0; height:55%; background:rgba(255,255,255,.14); }
+  .folder b { position:relative; z-index:1; display:block; font-size:19px; }
+  .folder em { position:absolute; z-index:1; right:14px; bottom:10px; font-style:normal; font-size:34px; font-weight:800; }
+  .back { display:inline-flex; align-items:center; min-height:44px; margin-top:14px; font-size:16px; color:#34448a; text-decoration:none; font-weight:700; }
+  @media (min-width:700px) { .folders { grid-template-columns:repeat(4, 1fr); } }
+  #none { display:none; color:var(--sub); padding:30px 0; text-align:center; }
+  @media (min-width:700px) {
+    .grid { grid-template-columns:repeat(3, 1fr); }
+    .card { flex-direction:column; }
+    .card img, .card .ph { width:100%; height:auto; aspect-ratio:4/3; }
+  }
+  @media (min-width:1000px) { .grid { grid-template-columns:repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>정비 공부 모음</h1>
+  <input id="q" type="search" placeholder="찾기 — 캠버, G-센서, DPF, 퓨즈 …" autocomplete="off">
+  <div id="list"></div>
+  <div id="none">찾는 자료가 없어요. 다른 말로 찾아 보세요.</div>
+</div>
+<script>
+const EXCLUDE = [];
+const ITEMS = {
+  align:  { t:"휠·타이어·얼라인먼트 정리", d:"시험·고객 설명·점검 문제·백지 노트", href:"과목요약/얼라인먼트.html", img:"thumb/align.jpg",
+            tags:["요약","문제"], k:"캠버 캐스터 토 킹핀 SAI 셋백 타이어 휠 조향 섀시" },
+  sim:    { t:"얼라인먼트 움직이는 그림", d:"캐스터·캠버·토를 직접 바꿔 보기", href:"얼라인먼트_시뮬레이터/index.html", img:"thumb/sim.jpg",
+            tags:["움직이는 그림"], k:"캠버 캐스터 토 킹핀 SAI 셋백 스러스트 시뮬레이터" },
+  diag:   { t:"다이너스티 자기진단", d:"ECS·ABS·A/T 버튼 순서와 커넥터 위치", href:"자기진단_다이너스티/index.html", img:"자기진단_다이너스티/img/chk_g.jpg",
+            pdf:"자기진단_다이너스티/다이너스티_자기진단.pdf",
+            tags:["실습"], k:"ECS ABS 자동변속기 A/T G-센서 차고 센서 휠센서 조향휠센서 스캐너 고장코드 섀시" },
+  clutch: { t:"프라이드 UB 클러치 교환", d:"사진으로 따라 하는 교본", icon:"🔧",
+            tags:["실습","만드는 중"], k:"클러치 변속기 디스크 릴리스 베어링 섀시" },
+  gas:    { t:"가솔린 전자제어 정리", d:"센서·작동기·고장 증상·문제", href:"과목요약/가솔린.html", img:"thumb/gas.jpg",
+            tags:["요약","문제"], k:"ECM 산소센서 점화 인젝터 연료 경고등 엔진" },
+  diesel: { t:"디젤 전자제어 정리", d:"흡기·배기 흐름과 증상·문제", href:"과목요약/디젤.html", img:"thumb/diesel.jpg",
+            tags:["요약","문제"], k:"DPF SCR 요소수 EGR 커먼레일 인터쿨러 엔진" },
+  wave:   { t:"파형 읽기", d:"학원 출력물로 배우는 센서 파형", href:"파형_읽기/index.html", img:"thumb/wave.jpg",
+            tags:["요약"], k:"오실로스코프 CKPS CMPS TPS 센서 전압 엔진" },
+  elec:   { t:"전기기능사 필기 정리", d:"개념 카드·점검 문제·백지 노트", href:"과목요약/전기기능사.html", img:"thumb/elec.jpg",
+            tags:["요약","문제","만드는 중"], k:"전압 전류 저항 전력 옴 전기" },
+  xd:     { t:"아반떼 XD 전기회로", d:"와이퍼·전조등·파워윈도우·열선·제동등", href:"전기회로/index.html", img:"전기회로/img/p_wiper_motor.jpg",
+            pdf:"전기회로/아반떼XD_전기회로.pdf",
+            tags:["실습"], k:"퓨즈 릴레이 커넥터 배선 회로도 와이퍼 전조등 제동등 전기" },
+  hvac:   { t:"냉·난방장치 정리", d:"냉매 흐름 그림·증상 카드·문제", href:"과목요약/냉난방.html", img:"thumb/hvac.jpg",
+            tags:["요약","문제"], k:"에어컨 컴프레서 증발기 응축기 히터 블로워 냉매" },
+};
+ITEMS.stat = { t:"07강 정전기", d:"전기가 흐르지 않고 머무는 것", href:"전기_07강_정전기/index.html", icon:"⚡",
+               tags:["전기기능사","만드는 중"], k:"정전기 전하 쿨롱 전기기능사 전기" };
+ITEMS.d1218 = { t:"12-18 윈도우 모터 탈거·전류 측정·하향등", d:"실습한 날의 하루정리", href:"하루정리/2026-12-18_전류측정_하향등.html", icon:"📝",
+                tags:["하루정리"], k:"하루정리 윈도우 모터 전류 측정 하향등 12-18" };
+const GROUPS = [
+  ["과목별 정리", "냉난방·휠얼라인먼트·가솔린·디젤", ["hvac","align","sim","gas","diesel"]],
+  ["실습", "파형·진단기·전기회로", ["wave","diag","xd"]],
+  ["하루정리", "그날 배운 것 정리", ["d1218"]],
+  ["전기기능사", "지금까지 만든 것", ["elec","stat"]],
+];
+const norm = s => s.toLowerCase().replace(/[\s·\-\/]/g, "");
+
+function card(x) {
+  const pic = x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span class="ph">${x.icon}</span>`;
+  const title = x.href ? `<a class="go" href="${x.href}">${x.t}</a>` : x.t;
+  const tags = x.tags.map(g => `<span>${g}</span>`).join("") + (x.pdf ? `<a class="pdf" href="${x.pdf}">PDF 받기</a>` : "");
+  return `<div class="card${x.href ? "" : " off"}">${pic}<div><b>${title}</b><p>${x.d}</p><div class="tags">${tags}</div></div></div>`;
+}
+const COLORS = [["#3b6df0","#6f96ff"], ["#e8771a","#ffa955"], ["#239a5f","#52c98c"], ["#7a4de0","#a98aff"]];
+const open = g => GROUPS[g][2].filter(k => !EXCLUDE.includes(k)).map(k => ITEMS[k]);
+function draw() {
+  const q = norm(document.getElementById("q").value);
+  const g = parseInt(location.hash.slice(1), 10);
+  let html = "";
+  if (q) {                       // 찾기: 폴더 상관없이 전체에서
+    for (let i = 0; i < GROUPS.length; i++) {
+      const hit = open(i).filter(x => norm(x.t + x.d + x.k + x.tags.join("")).includes(q));
+      if (hit.length) html += `<h2>${GROUPS[i][0]}</h2><div class="grid">${hit.map(card).join("")}</div>`;
+    }
+  } else if (g >= 0 && g < GROUPS.length) {   // 폴더 안
+    html = `<a class="back" href="#">← 폴더 목록</a><h2>${GROUPS[g][0]}</h2><div class="grid">${open(g).map(card).join("")}</div>`;
+  } else {                       // 폴더 목록
+    html = `<div class="folders">${GROUPS.map(([name], i) =>
+      `<a class="folder" style="--c:${COLORS[i][0]};--c2:${COLORS[i][1]}" href="#${i}"><span class="tab"></span><div class="body"><b>${name}</b><em>${open(i).length}</em></div></a>`).join("")}</div>`;
+  }
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("none").style.display = html ? "none" : "block";
+}
+document.getElementById("q").addEventListener("input", draw);
+window.addEventListener("hashchange", draw);
+draw();
+</script>
+</body>
+</html>

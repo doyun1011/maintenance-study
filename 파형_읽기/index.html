@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파형 읽기 · 학원 출력물로 배우기</title>
+<meta name="description" content="오실로스코프 출력물의 숫자와 파형 모양을 읽는 법">
+<link rel="stylesheet" href="lib/edu.css">
+<style>
+main{max-width:760px;grid-template-columns:1fr!important}
+.span2{grid-column:auto!important}
+body{font-size:16px}
+.sec{background:var(--accent);color:#fff;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:800;scroll-margin-top:60px}
+.sec small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.card h2{font-size:18px;line-height:1.4}
+.def{font-size:18px}
+.card ul{padding-left:20px;margin:8px 0}.card li{margin:5px 0}
+.vt{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.vt th,.vt td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.vt th{background:#f3f5f9;font-weight:700}
+.vt td.l,.vt th.l{text-align:left}
+.vt .sum td{background:#f0faf4;font-weight:800}
+.vt .tx td{color:var(--sub);font-size:13px}
+.n{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#1d2330;color:#fff;font-size:13px;font-weight:800;text-align:center;vertical-align:1px}
+.cA{color:#2563eb;font-weight:800}.cB{color:#e0582b;font-weight:800}
+.hold{background:#eef2ff;border:1px dashed #8ea2e8;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.ask{background:#fff1f1;border:1px solid #f0b4b4;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.photo summary{color:#1d2330}
+.photo img{width:100%;border-radius:8px;margin-top:8px;border:1px solid var(--line)}
+.photo p{font-size:13px;color:var(--sub);margin:6px 0 0}
+.cond{font-size:13px;color:var(--sub);margin:4px 0 0}
+.tabs a{scroll-margin-top:0}
+.k2{font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" style="color:inherit;font-size:14px;text-decoration:none;opacity:.85">← 모음</a>
+  <h1>파형 읽기</h1>
+  <p>학원 오실로스코프 출력물의 숫자와 모양을 읽어 봐요</p>
+</header>
+<nav class="tabs" id="nav">
+  <a href="#c1" class="on">1 숫자 읽기</a>
+  <a href="#c2">2 위치·압력 센서</a>
+  <a href="#c3">3 회전 센서</a>
+  <a href="#c4">4 접지로 켜는 부품</a>
+  <a href="#c5">5 통신</a>
+  <a href="print.html">요약표(인쇄)</a>
+</nav>
+
+<main>
+<!-- ================= 1. 숫자 읽기 ================= -->
+<div class="sec" id="c1">1. 숫자 읽는 법<small>화면 오른쪽 숫자 칸은 각각 무엇을 재나요?</small></div>
+
+<section class="card">
+  <h2>최대값·최소값·P-P는 무엇을 재요?</h2>
+  <div class="def">셋 다 <em>전압</em>이에요.<br>파형의 가장 높은 곳, 가장 낮은 곳, 그 차이</div>
+  <svg id="f_pp"></svg>
+  <ul>
+    <li><b>최대값</b> = 화면 속 파형에서 <b>가장 높은 전압</b> → 3.493V</li>
+    <li><b>최소값</b> = 화면 속 파형에서 <b>가장 낮은 전압</b> → 1.617V</li>
+    <li><b>P-P 전압</b> = <b>최대 전압 − 최소 전압</b> = 파형의 위아래 높이<br>→ 3.493 − 1.617 = <b>1.876V</b></li>
+    <li><b>평균값</b> = 화면 속 전압을 평균 낸 값 → 2.532V</li>
+    <li><b>커서 A·B 값</b> = 내가 세운 세로선(<span class="cA">A</span>·<span class="cB">B</span>)이 파형과 만나는 곳의 <b>전압</b><br>화면 위 'A◀ ○○ ▶B' 칸 = 두 커서 사이의 <b>시간</b></li>
+  </ul>
+  <p class="cond">그림: 자동변속기 펄스제너레이터 A (EQ900 3.3 T-GDI, 3장)</p>
+  <details class="more"><summary>자세히 ▾</summary>
+    <p>P-P는 Peak to Peak, '꼭대기에서 바닥까지'라는 뜻이에요.</p>
+    <p>커서 값과 최대·최소 값은 다를 수 있어요. 최대·최소는 화면 전체에서 찾고, 커서 값은 내가 세운 선 위치의 전압이에요.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>1사이클·주파수는 무엇을 세요?</h2>
+  <div class="def">주파수 = <em>1초 동안</em> <em>1사이클</em>이 몇 번 나오나</div>
+  <svg id="f_cyc"></svg>
+  <ul>
+    <li><b>1사이클</b> = 파형이 오르내리고 <b>같은 모양이 다시 시작되기 전까지 한 덩어리</b>. 이 그림에서는 높은 칸 1개 + 낮은 칸 1개예요.</li>
+    <li><b>주파수(Hz)</b> = <b>1초 동안 1사이클이 몇 번</b> 반복되나<br>CMPS 6.9Hz → 1초에 한 덩어리가 6.9번<br>CKPS 1.0kHz → 1초에 약 1,000번 (1kHz = 1,000Hz)</li>
+    <li><b>주파수를 적는 센서</b> = 회전 속도를 알려 주는 센서(CKPS·CMPS·펄스제너레이터). 빨리 돌수록 주파수가 커져요.</li>
+  </ul>
+  <div class="hold"><b>보류</b> · 주파수를 제대로 재려면 화면에 사이클을 몇 개 넣어야 하는지는 쌤께 확인한 뒤 채울게요.</div>
+  <p class="cond">그림: CMPS (쏘나타 LF 2.0 MPI)</p>
+  <details class="more"><summary>자세히 ▾</summary>
+    <p>1사이클에 걸리는 시간 = 1 ÷ 주파수. CMPS 6.9Hz면 1 ÷ 6.9 ≈ 0.145초예요.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>듀티(−)·듀티(+)는 무엇의 비율이에요?</h2>
+  <div class="def">1사이클 중 <em>낮은 전압 구간</em>(−) 또는<br><em>높은 전압 구간</em>(+)이 차지하는 시간 비율</div>
+  <svg id="f_duty"></svg>
+  <ul>
+    <li><b>듀티(−)</b> = 1사이클 중 전압이 <b>낮은</b> 구간의 시간 비율</li>
+    <li><b>듀티(+)</b> = 1사이클 중 전압이 <b>높은</b> 구간의 시간 비율</li>
+    <li>둘을 더하면 100%예요. 예: LIN 출력물 31% + 69%</li>
+    <li><b>'켜졌다'는 어느 쪽?</b> 인젝터·점화코일처럼 ECU가 <b>접지로 켜는 부품</b>은 켜지면 전압이 0V 가까이 떨어져요. 그래서 <b>전압이 낮은 구간 = 켜진 시간</b>, 듀티(−) = 켜진 비율이에요 (4장).</li>
+    <li>산소센서는 듀티(−) = <b>희박(낮은 전압)</b> 구간의 비율이에요 (2장).</li>
+  </ul>
+  <p class="cond">그림은 모양 예시예요.</p>
+</section>
+
+<!-- ================= 2. 위치·압력 ================= -->
+<div class="sec" id="c2">2. 위치·압력을 전압으로 알려 주는 센서<small>TPS · APS · MAP · 산소센서</small></div>
+
+<section class="card">
+  <h2>TPS1·TPS2는 왜 서로 반대로 움직여요?</h2>
+  <div class="def">반대로 움직여서 <em>둘을 더하면 늘 약 5V</em></div>
+  <svg id="f_tps"></svg>
+  <table class="vt">
+    <tr><th></th><th>공회전 (<span class="cA">커서 A</span>)</th><th>급가속 유지 (<span class="cB">커서 B</span>)</th></tr>
+    <tr><td>TPS1</td><td>0.995V</td><td>2.072V</td></tr>
+    <tr><td>TPS2</td><td>4.007V</td><td>2.931V</td></tr>
+    <tr class="sum"><td>합</td><td>5.002V</td><td>5.003V</td></tr>
+  </table>
+  <ul>
+    <li>스로틀이 열리면 TPS1은 <b>오르고</b> TPS2는 <b>내려가요</b>.</li>
+    <li>ECU는 TPS1과 TPS2를 비교해서 고장을 찾아요(교재).</li>
+    <li>이 i30 출력물에서는 둘이 반대로 움직여 더하면 약 5V예요. 한쪽 값이 틀어지면 합이 5V에서 벗어나요.</li>
+  </ul>
+  <p class="cond">i30(FD) 2011 G1.6 MPI · 600ms/칸</p>
+  <details class="more"><summary>자세히 ▾</summary>
+    <p>쏘나타 LF 2.0 MPI의 TPS(1채널) 출력물은 공회전 0.423V → 급가속 4.180V예요. 차마다 값이 달라요.</p>
+  </details>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/tps_i30.jpg" loading="lazy" alt="i30 TPS1·TPS2 출력물">
+    <img src="img/tps_lf.jpg" loading="lazy" alt="쏘나타 LF TPS 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>APS2는 왜 APS1의 절반이에요?</h2>
+  <div class="def">APS2는 APS1을 <em>감시</em>하는 센서라<br>일부러 <em>절반</em>으로 내요</div>
+  <svg id="f_aps"></svg>
+  <table class="vt">
+    <tr><th></th><th>공회전 (<span class="cA">커서 A</span>)</th><th>급가속 유지 (<span class="cB">커서 B</span>)</th></tr>
+    <tr><td>APS1</td><td>0.747V</td><td>3.950V</td></tr>
+    <tr><td>APS2</td><td>0.383V</td><td>1.995V</td></tr>
+    <tr class="sum"><td>APS1 ÷ 2</td><td>0.374V</td><td>1.975V</td></tr>
+  </table>
+  <ul>
+    <li>교재: APS2는 APS1을 감시하는 역할을 하고, 차량마다 다르지만 보통 APS1의 <b>절반</b>을 내요.</li>
+    <li>두 값이 똑같다면, 두 신호선이 서로 붙어 버린 고장도 '둘이 같으니 정상'처럼 보일 수 있어요. 절반으로 다르게 만들어 두면 'APS1 ≈ APS2 × 2'가 깨질 때 ECU가 고장을 알아요.</li>
+  </ul>
+  <p class="cond">i30(FD) 2011 G1.6 MPI · 600ms/칸</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/aps_i30.jpg" loading="lazy" alt="i30 APS1·APS2 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>MAP은 급가속 때 왜 올라가요?</h2>
+  <div class="def">MAP = 흡기다기관의 <em>압력</em>.<br>공기가 꽉 차면 높고, 진공이 세면 낮아요</div>
+  <svg id="f_map"></svg>
+  <table class="vt">
+    <tr><th></th><th>상태</th><th>출력물 값</th></tr>
+    <tr><td><span class="n">3</span></td><td class="l">공회전: 스로틀이 조금만 열려 진공이 있음</td><td>1.464V</td></tr>
+    <tr><td><span class="n">1</span></td><td class="l">급가속: 스로틀이 활짝 → 공기가 꽉 참(대기압에 가까움)</td><td>4.563V</td></tr>
+    <tr><td><span class="n">2</span></td><td class="l">급감속: 스로틀은 닫혔는데 엔진은 계속 빨아들임 → 진공이 가장 셈</td><td>0.960V</td></tr>
+  </table>
+  <p class="cond">쏘나타 LF 2.0 MPI · 600ms/칸 · 공회전 값은 커서 B 값</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/map.jpg" loading="lazy" alt="쏘나타 MAP 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>산소센서 파형은 왜 위아래로 출렁여요?</h2>
+  <div class="def">ECU가 연료를 <em>진하게(농후)</em> ↔ <em>옅게(희박)</em><br>계속 맞추고 있어서</div>
+  <svg id="f_o2"></svg>
+  <table class="vt">
+    <tr><th></th><th>뜻</th><th>출력물 값</th></tr>
+    <tr><td><span class="n">1</span> 최대값</td><td>농후 (연료 많음)</td><td>0.828V</td></tr>
+    <tr><td><span class="n">2</span> 최소값</td><td>희박 (연료 적음)</td><td>0.061V</td></tr>
+    <tr><td><span class="n">3</span> 듀티(−)</td><td>희박 구간의 비율</td><td>53%</td></tr>
+  </table>
+  <ul>
+    <li>교재: 0.5V를 기준으로 농후하면 1V 쪽, 희박하면 0V 쪽으로 가며 0.1~0.9V를 반복해요. 공회전에서 희박과 농후가 <b>고르게</b> 반복되면 정상이에요.</li>
+    <li>듀티(−)가 50% 근처면 희박과 농후가 고르게 반복된다는 뜻이에요.</li>
+  </ul>
+  <div class="key"><b>시험</b> · 산소센서 듀티는 <b>50%쯤</b> 맞춰요.</div>
+  <p class="cond">쏘나타 LF 2.0 MPI · 웜업 후 공회전 · 1V, 600ms/칸</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/o2.jpg" loading="lazy" alt="쏘나타 산소센서 출력물">
+  </details>
+</section>
+
+<!-- ================= 3. 회전 ================= -->
+<div class="sec" id="c3">3. 회전 속도를 알려 주는 센서<small>CKPS · CMPS · 펄스제너레이터</small></div>
+
+<section class="card anim">
+  <h2>참조점이 뭐고, 왜 두 번 나와야 1사이클이에요?</h2>
+  <div class="def">참조점 = 크랭크 톱니바퀴의 <em>톱니가 빠진 자리</em>.<br>크랭크 1바퀴에 1번 나와요</div>
+  <svg id="f_ckps" viewBox="0 0 600 400"></svg>
+  <div class="caption" id="ckCap"></div>
+  <div class="hint" id="ckHint">그림을 누르면 멈춰요</div>
+  <ul>
+    <li>톱니가 센서 앞을 지날 때마다 네모파가 1개씩 생겨요.</li>
+    <li>톱니를 일부러 빼 둔 자리에서는 파형이 길게 비어요 → <b>참조점</b>. ECU는 여기를 기준으로 크랭크 위치를 세요.</li>
+    <li>크랭크가 <b>2바퀴</b> 돌아야 흡입·압축·폭발·배기가 <b>1번</b> 끝나요. 참조점은 1바퀴에 1번이니 <b>엔진 1사이클 동안 참조점이 2번</b> 나와요.</li>
+    <li>여기서 1사이클은 <b>엔진 1사이클</b>이에요. 1장의 '파형 1사이클'(네모파 한 덩어리 = 톱니 하나)과 달라요.</li>
+  </ul>
+  <table class="vt">
+    <tr><th>최대값</th><th>최소값</th><th>주파수</th><th>듀티(−)</th></tr>
+    <tr><td>4.647V</td><td>0.176V</td><td>1.0kHz</td><td>52%</td></tr>
+  </table>
+  <p class="cond">쏘나타 LF 2.0 MPI · 15ms/칸 · 출력물은 최대값 칸(5.170V)에 X를 치고 커서 A 값(4.647V)을 최대값으로 적었어요.</p>
+  <details class="more"><summary>자세히 ▾</summary>
+    <p>참조점에서 다음 참조점까지가 1바퀴예요. 엔진 1사이클(크랭크 2바퀴) 안에 참조점이 2번 들어 있어요.</p>
+    <p>주파수 1.0kHz = 1초에 네모파(톱니)가 약 1,000개 지나간다는 뜻이에요.</p>
+    <p>그림은 보기 쉽게 톱니 수를 줄이고 천천히 돌렸어요. 행정 위치도 이해용 예시예요.</p>
+  </details>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/ckps.jpg" loading="lazy" alt="쏘나타 CKPS 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>CMPS는 CKPS와 뭐가 달라요?</h2>
+  <div class="def">캠축은 크랭크가 <em>2바퀴</em> 돌 때 <em>1바퀴</em> 돌아요</div>
+  <svg id="f_cmps"></svg>
+  <table class="vt">
+    <tr><th><span class="n">1</span> 최대값</th><th><span class="n">2</span> 최소값</th><th><span class="n">4</span> 주파수</th><th>듀티</th></tr>
+    <tr><td>5.623V</td><td>0.035V</td><td>6.9Hz</td><td>적지 않음</td></tr>
+  </table>
+  <ul>
+    <li>크랭크는 압축 때와 배기 때 같은 자리를 지나요. 그래서 CKPS만으로는 지금 1번 실린더가 압축인지 배기인지 구분이 안 돼요.</li>
+    <li>교재: 캠축 센서로 1번 실린더의 압축 상사점을 알아내고, 연료 분사 순서를 정해요.</li>
+  </ul>
+  <p class="cond">쏘나타 LF 2.0 MPI · 150ms/칸 · 최대값 5.623V는 윗면이 시작될 때 뾰족하게 튄 부분까지 잡은 값이에요.</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/cmps.jpg" loading="lazy" alt="쏘나타 CMPS 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>펄스제너레이터 A·B 파형은 무엇을 알려 줘요?</h2>
+  <div class="def">자동변속기 안의 <em>회전 속도</em>.<br>빨리 돌수록 주파수가 커져요</div>
+  <svg id="f_pg"></svg>
+  <table class="vt">
+    <tr><th></th><th>최대값</th><th>최소값</th><th>P-P</th><th>주파수</th></tr>
+    <tr><td>A</td><td>3.493V</td><td>1.617V</td><td>1.876V</td><td>268.2Hz</td></tr>
+    <tr><td>B</td><td>3.118V</td><td>1.963V</td><td>1.155V</td><td>359.8Hz</td></tr>
+  </table>
+  <ul>
+    <li>물결(사인파) 모양이에요. 읽는 값은 <b>최대·최소·P-P·주파수</b>.</li>
+    <li>A와 B는 변속기 안 서로 다른 곳의 회전 속도를 재요. 두 곳의 속도가 다르니 주파수도 달라요.</li>
+  </ul>
+  <p class="cond">EQ900 2019 3.3 T-GDI · 5V DC, 6ms/칸 · 공회전</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/pulse.jpg" loading="lazy" alt="EQ900 펄스제너레이터 출력물">
+  </details>
+</section>
+
+<!-- ================= 4. 접지로 켜는 부품 ================= -->
+<div class="sec" id="c4">4. ECU가 접지로 켜는 부품<small>인젝터 · 점화코일</small></div>
+
+<section class="card anim">
+  <h2>왜 접지로 켜요? 파형은 왜 이런 모양이에요?</h2>
+  <div class="def">전원은 늘 와 있고, ECU는 <em>접지 쪽 스위치</em>만<br>붙였다 뗐다 해요</div>
+  <svg id="f_sw" viewBox="0 0 600 340"></svg>
+  <div class="caption" id="swCap"></div>
+  <div class="hint" id="swHint">그림을 누르면 멈춰요</div>
+  <div class="actl"><button id="swPrev">◀</button><button id="swPlay">⏸ 멈춤</button><div class="dots" id="swDots"></div><button id="swNext">▶</button></div>
+  <ul>
+    <li>오실로스코프는 <b>부품과 ECU 사이 선</b>(측정점)의 전압을 봐요.</li>
+    <li>그래서 <b>켜지면 전압이 내려가고</b>, 꺼지면 다시 올라가요. 끄는 순간에는 코일이 높은 전압(서지)을 만들어요.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>인젝터 파형, 어디를 읽어요?</h2>
+  <div class="def">접지가 <em>붙어 있는 동안</em> 연료를 뿜어요</div>
+  <svg id="f_inj"></svg>
+  <table class="vt">
+    <tr><th></th><th class="l">무엇</th><th>출력물 값</th></tr>
+    <tr><td><span class="n">1</span></td><td class="l">공급전압: 켜기 전 전압</td><td>13.50V</td></tr>
+    <tr><td><span class="n">3</span></td><td class="l">분사시간: 접지가 붙어 있는 시간(전기로 켠 시간)</td><td>빈칸<br><small>교재 공회전 2.5~6.0ms</small></td></tr>
+    <tr><td><span class="n">4</span></td><td class="l">접지전압: 켜져 있을 때 바닥 전압</td><td>0.946V</td></tr>
+    <tr><td><span class="n">2</span></td><td class="l">피크전압(역기전력): 끄는 순간 서지</td><td>46.97V</td></tr>
+  </table>
+  <ul>
+    <li><span class="cA">커서 A</span>는 전압이 떨어지는 곳(켜는 순간), <span class="cB">커서 B</span>는 서지가 가라앉은 뒤에 세웠어요. 두 커서 사이 6.13ms는 분사시간이 아니에요. 분사시간은 ③ 구간(떨어지는 순간 ~ 서지 시작)이에요.</li>
+  </ul>
+  <div class="ask"><b>쌤 확인 필요</b> · 접지전압(4)은 출력물에서 <b>서지 바로 앞</b>(바닥 끝)을 가리켜요. 그 근처부터 값이 조금 올라간다고 들었는데, 정확한 이유와 찍는 자리는 쌤께 확인할게요. 짐작되는 이유: 이 차 같은 방식에서는 분사가 끝날 무렵 코일 전류가 가장 커서, 접지 쪽 전압(전류 × 저항)도 그때 가장 높아져요. 교재에는 '분사하는 동안 파형 기울기가 0.7V 이상이면 접지 회로를 점검한다'고 나와요.</div>
+  <p class="cond">쏘나타 LF 2.0 MPI · 60V, 1ms/칸</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/inj.jpg" loading="lazy" alt="쏘나타 인젝터 출력물">
+  </details>
+</section>
+
+<section class="card">
+  <h2>점화코일은 왜 인젝터와 반대예요?</h2>
+  <div class="def">인젝터는 접지가 <em>붙어 있는 동안</em> 일하고,<br>점화코일은 접지를 <em>떼는 순간</em> 일해요</div>
+  <svg id="f_ign"></svg>
+  <ul>
+    <li><b>드웰 시간</b> = ECU가 접지를 붙여 <b>1차 코일에 전류를 흘리는 시간</b>. 이 동안 1차 코일에 <b>자기장(자석의 힘)을 모아요</b>.</li>
+    <li>접지를 떼면 모인 자기장이 한꺼번에 사라지면서 1차 코일에 높은 전압(서지)이 생겨요.</li>
+    <li><b>2차 코일</b>: 1차 전류를 끊는 순간 2차 코일에는 훨씬 높은 전압이 생기고, 이 전압이 점화플러그로 가서 불꽃이 튀어요.</li>
+    <li><b>점화전압·점화시간</b> = 불꽃이 이어지는 동안 1차 파형에 보이는 전압과 그 시간. 서지 뒤 평평한 구간이에요.</li>
+  </ul>
+  <table class="vt">
+    <tr><th></th><th class="l">무엇</th><th>출력물 값</th><th>교재 기준<br><small>(공회전)</small></th></tr>
+    <tr><td><span class="n">1</span></td><td class="l">공급전압</td><td>12.89V</td><td>—</td></tr>
+    <tr><td><span class="n">3</span></td><td class="l">드웰 시간</td><td>빈칸</td><td>2~6ms</td></tr>
+    <tr><td><span class="n">2</span></td><td class="l">피크(서지)전압</td><td>272.5V</td><td>200~300V</td></tr>
+    <tr><td><span class="n">4</span></td><td class="l">점화전압</td><td>빈칸</td><td>25~35V</td></tr>
+    <tr><td><span class="n">5</span></td><td class="l">점화시간</td><td>빈칸</td><td>1~1.7ms</td></tr>
+  </table>
+  <ul>
+    <li><span class="cA">커서 A</span>는 전압이 떨어지는 곳(드웰 시작), <span class="cB">커서 B</span>는 불꽃이 끝나고 출렁임이 가라앉은 뒤에 세웠어요. 두 커서 사이 6.13ms는 드웰 시간이 아니에요. 드웰은 ③ 구간(떨어지는 순간 ~ 서지 시작)이에요.</li>
+  </ul>
+  <p class="cond">쏘나타 LF 2.0 MPI · 300V, 1ms/칸 · 교재 기준: (구) 엔진점화장치정비 p63</p>
+  <details class="more"><summary>자세히 ▾</summary>
+    <p>가속하면 드웰 시간이 늘어나 1차 코일에 전류를 더 보내요(교재 가솔린 전자제어장치 정비 p98).</p>
+    <p>인젝터 서지(약 47V)보다 점화 1차 서지(약 270V)가 훨씬 커요. 2차 코일 쪽은 이보다 더 높은 전압(교재 2차 피크 10~15kV)이에요.</p>
+  </details>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/ign.jpg" loading="lazy" alt="쏘나타 점화코일 1차 출력물">
+    <p>출력물에는 불꽃 구간에도 빨간 3이 적혀 있는데, 소견 칸 순서로 보면 5(점화시간) 자리예요.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>서지 전압은 왜 '피크'로 재요?</h2>
+  <div class="def">서지 높이는 매번 크게 달라요.<br><em>피크</em>로 두면 가장 높은 값을 <em>안정적으로</em> 잡아요</div>
+  <svg id="f_peak" viewBox="0 0 600 330"></svg>
+  <ul>
+    <li>버튼에는 <b>누르면 바뀔 모드</b>가 적혀 있어요. <b>'피크'</b> 버튼을 누르면 피크 모드가 되고, 버튼 글자는 '일반'으로 바뀌어요.</li>
+    <li>다시 <b>'일반'</b>을 누르면 일반 모드로 돌아가요. 지금 모드는 버튼 말고 <b>파형 위쪽 표시</b>로 확인해요.</li>
+    <li><b>일반</b>: 서지 높이가 매번 달라서 값이 들쭉날쭉해요.</li>
+    <li><b>피크</b>: 아주 짧게 솟는 서지 꼭대기를 놓칠 일이 줄어서, 가장 높은 값이 안정적으로 나와요. 일반으로 재면 오차가 커요.</li>
+  </ul>
+  <details class="more photo" open><summary>실제 화면 보기 ▾</summary>
+    <img src="img/peak.jpg" loading="lazy" alt="Hi-DS 피크 모드 화면">
+    <p>피크 버튼을 이미 누른 상태예요. 위쪽 표시가 'DC <b>피크</b> 수동'이고, 왼쪽 버튼은 '일반'으로 바뀌어 있어요. 최대값 275.9V.</p>
+  </details>
+</section>
+
+<!-- ================= 5. 통신 ================= -->
+<div class="sec" id="c5">5. 통신 파형<small>LIN · B-CAN · C-CAN</small></div>
+
+<section class="card">
+  <h2>LIN 파형은 어떻게 읽어요?</h2>
+  <div class="def">쉴 때는 <em>배터리 쪽 전압</em>(열성),<br>신호를 보낼 때 <em>0V 쪽</em>(우성)</div>
+  <svg id="f_lin"></svg>
+  <table class="vt">
+    <tr><th></th><th>뜻</th><th>출력물 값</th></tr>
+    <tr><td>최대값</td><td>열성 (12V의 80% 이상)</td><td>11.1V</td></tr>
+    <tr><td>최소값</td><td>우성 (12V의 20% 이하)</td><td>0.7V</td></tr>
+    <tr class="tx"><td>주파수</td><td colspan="2">1.4kHz · 듀티(−) 31% · 듀티(+) 69%</td></tr>
+  </table>
+  <ul>
+    <li>교재: 통신선은 쉴 때 제어기가 걸어 둔 전압을 그대로 유지해요(<b>열성 '1'</b>). 신호를 보낼 때는 접지시켜 0V 쪽으로 떨어뜨렸다(<b>우성 '0'</b>) 다시 올렸다(열성 '1') 하며 보내요.</li>
+    <li>80%·20% 기준은 출력물 손글씨에 적힌 것이에요. 교재의 K-line도 12V의 80%(9.6V) 이상을 열성, 20%(2.4V) 이하를 우성으로 봐요.</li>
+  </ul>
+  <p class="cond">G80 2017 3.8 GDI · key ON · 20V, 2ms/칸. 같은 차의 다른 출력물(1ms/칸)은 최대 11.7V, 최소 0.9V.</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/lin1.jpg" loading="lazy" alt="G80 LIN 출력물 1">
+    <img src="img/lin2.jpg" loading="lazy" alt="G80 LIN 출력물 2">
+  </details>
+</section>
+
+<section class="card">
+  <h2>CAN Hi·Low는 왜 거울처럼 반대예요?</h2>
+  <div class="def">두 선을 반대로 움직여 <em>둘의 차이</em>로 읽어요.<br>그래서 잡음에 강해요</div>
+  <svg id="f_can"></svg>
+  <table class="vt">
+    <tr><th></th><th>쉴 때 (열성)</th><th>신호 (우성)</th></tr>
+    <tr><td>B-CAN Hi</td><td>약 0V</td><td>4.19V</td></tr>
+    <tr><td>B-CAN Low</td><td>약 4.8V</td><td>0.74V</td></tr>
+    <tr><td>C-CAN Hi</td><td>약 2.3V</td><td>3.61V</td></tr>
+    <tr><td>C-CAN Low</td><td>약 2.3V</td><td>1.61V</td></tr>
+  </table>
+  <ul>
+    <li><b>C-CAN</b>: 쉴 때 Hi와 Low가 같아서 차이가 0V. 신호 때는 Hi가 오르고 Low가 내려가서 차이가 약 2V(3.61 − 1.61).</li>
+    <li><b>B-CAN</b>: 쉴 때 Hi는 0V 쪽, Low는 5V 쪽에 머물러 있다가, 신호를 보낼 때 서로 반대로 움직여요. 우성일 때 Hi 4.19V, Low 0.74V.</li>
+    <li>잡음은 꼬인 두 선에 똑같이 들어와요. 둘의 차이는 그대로라 신호가 깨지지 않아요.</li>
+  </ul>
+  <p class="cond">G80 2017 3.8 GDI · B-CAN 100㎲/칸, C-CAN 200㎲/칸 · C-CAN 쉴 때 값은 커서 값(Hi 2.27V, Low 2.28V)</p>
+  <details class="more photo"><summary>실제 출력물 보기 ▾</summary>
+    <img src="img/bcan.jpg" loading="lazy" alt="G80 B-CAN 출력물">
+    <img src="img/ccan.jpg" loading="lazy" alt="G80 C-CAN 출력물">
+  </details>
+</section>
+</main>
+
+<footer>
+  숫자는 모두 학원 실습 출력물 그대로예요. 그림은 출력물을 보고 모양을 단순하게 다시 그린 것이에요(가로 길이는 대략).
+  교재: (신) 가솔린 전자제어장치 정비 p87·p96·p98, (구) 엔진점화장치정비 p63, (구) 연료장치정비 p76, (구) 가솔린 전자제어 장치정비 p29~30, (구) 디젤 전자제어 장치정비 p28, (구) 네트워크통신장치정비 p19·p24.
+</footer>
+
+<script src="lib/edu.js"></script>
+<script>
+/* ---------- 오실로스코프 그림 ---------- */
+const CA='#2563eb',CB='#e0582b',WAVE='#1d2330',RED='#d64545',GRN='#1f9d55';
+function steps(a){const p=[];a.forEach(([t,v],i)=>{if(i)p.push([t,a[i-1][1]]);p.push([t,v])});return p}
+function sine(t0,t1,c,amp,f,ph=0,n=400){const p=[];for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;p.push([t,c+amp*Math.sin(2*Math.PI*f*t+ph)])}return p}
+function bus(t0,bitW,pat,rest,dom,tEnd){const a=[[0,rest]];let t=t0;for(const b of pat){a.push([t,b==='1'?dom:rest]);t+=bitW}a.push([t,rest]);a.push([tEnd,rest]);return steps(a)}
+// o: {H,t:[t0,t1],v:[v0,v1],ser:[{p,col,w}],curs:[{t,n}],hl:[{v,txt,col,side}],shade:[{t1,t2,col,txt,ty}],span:[{t1,t2,v,txt,dy,col}],varr:[{t,v1,v2,txt,col}],mk:[{t,v,n,dx,dy,txt,col}],lab:[{x,y,txt,size,col,anchor,bold}],title}
+function scope(id,o){
+  const W=600,H=o.H||300,L=14,R=W-14,T=o.T||(o.title?44:14),B=H-(o.curs&&o.curs.some(c=>!c.nl)?40:16);
+  const [t0,t1]=o.t,[v0,v1]=o.v;
+  const X=t=>L+(t-t0)/(t1-t0)*(R-L),Y=v=>B-(v-v0)/(v1-v0)*(B-T);
+  const k=id+(o.key||'');
+  let g=`<defs><clipPath id="cp${k}"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath>
+  <marker id="ar${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+  if(o.title)g+=svgText(L+2,30,o.title,{size:22,bold:1,anchor:'start'});
+  g+=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="#fff" stroke="#c9ced8"/>`;
+  for(let i=1;i<10;i++){const x=L+(R-L)*i/10;g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="#eef0f4"/>`}
+  for(let i=1;i<5;i++){const y=T+(B-T)*i/5;g+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#eef0f4"/>`}
+  (o.shade||[]).forEach(s=>{g+=`<rect x="${X(s.t1)}" y="${T}" width="${X(s.t2)-X(s.t1)}" height="${B-T}" fill="${s.col}" opacity=".16"/>`;if(s.txt)g+=svgText((X(s.t1)+X(s.t2))/2,s.ty||T+28,s.txt,{size:20,bold:1,col:s.col})});
+  (o.hl||[]).forEach(h=>{const y=Y(h.v);g+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="${h.col||'#8a93a3'}" stroke-width="2" stroke-dasharray="7 6"/>`;if(h.txt){const right=h.side!=='l';g+=`<rect x="${right?R-8-h.txt.length*14.5:L+6}" y="${y+(h.below?6:-32)}" width="${h.txt.length*14.5}" height="26" rx="5" fill="#fff" opacity=".9"/>`+svgText(right?R-12:L+10,y+(h.below?26:-12),h.txt,{size:20,bold:1,col:h.col||'#5b6475',anchor:right?'end':'start'})}});
+  (o.ser||[]).forEach(s=>{g+=`<polyline clip-path="url(#cp${k})" points="${s.p.map(([t,v])=>X(t).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${s.col||WAVE}" stroke-width="${s.w||3}" stroke-linejoin="round"/>`});
+  (o.curs||[]).forEach(c=>{const x=X(c.t),col=c.n==='A'?CA:CB;g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="${col}" stroke-width="2.5" stroke-dasharray="8 5"/>`;if(!c.nl)g+=`<rect x="${x-15}" y="${B+5}" width="30" height="30" rx="6" fill="${col}"/>`+svgText(x,B+28,c.n,{size:21,bold:1,col:'#fff'})});
+  (o.span||[]).forEach(s=>{const y=Y(s.v)+(s.dy||0),col=s.col||'#1d2330';g+=`<line x1="${X(s.t1)+2}" y1="${y}" x2="${X(s.t2)-2}" y2="${y}" stroke="${col}" stroke-width="2.5" marker-start="url(#ar${k})" marker-end="url(#ar${k})"/>`;if(s.txt)g+=svgText((X(s.t1)+X(s.t2))/2+(s.tx||0),y+(s.ty||-10),s.txt,{size:20,bold:1,col})});
+  (o.varr||[]).forEach(s=>{const x=X(s.t),col=s.col||GRN;g+=`<line x1="${x}" y1="${Y(s.v1)}" x2="${x}" y2="${Y(s.v2)}" stroke="${col}" stroke-width="3" marker-start="url(#ar${k})" marker-end="url(#ar${k})"/>`;if(s.txt)g+=`<rect x="${x+8}" y="${(Y(s.v1)+Y(s.v2))/2-16}" width="${s.txt.length*13+10}" height="30" rx="6" fill="#fff" opacity=".92"/>`+svgText(x+12,(Y(s.v1)+Y(s.v2))/2+7,s.txt,{size:20,bold:1,col,anchor:'start'})});
+  (o.mk||[]).forEach(m=>{const x=X(m.t),y=Y(m.v),bx=x+(m.dx||0),by=y+(m.dy||-40),col=m.col||'#1d2330';
+    g+=`<line x1="${x}" y1="${y}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${bx}" cy="${by}" r="16" fill="${col}"/>`+svgText(bx,by+7,m.n,{size:20,bold:1,col:'#fff'});
+    if(m.txt)g+=svgText(bx+(m.ta==='end'?-22:22),by+7,m.txt,{size:20,bold:1,col,anchor:m.ta||'start'})});
+  (o.lab||[]).forEach(l=>{g+=svgText(l.x,l.y,l.txt,{size:l.size||20,bold:l.bold,col:l.col||'#5b6475',anchor:l.anchor||'middle'})});
+  return {g,H};
+}
+function draw(id,...parts){let g='',y=0;parts.forEach(p=>{g+=`<g transform="translate(0 ${y})">${p.g}</g>`;y+=p.H});const s=$(id);s.setAttribute('viewBox',`0 0 600 ${y}`);s.innerHTML=g}
+
+/* 1-1 P-P: 펄스제너레이터 A */
+draw('f_pp',scope('f_pp',{H:300,t:[0,10],v:[0.6,4.4],ser:[{p:sine(0,10,2.555,0.938,0.42,0.6)}],
+  hl:[{v:3.493,txt:'최대 3.493V',col:RED},{v:1.617,txt:'최소 1.617V',col:CA,below:1}],
+  varr:[{t:1.45,v1:3.493,v2:1.617,txt:'P-P 1.876V'}]}));
+
+/* 1-2 1사이클: CMPS 네모파 */
+const cmpsP=steps([[0,0.12],[0.8,5.05],[2.5,0.12],[4.0,5.05],[5.7,0.12],[7.2,5.05],[8.9,0.12],[10,0.12]]);
+draw('f_cyc',scope('f_cyc',{H:300,t:[0,10],v:[-0.6,7.2],ser:[{p:cmpsP}],
+  shade:[{t1:4.0,t2:7.2,col:GRN}],
+  span:[{t1:4.0,t2:7.2,v:6.4,txt:'1사이클',col:GRN}],
+  lab:[{x:113,y:150,txt:'높은 칸',bold:1,col:'#5b6475'},{x:200,y:250,txt:'낮은 칸',bold:1,col:'#5b6475'}]}));
+
+/* 1-3 듀티 */
+draw('f_duty',scope('f_duty',{H:300,t:[0,10],v:[-0.6,7.2],ser:[{p:steps([[0,0.12],[1.2,5.05],[4.2,0.12],[7.2,5.05],[10,5.05]])}],
+  shade:[{t1:1.2,t2:4.2,col:CB,txt:'듀티(+) 구간',ty:56},{t1:4.2,t2:7.2,col:CA,txt:'듀티(−) 구간',ty:56}],
+  span:[{t1:1.2,t2:7.2,v:-0.3,dy:-18,txt:'1사이클',ty:-8,col:GRN}]}));
+
+/* 2-1 TPS */
+const tpsR=a=>a.map(([t,v])=>[t,5.002-v]);
+const tp1=[[0,0.995],[2.5,0.995],[3.0,2.072],[4.5,2.072],[4.6,1.15],[8.4,1.15],[8.45,0.97],[10,0.97]];
+draw('f_tps',
+  scope('f_tps',{key:'a',H:220,title:'TPS1',t:[0,10],v:[0,5],ser:[{p:tp1}],curs:[{t:1.0,n:'A',nl:1},{t:3.1,n:'B',nl:1}],mk:[{t:1.0,v:0.995,n:'1',dx:30,dy:-48,txt:'0.995V'},{t:3.1,v:2.072,n:'2',dx:40,dy:-60,txt:'2.072V'}]}),
+  scope('f_tps',{key:'b',H:240,title:'TPS2',t:[0,10],v:[0,5],ser:[{p:tpsR(tp1)}],curs:[{t:1.0,n:'A'},{t:3.1,n:'B'}],mk:[{t:1.0,v:4.007,n:'1',dx:30,dy:50,txt:'4.007V'},{t:3.1,v:2.931,n:'2',dx:40,dy:56,txt:'2.931V'}]}));
+
+/* 2-2 APS */
+const ap1=[[0,0.747],[2.4,0.747],[3.0,3.2],[3.4,3.95],[3.55,3.9],[3.75,0.75],[10,0.75]];
+const ap2=ap1.map(([t,v])=>[t,v===0.747||v===0.75?0.383:v/2]);
+draw('f_aps',
+  scope('f_aps',{key:'a',H:220,title:'APS1',t:[0,10],v:[0,5],ser:[{p:ap1}],curs:[{t:2.1,n:'A',nl:1},{t:3.4,n:'B',nl:1}],mk:[{t:2.1,v:0.747,n:'1',dx:-10,dy:-56,txt:'0.747V',ta:'end'},{t:3.4,v:3.95,n:'2',dx:60,dy:6,txt:'3.950V'}]}),
+  scope('f_aps',{key:'b',H:240,title:'APS2',t:[0,10],v:[0,5],ser:[{p:ap2}],curs:[{t:2.1,n:'A'},{t:3.4,n:'B'}],mk:[{t:2.1,v:0.383,n:'1',dx:-10,dy:-56,txt:'0.383V',ta:'end'},{t:3.4,v:1.995,n:'2',dx:60,dy:-20,txt:'1.995V'}]}));
+
+/* 2-3 MAP */
+const mapP=[[0,1.48],[2.55,1.48],[2.7,4.35],[3.0,4.56],[3.4,4.35],[3.6,3.6],[3.85,2.2],[4.3,1.6],[5.0,1.25],[5.5,0.96],[6.0,1.2],[7.0,1.42],[10,1.46]];
+draw('f_map',scope('f_map',{H:330,t:[0,10],v:[0,5.4],ser:[{p:mapP}],curs:[{t:1.5,n:'A'},{t:8.3,n:'B'}],
+  mk:[{t:3.0,v:4.56,n:'1',dx:50,dy:6,txt:'급가속'},{t:5.5,v:0.96,n:'2',dx:40,dy:-60,txt:'급감속'},{t:0.6,v:1.48,n:'3',dx:16,dy:-70,txt:'공회전'}]}));
+
+/* 2-4 산소센서 */
+const o2P=[];for(let i=0;i<=500;i++){const t=10*i/500;const s=Math.sin(2*Math.PI*t/2.1+0.3)-0.06;o2P.push([t,0.445+0.383*Math.tanh(2.6*s)])}
+draw('f_o2',scope('f_o2',{H:340,t:[0,10],v:[-0.22,1.12],ser:[{p:o2P}],
+  hl:[{v:0.5,col:'#8a93a3'}],
+  mk:[{t:0.42,v:0.821,n:'1',dx:34,dy:36},{t:1.47,v:0.064,n:'2',dx:34,dy:-40}],
+  lab:[{x:300,y:42,txt:'↑ 농후 (진함)',bold:1,col:CB},{x:300,y:318,txt:'↓ 희박 (옅음)',bold:1,col:CA},{x:580,y:160,txt:'0.5V',bold:1,col:'#5b6475',anchor:'end'}]}));
+
+/* 3-2 CMPS */
+const cmP=[];[[0.8,2.5],[4.0,5.7],[7.2,8.9]].forEach(([a,b])=>{cmP.push([a,0.12],[a,5.0],[a+0.08,5.62],[a+0.18,4.95],[a+0.3,5.15],[a+0.42,5.0],[b,5.0],[b,0.12])});
+cmP.unshift([0,0.12]);cmP.push([10,0.12]);
+draw('f_cmps',scope('f_cmps',{H:300,t:[0,10],v:[-0.6,7.2],ser:[{p:cmP}],
+  mk:[{t:4.08,v:5.62,n:'1',dx:-50,dy:-10},{t:6.4,v:0.12,n:'2',dx:40,dy:-46}]}));
+
+/* 3-3 펄스제너레이터 A·B */
+draw('f_pg',
+  scope('f_pg',{key:'a',H:240,title:'A',t:[0,10],v:[1.2,4.2],ser:[{p:sine(0,10,2.555,0.938,0.45,0.6)}],varr:[{t:1.25,v1:3.493,v2:1.617,txt:'P-P 1.876V'}]}),
+  scope('f_pg',{key:'b',H:240,title:'B',t:[0,10],v:[1.2,4.2],ser:[{p:sine(0,10,2.5405,0.5775,0.45*359.8/268.2,0.2)}],varr:[{t:1.4,v1:3.118,v2:1.963,txt:'P-P 1.155V'}]}));
+
+/* 4-2 인젝터 */
+const injP=[[0,13.5],[1.55,13.5],[1.56,0.95],[4.4,0.95],[4.42,46.97],[4.58,46.97],[4.75,34],[5.0,26],[5.4,20],[6.0,16.2],[7.0,14.2],[8.0,13.6],[10,13.42]];
+draw('f_inj',scope('f_inj',{H:340,t:[0,10],v:[-2,52],ser:[{p:injP}],curs:[{t:1.55,n:'A'},{t:8.35,n:'B'}],
+  mk:[{t:0.7,v:13.5,n:'1',dx:0,dy:-46},{t:4.35,v:0.95,n:'4',dx:-8,dy:-110},{t:4.5,v:46.97,n:'2',dx:46,dy:14}],
+  span:[{t1:1.6,t2:4.38,v:0.95,dy:-30,txt:'③ 분사시간',ty:-12,tx:-24}]}));
+
+/* 4-3 점화코일 1차 (0~60V만 크게) */
+const ignP=[[0,12.89],[1.55,12.89],[1.56,1.9],[5.3,2.2],[5.32,300],[5.36,300],[5.4,34],[6.2,30],[7.0,27],[7.05,40],[7.15,3],[7.3,22],[7.45,8],[7.6,17],[7.8,11],[8.0,13.6],[10,13.08]];
+draw('f_ign',scope('f_ign',{H:360,t:[0,10],v:[-2,62],ser:[{p:ignP}],curs:[{t:1.55,n:'A'},{t:8.3,n:'B'}],
+  mk:[{t:0.7,v:12.89,n:'1',dx:0,dy:-46},{t:5.42,v:34,n:'4',dx:34,dy:58},{t:5.34,v:61,n:'2',dx:-50,dy:10,txt:'272.5V ↑',ta:'end'}],
+  span:[{t1:1.6,t2:5.28,v:2,dy:-34,txt:'③ 드웰',ty:-12},{t1:5.42,t2:7.03,v:34,dy:-60,txt:'⑤ 점화시간',ty:-12,tx:44}]}));
+
+/* 4-4 피크 버튼 */
+(function(){
+  // 버튼 글자 = 누르면 바뀔 모드 (지금 모드는 파형 위쪽 표시)
+  const btn=(x,y,t,hl)=>`<rect x="${x}" y="${y}" width="84" height="42" rx="6" fill="${hl?'#ffe8a3':'#9fb3d9'}" stroke="${hl?RED:'none'}" stroke-width="${hl?4:0}"/>`+svgText(x+42,y+29,t,{size:21,bold:1,col:hl?'#1d2330':'#fff'});
+  const pane=(x,title,mode,label,ok)=>`<rect x="${x}" y="10" width="250" height="306" rx="12" fill="${ok?'#fff8e1':'#eef1f6'}" stroke="${ok?'#e0b84a':'#c9ced8'}" stroke-width="2"/>`
+    +svgText(x+125,44,title,{size:22,bold:1,col:'#1d2330'})
+    +`<rect x="${x+18}" y="62" width="214" height="42" rx="6" fill="#1d3a6e"/>`
+    +svgText(x+60,90,'DC',{size:20,bold:1,col:'#fff'})+svgText(x+125,90,mode,{size:22,bold:1,col:'#ffd34d'})+svgText(x+192,90,'수동',{size:20,bold:1,col:'#fff'})
+    +svgText(x+125,132,'↑ 지금 모드',{size:20,bold:1,col:'#5b6475'})
+    +btn(x+32,154,'BI')+btn(x+134,154,label,1)+btn(x+32,206,'AC')+btn(x+134,206,'자동');
+  let g=pane(10,'처음','일반','피크',0)+pane(340,'누른 뒤','피크','일반',1);
+  g+=`<defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${RED}"/></marker></defs>`;
+  g+=`<path d="M268 175 L332 175" stroke="${RED}" stroke-width="5" marker-end="url(#pk)"/>`;
+  g+=svgText(135,288,"'피크'를 눌러요",{size:22,bold:1,col:RED})+svgText(465,288,'피크 모드 적용됨',{size:22,bold:1,col:RED});
+  $('f_peak').innerHTML=g;
+})();
+
+/* 5-1 LIN */
+const linP=steps([[0,10.9],[1.0,0.7],[1.15,10.9],[1.25,0.7],[1.5,10.9],[1.6,0.7],[1.7,10.9],[1.9,0.7],[2.0,10.9],[2.15,0.7],[2.4,10.9],[2.5,0.7],[2.6,10.9],[2.8,0.7],[2.9,10.9],[3.3,10.9],
+  [5.0,0.7],[5.1,10.9],[5.2,0.7],[5.35,10.9],[5.45,0.7],[5.7,10.9],[6.0,10.9],
+  [7.6,0.7],[7.7,10.9],[7.8,0.7],[8.0,10.9],[8.1,0.7],[8.2,10.9],[8.35,0.7],[8.5,10.9],[8.6,0.7],[8.8,10.9],[8.9,0.7],[9.0,10.9],[9.2,0.7],[9.3,10.9],[10,10.9]]);
+draw('f_lin',scope('f_lin',{H:300,t:[0,10],v:[-2,15],ser:[{p:linP,w:2.5}],
+  hl:[{v:11.1,txt:'최대 11.1V 열성',col:CB},{v:0.7,txt:'최소 0.7V 우성',col:CA,below:1}]}));
+
+/* 5-2 CAN: Hi·Low 겹쳐 그리기 */
+const PAT='1101001101011100101101';
+draw('f_can',
+  scope('f_can',{key:'a',H:250,title:'B-CAN',t:[0,10],v:[-0.8,6],ser:[{p:bus(1.2,0.34,PAT,-0.02,4.19,10),col:CB,w:2.5},{p:bus(1.2,0.34,PAT,4.82,0.74,10),col:CA,w:2.5}],
+    lab:[{x:420,y:30,txt:'━ Hi',bold:1,col:CB,anchor:'start'},{x:500,y:30,txt:'━ Low',bold:1,col:CA,anchor:'start'}]}),
+  scope('f_can',{key:'b',H:250,title:'C-CAN',t:[0,10],v:[0.8,4.4],ser:[{p:bus(1.2,0.34,PAT,2.27,3.61,10),col:CB,w:2.5},{p:bus(1.2,0.34,PAT,2.28,1.61,10),col:CA,w:2.5}],
+    lab:[{x:420,y:30,txt:'━ Hi',bold:1,col:CB,anchor:'start'},{x:500,y:30,txt:'━ Low',bold:1,col:CA,anchor:'start'}]}));
+
+/* 3-1 CKPS 애니메이션: 톱니바퀴 + 파형 + 행정 */
+(function(){
+  const id='f_ckps',N=24,MISS=[0,1],DEG=360/N,SP=40,REF=360-DEG/2; // 초당 40도 (1바퀴 9초)
+  const loc=th=>((-th%360)+360)%360;
+  const sig=th=>{const a=loc(th),k=Math.round(a/DEG),kk=((k%N)+N)%N;return(Math.abs(a-k*DEG)<DEG*0.3&&!MISS.includes(kk))?1:0};
+  let play=true,tp=REF/SP-3,last=null,capK='';
+  $(id).style.cursor='pointer';
+  $(id).onclick=()=>{play=!play;$('ckHint').textContent=play?'그림을 누르면 멈춰요':'멈춤 · 그림을 누르면 이어서 재생'};
+  const ST=['흡입','압축','폭발','배기'];
+  anim(id,t=>{
+    if(last===null)last=t;if(play)tp+=(t-last)/1000;last=t;
+    const th=tp*SP,cx=110,cy=172,r=82;
+    let g=svgText(cx,24,'크랭크 톱니바퀴',{size:20,bold:1});
+    g+=`<g transform="rotate(${th.toFixed(2)} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#d5dbe5" stroke="#9aa3b2" stroke-width="2"/>`;
+    for(let k=0;k<N;k++){if(MISS.includes(k))continue;g+=`<rect x="${cx-5}" y="${cy-r-14}" width="10" height="16" fill="#5b6475" transform="rotate(${k*DEG} ${cx} ${cy})"/>`}
+    g+=`<path d="M${cx} ${cy} L${cx+(r+6)*Math.sin(-DEG*0.5*D2R)} ${cy-(r+6)*Math.cos(-DEG*0.5*D2R)} A${r+6} ${r+6} 0 0 1 ${cx+(r+6)*Math.sin(DEG*1.5*D2R)} ${cy-(r+6)*Math.cos(DEG*1.5*D2R)} Z" fill="${RED}" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="14" fill="#9aa3b2"/></g>`;
+    g+=`<rect x="${cx-12}" y="${cy-r-50}" width="24" height="30" rx="4" fill="${CA}"/>`+svgText(cx+20,cy-r-28,'센서',{size:20,bold:1,col:CA,anchor:'start'});
+    g+=svgText(cx,cy+r+36,'빨강 = 톱니 빠진 자리',{size:20,bold:1,col:RED});
+    // 파형
+    const x0=236,x1=588,y0=56,y1=170,WN=14;
+    g+=`<rect x="${x0}" y="${y0-14}" width="${x1-x0}" height="${y1-y0+28}" fill="#fff" stroke="#c9ced8"/>`;
+    let pts='';for(let i=0;i<=420;i++){const ts=tp-WN+WN*i/420,s=sig(ts*SP);pts+=`${(x0+(x1-x0)*i/420).toFixed(1)},${s?y0:y1} `}
+    g+=`<polyline points="${pts}" fill="none" stroke="${WAVE}" stroke-width="2"/>`;
+    g+=svgText(x0,30,'CKPS 파형 (오른쪽이 지금)',{size:20,bold:1,anchor:'start'});
+    for(let n=Math.floor((tp-WN)*SP/360)-1;n<=Math.ceil(tp*SP/360)+1;n++){const tr=(REF+360*n)/SP;if(tr<tp-WN||tr>tp)continue;const x=x0+(x1-x0)*(tr-(tp-WN))/WN;g+=`<line x1="${x}" y1="${y1+16}" x2="${x}" y2="${y1+30}" stroke="${RED}" stroke-width="3"/>`+svgText(x,y1+54,'참조점',{size:20,bold:1,col:RED})}
+    // 행정
+    const rel=th-REF,ph=((rel%720)+720)%720,si=Math.floor(ph/180),rev=Math.floor(ph/360)+1;
+    const bx=236,bw=(588-236)/4,by=262;
+    g+=svgText(bx,by-12,'1번 실린더 행정 (예시)',{size:20,bold:1,anchor:'start'});
+    ST.forEach((s,i)=>{const on=i===si&&rel>=0;g+=`<rect x="${bx+i*bw+2}" y="${by}" width="${bw-4}" height="44" rx="8" fill="${on?'#1d2330':'#eef0f4'}"/>`+svgText(bx+i*bw+bw/2,by+30,s,{size:21,bold:1,col:on?'#fff':'#5b6475'})});
+    const refs=rel<0?0:(Math.floor(ph/360)+1);
+    g+=`<rect x="${bx+2}" y="${by+52}" width="${(588-236)*Math.min(1,Math.max(0,ph/720))-4}" height="10" rx="5" fill="${GRN}" opacity="${rel<0?0:1}"/>`;
+    g+=svgText(bx+(588-236)/4*1,by+92,'크랭크 1바퀴',{size:20,col:'#5b6475'})+svgText(bx+(588-236)/4*3,by+92,'2바퀴',{size:20,col:'#5b6475'});
+    $(id).innerHTML=g;
+    const ck=rel<0?'start':String(refs);
+    if(ck!==capK){capK=ck;$('ckCap').innerHTML=rel<0?'참조점이 지나가기를 기다리는 중…':refs===1?'참조점 <b style="color:#d64545">1번째</b> · 크랭크 1바퀴째 (흡입 → 압축)':'참조점 <b style="color:#d64545">2번째</b> · 크랭크 2바퀴째 (폭발 → 배기)<br>→ <b>엔진 1사이클</b>(2바퀴) 동안 참조점 2번'}
+  });
+})();
+
+/* 4-1 접지 스위치 장면 */
+(function(){
+  const wire=(d,col='#1d2330',w=4)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  function base(e,sc){
+    let g='';
+    // 배터리
+    g+=`<rect x="20" y="40" width="96" height="56" rx="8" fill="#fff" stroke="#1d2330" stroke-width="3"/>`+svgText(68,76,'배터리',{size:20,bold:1});
+    g+=wire('M116 68 L170 68');
+    // 코일
+    let c='M170 68';for(let i=0;i<5;i++)c+=` c6 -26 22 -26 26 0`;g+=wire(c);g+=svgText(235,34,'코일',{size:20,bold:1});
+    g+=wire('M300 68 L392 68 L392 124');
+    // 측정점
+    const vtxt=sc===0?'약 13V':sc===1?'0V 가까이':'서지 ↑';const vcol=sc===0?'#1d2330':sc===1?CA:RED;
+    g+=`<circle cx="392" cy="68" r="9" fill="${GRN}"/>`+svgText(392,34,'측정점',{size:20,bold:1,col:GRN});
+    g+=`<rect x="420" y="44" width="160" height="48" rx="8" fill="#fff" stroke="${vcol}" stroke-width="3"/>`+svgText(500,77,vtxt,{size:24,bold:1,col:vcol});
+    // ECU 스위치
+    g+=`<rect x="330" y="112" width="250" height="98" rx="10" fill="#f3f5f9" stroke="#9aa3b2" stroke-width="2"/>`+svgText(500,150,'ECU',{size:22,bold:1})+svgText(500,180,sc===1?'스위치 ON':'스위치 OFF',{size:20,bold:1,col:sc===1?GRN:'#5b6475'});
+    g+=`<circle cx="392" cy="128" r="5" fill="#1d2330"/><circle cx="392" cy="188" r="5" fill="#1d2330"/>`;
+    g+=sc===1?wire('M392 128 L392 188'):wire('M392 188 L420 140');
+    g+=wire('M392 188 L392 228');g+=`<path d="M368 228 H416 M376 238 H408 M384 248 H400" stroke="#1d2330" stroke-width="4"/>`+svgText(436,246,'접지',{size:20,bold:1,anchor:'start'});
+    // 전류 흐름
+    if(sc===1){const off=-(e*60)%40;g+=`<path d="M116 68 L170 68 L300 68 L392 68 L392 228" fill="none" stroke="${CB}" stroke-width="5" stroke-dasharray="10 30" stroke-dashoffset="${off}"/>`+svgText(240,112,'전류 →',{size:20,bold:1,col:CB})}
+    if(sc===2){const a=0.5+0.5*Math.sin(e*6);g+=`<path d="M392 68 l-10 -22 l14 6 l-6 -22" stroke="${RED}" stroke-width="4" fill="none" opacity="${a}"/>`}
+    // 작은 파형 (해당 구간 강조)
+    const X=t=>30+t*54,Y=v=>320-v*1.6;
+    const segs=[[[0,13],[2,13]],[[2,13],[2,1],[6,1]],[[6,1],[6,46],[6.3,46],[7,22],[8,15],[10,13]]];
+    g+=svgText(30,262,'측정점 파형',{size:20,bold:1,anchor:'start',col:'#5b6475'});
+    segs.forEach((s,i)=>{g+=`<polyline points="${s.map(([t,v])=>X(t)+','+Y(v)).join(' ')}" fill="none" stroke="${i===sc?vcol:'#c3c9d4'}" stroke-width="${i===sc?5:3}"/>`});
+    return g;
+  }
+  makeScenes({svg:'f_sw',cap:'swCap',dots:'swDots',prev:'swPrev',next:'swNext',play:'swPlay',hint:'swHint',
+    caps:['<b>꺼짐</b> · 스위치가 열려 있어 측정점은 배터리 전압(약 13V)이에요',
+          '<b>켜짐</b> · ECU가 접지를 붙이면 전류가 흐르고 측정점은 0V 가까이 떨어져요<br>인젝터는 이때 연료를 뿜고, 점화코일은 자기장을 모아요',
+          '<b>끄는 순간</b> · 코일이 전류를 계속 흘리려고 높은 전압(서지)을 만들어요<br>점화코일은 이 순간 불꽃이 튀어요'],
+    dur:[10,12,12],draw:[e=>base(e,0),e=>base(e,1),e=>base(e,2)]});
+})();
+
+/* 탭: 지금 보는 장 표시 */
+(function(){const links=[...document.querySelectorAll('#nav a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true})})();
+</script>
+</body>
+</html>
