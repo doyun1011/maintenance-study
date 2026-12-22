@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>냉·난방장치 요약</title>
-<link rel="stylesheet" href="lib/edu.css?v=2612191454">
-<link rel="stylesheet" href="lib/sum.css?v=2612191454">
+<link rel="stylesheet" href="lib/edu.css?v=2612222043">
+<link rel="stylesheet" href="lib/sum.css?v=2612222043">
 <style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
@@ -612,10 +612,10 @@
 <section class="card" id="blankList"></section>
 </div>
 </main>
-<script src="lib/edu.js?v=2612191454"></script>
-<script src="lib/quiz.js?v=2612191454"></script>
-<script src="lib/blank.js?v=2612191454"></script>
-<script src="lib/hvac.js?v=2612191454"></script>
+<script src="lib/edu.js?v=2612222043"></script>
+<script src="lib/quiz.js?v=2612222043"></script>
+<script src="lib/blank.js?v=2612222043"></script>
+<script src="lib/hvac.js?v=2612222043"></script>
 <script>
 /* ---------- 버튼·표시 그림 ---------- */
 const IC=(label,inner,col)=>`<svg viewBox="0 0 48 48" role="img" aria-label="${label}"><rect width="48" height="48" rx="10" fill="#2f3542"/><g fill="none" stroke="${col||'#ffb020'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
@@ -640,8 +640,10 @@ if($('btns'))$('btns').innerHTML=lampHtml(['auto','ac','fr','re','def','rr','ven
 
 /* ---------- 증상 카드 (BKW 와 순서·개수 맞추기) ---------- */
 const DRAIN=`<svg class="fig" style="display:block" viewBox="0 0 360 230" role="img" aria-label="증발기 물 빠지는 길"><text x="180" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2330">옆에서 본 증발기 아래</text><rect x="70" y="40" width="200" height="110" rx="12" fill="#eef4ff" stroke="#1d2330" stroke-width="2"/><rect x="130" y="56" width="60" height="70" rx="4" fill="#dff6fb" stroke="#0b7285" stroke-width="2"/><text x="160" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#0b7285">증발기</text><path d="M110 132 L160 146 L210 132" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M160 146 V196" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="212" r="5" fill="#2563eb"/><text x="176" y="188" font-size="13" font-weight="800" fill="#2563eb">배수 호스 → 차 밑</text><text x="222" y="120" font-size="12" fill="#5b6475">물받이</text><text x="40" y="170" font-size="12" font-weight="800" fill="#d64545">막히면</text><text x="40" y="188" font-size="12" font-weight="800" fill="#d64545">조수석 바닥으로</text></svg>`;
+const AMT=`<div class="two"><span class="lb">냉매 양을 바꿔 보세요</span><button data-am="low">부족</button><button data-am="ok" class="on">정상</button><button data-am="high">너무 많음</button></div><svg class="fig big" id="f_amt" viewBox="0 0 360 330" role="img" aria-label="냉매 양에 따라 응축기 안과 압력이 달라지는 그림"></svg><div class="actl"><button data-pl="f_amt">⏸ 멈춤</button></div><div class="capt" id="c_amt"></div>`;
+const HTR=`<div class="two"><span class="lb">냉각수 양을 바꿔 보세요</span><button data-hm="ok" class="on">정상</button><button data-hm="low">부족</button></div><svg class="fig big" id="f_htr" viewBox="0 0 360 330" role="img" aria-label="냉각수가 모자라면 히터코어가 비는 그림"></svg><div class="actl"><button data-pl="f_htr">⏸ 멈춤</button></div><div class="capt" id="c_htr"></div>`;
 const SYM=[
-{h:'에어컨이 예전만큼 안 시원해요',g:'시원함·바람',lamps:['ac'],see:'바람은 나오는데 전보다 덜 차가워요.',
+{h:'에어컨이 예전만큼 안 시원해요',g:'시원함·바람',lamps:['ac'],pic:AMT,see:'바람은 나오는데 전보다 덜 차가워요.',
  ask:['언제부터예요? 서서히, 아니면 갑자기? <i>→ 서서히면 냉매가 조금씩 새는 쪽, 갑자기면 팬·압축기·파손 쪽부터</i>','서 있을 때만 그래요, 달릴 때도 그래요? <i>→ 서 있을 때만이면 응축기를 식히는 팬을 먼저 봐요</i>','최근에 냉매를 넣었거나 앞 범퍼 쪽을 수리했어요? <i>→ 너무 많이 넣었거나(과충전), 응축기·배관이 다쳤을 수 있어요</i>'],
  why:[['냉매가 모자람','냉매가 적으면 증발기에서 <b>열을 옮길 일꾼이 부족</b>해요. 진동으로 이음새가 풀리거나 <b>O링</b>이 굳으면 조금씩 새요.','<b class="q">어떻게 확인해요?</b>게이지에서 저압·고압이 <b>둘 다 낮고</b>, 사이트글라스에 기포. 새는 곳은 연결부의 <b>기름 흔적</b>, 전자 누설 감지기, 형광액+자외선으로 찾아요. 정확한 양은 <b>회수해서 저울로</b> 확인해요.'],
   ['냉매가 너무 많음','너무 많으면 응축기에서 액체가 될 자리가 줄고 <b>압력이 올라</b> 오히려 덜 시원해요.','<b class="q">어떻게 확인해요?</b>저압·고압이 <b>둘 다 높아요</b>. 다만 응축기 냉각 불량·공기 혼입도 같은 모습이라 게이지만으로 단정하지 않아요. 회수해서 양을 재고 <b>규정량</b>을 넣어요.'],
@@ -663,9 +665,9 @@ const SYM=[
  ord:'필터 → 증발기 온도·핀서모 → 압력 변화 → 팽창밸브·건조기',
  say:'안쪽이 얼었다 녹는 것처럼 보여요. 필터와 온도 센서를 먼저 보고, 냉매 속 수분도 확인할게요.',tip:''},
 {h:'바람이 약해요',g:'시원함·바람',see:'블로워를 최대로 해도 바람이 시원치 않게 나와요.',
- ask:['모든 송풍구가 약해요, 한 곳만 약해요? <i>→ 한 곳이면 문(도어)·덕트, 전부면 필터·블로워</i>','에어컨 필터를 언제 갈았어요? <i>→ 막히면 바람 길이 좁아져요</i>','블로워 소리는 큰데 바람만 약해요? <i>→ 그렇다면 어딘가 막힌 쪽</i>'],
- why:[['에어컨 필터 막힘','필터는 들어오는 공기를 거르는 <b>마스크</b>예요. 먼지·낙엽이 쌓이면 소리만 크고 바람은 약해요.','<b class="q">어디에 있어요?</b>동승석 글러브 박스를 열고 뒤쪽 커버. 교재 교환 주기 12,000km(사용 환경에 따라 더 자주).'],
-  ['블로워 모터·속도 조절 문제','<b>레지스터·파워 TR·MOSFET</b>이 이상하면 모터에 가는 <b>전압</b>이 낮아져요. 모터가 닳으면 전압이 정상이어도 <b>힘이 약해요</b>.','<b class="q">어떻게 확인해요?</b>단수를 바꾸며 <b>모터 양단 전압</b>과 소비 전류를 함께 재요.'],
+ ask:['모든 송풍구가 약해요, 한 곳만 약해요? <i>→ 한 곳이면 문(도어)·덕트, 전부면 필터·블로워</i>','에어컨 필터를 언제 갈았어요? <i>→ 막히면 바람 길이 좁아져요</i>','블로워 소리(웅~)는 평소처럼 나는데 바람만 약해요? <i>→ 모터는 도는데 나오는 공기가 적다는 뜻이라, 공기 길이 막힌 쪽</i>'],
+ why:[['에어컨 필터 막힘','필터는 들어오는 공기를 거르는 <b>마스크</b>예요. 먼지·낙엽이 쌓이면 모터는 단수대로 그대로 돌아서 <b>소리는 그대로</b>인데, 필터를 지나 들어오는 공기가 적어서 <b>바람만 약해져요</b>. 마스크가 막히면 숨이 약해지는 것과 같아요.','<b class="q">어디에 있어요?</b>동승석 글러브 박스를 열고 뒤쪽 커버. 교재 교환 주기 12,000km(사용 환경에 따라 더 자주).'],
+  ['블로워 모터·속도 조절 문제','블로워 모터는 <b>전압이 높을수록 빨리 돌아요</b>(선풍기 단수와 같아요). 속도 조절 부품(<b>레지스터·파워 TR·MOSFET</b>)이 이상하면 모터에 가는 <b>전압</b>이 원래보다 낮아져 느리게 돌고 바람이 약해요. 반대로 모터가 닳거나 뻑뻑하면 <b>전압은 정상인데도</b> 제대로 못 돌아 <b>힘이 약해요</b>.','<b class="q">어떻게 확인해요?</b>단수를 바꾸며 <b>모터 양단 전압</b>(모터 두 단자 사이)을 재요. <b>전압이 낮으면</b> 앞쪽(속도 조절 부품·배선) 문제, <b>전압은 정상인데 바람이 약하면</b> 모터 자체 문제예요. <b>소비 전류</b>도 같이 봐요: 모터가 뻑뻑하면 보통 전류가 늘어요(정상값은 정비지침서와 비교).'],
   ['증발기 막힘·결빙','증발기에 먼지·곰팡이가 끼거나 얼면 바람이 못 지나가요.','<b class="q">어떻게 확인해요?</b>필터를 뺀 자리로 내시경 확인, 한참 켠 뒤에만 약한지 확인.']],
  ord:'필터 → 블로워 전압 → 증발기',
  say:'먼저 필터를 확인해 볼게요. 필터가 괜찮으면 바람을 만드는 모터 쪽을 보겠습니다.',tip:''},
@@ -689,7 +691,7 @@ const SYM=[
   ['히터코어 누설','히터코어 속은 냉각수가 지나가요. 새면 <b>색 있고 끈적한</b> 물이 바닥에 고이고 냉각수가 줄어요. 과열로 이어질 수 있어요.','<b class="q">어떻게 확인해요?</b>냉각수 양, 냉각 계통 압력 시험.']],
  ord:'물 색·끈적임(장갑) → 냉각수 양 → 배수 호스 → 빗물 경로',
  say:'물이 맑으면 에어컨 물 빠지는 길이 막힌 경우가 많고, 끈적하면 냉각수라서 바로 점검해야 해요.',tip:'여름에 차 <b>밑</b>으로 맑은 물이 떨어지는 건 정상일 수 있어요.'},
-{h:'히터를 틀어도 안 따뜻해요',g:'히터·김서림',lamps:['temp'],see:'한참 달려도 미지근하거나 찬 바람이 나와요.',
+{h:'히터를 틀어도 안 따뜻해요',g:'히터·김서림',lamps:['temp'],pic:HTR,see:'한참 달려도 미지근하거나 찬 바람이 나와요.',
  ask:['냉각수 온도계는 올라가요? 경고등은? <i>→ 안 올라가면 정온기, 빨간 경고면 바로 세워야 해요</i>','냉각수를 자주 보충해요? <i>→ 부족하면 히터코어까지 뜨거운 물이 못 가요</i>','출발 직후만 그래요? <i>→ 엔진이 아직 안 데워진 것일 수 있어요</i>'],
  why:[['냉각수 부족','히터는 <b>뜨거운 냉각수</b>로 바람을 데워요. 모자라면 위쪽에 있는 히터코어에 물이 <b>덜 차요</b>.','<b class="q">어떻게 확인해요?</b>식은 뒤 보조 탱크 양, 새는 흔적. 뜨거울 때 캡을 열지 않아요.'],
   ['정온기(서모스탯)가 열린 채 고장','정온기가 계속 열려 있으면 냉각수가 <b>늘 라디에이터에서 식어</b> 뜨거워지지 않아요.','<b class="q">어떻게 확인해요?</b>수온 데이터가 오래 달려도 낮게 머무는지.'],
@@ -726,6 +728,7 @@ $('sym').innerHTML=SYM.map(s=>`<div class="fold"><button aria-expanded="false">"
  <h4>보는 순서</h4><div class="ord">${s.ord}</div>
  ${s.tip?`<div class="key">${s.tip}</div>`:''}
  <h4>이렇게 안내해요</h4><div class="say2">"${s.say}"</div><button class="prt noprint" data-quiz="${s.g}">📝 이 증상 문제 풀기 →</button></div></div>`).join('');
+if(window.hvacAmt)window.hvacAmt();if(window.hvacHtr)window.hvacHtr();
 document.querySelectorAll('.fold>button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.parentNode.classList.toggle('on')));
 
 /* ---------- 백지 노트: 타자로 쓸 때 자동 표시할 단어 (SYM 순서·개수와 같게) ---------- */
@@ -997,7 +1000,7 @@ E('"에어컨을 켜도 바깥 바람 같아요. 딸깍 소리도 없어요." �
 E('냉매가 거의 없을 때 압축기가 안 도는 까닭을 바르게 설명한 것은?',['압력 스위치가 압축기 보호를 위해 멈춰요','냉매가 없으면 배터리가 방전돼요','블로워가 압축기 전원을 가져가요','냉매가 없으면 벨트가 벗겨져요'],'오일이 냉매와 함께 돌아요. 일부러 멈추는 거예요.');
 E('"처음엔 시원한데 한참 달리면 바람이 약해지고, 껐다 켜면 돌아와요." 의심할 것은?',['증발기가 얼어 바람길이 막힘','타이어 편마모','히터코어가 완전히 터짐','배터리 단자 풀림'],'핀서모 센서와 에어컨 필터를 먼저 확인해요. 얼음이 녹으면 바람이 다시 나와요.');
 E('위 증상(한참 뒤 결빙)의 원인이 될 수 있는 것은?',['핀서모가 압축기를 제때 끄지 못함','와이퍼 모터가 힘이 약해져 느리게 움직임','연료 필터를 교환 주기보다 늦게 바꿈','브레이크 패드가 한계선 가까이 닳음'],'에어컨 필터가 막혀도 증발기가 얼기 쉬워요. 냉매 속 수분이 팽창밸브에서 얼면 바람 세기는 그대로이고 온도만 올라가요.');
-E('"블로워 소리는 큰데 바람이 약해요." 가장 먼저 볼 것은?',['에어컨 필터','압축기 클러치 간극','냉매 충전량','점화 플러그'],'바람 길이 막힌 쪽부터 봐요.');
+E('"블로워 소리는 평소처럼 나는데 바람이 약해요." 가장 먼저 볼 것은?',['에어컨 필터','압축기 클러치 간극','냉매 충전량','점화 플러그'],'바람 길이 막힌 쪽부터 봐요.');
 E('"가장 센 단에서만 바람이 나와요."(수동 에어컨) 의심할 것은?',['블로워 레지스터 끊김','에어컨 냉매 부족','핀서모 센서 단선','히터코어 누설'],'최고 단은 저항을 거치지 않아 살아 있어요.');
 E('"모든 단에서 바람이 아예 안 나와요." 점검 순서의 시작으로 알맞은 것은?',['블로워 퓨즈와 모터 전압','냉매 고압·저압 게이지 값','네 바퀴의 휠 밸런스 상태','엔진 실린더의 압축 압력'],'퓨즈 → 모터 전압 → 접지·스위치(자동은 파워 TR) → 모터 순으로 봐요.');
 E('접수할 때 "최근에 앞 범퍼를 수리했어요"가 중요한 까닭은?',['응축기·배관이 다쳤을 수 있어서','타이어가 닳았을 수 있어서','연료가 적게 남았을 수 있어서','와이퍼가 휘었을 수 있어서'],'응축기는 범퍼 바로 뒤에 있어요.');

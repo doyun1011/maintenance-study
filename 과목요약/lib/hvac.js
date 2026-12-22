@@ -306,6 +306,93 @@ function drawGauge(s){
 player('f_gauge',drawGauge);
 pick('gg',v=>{GS=v;$('ggInfo').innerHTML=GG[v][2]});if($('ggInfo'))$('ggInfo').innerHTML=GG.ok[2];
 
+/* ===================== 10-2. 냉매 양: 응축기 안이 이렇게 달라요 (어드바이저 카드) ===================== */
+const AM={low:{f:.08,p:[.18,.22],c:'<b class="pn">냉매 부족</b><br>액체로 채워진 자리가 거의 없고, 돌 냉매 자체가 적어요. <b>저압·고압이 둘 다 낮고</b> 덜 시원해요. 사이트글라스에 기포가 보여요.'},
+ ok:{f:.3,p:[.42,.5],c:'<b class="pn">정상</b><br>응축기 위쪽은 기체(열을 버리는 곳), 아래쪽 조금은 액체예요. 열 버릴 면적이 충분해서 압력이 초록 구간에 있어요.'},
+ high:{f:.78,p:[.72,.82],c:'<b class="pn">냉매가 너무 많음</b><br>응축기 안에 <b>액체가 꽉 차서</b> 기체가 열을 버릴 자리가 줄어요. 열을 못 버리니 <b>저압·고압이 둘 다 높아지고</b> 오히려 덜 시원해요. (응축기 막힘·공기 혼입도 같은 모습이라 회수해서 양을 재요)'}};
+let AS='ok',AF=.3,AP=[.42,.5];
+function drawAmt(s){
+  const G=AM[AS];AF+=(G.f-AF)*.06;AP[0]+=(G.p[0]-AP[0])*.06;AP[1]+=(G.p[1]-AP[1])*.06;
+  const X=44,Y=58,W=160,H=190,gh=H*(1-AF),lh=H*AF;let g='';
+  g+=T(X+W/2,26,'응축기 안쪽 (옆에서 본 모습)',INK,15);
+  g+=`<rect x="${X}" y="${Y}" width="${W}" height="${gh.toFixed(1)}" fill="#fde2d8"/>`;
+  g+=`<rect x="${X}" y="${(Y+gh).toFixed(1)}" width="${W}" height="${lh.toFixed(1)}" fill="#fbd38d"/>`;
+  for(let i=1;i<9;i++)g+=line(X+4,Y+i*H/9,X+W-4,Y+i*H/9,'#ffffff',2.2);
+  g+=box(X,Y,W,H,INK,'none',6,3);
+  // 기체 점(위에서 아래로 천천히) / 액체 점(아래에서 모여 있음)
+  let gd='',ld='';
+  for(let k=0;k<14;k++){const col=k%5,x=X+16+col*34,t=((s*.12+k*.173+col*.31)%1),y=Y+8+t*(gh-14);
+    if(gh>26&&y<Y+gh-6)gd+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="4.2"/>`}
+  for(let k=0;k<12;k++){const col=k%5,x=X+16+col*34+Math.sin(s*.8+k)*3,row=Math.floor(k/5),y=Y+H-12-row*18+Math.cos(s*.7+k)*2;
+    if(lh>(Y+H-y)+4)ld+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2"/>`}
+  g+=`<g fill="${RED}">${gd}</g><g fill="${BLUE}">${ld}</g>`;
+  // 들어오는 곳 / 나가는 곳
+  g+=line(X+W/2,Y-18,X+W/2,Y,RED,5)+TL(X+W/2-10,Y-6,'뜨거운 기체 입구',RED,12,'end');
+  g+=line(X+W/2,Y+H,X+W/2,Y+H+18,BLUE,5)+TL(X+W/2,Y+H+34,'액체로 나가요',BLUE,12);
+  // 열 버리는 화살표: 기체 구간 높이에 비례
+  const n=Math.max(0,Math.round(gh/H*6));
+  for(let i=0;i<n;i++){const yy=Y+18+i*(gh-30)/Math.max(1,n-1||1);const sh=Math.sin(s*1.6+i)*3;
+    g+=svgArrowH(X-2+sh,yy,-34,ORG,3)}
+  g+=TL(X-30,Y+H+54,'← 바깥바람에 열을 버려요',ORG,12,'start');
+  // 영역 이름
+  if(gh>36)g+=TL(X+W/2,Y+gh/2+4,'기체: 열을 버리는 곳',RED,13);
+  if(lh>36)g+=TL(X+W/2,Y+gh+lh/2+4,'액체: 꽉 찬 자리',BLUE,13);
+  // 압력 막대 2개
+  const bar=(x,v,col,t)=>{const bh=150,by=Y+10;let b='';
+    b+=box(x,by,30,bh,INK,'#fff',5,2.5);
+    b+=`<rect x="${x+2}" y="${(by+bh*(1-.58)).toFixed(1)}" width="26" height="${(bh*.24).toFixed(1)}" fill="#bbf7d0"/>`;
+    const hh=bh*clamp(v,.03,1);b+=`<rect x="${x+2}" y="${(by+bh-hh).toFixed(1)}" width="26" height="${(hh-2).toFixed(1)}" rx="3" fill="${col}"/>`;
+    b+=T(x+15,by+bh+22,t,col,14);return b};
+  g+=bar(232,AP[0],BLUE,'저압')+bar(288,AP[1],RED,'고압');
+  g+=TL(274,Y-2,'압력',INK,13)+TL(274,Y+14,'(초록 = 정상)','#16a34a',11);
+  return g;
+}
+function initAmt(){if(!$('f_amt')||$('f_amt').dataset.on)return;$('f_amt').dataset.on=1;
+  player('f_amt',drawAmt);
+  pick('am',v=>{AS=v;$('c_amt').innerHTML=AM[v].c});$('c_amt').innerHTML=AM.ok.c}
+window.hvacAmt=initAmt;
+
+/* ===================== 10-3. 히터: 냉각수가 모자라면 (어드바이저 카드) ===================== */
+const HM={ok:{h:.96,t:.7,r:1,w:'따뜻한 바람',c:'<b class="pn">정상</b><br>냉각수가 가득 차서, 엔진에서 데워진 물이 가장 높은 곳(히터코어)까지 올라와요. 그 열로 바람이 데워져요.'},
+ low:{h:.2,t:.18,r:.42,w:'미지근한 바람',c:'<b class="pn">냉각수 부족</b><br>물이 모자라면 <b>가장 높은 곳인 히터코어부터 비어요</b>. 윗부분이 공기로 차서 뜨거운 물이 덜 닿고, 바람이 잘 안 데워져요. 보조 탱크 수위가 MIN 아래예요. 줄어든 물은 어딘가로 새고 있다는 뜻이라 새는 곳을 찾아야 하고, 계속 타면 과열 위험도 있어요.'}};
+let HS2='ok',HF2=.96,HT2=.7,HR2=1;
+function trunc(p,len){const o=[p[0]];let L=0;for(let i=1;i<p.length;i++){const s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(L+s<=len){o.push(p[i]);L+=s}else{const f=(len-L)/s;o.push([p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f]);break}}return o}
+function drawHtr(s){
+  const G=HM[HS2];HF2+=(G.h-HF2)*.06;HT2+=(G.t-HT2)*.06;HR2+=(G.r-HR2)*.06;let g='';
+  g+=T(180,16,'냉각수가 도는 길 (옆에서 본 모습)',INK,15);
+  const sup=[[90,200],[90,100],[190,100]],ret=[[330,100],[346,100],[346,304],[90,304],[90,280]];
+  g+=track(sup,RED,9,.22)+track(ret,BLUE,9,.18);
+  // 히터코어
+  const cx=190,cy=66,cw=140,ch=68,lh=ch*HF2;
+  g+=`<rect x="${cx}" y="${cy}" width="${cw}" height="${(ch-lh).toFixed(1)}" fill="#eef2f7"/><rect x="${cx}" y="${(cy+ch-lh).toFixed(1)}" width="${cw}" height="${lh.toFixed(1)}" fill="#fdba74"/>`;
+  for(let i=1;i<7;i++)g+=line(cx+i*cw/7,cy+4,cx+i*cw/7,cy+ch-4,'#ffffff',2);
+  g+=box(cx,cy,cw,ch,INK,'none',6,3);
+  if(HF2<.9)g+=TL(cx+cw/2,cy+20,'공기',GRY,13);
+  g+=TL(cx+cw/2,cy+ch+18,'히터코어 (대시보드 속 · 제일 높은 곳)',INK,11.5);
+  // 바람
+  const warm=HF2>.6,wc=warm?ORG:'#7aa7d9';
+  for(let i=0;i<3;i++){const x=cx+28+i*42,y1=cy-4,y2=cy-24-(warm?4:0);g+=line(x,y1,x,y2+8,wc,3.5)+`<path d="M${x} ${y2} L${x-7} ${y2+10} L${x+7} ${y2+10}Z" fill="${wc}"/>`}
+  g+=TL(cx+cw/2,cy-34,'실내로 나오는 바람: '+G.w,warm?ORG:'#3b6fb0',12.5);
+  // 엔진
+  g+=box(30,200,120,80,INK,'#fee2e2',8,3)+T(90,236,'엔진',INK,16)+T(90,258,'열을 만들어요',RED,12);
+  // 보조 탱크
+  const tx=176,ty=216,tw=56,th=72,wh=th*HT2;
+  g+=`<rect x="${tx}" y="${(ty+th-wh).toFixed(1)}" width="${tw}" height="${wh.toFixed(1)}" fill="#bfdbfe"/>`+box(tx,ty,tw,th,INK,'none',6,3);
+  g+=line(tx,ty+th*.2,tx+tw,ty+th*.2,GRN,2,'5 4')+line(tx,ty+th*.78,tx+tw,ty+th*.78,RED,2,'5 4');
+  g+=TL(tx+tw+6,ty+th*.2+4,'MAX',GRN,11,'start')+TL(tx+tw+6,ty+th*.78+4,'MIN',RED,11,'start')+TL(tx+tw/2,ty-8,'보조 탱크',INK,12);
+  g+=line(150,252,tx,252,BLUE,4);
+  // 흐름 점
+  g+=dots(trunc(sup,HR2*polyLen(sup)),RED,s*34,HR2<.8?30:20,3.8);
+  g+=dots(ret,BLUE,s*34*(.4+.6*HR2),HR2<.8?46:22,3.8);
+  // 공기 방울(부족할 때 윗부분)
+  if(HF2<.9){for(let k=0;k<4;k++){const t=((s*.15+k*.27)%1);g+=circ(cx+22+k*32,cy+ch*.1+Math.sin(s+k)*2+t*6,4,GRY,'#fff',1.8)}}
+  return g;
+}
+function initHtr(){if(!$('f_htr')||$('f_htr').dataset.on)return;$('f_htr').dataset.on=1;
+  player('f_htr',drawHtr);
+  pick('hm',v=>{HS2=v;$('c_htr').innerHTML=HM[v].c});$('c_htr').innerHTML=HM.ok.c}
+window.hvacHtr=initHtr;
+
 /* ===================== 11. 기체 / 액체 충전 ===================== */
 let LIQ=false;
 function drawCharge(s){
