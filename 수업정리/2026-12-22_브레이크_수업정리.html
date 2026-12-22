@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12-22 브레이크 하루 정리 </title>
+<style>
+  :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--bg:#f3f5f9;--main:#1d4ed8;--soft:#eff4ff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px;overflow:hidden}
+  .home{position:fixed;inset:0;overflow:auto;padding:22px 16px 40px;-webkit-overflow-scrolling:touch}
+  .home .in{max-width:640px;margin:0 auto}
+  .date{color:var(--sub);font-size:14px;font-weight:600}
+  h1{font-size:28px;margin:2px 0 6px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 18px}
+  .cd{position:relative;display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:18px 18px 18px 18px;margin:0 0 12px;color:#fff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s}
+  .cd:active{transform:scale(.975)}
+  .cd .no{font-size:13px;opacity:.85;font-weight:700}
+  .cd b{display:block;font-size:20px;margin:2px 0 2px}
+  .cd span{display:block;font-size:14px;opacity:.92;padding-right:34px}
+  .cd .go{position:absolute;right:16px;bottom:10px;font-size:22px;opacity:.9}
+  .c1{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+  .c2{background:linear-gradient(135deg,#d97706,#b45309)}
+  .c3{background:linear-gradient(135deg,#dc2626,#991b1b)}
+  .c4{background:linear-gradient(135deg,#16a34a,#166534)}
+  .c5{background:linear-gradient(135deg,#6b7280,#374151)}
+  .ov{position:fixed;inset:0;background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;z-index:10;visibility:hidden}
+  .ov.on{transform:none;visibility:visible}
+  .ov.off{visibility:visible}
+  .tb{flex:none;height:52px;padding-top:env(safe-area-inset-top);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding-left:6px;padding-right:6px}
+  .tb button{flex:none;border:0;background:none;color:var(--main);font-size:17px;padding:8px 10px;border-radius:10px}
+  .tb button:active{background:var(--soft)}
+  .tb .tt{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb .nv{display:flex}
+  .tb .nv button[disabled]{opacity:.25}
+  .ov iframe{flex:1;width:100%;border:0;background:var(--bg)}
+  .ld{position:absolute;left:0;right:0;top:52px;height:3px;background:var(--main);transform-origin:left;transform:scaleX(0);transition:transform .6s}
+</style>
+</head>
+<body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<div class="home"><div class="in">
+  <div class="date">12월 22일 화요일</div>
+  <h1>브레이크 하루 정리</h1>
+  <p class="lead">카드를 누르면 화면이 옆에서 밀려 들어와요. 왼쪽 위 「목록」으로 돌아와요.</p>
+  <div id="list"></div>
+</div></div>
+<div class="ov" id="ov">
+  <div class="tb"><button id="bk">‹ 목록</button><div class="tt" id="tt"></div><div class="nv"><button id="pv" aria-label="이전 자료">◀</button><button id="nx" aria-label="다음 자료">▶</button></div></div>
+  <div class="ld" id="ld"></div>
+  <iframe id="fr" title="자료"></iframe>
+</div>
+<script>
+var T=[
+ {c:'c1',t:'파스칼의 원리',u:'브레이크_파스칼_애니.html',d:'주사기 비유, 교재 04번 계산'},
+ {c:'c2',t:'브레이크는 힘을 어떻게 키울까',u:'브레이크_힘키우기_애니.html',d:'지렛대 → 부스터 → 텐덤 마스터 실린더'},
+ {c:'c3',t:'ABS와 공기 브레이크',u:'브레이크_ABS_공기식_애니.html',d:'HCU, 증압·보압·감압, EBD'},
+ {c:'c4',t:'전기차 브레이크 AHB',u:'브레이크_전기차_AHB_애니.html',d:'회생제동 협조제어, 밸브 움직임'},
+ {c:'c5',t:'마스터 실린더·부스터 분해 실습',u:'브레이크_마스터실린더_실습.html',d:'너트 4개, 부품 이름, 피스톤 사진'}
+];
+var list=document.getElementById('list'),ov=document.getElementById('ov'),fr=document.getElementById('fr'),cur=-1;
+T.forEach(function(t,i){
+  var b=document.createElement('button');b.className='cd '+t.c;
+  b.innerHTML='<div class="no">'+(i+1)+' / '+T.length+'</div><b>'+t.t+'</b><span>'+t.d+'</span><i class="go">›</i>';
+  b.onclick=function(){open(i,true)};list.appendChild(b);
+});
+function load(i){
+  cur=i;var t=T[i];
+  document.getElementById('tt').textContent=(i+1)+'. '+t.t;
+  document.getElementById('pv').disabled=i==0;document.getElementById('nx').disabled=i==T.length-1;
+  var ld=document.getElementById('ld');ld.style.transition='none';ld.style.transform='scaleX(0)';void ld.offsetWidth;ld.style.transition='';ld.style.transform='scaleX(.85)';
+  fr.onload=function(){ld.style.transform='scaleX(1)';setTimeout(function(){ld.style.transition='none';ld.style.transform='scaleX(0)'},400)};
+  fr.src=t.u;
+}
+function open(i,push){
+  load(i);ov.classList.add('on');
+  if(push)history.pushState({o:i},'','#'+(i+1));
+}
+function close(fromPop){
+  ov.classList.remove('on');
+  if(!fromPop&&history.state&&history.state.o!==undefined)history.back();
+  setTimeout(function(){if(!ov.classList.contains('on'))fr.src='about:blank'},350);
+}
+document.getElementById('bk').onclick=function(){close(false)};
+document.getElementById('pv').onclick=function(){if(cur>0){load(cur-1);history.replaceState({o:cur},'','#'+(cur+1))}};
+document.getElementById('nx').onclick=function(){if(cur<T.length-1){load(cur+1);history.replaceState({o:cur},'','#'+(cur+1))}};
+addEventListener('popstate',function(e){if(e.state&&e.state.o!==undefined){open(e.state.o,false)}else close(true)});
+var h=parseInt(location.hash.slice(1));
+if(h>=1&&h<=T.length){history.replaceState(null,'',location.pathname);open(h-1,true)}
+</script>
+</body>
+</html>

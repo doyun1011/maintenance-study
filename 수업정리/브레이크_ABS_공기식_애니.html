@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABS 모듈(HCU)과 공기 브레이크 (움직이는 설명)</title>
+<style>
+  :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--bg:#f8f9fb;--main:#1d4ed8;--soft:#eff4ff;--warn:#b45309;--warnbg:#fff7e6;--ok:#15803d;--okbg:#ecfdf3;--bad:#b91c1c;--badbg:#fef2f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:22px;margin:8px 0 6px}
+  h3{font-size:19px;margin:22px 0 8px;padding:8px 12px;background:var(--ink);color:#fff;border-radius:10px}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .big{font-size:19px;font-weight:700;text-align:center;background:var(--soft);border-radius:10px;padding:10px;margin:10px 0}
+  .row{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+  .n{flex:none;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;line-height:28px;font-size:14px}
+  .warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .bad{background:var(--badbg);border-left:4px solid var(--bad);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .good{background:var(--okbg);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px;margin:8px 0}
+  svg{width:100%;height:auto;display:block}
+  svg.cl{cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{background:#f3f4f6}
+  button.t{font-size:16px;padding:10px 14px;border:0;border-radius:10px;background:var(--main);color:#fff;margin:4px 6px 4px 0}
+  button.g{background:#e5e7eb;color:var(--ink)}
+  .sub{color:var(--sub);font-size:14px}
+  .bar{text-align:center;margin:6px 0 0}
+  a{color:var(--main)}
+  img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .chips span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:15px}
+  .chips b{color:var(--sub)}
+  .vb{position:relative;height:26px;border-radius:13px;margin:26px 4px 6px;background:linear-gradient(90deg,#fca5a5 0,#fca5a5 28.5%,#86efac 28.5%,#86efac 78.5%,#fca5a5 78.5%)}
+  .vb i{position:absolute;top:-8px;width:6px;height:42px;background:var(--ink);border-radius:3px;margin-left:-3px;transition:left .15s}
+  .vl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:0 4px}
+  input[type=range]{width:100%}
+  td:first-child{width:34%}
+  .stg{border-radius:10px;padding:8px 10px;border:2px solid transparent;margin:6px 0}
+  .stg.on{background:#f8fafc;border-color:var(--c)}
+  .n.c1{background:#1d4ed8}.n.c2{background:#d97706}.n.c3{background:#15803d}.n.c4{background:#6b7280}
+  .lamp{display:inline-block;padding:4px 10px;border-radius:8px;background:#e5e7eb;color:#9ca3af;font-size:15px;margin:2px 4px}
+  .lamp.on{background:#fde68a;color:#92400e;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ABS 모듈과 공기 브레이크</h1>
+  <p class="lead">12-22 수업 정리. 그림을 누르면 멈추고, 다시 누르면 계속 움직여요. 사진 속 글자는 쌤이 보여 주신 교재·화면 기준이에요.</p>
+
+  <h3>1부. ABS 모듈 (HCU)</h3>
+
+  <div class="card">
+    <h2>① ABS 모듈이 뭐예요?</h2>
+    <div class="big">HCU = 하이드로닉 컨트롤 유닛 (Hydraulic Control Unit)</div>
+    <div class="row"><span class="n">1</span><div>브레이크 유압(액체의 압력)을 바퀴마다 <b>올리고·유지하고·줄이는</b> 장치예요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>HCU 탈착(떼고 다시 장착)은 시험에 나와요.</b> 쌤: "탈착 연습을 꼭 하세요"</div></div>
+    <table>
+      <tr><th>부품</th><th>하는 일</th></tr>
+      <tr><td>펌프 모터</td><td><b>펌프를 돌려요.</b> ABS에는 펌프를 돌릴 벨트가 없어서 모터가 필요해요.</td></tr>
+      <tr><td>NO 밸브 ×4<br><span class="sub">Normal Open Solenoid Valve</span></td><td>평소 <b>열림</b>. 전기를 주면 닫혀요.</td></tr>
+      <tr><td>NC 밸브 ×4<br><span class="sub">Normal Close Solenoid Valve</span></td><td>평소 <b>닫힘</b>. 전기를 주면 열려요.</td></tr>
+      <tr><td>어큐뮬레이터<br><span class="sub">LPA 저압 · HPA 고압</span></td><td>압력을 <b>잠깐 모아 두는</b> 통(축압기)</td></tr>
+      <tr><td>ABS ECU<br><span class="sub">Electronic Control Unit</span></td><td>센서를 보고 밸브·모터를 움직이는 컴퓨터</td></tr>
+      <tr><td>휠 스피드 센서 ×4<br><span class="sub">WSS</span></td><td>바퀴 속도를 알려 줘요.</td></tr>
+    </table>
+    <p class="sub">밸브가 8개(4+4)인 건 바퀴가 4개라서예요(교재 기준).</p>
+  </div>
+
+  <div class="card">
+    <h2>② 어큐뮬레이터(축압기) = 압력을 모아 두는 통</h2>
+    <svg id="ac" viewBox="0 0 360 200" class="cl" role="img" aria-label="압력이 들어오면 피스톤이 내려가 압력이 쌓이고, 필요할 때 내보내는 그림">
+      <rect x="110" y="20" width="60" height="140" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="ac_f" x="111" y="100" width="58" height="59" fill="#bcd4ff"/>
+      <rect id="ac_p" x="111" y="90" width="58" height="10" fill="#1f2937"/>
+      <path id="ac_s" d="" fill="none" stroke="#6b7280" stroke-width="3"/>
+      <line x1="140" y1="160" x2="140" y2="190" stroke="#1d4ed8" stroke-width="8" id="ac_in"/>
+      <polygon id="ac_ah" points="140,176 128,158 152,158" fill="#1d4ed8"/>
+      <text id="ac_m" x="270" y="95" text-anchor="middle" font-size="18" fill="#1f2937">충전 중</text>
+      <text x="270" y="124" text-anchor="middle" font-size="15" fill="#6b7280">(압력이 쌓여요)</text>
+      <text x="140" y="14" text-anchor="middle" font-size="15" fill="#6b7280">피스톤</text>
+    </svg>
+    <div class="bar"><button class="t" id="ac_b">⏸ 멈추기</button></div>
+    <div class="row"><span class="n">1</span><div>압력이 들어오면 피스톤이 <b>내려가며</b> 압력이 쌓여요. 이게 <b>충전</b>이에요.</div></div>
+    <div class="row"><span class="n">2</span><div>필요할 때 쓰면 피스톤이 올라오며 내보내요. 이게 <b>방전</b>이에요.</div></div>
+    <table>
+      <tr><th>저장하는 것</th><th>이름</th></tr>
+      <tr><td>압력</td><td><b>축압기</b> (어큐뮬레이터)</td></tr>
+      <tr><td>전기 (잠깐, 적게)</td><td><b>축전기</b> (콘덴서)</td></tr>
+      <tr><td>전기 (많이)</td><td><b>축전지</b> (배터리)</td></tr>
+    </table>
+    <p class="sub">LPA의 L은 Low(낮은), 저압이에요. 반대는 High(높은), 고압(HPA). 에어컨(어큐뮬레이터)과 전기차에도 있어요.</p>
+  </div>
+
+  <div class="card">
+    <h2>③ 증압 · 보압 · 감압: 직접 눌러 보기 (한 바퀴만)</h2>
+    <p class="sub">바퀴 하나만 그렸어요. 선이 움직이는 쪽으로 유압이 흘러요.</p>
+    <svg id="ab" viewBox="0 0 360 270" role="img" aria-label="증압, 보압, 감압 모드에서 밸브가 열리고 닫히며 유압이 흐르는 그림">
+      <rect x="10" y="10" width="120" height="40" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="70" y="35" text-anchor="middle" font-size="15">마스터 실린더</text>
+      <g fill="none" stroke="#dbe7ff" stroke-width="7">
+        <path d="M65,50 V100 H230 V200"/>
+        <path d="M230,200 V160 H258 M328,160 H333 V200"/>
+        <path d="M315,240 V256 H65 V236"/>
+        <path d="M65,196 V60"/>
+      </g>
+      <path id="ab_p1" d="M65,50 V100 H230 V200" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+      <path id="ab_p2" d="M230,200 V160 H258 M328,160 H333 V200" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+      <path id="ab_p3" d="M315,240 V256 H65 V236" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+      <path id="ab_p4" d="M65,196 V60" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+      <rect id="ab_no" x="110" y="84" width="70" height="32" rx="6" fill="#86efac" stroke="#1f2937" stroke-width="2"/>
+      <text x="145" y="104" text-anchor="middle" font-size="14">NO 열림</text>
+      <text id="ab_not" x="145" y="76" text-anchor="middle" font-size="14" fill="#6b7280">NO 밸브</text>
+      <rect id="ab_nc" x="258" y="146" width="70" height="28" rx="6" fill="#fca5a5" stroke="#1f2937" stroke-width="2"/>
+      <text id="ab_nct" x="293" y="165" text-anchor="middle" font-size="13">NC 닫힘</text>
+      <text x="293" y="138" text-anchor="middle" font-size="14" fill="#6b7280">NC 밸브</text>
+      <rect x="180" y="200" width="100" height="36" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="230" y="223" text-anchor="middle" font-size="15">캘리퍼</text>
+      <rect id="ab_pb" x="182" y="202" width="40" height="32" fill="#b91c1c" opacity="0.5"/>
+      <rect x="285" y="200" width="60" height="38" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="315" y="223" text-anchor="middle" font-size="15">LPA</text>
+      <circle cx="65" cy="216" r="22" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <line id="ab_pump" x1="65" y1="216" x2="65" y2="198" stroke="#1f2937" stroke-width="3"/>
+      <text x="65" y="262" text-anchor="middle" font-size="14" fill="#6b7280">펌프(모터가 돌려요)</text>
+      <text x="215" y="268" text-anchor="middle" font-size="14" fill="#6b7280" id="ab_pt">캘리퍼 압력(붉은 칸)</text>
+    </svg>
+    <div class="bar"><button class="t" id="ab_up">증압</button><button class="t g" id="ab_hold">보압</button><button class="t g" id="ab_dn">감압</button></div>
+    <div class="big" id="ab_msg">평소 브레이크: 밸브에 전기를 안 줘요 → 유압이 그냥 지나가요</div>
+    <table>
+      <tr><th>모드</th><th>밸브 상태</th><th>결과</th></tr>
+      <tr><td>증압</td><td>NO 열림 · NC 닫힘<br><span class="sub">(전기 안 줌)</span></td><td>유압이 캘리퍼로 가요</td></tr>
+      <tr><td>보압</td><td>NO 닫힘 · NC 닫힘<br><span class="sub">(NO에만 전기)</span></td><td>압력이 갇혀서 그대로</td></tr>
+      <tr><td>감압</td><td>NO 닫힘 · NC 열림<br><span class="sub">(둘 다 전기)</span></td><td>캘리퍼 유압이 LPA로 빠져요</td></tr>
+    </table>
+    <p class="sub">NC 밸브 예: 인젝터는 평소 닫혀 있다가 전기를 받으면 열려서 연료를 쏴요. 바퀴마다 따로 조절해요.</p>
+  </div>
+
+  <div class="card">
+    <h2>④ 배터리 전압을 계속 지켜봐요</h2>
+    <p class="sub">ABS는 모터를 돌려서 전기를 많이 쓰니까 전압이 너무 높거나 낮으면 멈춰요. 슬라이더로 해 보세요.</p>
+    <input id="v" type="range" min="6" max="20" step="0.5" value="13.5" aria-label="배터리 전압">
+    <div class="vb"><i id="vm"></i></div>
+    <div class="vl"><span>6V</span><span>10V</span><span>17V</span><span>20V</span></div>
+    <div class="big" id="vt">13.5V → 정상</div>
+    <div class="bar">ABS 경고등 <span class="lamp" id="l1">ABS</span> 충전(발전기) 경고등 <span class="lamp" id="l2">충전</span></div>
+    <div class="bad"><b>과전압: 17V 이상(17±0.5V)이 계속되면</b><br>ABS ECU가 밸브 릴레이를 끄고 <b>시스템을 멈춰요.</b> ABS 경고등과 <b>발전기 경고등이 같이</b> 켜져요. 정상 전압이 되면 점검 뒤 복귀해요.<br><span class="sub">원인: 발전기 전압 조정기 문제 (전기를 너무 많이 만들어요)</span></div>
+    <div class="warn"><b>저전압: 10V 이하면</b><br><b>ABS 제어가 금지</b>되고 경고등이 켜져요. 정상 전압이 되면 경고등이 꺼지고 복귀해요.</div>
+    <p class="sub">자기진단 때 "배터리 전압 이상"이 잠깐 뜨는 건 흔해요. 실습 차는 배터리가 약해서요. (쌤: 넘어가도 돼요)</p>
+  </div>
+
+  <div class="card">
+    <h2>⑤ 시동 걸고 출발하면 펌프 모터를 시험해요</h2>
+    <div class="big">IGN ON(시동 키 ON) 뒤 처음 12km/h가 되면 → 모터 릴레이를 잠깐 ON</div>
+    <div class="row"><span class="n">1</span><div>펌프 모터가 돌아가는지 <b>순간적으로</b> 시험해요.</div></div>
+    <div class="row"><span class="n">2</span><div>그래서 출발할 때 <b>"우웅" 소리가 잠깐</b> 날 수 있어요. 고장이 아니에요.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>⑥ P밸브와 EBD: 왜 뒤 압력을 늦출까?</h2>
+    <div class="big">밟으면 무게가 앞으로 쏠려요 → 뒷바퀴가 가벼워져요 → 뒤 압력을 늦춰야 같이 서요</div>
+    <svg id="wt" class="cl" viewBox="0 0 360 190" role="img" aria-label="브레이크를 밟으면 차 무게가 앞바퀴로 쏠리고 뒷바퀴가 가벼워지는 그림">
+      <line x1="10" y1="150" x2="350" y2="150" stroke="#9ca3af" stroke-width="3"/>
+      <g id="wt_car">
+        <rect x="70" y="82" width="220" height="44" rx="14" fill="#fff" stroke="#1f2937" stroke-width="3"/>
+        <rect x="150" y="60" width="90" height="26" rx="8" fill="#fff" stroke="#1f2937" stroke-width="3"/>
+      </g>
+      <circle cx="110" cy="132" r="18" fill="#6b7280"/><circle cx="250" cy="132" r="18" fill="#6b7280"/>
+      <text x="110" y="180" text-anchor="middle" font-size="15">뒷바퀴</text>
+      <text x="250" y="180" text-anchor="middle" font-size="15">앞바퀴</text>
+      <line id="wt_ra" x1="110" y1="10" x2="110" y2="40" stroke="#1d4ed8" stroke-width="6"/><polygon id="wt_rh" points="110,50 101,36 119,36" fill="#1d4ed8"/>
+      <line id="wt_fa" x1="250" y1="10" x2="250" y2="40" stroke="#1d4ed8" stroke-width="6"/><polygon id="wt_fh" points="250,50 241,36 259,36" fill="#1d4ed8"/>
+      <text id="wt_t" x="180" y="108" text-anchor="middle" font-size="14" fill="#6b7280"></text>
+    </svg>
+    <svg id="sp" class="cl" viewBox="0 0 360 230" role="img" aria-label="P밸브나 EBD가 없으면 뒷바퀴가 먼저 잠겨 차가 돌고, 있으면 똑바로 서는 그림">
+      <line x1="180" y1="10" x2="180" y2="220" stroke="#d1d5db" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="90" y="22" text-anchor="middle" font-size="15" fill="#b91c1c">P밸브·EBD 없음</text>
+      <text x="270" y="22" text-anchor="middle" font-size="15" fill="#15803d">P밸브·EBD 있음</text>
+      <g id="sp_a"><rect x="-20" y="-40" width="40" height="80" rx="10" fill="#fff" stroke="#1f2937" stroke-width="3"/>
+        <rect x="-16" y="22" width="32" height="12" rx="3" fill="#bfdbfe"/>
+        <rect x="-26" y="-34" width="8" height="18" rx="2" fill="#6b7280" id="sp_a1"/><rect x="18" y="-34" width="8" height="18" rx="2" fill="#6b7280" id="sp_a2"/></g>
+      <g id="sp_b"><rect x="-20" y="-40" width="40" height="80" rx="10" fill="#fff" stroke="#1f2937" stroke-width="3"/>
+        <rect x="-16" y="22" width="32" height="12" rx="3" fill="#bfdbfe"/>
+        <rect x="-26" y="-34" width="8" height="18" rx="2" fill="#6b7280"/><rect x="18" y="-34" width="8" height="18" rx="2" fill="#6b7280"/></g>
+      <text x="90" y="212" text-anchor="middle" font-size="14">뒷바퀴가 먼저 잠겨서</text><text x="90" y="228" text-anchor="middle" font-size="14">차가 돌아요</text>
+      <text x="270" y="212" text-anchor="middle" font-size="14">뒤 압력을 늦춰서</text><text x="270" y="228" text-anchor="middle" font-size="14">똑바로 서요</text>
+    </svg>
+    <div class="bar"><button class="t" id="e1">⏸ 멈추기</button></div>
+    <div class="row"><span class="n">1</span><div><b>P밸브</b>(프로포셔닝 밸브)는 압력을 <b>올리지 못하고 늦추기만</b> 해요. 그래서 펌프(모터)가 필요 없어요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>EBD</b>(Electronic Brake-force Distribution, 전자식 제동력 분배)는 P밸브를 <b>전자적으로 바꾼 것</b>이에요. ABS 모터와 상관없는 <b>프로그램 하나</b>예요.</div></div>
+    <div class="row"><span class="n">3</span><div>그래서 모터가 고장 나거나 전압이 낮아도 EBD는 <b>계속 동작</b>해요. (안 그러면 차가 돌아요) 이때 EBD 경고등은 안 켜질 수 있어요.</div></div>
+  </div>
+
+  <h3>2부. 공기 브레이크 (화물차)</h3>
+
+  <div class="card">
+    <h2>⑦ 마스터 실린더가 없어요: 공기로 챔버를 밀어요</h2>
+    <p class="sub">쌤: 요즘 시험에는 많이 안 나와서 질문이 들어와 가볍게 설명하셨어요.</p>
+    <svg id="ar" viewBox="0 0 360 285" class="cl" role="img" aria-label="브레이크를 밟으면 에어탱크의 공기가 브레이크 밸브를 지나 챔버로 들어가 슈를 드럼에 붙이는 그림">
+      <rect x="10" y="30" width="90" height="50" rx="14" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="55" y="60" text-anchor="middle" font-size="15">에어탱크</text>
+      <g fill="none" stroke="#dbe7ff" stroke-width="7">
+        <path d="M100,55 H120"/><path d="M200,55 H290 V80"/><path d="M160,70 V112"/>
+      </g>
+      <g id="ar_pedal"><rect x="130" y="8" width="60" height="16" rx="5" fill="#6b7280"/><text x="160" y="21" text-anchor="middle" font-size="13" fill="#fff">페달</text></g>
+      <rect x="120" y="34" width="80" height="36" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="160" y="50" text-anchor="middle" font-size="12">브레이크</text><text x="160" y="64" text-anchor="middle" font-size="12">밸브</text>
+      <text x="160" y="128" text-anchor="middle" font-size="13" fill="#6b7280">배출구</text>
+      <rect x="250" y="80" width="80" height="54" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="ar_air" x="251" y="81" width="78" height="14" fill="#bcd4ff"/>
+      <rect id="ar_d" x="251" y="94" width="78" height="5" fill="#1f2937"/>
+      <text x="268" y="125" text-anchor="middle" font-size="14" fill="#1f2937">챔버</text>
+      <line id="ar_rod" x1="290" y1="99" x2="290" y2="150" stroke="#1f2937" stroke-width="5"/>
+      <rect id="ar_shoe" x="262" y="150" width="56" height="10" rx="3" fill="#b45309"/>
+      <circle cx="290" cy="210" r="40" fill="#9ca3af"/>
+      <circle cx="290" cy="210" r="14" fill="#6b7280"/>
+      <text x="290" y="215" text-anchor="middle" font-size="14" fill="#fff">드럼</text>
+      <text x="326" y="158" text-anchor="start" font-size="14" fill="#b45309">슈</text>
+      <g id="ar_dots"></g>
+      <text id="ar_m" x="180" y="276" text-anchor="middle" font-size="15" fill="#1d4ed8">평소: 밸브가 닫혀 있어서 챔버에 공기가 없어요</text>
+    </svg>
+    <div class="bar"><button class="t" id="ar_on">브레이크 밟기</button></div>
+    <div class="row"><span class="n">1</span><div>밟으면 <b>브레이크 밸브가 열려</b> 탱크 공기가 챔버로 가요. 많이 밟을수록 많이 열려요.</div></div>
+    <div class="row"><span class="n">2</span><div>챔버의 고무막이 공기에 밀려, 로드가 슈를 드럼에 붙여요.</div></div>
+    <div class="row"><span class="n">3</span><div>떼면 챔버 공기를 <b>밖으로 빼요</b>. 그래서 "칙" 소리가 나요.</div></div>
+    <table>
+      <tr><th></th><th>유압 브레이크</th><th>공기 브레이크</th></tr>
+      <tr><td>쓴 뒤</td><td>오일을 <b>계속 다시 써요</b> (교환할 때까지)</td><td>쓴 공기는 <b>버려요</b></td></tr>
+      <tr><td>필요한 것</td><td>마스터 실린더</td><td><b>컴프레서(공기 압축기)</b>가 꼭 있어야 해요</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>⑧ 컴프레서를 쉬게 하는 언로더 밸브 (무부하 밸브)</h2>
+    <svg id="un" viewBox="0 0 360 220" class="cl" role="img" aria-label="탱크 압력이 가득 차면 언로더 밸브가 열려 컴프레서가 압축하지 않는 그림">
+      <rect x="30" y="50" width="70" height="130" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="un_p" x="31" y="120" width="68" height="14" fill="#1f2937"/>
+      <line id="un_r" x1="65" y1="134" x2="65" y2="170" stroke="#1f2937" stroke-width="5"/>
+      <rect id="un_v1" x="34" y="36" width="26" height="12" rx="3" fill="#9ca3af"/>
+      <rect id="un_v2" x="70" y="36" width="26" height="12" rx="3" fill="#9ca3af"/>
+      <text x="65" y="28" text-anchor="middle" font-size="14">흡기·배기 밸브</text>
+      <text x="65" y="205" text-anchor="middle" font-size="15">컴프레서</text>
+      <rect x="170" y="40" width="30" height="140" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="un_gauge" x="172" y="160" width="26" height="18" fill="#1d4ed8"/>
+      <text x="185" y="205" text-anchor="middle" font-size="15">탱크 압력</text>
+      <text id="un_m" x="285" y="90" text-anchor="middle" font-size="16" fill="#1d4ed8">압력 만드는 중</text>
+      <text id="un_m2" x="285" y="116" text-anchor="middle" font-size="15" fill="#6b7280">밸브 닫힘</text>
+      <text id="un_m3" x="285" y="138" text-anchor="middle" font-size="15" fill="#6b7280">→ 압축해요</text>
+    </svg>
+    <div class="bar"><button class="t" id="un_b">⏸ 멈추기</button></div>
+    <div class="row"><span class="n">1</span><div>컴프레서는 엔진이 계속 돌려서 <b>전기처럼 끊을 수 없어요.</b></div></div>
+    <div class="row"><span class="n">2</span><div>그래서 압력이 가득 차면 <b>흡기·배기 밸브를 둘 다 열어요.</b></div></div>
+    <div class="row"><span class="n">3</span><div>피스톤은 움직여도 압축을 못 해서, 압력이 더 안 올라가요.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>⑨ 앞바퀴와 뒷바퀴는 밸브가 달라요</h2>
+    <p class="sub">①→④ 순서로 저절로 움직여요. 아래 설명도 같은 번호·색이에요. 그림을 누르면 멈춰요.</p>
+    <svg id="fr" viewBox="0 0 360 250" class="cl" role="img" aria-label="브레이크를 밟으면 앞바퀴는 페달 밸브로, 뒷바퀴는 작은 신호로 릴레이 밸브를 열어 공기가 챔버로 가는 그림">
+      <g id="fr_gf" fill="none" stroke="#dbe7ff" stroke-width="8">
+        <path d="M80,108 H95 V50 H110"/><path d="M180,50 H205"/><path d="M275,50 H295"/>
+      </g>
+      <g id="fr_gr" fill="none" stroke="#dbe7ff" stroke-width="8">
+        <path d="M80,132 H95 V190 H205"/><path d="M275,190 H295"/>
+      </g>
+      <path id="fr_sg" d="M145,70 V130 H240 V170" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 5"/>
+      <rect x="10" y="100" width="70" height="40" rx="12" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="45" y="125" text-anchor="middle" font-size="14">에어탱크</text>
+      <rect id="fr_v" x="110" y="30" width="70" height="40" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="145" y="48" text-anchor="middle" font-size="12">브레이크</text><text x="145" y="62" text-anchor="middle" font-size="12">밸브(페달)</text>
+      <rect id="fr_q" x="205" y="30" width="70" height="40" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="240" y="48" text-anchor="middle" font-size="12">퀵 릴리스</text><text x="240" y="62" text-anchor="middle" font-size="12">밸브</text>
+      <rect x="295" y="30" width="55" height="40" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="fr_f" x="296" y="31" width="0" height="38" fill="#93c5fd"/>
+      <text x="322" y="54" text-anchor="middle" font-size="14">챔버</text>
+      <rect id="fr_y" x="205" y="170" width="70" height="40" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <text x="240" y="195" text-anchor="middle" font-size="13">릴레이 밸브</text>
+      <rect x="295" y="170" width="55" height="40" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+      <rect id="fr_r" x="296" y="171" width="0" height="38" fill="#93c5fd"/>
+      <text x="322" y="194" text-anchor="middle" font-size="14">챔버</text>
+      <text x="10" y="24" font-size="16" fill="#1d4ed8">앞바퀴</text>
+      <text x="10" y="184" font-size="16" fill="#1d4ed8">뒷바퀴</text>
+      <text x="168" y="104" font-size="13" fill="#92400e">신호(작은 압력)</text>
+      <g id="fr_dots"></g>
+      <g id="fr_bd">
+        <circle id="fr_b1" cx="98" cy="20" r="11" fill="#1d4ed8"/><text x="98" y="25" text-anchor="middle" font-size="14" fill="#fff">1</text>
+        <circle id="fr_b2" cx="130" cy="104" r="11" fill="#d97706"/><text x="130" y="109" text-anchor="middle" font-size="14" fill="#fff">2</text>
+        <circle id="fr_b3" cx="192" cy="168" r="11" fill="#15803d"/><text x="192" y="173" text-anchor="middle" font-size="14" fill="#fff">3</text>
+        <circle id="fr_b4" cx="288" cy="14" r="11" fill="#6b7280"/><text x="288" y="19" text-anchor="middle" font-size="14" fill="#fff">4</text>
+      </g>
+    </svg>
+    <div class="big" id="fr_cap">①</div>
+    <div class="bar"><button class="t" id="fr_b">⏸ 멈추기</button></div>
+    <div class="row stg" id="fr_r1" style="--c:#1d4ed8"><span class="n c1">1</span><div><b>앞</b>: 페달이 가까워서 페달 밸브가 열리면 공기가 바로 챔버로 가요.</div></div>
+    <div class="row stg" id="fr_r2" style="--c:#d97706"><span class="n c2">2</span><div><b>뒤</b>: 페달에서 뒤까지 멀어서, 페달은 <b>작은 신호</b>만 보내요. (공기를 보내면 멀어서 압력이 줄어요)</div></div>
+    <div class="row stg" id="fr_r3" style="--c:#15803d"><span class="n c3">3</span><div><b>뒤</b>: 신호를 받은 <b>릴레이 밸브</b>가 탱크 공기를 바로 챔버로 보내요. (전기 릴레이처럼 작은 걸로 큰 걸 제어)</div></div>
+    <div class="row stg" id="fr_r4" style="--c:#6b7280"><span class="n c4">4</span><div><b>뗄 때</b>: 앞은 <b>퀵 릴리스 밸브</b>, 뒤는 릴레이 밸브가 챔버 공기를 빨리 빼요.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>⑩ 공기 브레이크에 딸린 부품들</h2>
+    <table>
+      <tr><th>부품</th><th>하는 일</th></tr>
+      <tr><td>컴프레서</td><td>공기를 압축</td></tr>
+      <tr><td>언로더 밸브</td><td>컴프레서를 쉬게 함</td></tr>
+      <tr><td>압력 조절기 (레귤레이터)</td><td>공기 압력 설정값을 정해요</td></tr>
+      <tr><td>공기 탱크 (에어 리저버)</td><td>공기 저장. 아래에 드레인 콕(물 빼기), 안전밸브</td></tr>
+      <tr><td>브레이크 밸브</td><td>운전자가 밟은 만큼 열려요(밟는 느낌 조절)</td></tr>
+      <tr><td>릴레이 밸브 / 퀵 릴리스 밸브</td><td>⑨ 참고</td></tr>
+      <tr><td>3웨이 밸브</td><td>길이 3개. 공기를 넣는 길과 <b>빼는 길</b>이 같이 있어요</td></tr>
+      <tr><td>브레이크 챔버</td><td>공기를 받아 브레이크를 동작</td></tr>
+      <tr><td>오토 슬랙 어저스터</td><td>브레이크 틈새를 자동 조절</td></tr>
+      <tr><td>에어 드라이어 (필터)</td><td>습기·먼지 제거. <b>엔진오일 교환할 때마다 교체</b></td></tr>
+      <tr><td>APU<br><span class="sub">Air Processing Unit, 공기 처리 장치</span></td><td>압력 조절 밸브 + 에어 드라이어 필터(에어 클리너)를 <b>한 덩어리로 묶은 것</b></td></tr>
+      <tr><td>셋쿨러<br><span class="sub">Separator + Cooler</span></td><td><b>세퍼레이터(분리기)</b>: 먼지·오일·타르 같은 이물질 제거<br><b>쿨러</b>: 압축으로 뜨거워진 공기를 식힘(냉각핀) <span class="sub">옛날 시험에 나왔어요</span></td></tr>
+      <tr><td>공기 압력계</td><td>압력이 부족하면 경고음, 차를 못 움직이게 해요</td></tr>
+    </table>
+    <div class="row"><span class="n">!</span><div>압축한 공기는 <b>뜨겁고 습기가 있어서</b> 쿨러와 에어 드라이어가 꼭 필요해요.</div></div>
+    <div class="row"><span class="n">!</span><div>브레이크 밸브는 <b>기계식</b>이에요. 전기식이면 배선이 끊길 때 브레이크가 죽기 때문이에요.</div></div>
+  </div>
+
+  <p class="sub">앞 시간 내용: <a href="브레이크_파스칼_애니.html">파스칼의 원리</a> · <a href="브레이크_힘키우기_애니.html">브레이크는 힘을 어떻게 키울까</a></p>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function A(id,k,v){$(id).setAttribute(k,v)}
+function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function seg(p,a,b){return sm((p-a)/(b-a))}
+function mk(svgIds,btnId,dur,draw){
+  var paused=false,el=0,last=null;
+  function step(ts){
+    if(last===null)last=ts;
+    var d=ts-last;last=ts;
+    if(!paused&&d<200)el+=d;
+    draw((el%dur)/dur,el);
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  function tg(){paused=!paused;$(btnId).textContent=paused?'▶ 다시 재생':'⏸ 멈추기'}
+  $(btnId).onclick=tg;
+  svgIds.forEach(function(i){$(i).onclick=tg});
+}
+function tween(from,to,ms,cb,done){
+  var t0=null;
+  function f(ts){
+    if(t0===null)t0=ts;
+    var k=Math.min(1,(ts-t0)/ms);
+    cb(from+(to-from)*sm(k));
+    if(k<1)requestAnimationFrame(f);else if(done)done();
+  }
+  requestAnimationFrame(f);
+}
+
+/* ② 축압기: 14초 한 바퀴 */
+function spring(y0,y1){
+  var h='M140,'+y0,n=7,i;
+  for(i=0;i<n;i++){
+    var y=y0+(y1-y0)*(i+0.5)/n;
+    h+=' L'+(i%2?118:162)+','+y;
+  }
+  return h+' L140,'+y1;
+}
+mk(['ac'],'ac_b',14000,function(p){
+  var u=seg(p,.1,.45)-seg(p,.55,.9);
+  var py=36+u*0;
+  var top=30+(1-u)*70+u*0;
+  top=30+u*0;
+  var pistonY=40+u*60; /* 내려갈수록 압력이 쌓임 */
+  A('ac_p','y',pistonY);
+  A('ac_f','y',pistonY+10);A('ac_f','height',159-(pistonY+10));
+  $('ac_s').setAttribute('d',spring(26,pistonY));
+  $('ac_m').textContent=(p>=.1&&p<.5)?'충전 중':(p>=.5&&p<.55?'가득 찼어요':(p>=.55&&p<.9?'방전 중(내보내요)':'비어 있어요'));
+  A('ac_in','y1',160);
+  var inOn=(p>=.1&&p<.5);
+  A('ac_in','opacity',inOn?'1':'0.25');A('ac_ah','opacity',inOn?'1':'0.25');
+});
+
+/* ③ ABS 모드 */
+var abMode='up',abP=0.25;
+var abMsgs={
+ up:'증압: NO는 열려 있고 NC는 닫혀 있어요 → 마스터 실린더의 유압이 캘리퍼로 가요',
+ hold:'보압: NO에 전기를 줘서 닫아요 → 압력이 갇혀서 그대로예요',
+ dn:'감압: NO는 닫고 NC는 열어요 → 캘리퍼 유압이 LPA로 빠지고, 펌프가 모터로 돌며 되돌려 보내요'
+};
+function abSet(m){
+  abMode=m;
+  $('ab_msg').textContent=abMsgs[m];
+  $('ab_up').className='t'+(m==='up'?'':' g');
+  $('ab_hold').className='t'+(m==='hold'?'':' g');
+  $('ab_dn').className='t'+(m==='dn'?'':' g');
+  A('ab_no','fill',m==='up'?'#86efac':'#fca5a5');
+  $('ab_no').nextElementSibling.textContent=m==='up'?'NO 열림':'NO 닫힘';
+  A('ab_nc','fill',m==='dn'?'#86efac':'#fca5a5');
+  $('ab_nct').textContent=m==='dn'?'NC 열림':'NC 닫힘';
+  $('ab_p1').style.display=m==='up'?'':'none';
+  ['ab_p2','ab_p3','ab_p4'].forEach(function(i){$(i).style.display=m==='dn'?'':'none'});
+}
+$('ab_up').onclick=function(){abSet('up')};
+$('ab_hold').onclick=function(){abSet('hold')};
+$('ab_dn').onclick=function(){abSet('dn')};
+(function(){
+  var last=null,t=0,ang=0;
+  function f(ts){
+    if(last===null)last=ts;
+    var d=Math.min(ts-last,100);last=ts;
+    t+=d*0.03;
+    var off=-t;
+    ['ab_p1','ab_p2','ab_p3','ab_p4'].forEach(function(i){$(i).style.strokeDashoffset=off});
+    if(abMode==='up')abP=Math.min(0.9,abP+d*0.0003);
+    else if(abMode==='dn')abP=Math.max(0.1,abP-d*0.0004);
+    A('ab_pb','width',Math.max(2,abP*96));
+    if(abMode==='dn')ang+=d*0.5;
+    A('ab_pump','transform','rotate('+ang+' 65 216)');
+    requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+})();
+abSet('up');
+$('ab_msg').textContent='평소 브레이크: 밸브에 전기를 안 줘요 → 유압이 그냥 지나가요';
+
+/* ④ 전압 */
+function vUpdate(){
+  var v=+$('v').value;
+  var pos=(v-6)/14*100;
+  $('vm').style.left=pos+'%';
+  var t,l1,l2;
+  if(v<=10){t=v+'V → 저전압: ABS 제어 금지, 경고등 켜짐';l1=true;l2=false}
+  else if(v>=17){t=v+'V → 과전압: 시스템 중지 (ABS + 충전 경고등)';l1=true;l2=true}
+  else{t=v+'V → 정상';l1=false;l2=false}
+  $('vt').textContent=t;
+  $('l1').className='lamp'+(l1?' on':'');
+  $('l2').className='lamp'+(l2?' on':'');
+}
+$('v').oninput=vUpdate;vUpdate();
+
+/* ⑦ 공기 브레이크 */
+var arPts=[[100,55],[120,55],[200,55],[290,55],[290,80]];
+var exPts=[[290,80],[290,55],[200,55],[160,55],[160,112]];
+function pathPos(pts,s){
+  var L=[],tot=0,i;
+  for(i=0;i<pts.length-1;i++){var d=Math.abs(pts[i+1][0]-pts[i][0])+Math.abs(pts[i+1][1]-pts[i][1]);L.push(d);tot+=d}
+  var q=s*tot;
+  for(i=0;i<L.length;i++){
+    if(q<=L[i]){var f=L[i]?q/L[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}
+    q-=L[i];
+  }
+  return pts[pts.length-1];
+}
+(function(){
+  var h='';
+  for(var i=0;i<6;i++)h+='<circle id="ar_d'+i+'" cx="0" cy="0" r="4" fill="#1d4ed8" opacity="0"/>';
+  $('ar_dots').innerHTML=h;
+})();
+var arK=0,arOn=false,arBusy=false,arMode=0;
+function arDraw(k,flow,pts,col){
+  A('ar_pedal','transform','translate(0,'+(8*k)+')');
+  A('ar_air','height',14+(k*0)+k*8);
+  var dy=94+k*18;
+  A('ar_d','y',dy);
+  A('ar_air','height',dy-81);
+  A('ar_rod','y1',dy+5);A('ar_rod','y2',150+10*k);
+  A('ar_shoe','y',150+10*k);
+  A('ar_air','fill',k>0.02?'#bcd4ff':'#f3f4f6');
+  for(var i=0;i<6;i++){
+    var c=$('ar_d'+i);
+    if(flow<0){c.setAttribute('opacity','0');continue}
+    var s=(flow+i/6)%1;
+    var p=pathPos(pts,s);
+    c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);
+    c.setAttribute('fill',col);
+    c.setAttribute('opacity','1');
+  }
+}
+function arLoop(){
+  if(arBusy){
+    arDraw(arK,(performance.now()/1500)%1,arMode===1?arPts:exPts,arMode===1?'#1d4ed8':'#b45309');
+  }else arDraw(arK,-1,arPts,'#1d4ed8');
+  requestAnimationFrame(arLoop);
+}
+arLoop();
+function arGo(){
+  if(arBusy)return;
+  arBusy=true;arOn=!arOn;
+  arMode=arOn?1:2;
+  $('ar_on').textContent=arOn?'브레이크 떼기':'브레이크 밟기';
+  $('ar_m').textContent=arOn?'밸브가 열려요. 탱크 공기가 챔버로 가요':'챔버 공기가 배출구로 나가요 (칙)';
+  tween(arK,arOn?1:0,3500,function(v){arK=v},function(){
+    arBusy=false;
+    $('ar_m').textContent=arOn?'챔버에 공기가 차서 슈가 드럼에 붙었어요':'평소: 밸브가 닫혀 있어서 챔버에 공기가 없어요';
+  });
+}
+$('ar_on').onclick=arGo;$('ar').onclick=arGo;
+
+/* ⑨ 앞·뒤 (20초 한 바퀴, 단계마다 설명과 같은 번호) */
+var frF=[[80,108],[95,108],[95,50],[110,50],[180,50],[205,50],[275,50],[295,50]];
+var frR=[[80,132],[95,132],[95,190],[205,190],[275,190],[295,190]];
+var frS=[[145,70],[145,130],[240,130],[240,170]];
+var frCap=[
+ '<b style="color:#1d4ed8">① 앞</b> 페달 밸브가 열려 공기가 바로 챔버로 가요',
+ '<b style="color:#d97706">② 뒤</b> 페달은 작은 신호만 보내요',
+ '<b style="color:#15803d">③ 뒤</b> 릴레이 밸브가 탱크 공기를 바로 열어 줘요',
+ '<b style="color:#6b7280">④ 뗄 때</b> 챔버 공기를 밸브에서 빨리 빼요'];
+(function(){
+  var h='',i;
+  for(i=0;i<4;i++)h+='<circle id="fr_a'+i+'" r="5" fill="#1d4ed8" opacity="0"/>';
+  for(i=0;i<4;i++)h+='<circle id="fr_c'+i+'" r="5" fill="#15803d" opacity="0"/>';
+  for(i=0;i<3;i++)h+='<circle id="fr_s'+i+'" r="4" fill="#d97706" opacity="0"/>';
+  $('fr_dots').innerHTML=h;
+})();
+function frDots(pre,n,pts,t){
+  for(var i=0;i<n;i++){
+    var c=$(pre+i);
+    if(t<0){c.setAttribute('opacity','0');continue}
+    var q=pathPos(pts,(t+i/n)%1);
+    c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.setAttribute('opacity','1');
+  }
+}
+function frBox(id,on,col){
+  A(id,'stroke',on?col:'#1f2937');A(id,'stroke-width',on?'4':'2');
+}
+var frLast=-1;
+mk(['fr'],'fr_b',20000,function(p,el){
+  var st=p<0.28?0:(p<0.5?1:(p<0.78?2:3));
+  var t=(el/1500)%1;
+  var rel=1-seg(p,0.82,0.97);
+  A('fr_f','width',54*seg(p,0.03,0.2)*rel);
+  A('fr_r','width',54*seg(p,0.55,0.75)*rel);
+  frDots('fr_a',4,frF,st===0?t:(st===3?-1:-1));
+  frDots('fr_s',3,frS,st===1?t:-1);
+  frDots('fr_c',4,frR,st===2?t:-1);
+  if(st===3){
+    frDots('fr_a',4,frF.slice().reverse(),t);
+    for(var i=0;i<4;i++)$('fr_a'+i).setAttribute('fill','#6b7280');
+  }else for(var j=0;j<4;j++)$('fr_a'+j).setAttribute('fill','#1d4ed8');
+  A('fr_gf','stroke',st===0?'#60a5fa':'#dbe7ff');
+  A('fr_gr','stroke',st===2?'#4ade80':'#dbe7ff');
+  A('fr_sg','stroke',st===1?'#f59e0b':'#fde68a');
+  A('fr_sg','stroke-width',st===1?'5':'3');
+  frBox('fr_v',st===0||st===1,st===0?'#1d4ed8':'#d97706');
+  frBox('fr_q',st===3||st===0,st===3?'#6b7280':'#1d4ed8');
+  frBox('fr_y',st===2||st===3,st===2?'#15803d':'#6b7280');
+  for(var k=0;k<4;k++){
+    $('fr_b'+(k+1)).setAttribute('opacity',k===st?'1':'0.35');
+    $('fr_r'+(k+1)).className='row stg'+(k===st?' on':'');
+  }
+  if(frLast!==st){$('fr_cap').innerHTML=frCap[st];frLast=st}
+});
+
+/* ⑥ 무게 쏠림 + 뒷바퀴 잠김 (14초 한 바퀴) */
+mk(['wt','sp'],'e1',14000,function(p){
+  var u=seg(p,.12,.5)-seg(p,.62,.95);
+  A('wt_car','transform','rotate('+(4*u)+' 180 132)');
+  var fl=Math.round(30+24*u),rl=Math.round(30-16*u);
+  A('wt_fa','y2',10+fl);A('wt_fh','points','250,'+(10+fl+10)+' 241,'+(10+fl-4)+' 259,'+(10+fl-4));
+  A('wt_ra','y2',10+rl);A('wt_rh','points','110,'+(10+rl+10)+' 101,'+(10+rl-4)+' 119,'+(10+rl-4));
+  A('wt_ra','stroke-width',u>0.5?'3':'6');
+  $('wt_t').textContent=u>0.5?'앞은 무겁게, 뒤는 가볍게':'';
+  var yy=92+(seg(p,.1,.5)-seg(p,.7,.95))*50;
+  var ang=(seg(p,.2,.5)-seg(p,.7,.95))*35;
+  A('sp_a','transform','translate(90,'+yy+') rotate('+ang+' 0 34)');
+  A('sp_b','transform','translate(270,'+yy+')');
+  var lock=ang>3;
+  A('sp_a1','fill',lock?'#ef4444':'#6b7280');A('sp_a2','fill',lock?'#ef4444':'#6b7280');
+});
+
+/* ⑧ 언로더 */
+mk(['un'],'un_b',22000,function(p,el){
+  var pr;
+  if(p<0.45)pr=0.6+0.4*seg(p,0,0.45);
+  else if(p<0.7)pr=1;
+  else if(p<0.85)pr=1-0.4*seg(p,0.7,0.85);
+  else pr=0.6;
+  var unl=(p>=0.45&&p<0.85);
+  var ph=Math.sin(el/220);
+  var y=120+ph*18;
+  A('un_p','y',y);A('un_r','y1',y+14);
+  var h=pr*140;
+  A('un_gauge','y',178-h*0.85);A('un_gauge','height',h*0.85);
+  A('un_v1','fill',unl?'#f59e0b':'#9ca3af');
+  A('un_v2','fill',unl?'#f59e0b':'#9ca3af');
+  $('un_m').textContent=unl?'압력이 가득 참':'압력 만드는 중';
+  $('un_m2').textContent=unl?'밸브 둘 다 열림':'밸브 닫힘';
+  $('un_m3').textContent=unl?'→ 압축 안 해요':'→ 압축해요';
+  if(p>=0.7&&p<0.85)$('un_m').textContent='압력이 내려가요';
+});
+</script>
+</body>
+</html>

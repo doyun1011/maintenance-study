@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기차 브레이크 AHB (움직이는 설명)</title>
+<style>
+  :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--bg:#f8f9fb;--main:#1d4ed8;--soft:#eff4ff;--warn:#b45309;--warnbg:#fff7e6;--ok:#15803d;--okbg:#ecfdf3;--bad:#b91c1c;--badbg:#fef2f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:22px;margin:8px 0 6px}
+  h3{font-size:19px;margin:22px 0 8px;padding:8px 12px;background:var(--ink);color:#fff;border-radius:10px}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .big{font-size:19px;font-weight:700;text-align:center;background:var(--soft);border-radius:10px;padding:10px;margin:10px 0}
+  .row{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+  .n{flex:none;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;line-height:28px;font-size:14px}
+  .warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .bad{background:var(--badbg);border-left:4px solid var(--bad);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .good{background:var(--okbg);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px;margin:8px 0}
+  svg{width:100%;height:auto;display:block}
+  svg.cl{cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{background:#f3f4f6}
+  button.t{font-size:16px;padding:10px 14px;border:0;border-radius:10px;background:var(--main);color:#fff;margin:4px 6px 4px 0}
+  button.g{background:#e5e7eb;color:var(--ink)}
+  .sub{color:var(--sub);font-size:14px}
+  .bar{text-align:center;margin:6px 0 0}
+  a{color:var(--main)}
+  img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .chips span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:15px}
+  .chips b{color:var(--sub)}
+  .vb{position:relative;height:26px;border-radius:13px;margin:26px 4px 6px;background:linear-gradient(90deg,#fca5a5 0,#fca5a5 28.5%,#86efac 28.5%,#86efac 78.5%,#fca5a5 78.5%)}
+  .vb i{position:absolute;top:-8px;width:6px;height:42px;background:var(--ink);border-radius:3px;margin-left:-3px;transition:left .15s}
+  .vl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:0 4px}
+  input[type=range]{width:100%}
+  td:first-child{width:34%}
+  .stg{border-radius:10px;padding:8px 10px;border:2px solid transparent;margin:6px 0}
+  .stg.on{background:#f8fafc;border-color:var(--c)}
+  .n.c1{background:#1d4ed8}.n.c2{background:#d97706}.n.c3{background:#15803d}.n.c4{background:#6b7280}
+  .lamp{display:inline-block;padding:4px 10px;border-radius:8px;background:#e5e7eb;color:#9ca3af;font-size:15px;margin:2px 4px}
+  .lamp.on{background:#fde68a;color:#92400e;font-weight:700}
+  .fl{stroke-dasharray:9 7;animation:mv .7s linear infinite}
+  .pz .fl{animation-play-state:paused}
+  @keyframes mv{to{stroke-dashoffset:-16}}
+  .stp{border-radius:10px;padding:8px 10px;border:2px solid transparent;margin:6px 0;opacity:.45}
+  .stp.on{opacity:1;background:#f8fafc;border-color:var(--main)}
+  .stp.done{opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>전기차 브레이크 AHB</h1>
+  <p class="lead">12-22 수업 정리. AHB = 액티브 하이드로닉 부스터 (Active Hydraulic Booster). 그림을 누르면 멈춰요. 사진 속 글자는 쌤이 보여 주신 슬라이드 기준이에요.</p>
+
+  <div class="card">
+    <h2>① 회생제동이 뭐예요?</h2>
+    <div class="big">달리던 힘(운동에너지)을 <b>전기</b>로 바꿔 배터리에 담으며 서는 것</div>
+    <div class="row"><span class="n">1</span><div>구동 모터가 <b>발전기</b>처럼 거꾸로 돌아요. (플레밍 오른손 법칙)</div></div>
+    <div class="row"><span class="n">2</span><div>가다 서다 하는 <b>시가지</b>에서 전기를 많이 되찾아 전비(전기 효율)에 유리해요.</div></div>
+    <div class="row"><span class="n">3</span><div>그래서 <b>'회생제동 + 유압 브레이크'를 같이 쓰는 협조제어</b>가 필요해요.</div></div>
+    <p class="sub" style="margin:10px 0 0">브레이크를 밟는 깊이를 바꿔 보세요 ↓</p>
+    <input type="range" id="rg" min="0" max="100" value="20">
+    <div class="vl"><span>살짝</span><span>절반</span><span>세게</span></div>
+    <svg viewBox="0 0 360 96" class="cl" id="rgs" style="margin-top:8px">
+      <rect x="6" y="14" width="64" height="40" rx="8" fill="#e5e7eb"/><text x="38" y="38" text-anchor="middle" font-size="13">바퀴</text>
+      <rect x="148" y="14" width="64" height="40" rx="8" fill="#e5e7eb"/><text x="180" y="38" text-anchor="middle" font-size="13">모터</text>
+      <rect x="290" y="14" width="64" height="40" rx="8" fill="#e5e7eb"/><text x="322" y="38" text-anchor="middle" font-size="13">배터리</text>
+      <g id="rg_ar" stroke="#15803d" stroke-width="4" fill="none">
+        <line class="fl" x1="72" y1="34" x2="146" y2="34"/><line class="fl" x1="214" y1="34" x2="288" y2="34"/>
+      </g>
+      <text id="rg_t" x="180" y="84" text-anchor="middle" font-size="14" fill="#15803d"></text>
+    </svg>
+    <div style="margin:8px 0 2px;font-size:15px">⚡ 회생제동 (전기를 만들며 서요)</div>
+    <div style="background:#e5e7eb;border-radius:8px;height:18px"><div id="rg_a" style="height:18px;border-radius:8px;background:#15803d;width:0"></div></div>
+    <div style="margin:8px 0 2px;font-size:15px">🛞 유압 브레이크 (패드가 디스크를 잡아요)</div>
+    <div style="background:#e5e7eb;border-radius:8px;height:18px"><div id="rg_b" style="height:18px;border-radius:8px;background:#1d4ed8;width:0"></div></div>
+    <div class="big" id="rg_m" style="font-size:17px"></div>
+    <div class="row"><span class="n">!</span><div>마지막에 <b>완전히 멈출 때는 유압식</b>으로 잡아요.</div></div>
+    <p class="sub">구간을 나누는 비율(숫자)은 이해를 돕는 예시예요. 실제 값은 쌤 확인.</p>
+  </div>
+
+  <div class="card">
+    <h2>② AHB는 뭐가 달라요?</h2>
+    <div class="row"><span class="n">1</span><div>내연기관은 <b>진공 부스터</b>가 힘을 키웠어요. AHB는 <b>PSU의 고압</b>이 그 일을 해요. 그래서 진공 부스터가 없어요.</div></div>
+    <div class="row"><span class="n">2</span><div>페달을 밟은 힘은 캘리퍼를 <b>직접 밀지 않고</b>, "얼마나 밟았나"를 알리는 <b>신호</b>예요.</div></div>
+    <div class="row"><span class="n">3</span><div>실제로 캘리퍼를 미는 건 <b>PSU의 압력</b>이에요.</div></div>
+    <div class="row"><span class="n">4</span><div>마스터 실린더는 <b>싱글</b>(텐덤 아님)이고 내연기관보다 훨씬 작아요.</div></div>
+    <table>
+      <tr><th>이름</th><th>뜻</th></tr>
+      <tr><td>PSU<br><span class="sub">Pressure Source Unit<br>압력 공급 장치</span></td><td>압력을 만들고 저장하는 쪽. <b>모터 + 어큐뮬레이터</b><br><span class="sub">풀네임은 자료마다 Source / Supply로 달라요(쌤 확인)</span></td></tr>
+      <tr><td>iBAU<br><span class="sub">Integrated Brake Actuation Unit<br>통합 브레이크 작동 유닛</span></td><td>밸브·마스터 실린더·시뮬레이터가 있는 쪽. 유압 제어, ABS·ESC 기능, 회생제동 협조를 맡아요.</td></tr>
+      <tr><td>페달 시뮬레이터</td><td><b>페달감</b>을 만들어요. 회생제동 때 페달이 쑥 들어가 운전자가 더 세게 밟는 걸 막아요.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>③ 밸브는 어떻게 움직여요?</h2>
+    <p class="sub" style="margin:0 0 6px">버튼을 눌러 보세요. 바퀴 1개만 그린 단순한 그림이에요. 실제는 바퀴 4개(FL·FR·RL·RR).</p>
+    <div class="bar" style="text-align:left">
+      <button class="t g" id="m0">대기</button><button class="t g" id="m1">밟기</button><button class="t g" id="m2">풀기</button><button class="t g" id="m3">백업(고장)</button>
+    </div>
+    <svg viewBox="0 0 360 262" class="cl" id="hy">
+      <rect x="10" y="12" width="84" height="66" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+      <text x="52" y="32" text-anchor="middle" font-size="13" font-weight="700">PSU</text>
+      <text x="52" y="50" text-anchor="middle" font-size="11">모터+어큐뮬레이터</text>
+      <text x="52" y="68" text-anchor="middle" font-size="12">180bar</text>
+      <circle id="mo" cx="80" cy="24" r="0" fill="none"/>
+      <rect x="196" y="10" width="96" height="40" rx="8" fill="#fef3c7" stroke="#d97706"/>
+      <text x="244" y="26" text-anchor="middle" font-size="13" font-weight="700">마스터 실린더</text>
+      <text x="244" y="42" text-anchor="middle" font-size="11">페달 압력(신호)</text>
+      <rect x="296" y="64" width="60" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+      <text x="326" y="82" text-anchor="middle" font-size="11">시뮬레이터</text>
+      <text x="326" y="98" text-anchor="middle" font-size="11">(페달감)</text>
+      <rect x="96" y="222" width="80" height="26" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text x="136" y="239" text-anchor="middle" font-size="12">리저버(저압)</text>
+      <rect x="196" y="214" width="100" height="40" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+      <text x="246" y="232" text-anchor="middle" font-size="13" font-weight="700">캘리퍼</text>
+      <text id="cp" x="246" y="247" text-anchor="middle" font-size="11">압력 없음</text>
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <path id="fM" d="M246,50 L246,84" stroke="#e5e7eb"/>
+        <path id="fS" d="M246,84 L296,84" stroke="#e5e7eb"/>
+        <path id="fC1" d="M246,84 L246,124" stroke="#e5e7eb"/>
+        <path id="fC2" d="M246,140 L246,214" stroke="#e5e7eb"/>
+        <path id="fP" d="M52,78 L52,150 L96,150" stroke="#e5e7eb"/>
+        <path id="fP2" d="M114,150 L246,150" stroke="#e5e7eb"/>
+        <path id="fO" d="M160,150 L160,186 M160,204 L160,222 L136,222" stroke="#e5e7eb"/>
+      </g>
+      <g font-size="11" text-anchor="middle">
+        <rect id="vIN" x="96" y="141" width="18" height="18" rx="3" fill="#9ca3af"/><text x="105" y="136">IN</text>
+        <rect id="vOUT" x="151" y="186" width="18" height="18" rx="3" fill="#9ca3af"/><text x="190" y="199">OUT</text>
+        <rect id="vCUT" x="237" y="124" width="18" height="16" rx="3" fill="#9ca3af"/><text x="214" y="136">CUT</text>
+        <rect id="vSIM" x="262" y="75" width="18" height="18" rx="3" fill="#9ca3af"/><text x="271" y="70">SIM</text>
+      </g>
+      <text id="mt" x="62" y="100" text-anchor="start" font-size="12" fill="#6b7280">모터 OFF</text>
+    </svg>
+    <div class="chips"><span style="background:#dcfce7">초록 = 열림</span><span style="background:#fee2e2">빨강 = 닫힘</span><span><b style="color:#b91c1c">빨강 선</b> 고압</span><span><b style="color:#1d4ed8">파랑 선</b> 저압</span><span><b style="color:#d97706">노랑 선</b> 페달 압력</span></div>
+    <div class="big" id="hy_m" style="font-size:17px"></div>
+    <table>
+      <tr><th>모드</th><th>IN</th><th>OUT</th><th>CUT</th><th>SIM</th><th>모터</th></tr>
+      <tr><td>밟기<br><span class="sub">Apply</span></td><td>열림</td><td>닫힘</td><td>닫힘</td><td>열림</td><td>ON</td></tr>
+      <tr><td>풀기<br><span class="sub">Release</span></td><td>닫힘</td><td>열림</td><td>닫힘</td><td>열림</td><td>OFF</td></tr>
+      <tr><td>백업<br><span class="sub">고장 시</span></td><td>닫힘</td><td>닫힘</td><td>열림</td><td>닫힘</td><td>OFF</td></tr>
+    </table>
+    <div class="row"><span class="n">1</span><div><b>IN·OUT 밸브</b>(평소 닫힘, N/C): 회생제동 협조제어. IN은 압력을 넣고, OUT은 압력을 빼요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>CUT 밸브</b>(평소 열림, N/O): 제동할 때 <b>닫아서</b> 마스터 실린더와 캘리퍼 길을 끊어요.</div></div>
+    <div class="row"><span class="n">3</span><div><b>SIM 밸브</b>(평소 닫힘, N/C): 열어서 페달 시뮬레이터로 길을 내 페달감을 만들어요.</div></div>
+    <p class="sub">대기 상태에서 CUT·SIM이 어떤지는 수업 표에 없어서 그림에서 회색으로 뒀어요(쌤 확인).</p>
+  </div>
+
+  <div class="card">
+    <h2>④ PSU가 고장 나면?</h2>
+    <div class="good"><b>백업 제동</b>: 모든 전기 밸브가 꺼지면 CUT가 열려서, <b>페달 압력이 캘리퍼까지 곧장</b> 가요. (③에서 '백업' 버튼)</div>
+    <div class="warn">부스터가 없으니 <b>페달이 딱딱하고 잘 안 서요.</b> 압력센서(×4)가 이상을 알아 경고등을 켜거나 운전을 못 하게 해요.</div>
+  </div>
+
+  <div class="card">
+    <h2>⑤ PSU는 언제 고압을 만들어요?</h2>
+    <div class="row"><span class="n">1</span><div>시동이 켜진 동안 압력이 모자라면 <b>항상 180bar</b>까지 만들고 채워요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>시동이 꺼져 있어도</b> 아래 셋 중 하나만 맞으면 고압을 만들어요.</div></div>
+    <div class="chips"><span>🚪 도어 열림</span><span>🔑 IG ON</span><span>🦶 브레이크 ON</span></div>
+    <div class="sub">그래서 문만 열어도 모터 소리가 날 수 있어요.</div>
+    <div class="bad"><b>분해 전에 꼭!</b> 진단기를 연결해 <b>고압 해제 모드</b>를 실행하고, 압력을 뺀 뒤에 떼요. 안 하면 크게 다쳐요.</div>
+  </div>
+
+  <div class="card">
+    <h2>⑥ 공기빼기 (1단계)</h2>
+    <div class="warn">일반 방식(페달 여러 번 밟기)은 안 돼요. <b>전용 공기빼기 장비</b>를 써요.</div>
+    <div class="bar" style="text-align:left"><button class="t g" id="sp">◀ 이전</button><button class="t" id="sn">다음 ▶</button></div>
+    <div class="stp" id="s1"><div class="row" style="margin:0"><span class="n">1</span><div>iBAU에 브레이크 오일을 채운 뒤 <b>보조 배터리 (-)선 분리</b></div></div></div>
+    <div class="stp" id="s2"><div class="row" style="margin:0"><span class="n">2</span><div>브레이크 오일 교환기를 <b>리저브 탱크</b>에 설치</div></div></div>
+    <div class="stp" id="s3"><div class="row" style="margin:0"><span class="n">3</span><div>리저브 압력은 <b>3~5bar</b></div></div></div>
+    <div class="stp" id="s4"><div class="row" style="margin:0"><span class="n">4</span><div>블리드 스크류를 열고 <b>약 10초</b> 오일을 빼요. 그 상태로 <b>페달을 10~20회</b> 밟고, 스크류를 잠가요.</div></div></div>
+    <div class="stp" id="s5"><div class="row" style="margin:0"><span class="n">5</span><div>순서: <b>PSU → iBAU → 휠 4곳</b> (각 15초 정도)</div></div>
+      <div class="chips"><span>PSU</span><b>→</b><span>iBAU</span><b>→</b><span>휠 ×4</span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>⑦ PSU 부품 (사진 속 이름)</h2>
+    <table>
+      <tr><th>부품</th><th>개수</th></tr>
+      <tr><td>마스터 실린더 Ass'y</td><td>1</td></tr>
+      <tr><td>솔레노이드 밸브</td><td>15</td></tr>
+      <tr><td>압력센서</td><td>4</td></tr>
+      <tr><td>인터페이스 핀</td><td>5</td></tr>
+      <tr><td>체크 밸브</td><td>2</td></tr>
+      <tr><td>공기빼기 스크류</td><td>부품도 2 / 회로도 ×3 <span class="sub">(다르게 적혀 있어요, 쌤 확인)</span></td></tr>
+      <tr><td>ECU · 하우징 · 밸브 블록 · 리저버 탱크 · 페달 시뮬레이터</td><td>각 1</td></tr>
+    </table>
+  </div>
+
+  <p class="sub">앞 시간 내용: <a href="브레이크_ABS_공기식_애니.html">ABS와 공기 브레이크</a> · <a href="브레이크_힘키우기_애니.html">브레이크는 힘을 어떻게 키울까</a></p>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+/* ① 회생제동 */
+function rg(){
+  var d=+$('rg').value,a,b,m;
+  if(d<=35){a=d;b=0;m='회생제동만 써요 (유압은 안 씀)'}
+  else if(d<=70){a=35;b=d-35;m='회생 + 유압이 함께 일해요 (협조제어)'}
+  else{a=0;b=d;m='회생 없이 유압식으로만 잡아요'}
+  $('rg_a').style.width=a*2.5+'%';$('rg_b').style.width=b*1.4+'%';
+  $('rg_m').textContent=m;
+  $('rg_ar').style.opacity=a>0?1:0.15;
+  $('rg_t').textContent=a>0?'전기가 배터리로 들어가요':'전기를 만들지 않아요';
+}
+$('rg').oninput=rg;rg();
+$('rgs').onclick=function(){this.classList.toggle('pz')};
+/* ③ 밸브 */
+var Y='#d97706',R='#b91c1c',B='#1d4ed8',G='#e5e7eb';
+var MODES=[
+ {t:'대기: PSU의 고압이 IN 밸브 앞까지 와서 기다려요. 페달은 안 밟은 상태예요.',v:{IN:0,OUT:0,CUT:null,SIM:null},mo:'모터 필요 시 ON',f:{fP:[R,0]},cp:'압력 없음'},
+ {t:'밟기: PSU 압력(빨강)이 캘리퍼를 밀어요. 페달 압력(노랑)은 시뮬레이터로 가서 페달감만 만들어요.',v:{IN:1,OUT:0,CUT:0,SIM:1},mo:'모터 ON',f:{fM:[Y,1],fS:[Y,1],fC1:[Y,0],fP:[R,1],fP2:[R,1],fC2:[R,1]},cp:'고압 (PSU)'},
+ {t:'풀기: IN은 닫고 OUT을 열어 캘리퍼 압력을 저압 쪽(파랑)으로 빼요.',v:{IN:0,OUT:1,CUT:0,SIM:1},mo:'모터 OFF',f:{fP2:[B,1],fC2:[B,1],fO:[B,1]},cp:'압력 빠지는 중'},
+ {t:'백업: 전기 밸브가 모두 꺼져요. CUT가 열려 페달 압력(노랑)이 캘리퍼까지 곧장 가요.',v:{IN:0,OUT:0,CUT:1,SIM:0},mo:'모터 OFF',f:{fM:[Y,1],fC1:[Y,1],fC2:[Y,1]},cp:'페달 압력 (직접)'}
+];
+function mode(i){
+  var m=MODES[i],k;
+  ['fM','fS','fC1','fC2','fP','fP2','fO'].forEach(function(id){
+    var e=$(id),f=m.f[id];
+    e.setAttribute('stroke',f?f[0]:G);
+    e.setAttribute('class',f&&f[1]?'fl':'');
+  });
+  ['IN','OUT','CUT','SIM'].forEach(function(n){
+    var o=m.v[n],e=$('v'+n);
+    e.setAttribute('fill',o===null?'#9ca3af':(o?'#16a34a':'#dc2626'));
+  });
+  $('mt').textContent=m.mo;$('cp').textContent=m.cp;$('hy_m').textContent=m.t;
+  for(k=0;k<4;k++)$('m'+k).className='t'+(k==i?'':' g');
+}
+[0,1,2,3].forEach(function(i){$('m'+i).onclick=function(){mode(i)}});
+mode(0);
+$('hy').onclick=function(){this.classList.toggle('pz')};
+/* ⑥ 공기빼기 */
+var st=1;
+function step(){
+  for(var i=1;i<=5;i++)$('s'+i).className='stp'+(i==st?' on':(i<st?' done':''));
+}
+$('sn').onclick=function(){if(st<5)st++;step()};
+$('sp').onclick=function(){if(st>1)st--;step()};
+step();
+</script>
+</body>
+</html>
