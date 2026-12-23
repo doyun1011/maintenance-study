@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통신 정리 2 · 속도 등급, K‑line, CAN</title>
+<style>
+  :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--bg:#f8f9fb;--main:#1d4ed8;--soft:#eff4ff;--warn:#b45309;--warnbg:#fff7e6;--ok:#15803d;--okbg:#ecfdf3;--bad:#b91c1c;--badbg:#fef2f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:22px;margin:8px 0 6px}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .big{font-size:18px;font-weight:700;text-align:center;background:var(--soft);border-radius:10px;padding:10px;margin:10px 0}
+  .row{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+  .n{flex:none;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;line-height:28px;font-size:14px}
+  .warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .good{background:var(--okbg);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px;color:#374151}
+  svg{width:100%;height:auto;display:block}
+  table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{background:#f3f4f6}
+  button.t{font-size:16px;padding:10px 14px;border:0;border-radius:10px;background:var(--main);color:#fff;margin:4px 6px 4px 0}
+  button.g{background:#e5e7eb;color:var(--ink)}
+  .sub{color:#4b5563;font-size:16px}
+  #bt,#st1,#at,#gt,#frt{color:#111827;font-size:18px;font-weight:600;line-height:1.55;background:#eef4ff;border:2px solid #93b4f5;border-left:6px solid #1d4ed8;border-radius:10px;padding:12px 14px;margin:10px 0}
+  .flash{animation:fl .7s ease-out}
+  @keyframes fl{0%{background:#fde68a;transform:scale(1.02)}100%{background:#eef4ff;transform:scale(1)}}
+  .lead{font-size:16px;color:#4b5563}
+  .note{font-size:16px}
+  .bits{display:flex;gap:4px;margin:6px 0}
+  .bits span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#e5e7eb;font-weight:700;font-size:18px;transition:background .25s}
+  .bits span.on{background:#fde68a}
+  .bits span.sent{background:#bbf7d0}
+  .tag{display:inline-block;font-size:13px;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:1px 7px;margin-left:4px}
+  .box{display:inline-block;padding:6px 10px;border-radius:8px;margin:2px;font-weight:700;font-size:15px}
+  .st{background:#fecaca}.dt{background:#bfdbfe}.sp{background:#fde68a}.ck{background:#e5e7eb}
+  .mod rect{transition:fill .3s}
+
+  .parth{font-size:19px;font-weight:700;margin:22px 0 10px;padding:8px 12px;background:#1f2937;color:#fff;border-radius:10px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .toc a{font-size:15px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--main);text-decoration:none}
+  .home{position:fixed;left:0;top:0;z-index:5;padding:8px 12px;font-size:14px}
+  body{word-break:keep-all;overflow-wrap:anywhere;line-height:1.95;font-size:18px}
+  .wrap{padding:20px 16px 80px}
+  .card{padding:22px 20px;margin:0 0 26px}
+  .card h2{margin:0 0 16px;line-height:1.5}
+  .card p{margin:14px 0 !important}
+  .row{margin:18px 0;gap:12px}
+  .big{padding:16px 14px;margin:16px 0;line-height:1.7}
+  .note,.warn,.good{padding:16px 16px;margin:16px 0;line-height:1.9}
+  th,td{padding:12px 10px}
+  td.k,th.k{white-space:nowrap}
+  table{margin:16px 0}
+  .bits{margin:12px 0}
+  .parth{margin:36px 0 18px;padding:12px 14px}
+  .toc{gap:10px;margin:0 0 20px}
+  svg{margin:12px 0}
+  .card h3{margin:20px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>통신 정리 2 · 속도 등급, K‑line, CAN</h1>
+  <p class="lead">CAN 속도·게이트웨이, K‑line·KWP2000, CAN 기본. 쌤 수업 + 교재 20~28쪽, 35~36쪽.</p>
+
+<div class="parth" id="p4">통신 4 · CAN 고속·저속, 속도 등급, 게이트웨이</div>
+  <div class="card">
+    <h2>① 왜 고속 CAN과 저속 CAN을 섞어 쓸까?</h2>
+    <div class="note">진단기에서 버튼을 눌렀는데 한참 뒤에 화면이 뜨면 = <b>처리 속도가 느린 것(저속)</b>.<br>바로 뜨면 = <b>빠른 것(고속)</b>.</div>
+    <div class="big">전부 고속으로 만들면 안 되나요?<br>→ <b>고속으로 만들 수 있는 모듈 수가 한정</b>돼 있어서 나머지는 저속으로 만들어요 <span class="sub">(쌤 말)</span></div>
+    <table>
+      <tr><th>고속 CAN</th><th>저속 CAN</th></tr>
+      <tr><td>엔진, 변속기, VDC(차량 자세 제어), <b>에어백</b> 등 주행 안전에 중요한 것 <span class="sub">(사고 났는데 에어백이 한참 뒤 터지면 소용없어요)</span></td><td>비디오, 오디오, 앰프 같은 <b>멀티미디어</b> (M‑CAN)</td></tr>
+    </table>
+    <div class="warn">쌤 의견: 요즘은 화면·음성 데이터가 커서 빨라야 하는데,<br>교재는 옛날 기준이라 오디오·비디오를 저속 CAN이라고 써요(교재 21쪽 표 1‑1 class B에도 "바디전장/멀티미디어장치, M‑CAN"으로 나와요).<br>MOST는 아주 빠른 통신인데 저속 CAN에 넣은 건 의심스럽대요.<br>시험은 <b>교재대로</b> 적어요. </div>
+    <table>
+      <tr><th></th><th>고속 CAN</th><th>저속 CAN</th></tr>
+      <tr><td>속도</td><td>최대 1Mbps</td><td>최대 128Kbps (쌤: 125k)</td></tr>
+      <tr><td>선</td><td>2선. <b>한 선이 끊기면 통신 불량</b></td><td>2선. 한 선에 문제가 나도 <b>1선으로 통신 가능</b> (속도 저하·오류 주의)</td></tr>
+      <tr><td>등급</td><td>class C</td><td>class B</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>② 속도 등급 class A~D <span class="tag">시험에 잘 나와요</span></h2>
+    <table>
+      <tr><th class="k">등급</th><th class="k">속도</th><th class="k">대표</th><th class="k">용도</th></tr>
+      <tr><td><b>A</b></td><td>10Kbit/s <b>이하</b></td><td>K‑line, LIN</td><td>진단 장비 통신 (아주 느림)</td></tr>
+      <tr><td><b>B</b></td><td>10~<span style="white-space:nowrap">125Kbit/s</span></td><td>저속 CAN (M‑CAN)</td><td>바디전장·멀티미디어</td></tr>
+      <tr><td><b>C</b></td><td>125Kbit/s~<span style="white-space:nowrap">1Mbit/s</span></td><td>고속 CAN</td><td>동력전달장치·섀시 제어</td></tr>
+      <tr><td><b>D</b></td><td>1Mbit/s <b>이상</b></td><td>MOST</td><td>대용량 영상·음성</td></tr>
+    </table>
+    <div class="note"><b>외우기 (쌤)</b>: 1메가 이상 = 초고속 = D(광케이블).<br>125k~1메가 = 고속 = C(엔진 컴퓨터 등, "C‑CAN").<br>125k 안팎 = 저속 = B(바디, "B‑CAN").<br>A = LIN·K‑line.<br>느린 것 → 빠른 것 → 아주 빠른 것 → 빛의 속도.<br>1메가 = 1000킬로(동그라미 3개 차이).</div>
+    <p class="sub" style="margin:0">쌤: 주관식·객관식 모두 잘 나왔어요.<br>여기까지 다 알아야 해요.<br>(교재 21쪽 표 1‑1)</p>
+  </div>
+  <div class="card">
+    <h2>③ 게이트웨이 = 톨게이트 <span class="tag">주관식·별표</span></h2>
+    <div class="big">고속 CAN(고속도로) ↔ 저속 CAN(시골길)을 오가려면 <b>게이트웨이</b>를 통과해요</div>
+    <p style="margin:8px 0">쌤 비유: 포르쉐로 고속도로 300km를 달리다가 시골 농로로 들어가면 못 달려요 → <b>경운기로 바꿔 줘야</b> 해요.<br>경운기로 고속도로를 타도 안 돼요 → 포르쉐로 바꿔 줘야 해요.<br>이렇게 <b>바꿔 주는 것</b>이 게이트웨이예요.</p>
+    <svg viewBox="0 0 360 150" id="gw">
+      <rect x="6" y="30" width="130" height="70" rx="10" fill="#bfdbfe"/><text x="71" y="58" text-anchor="middle" font-size="15" font-weight="700">고속 CAN</text><text x="71" y="78" text-anchor="middle" font-size="12">고속도로 (엔진·에어백)</text>
+      <rect x="224" y="30" width="130" height="70" rx="10" fill="#e5e7eb"/><text x="289" y="58" text-anchor="middle" font-size="15" font-weight="700">저속 CAN</text><text x="289" y="78" text-anchor="middle" font-size="12">시골길 (오디오·바디)</text>
+      <rect x="146" y="22" width="68" height="86" rx="10" fill="#fde68a"/><text x="180" y="58" text-anchor="middle" font-size="13" font-weight="700">게이트</text><text x="180" y="76" text-anchor="middle" font-size="13" font-weight="700">웨이</text>
+      <text x="180" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">포르쉐 ↔ 경운기: 게이트웨이가 바꿔서 넘겨 줘요</text>
+    </svg>
+    <div class="note">쌤: 게이트웨이를 담당하는 컴퓨터가 <b>게이트웨이 모듈</b>이에요.<br>모듈 = 컴퓨터.<br>교재의 예: TCU(P‑CAN)와 ECU(D‑CAN)는 <b>통신 프로토콜이 달라서</b> 서로 직접 말을 못 하니 게이트웨이가 <b>통역</b>해요 (36쪽).</div>
+    <h3 style="font-size:16px;margin:12px 0 4px">게이트웨이 모듈의 역할 4가지 (교재 36쪽)</h3>
+    <div class="row"><span class="n">1</span><div><b>데이터 교환</b> — 서로 다른 네트워크의 정보를 주고받아요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>전장품 확인</b> — IG on 때 5초 동안 네트워크를 검색해 새 제어기를 자동으로 찾아요.</div></div>
+    <div class="row"><span class="n">3</span><div><b>네트워크 보안</b> — 차량 메시지의 침입·유출을 막고 진단 메시지를 통신해요.</div></div>
+    <div class="row"><span class="n">4</span><div><b>네트워크 확장</b> — 새 네트워크를 추가할 때 대응이 쉬워요.</div></div>
+    <div class="warn">쌤 예고: 게이트웨이를 노리는 나쁜 고장 이야기도 나중에 설명해 주신대요.<br>통신선을 일부러 단락(쇼트)시키면 단톡방을 없애는 것처럼 <b>서로 소통을 못 하게</b> 돼요.<br>그때 보충해요.</div>
+  </div>
+  <div class="card">
+    <h2>④ 광케이블과 이더넷 (쌤 말) <span class="tag">교재에 없음</span></h2>
+    <div class="row"><span class="n">1</span><div>화면·소리처럼 <b>오감 데이터</b>는 용량이 아주 커요.<br>글자(한글·엑셀)는 작고,<br><b>그림은 훨씬 커요.</b> 후진 때 화면이 늦게 뜨면 쓸모가 없어요.</div></div>
+    <div class="row"><span class="n">2</span><div>그래서 요즘은 구리선 대신 <b>광케이블</b>로 보내는 <b>이더넷</b>으로 점점 바뀌고 있어요.<br>(구리 배선의 한계)</div></div>
+    <div class="row"><span class="n">3</span><div>광케이블은 <b>잘라서 납땜할 수 없고,<br>꺾으면 안 되고,<br>새끼줄처럼 꼬아도 데이터 오류</b>가 나요.<br>배선을 마음대로 꺾어 붙이면 화면이 안 나올 수 있어요.</div></div>
+    <div class="row"><span class="n">4</span><div>전체를 광케이블로 만들면 관리도 어렵고 비용을 감당 못 해서,<br><b>하위 네트워크(K‑line, LIN)처럼 구조가 간단하고 싼 통신</b>도 같이 써요.</div></div>
+  </div>
+  <div class="card">
+    <h2>⑤ 구성 예 (쌤 그림)</h2>
+    <div class="note">모듈이 약 20개 있는 차 예시: 모듈 중 <b>약 10개 정도는 속도 빠른 고속 CAN(약 500kbps, 125k보다 위 = C‑CAN)</b>, 나머지는 <b>125k 이하 저속 CAN</b>.<br>둘을 섞어 쓰는 이유는 고속으로 만들 수 있는 수가 약 10개 정도로 한정돼서예요.<br>그 사이를 게이트웨이가 연결해요.<br><span class="sub">숫자는 쌤이 말한 그림 예시예요<br>(교재 그림 1‑6 참고)</span></div>
+  </div>
+<div class="parth" id="p5">통신 5 · K‑line과 KWP2000</div>
+  <div class="card">
+    <h2>① K‑line 통신이 뭐예요?</h2>
+    <div class="big">자동차 통신의 <b>맨 처음(초창기)</b> 방식 · <b>1선</b> · 약 12V · 느려요</div>
+    <div class="row"><span class="n">1</span><div>구형 차종(쌤: 옛날 아반떼 "구아방")에 쓰였어요.<br>원래는 <b>진단기와 컴퓨터가 1:1</b>로 "어디가 고장 났다"를 주고받으려고 만든 통신이에요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>master/slave</b>: 진단기(master)가 신호를 주면 제어기(slave)가 응답해요.<br>wake‑up 요구/응답,<br>데이터 요구/응답을 반복해요.</div></div>
+    <div class="row"><span class="n">3</span><div>1과 0의 폭(12V ↔ 0V)이 커서 <b>잡음에 강하지만</b>, 전송 속도가 느려서 고속 통신에는 못 써요.</div></div>
+    <div class="good"><b>지금도 써요</b> (밑줄!): <b>스마트키·버튼 시동,<br>이모빌라이저</b>에서 엔진 제어기(EMS)와 이모빌라이저가 "이 키가 맞는 키다" 인증할 때 써요.<br>키 번호만 주고받으면 되니 데이터가 많지 않아서 느려도 충분해요.</div>
+    <div class="note">교재 선 수: K‑line은 <b>1선</b>(22쪽 · 쌤도 한 선).<br>교재 18쪽 문장(비동기 = 2선, K‑line·CAN)은 교재 비교표(표 1‑8)·22쪽과 서로 달라요.<br>시험은 표 1‑8 기준으로 K‑line = 1선.</div>
+  </div>
+  <div class="card">
+    <h2>② 바이트 하나 = 시작(0) + 데이터 8비트 + 정지(1)</h2>
+    <p style="margin:0 0 6px">쌤 예: "이 키 번호는 <b>236</b>번이야.<br>다 보냈어." 영어로 하면 안 되고 <b>0과 1</b>로 바꿔야 해요.</p>
+    <div class="note">236을 이진법으로: 128+64+32+8+4 = 236 → <b>1110 1100</b> (예시)</div>
+    <div style="margin:8px 0"><span class="box st">0</span><span class="box dt">1</span><span class="box dt">1</span><span class="box dt">1</span><span class="box dt">0</span><span class="box dt">1</span><span class="box dt">1</span><span class="box dt">0</span><span class="box dt">0</span><span class="box sp">1</span><div class="sub" style="margin-top:4px">빨강 = 시작 비트(0) · 파랑 = 데이터 8비트(236) · 노랑 = 정지 비트(1)</div></div>
+    <div class="warn">각 byte는 <b>start bit(0)</b>로 시작해서 <b>stop bit(1)</b>로 끝나요.<br><b>K‑line, KWP2000, LIN</b>은 같은 byte 구조예요.<br>"보낼게(시작)"와 "다 보냈어(정지)"가 꼭 있어야 해요.</div>
+  </div>
+  <div class="card">
+    <h2>③ K‑line 데이터 프레임 (한 묶음)</h2>
+    <div class="note">byte 9개가 이어져 한 프레임.<br>정보 양에 따라 보통 7~8byte를 써요.<br>(쌤: 프레임을 읽어 내는 건 시험에 잘 안 나오지만 한 번은 알아 두기)</div>
+    <table>
+      <tr><th class="k">칸</th><th class="k">뜻</th></tr>
+      <tr><td>대상 제어기 주소</td><td>데이터를 <b>받을</b> 제어기 (쌤: 누구한테 보내는지)</td></tr>
+      <tr><td>데이터 길이</td><td>보내는 데이터가 얼마나 긴지</td></tr>
+      <tr><td>데이터 항목·특징</td><td>데이터 종류와 내용 (예: 키에 관한 것)</td></tr>
+      <tr><td>데이터</td><td>실제 데이터 (데이터 양에 따라 2~5byte)</td></tr>
+      <tr><td>체크섬</td><td>맨 끝. 데이터가 <b>틀리지 않았는지 검증</b></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>④ 체크섬 = 마지막 검증 <span class="tag">잘 안 나오지만 출제 가능</span></h2>
+    <p style="margin:0 0 6px">노이즈가 끼면 글이 바뀔 수 있어요.<br>쌤 예: <b>"아버지가 방에 들어가신다"</b> → <b>"아버지 가방에 들어가신다"</b></p>
+    <table>
+      <tr><th></th><th>보낸 말</th><th>받은 말(노이즈)</th></tr>
+      <tr><td>글</td><td>아버지가 / 방에 / 들어가신다</td><td>아버지 / 가방에 / 들어가신다</td></tr>
+      <tr><td>글자 수</td><td>4 · 2 · 6</td><td>3 · 3 · 6</td></tr>
+      <tr><td>검증</td><td colspan="2"><b>보낸 쪽이 함께 보낸 숫자와 받은 쪽이 센 숫자가 다르다</b> → "오류!" 하고 알아채요</td></tr>
+    </table>
+    <div class="note">글자 수는 쌤 비유를 설명하려고 제가 센 예시예요.<br>교재의 체크섬은 <b>모든 데이터를 8bit로 더하고 나눠 나머지 값으로 검증</b>한다고 적혀 있어요(24쪽).</div>
+  </div>
+  <div class="card">
+    <h2>⑤ 이모빌라이저 인증 순서 (교재 24쪽)</h2>
+    <svg viewBox="0 0 400 250" id="imsvg" role="img" aria-label="엔진 제어기와 이모빌라이저 제어기의 인증 순서">
+      <rect x="10" y="10" width="110" height="230" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="65" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">엔진 제어기</text>
+      <text x="65" y="60" text-anchor="middle" font-size="14" fill="#1e3a8a">(EMS)</text>
+      <rect x="280" y="10" width="110" height="230" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="335" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#78350f">이모빌라이저</text>
+      <text x="335" y="60" text-anchor="middle" font-size="14" fill="#78350f">제어기</text>
+      <g id="ar1"><line x1="125" y1="95" x2="272" y2="95" stroke="#1d4ed8" stroke-width="4"/><polygon points="276,95 262,87 262,103" fill="#1d4ed8"/><text x="200" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">① 깨어나!</text></g>
+      <g id="ar2"><line x1="275" y1="130" x2="128" y2="130" stroke="#b45309" stroke-width="4"/><polygon points="124,130 138,122 138,138" fill="#b45309"/><text x="200" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">② 준비 끝!</text></g>
+      <g id="ar3"><line x1="125" y1="165" x2="272" y2="165" stroke="#1d4ed8" stroke-width="4"/><polygon points="276,165 262,157 262,173" fill="#1d4ed8"/><text x="200" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">③ 인증 줘!</text></g>
+      <g id="ar4"><line x1="275" y1="200" x2="128" y2="200" stroke="#b45309" stroke-width="4"/><polygon points="124,200 138,192 138,208" fill="#b45309"/><text x="200" y="191" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">④ 인증 데이터</text></g>
+      <text id="okt" x="65" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d" >시동 OK!</text>
+    </svg>
+    <div class="note">① EMS가 Wake‑up(깨우기) 요청 → ② 이모빌라이저가 "데이터 받을 준비 됐어요" 응답 → ③ EMS가 인증 데이터 요구 → ④ 이모빌라이저가 인증 데이터로 응답 → 맞는 키면 시동!</div>
+  </div>
+  <div class="card">
+    <h2>⑥ KWP2000 = K‑line을 개선한 것</h2>
+    <div class="big">K‑line보다 <b>빠르게</b>, 여러 제어기를 <b>골라서</b> 통신</div>
+    <table>
+      <tr><th></th><th>K‑line</th><th>KWP2000</th></tr>
+      <tr><td>순서</td><td>가장 처음(하급)</td><td>그다음 (K‑line 한 단계 위)</td></tr>
+      <tr><td>속도</td><td>느림</td><td>10.4kbit/s로 더 빠름</td></tr>
+      <tr><td>상대</td><td>진단 장비와 1:1</td><td>진단 장비가 <b>여러 제어기 중 특정 제어기를 선택</b>해 통신</td></tr>
+      <tr><td>시작</td><td>wake‑up 요청</td><td>진단 장비가 <b>25ms 동안 접지</b>해 wake‑up 신호</td></tr>
+      <tr><td>지금</td><td>스마트키·이모빌라이저</td><td>CAN을 안 쓰는 제어기의 진단 통신</td></tr>
+    </table>
+    <p class="sub" style="margin:0">데이터 프레임은 비슷해요 (쌤).<br>진단 장비는 1프레임을 나누어 보내는 특징이 있어요<br>(교재 26쪽).</p>
+  </div>
+<div class="parth" id="p6">통신 6 · CAN 통신 기본</div>
+  <div class="card">
+    <h2>① CAN이 태어난 이유</h2>
+    <div class="big">센서·제어기가 10개 → 20~30개로 늘면서 <b>데이터 공유가 많이 필요</b>해졌어요</div>
+    <div class="row"><span class="n">1</span><div>독일 <b>보쉬(Bosch)</b>가 개발했어요<br>(시험에는 안 나와요).<br>독일에서 부품을 파는 회사예요.<br>(우리나라의 현대모비스 같은 곳)</div></div>
+    <div class="row"><span class="n">2</span><div>회사마다 통신을 <b>중구난방</b>으로 만들어 쓰니,<br>하나로 정리하려고 만들었어요.</div></div>
+    <div class="row"><span class="n">3</span><div>국제 표준(ISO)으로 정해졌어요: 고속 CAN = <b>ISO 11898</b> <span class="tag">밑줄! 잘 나와요</span></div></div>
+    <div class="note">ISO = 국제표준화기구.<br>저속 CAN은 ISO 11519라고 적혀 있어요(28쪽).<br>표 1‑8에는 B‑CAN이 ISO 11898‑3으로 나와서 교재 안에서도 표기가 달라요.<br>시험은 고속 CAN = ISO 11898만 외워요.</div>
+  </div>
+  <div class="card">
+    <h2>② 고속(C‑CAN)과 저속(B‑CAN)</h2>
+    <table>
+      <tr><th></th><th>고속 CAN</th><th>저속 CAN</th></tr>
+      <tr><td>쌤이 쓰는 이름</td><td><b>C‑CAN</b></td><td><b>B‑CAN</b></td></tr>
+      <tr><td>속도</td><td>125Kbps <b>이상</b>(쌤) · 최대 1Mbps</td><td>125Kbps <b>이하</b>(쌤)</td></tr>
+      <tr><td>선</td><td>2선: <b>CAN High</b>, <b>CAN Low</b></td><td>2선: High, Low</td></tr>
+      <tr><td>1과 0을 보는 법</td><td>두 선의 <b>전압 차이(차등 전압)</b></td><td>선 하나의 전압만 봐도 구분 가능</td></tr>
+      <tr><td>한 선이 끊기면</td><td>통신 불량 (차이를 알 수 없음)</td><td><b>한 선으로 통신 가능</b></td></tr>
+    </table>
+    <div class="note">쌤: 회사마다 이름이 달라서 책에는 M‑CAN 같은 이름도 나오지만 <b>우리 시험에서는 B‑CAN</b>이라고 해요.<br>125라는 숫자를 외워 두세요.</div>
+    <div class="warn">쌤 말: 요즘 현대차 DLC 그림에서는 저속 CAN이 <b>M‑CAN</b>(멀티미디어)이라고 표시돼요.<br>교재 표 1‑1(21쪽)에도 저속 CAN이 "바디전장/멀티미디어장치,<br>M‑CAN"으로 함께 나와요.<br>시험 표기는 쌤 기준(B‑CAN)을 따르면 돼요. </div>
+  </div>
+  <div class="card">
+    <h2>③ 한 선이 죽으면?</h2>
+    <p class="sub" style="margin:0 0 6px">차압 센서가 압력의 <b>차이</b>를 보듯,<br>고속 CAN은 High와 Low <b>전압의 차이</b>를 봐요.<br>아래 그림은 Low선이 끊긴 모습이에요.</p>
+    <svg viewBox="0 0 360 120">
+      <text x="10" y="30" font-size="14" font-weight="700">High선</text>
+      <line x1="70" y1="26" x2="350" y2="26" stroke="#1d4ed8" stroke-width="5"/>
+      <text x="10" y="90" font-size="14" font-weight="700">Low선</text>
+      <line id="lw1" x1="70" y1="86" x2="350" y2="86" stroke="#b45309" stroke-width="5"/>
+      <g id="xx"><line x1="180" y1="70" x2="220" y2="102" stroke="#b91c1c" stroke-width="5"/><line x1="220" y1="70" x2="180" y2="102" stroke="#b91c1c" stroke-width="5"/></g>
+    </svg>
+    <div class="good">고속 CAN: 차이를 알 수 없어 <b>통신 불량</b> · 저속 CAN: 한 선만 있어도 <b>통신은 돼요</b>(정확도·속도는 떨어질 수 있음)</div>
+    <div class="note">쌤: 저속(B)은 더 안정적이지만,<br>노이즈에는 <b>차등 전압을 보는 고속(C)이 더 정확</b>해요.<br>B‑CAN은 모든 제어기에 종단 저항이 내장돼 있어 분리·단선에도 통신 불량이 안 생겨요(41쪽).</div>
+  </div>
+  <div class="card">
+    <h2>④ 왜 두 선을 꼬아 놨을까? (쌍꼬임선)</h2>
+    <div class="row"><span class="n">1</span><div><b>노이즈 차단</b>: 점화장치·발전기의 잡음이 들어와도 High·Low가 <b>똑같이</b> 영향받아서 둘의 차이는 변하지 않아요.</div></div>
+    <div class="row"><span class="n">2</span><div><b>자기장 혼선 방지</b>: 두 선에 반대 방향 전류가 흘러 자기장이 서로 상쇄돼요<br>(교재 39쪽).</div></div>
+  </div>
+  <div class="card">
+    <h2>⑤ 우선순위와 ID</h2>
+    <div class="note">CAN은 우선순위 제어 기능이 있어요.<br><b>ID가 낮을수록</b> 우선순위가 높아요<br>(통신 2편의 3비트 그림 참고).<br>교재 27쪽.</div>
+  </div>
+</div>
+</body>
+</html>
