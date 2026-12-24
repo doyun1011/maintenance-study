@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10강 자석의 자기작용 — 자석은 전기의 쌍둥이</title>
+<style>
+:root{--ink:#263951;--blue:#215bc6;--red:#c93e28;--line:#d5deea;--bg:#eef3fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+header{background:#1d2d47;color:#fff;padding:18px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:14px 10px 10px;display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 1px 3px rgba(30,50,80,.12)}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.04em}
+h2 span{color:var(--blue);margin-right:9px}
+.star{color:var(--red);font-size:15px;margin-left:6px}
+.analogy{background:#eaf3ff;border-radius:12px;padding:10px 12px;margin:8px 0;color:#1b3f7e;font-weight:600}
+p{margin:8px 0}
+svg{display:block;width:100%;background:#f3f7fc;border-radius:14px;touch-action:manipulation;cursor:pointer}
+svg text{font-family:inherit}
+button{font:inherit;font-weight:700;min-height:46px;cursor:pointer;touch-action:manipulation;border:1px solid #ced7e4;background:#fff;border-radius:10px;color:#33445e;padding:0 4px}
+button[aria-pressed=true]{background:#1d2d47;color:#fff;border-color:#1d2d47}
+.pick{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.pick button{flex:1;min-width:72px;letter-spacing:-.04em}
+.lab{font-size:15px;color:#526079;margin:6px 0 0}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#526079;margin:6px 0}
+.playrow button{width:104px;color:#194eb0}
+.note{margin:6px 0 0}
+.big{text-align:center;font-weight:700;font-size:19px;padding:9px;margin:6px 0;color:#134fa7;background:#eaf3ff;border-radius:10px}
+.formula{text-align:center;font-weight:700;font-size:19px;padding:8px;margin:6px 0;border-top:1px solid var(--line)}
+.small{color:#495872;text-align:center}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center;vertical-align:middle}
+th{background:#eef3fa}
+td.l{text-align:left}
+.rows{display:grid;gap:6px;margin:8px 0}
+.rows div{display:flex;gap:8px;align-items:flex-start;background:#f6f9fd;border-radius:10px;padding:7px 10px}
+.rows b{color:var(--blue);min-width:20px}
+.tag{display:inline-block;font-size:14px;background:#eef3fa;color:#526079;border-radius:8px;padding:1px 8px}
+.qtext{font-size:18px;font-weight:700;margin:10px 0;letter-spacing:-.02em}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;padding:10px 12px;min-height:50px;font-weight:600;line-height:1.45}
+.choices button.ok{background:#e4f5ea;border-color:#2f9a58;color:#14633a}
+.choices button.bad{background:#fdeceb;border-color:#c93e28;color:#8c2415}
+.exp{margin-top:10px;background:#f6f9fd;border-radius:12px;padding:10px 12px}
+.exp[hidden]{display:none}
+.exp b.r{color:#14633a}
+.next{width:100%;margin-top:10px;background:#1d2d47;color:#fff}
+.bar{height:8px;background:#e3eaf4;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.fig{background:#f3f7fc;border-radius:12px;margin:8px 0;cursor:default}
+footer{max-width:560px;margin:0 auto;padding:6px 14px 30px;color:#546176;text-align:center;font-size:15px}
+</style>
+</head><body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<header><h1>10강 자석의 자기작용</h1>
+<p>자기는 전기의 쌍둥이예요. 전기에서 배운 걸 이름만 바꿔 쓰면 돼요.<br>영상을 보며 그림을 눌러 멈춰 보세요.</p></header>
+<main>
+
+<section class="card">
+<h2><span>01</span>자석은 항상 N·S 한 쌍</h2>
+<div class="analogy">자석 = 앞면·뒷면이 있는 동전. 반으로 잘라도 또 앞면과 뒷면이 생겨요. 한 면만 가진 동전은 없어요.</div>
+<div class="pick" id="m1"><button>같은 극끼리</button><button>다른 극끼리</button><button>반으로 자르면</button></div>
+<svg id="s1" viewBox="0 0 340 220" role="img" aria-label="같은 극은 밀어내고 다른 극은 끌어당기며 반으로 잘라도 N극과 S극이 생기는 그림"></svg>
+<div class="playrow"><span id="s1Hint">그림을 누르면 멈춰요</span><button id="s1Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o1" aria-live="polite"></p>
+<div class="rows">
+<div><b>·</b><span>같은 극은 서로 <strong>밀어내고(반발)</strong>, 다른 극은 서로 <strong>끌어당겨요(흡인)</strong></span></div>
+<div><b>·</b>철(클립)은 N극이든 S극이든 붙어요. 자석에 붙여 두면 철도 자석이 돼요 (자화) — 드라이버가 자석처럼 되는 이유예요</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>02</span>자기력선 · 자기장<span class="star">★</span></h2>
+<div class="analogy">철가루를 뿌리면 자석 둘레에 줄무늬가 생겨요. 그 줄이 자기력선, 줄이 퍼진 공간이 자기장이에요.</div>
+<div class="pick" id="m2"><button>자석 하나</button><button>다른 극 마주 봄</button><button>같은 극 마주 봄</button></div>
+<svg id="s2" viewBox="0 0 340 230" role="img" aria-label="자기력선이 N극에서 나와 S극으로 들어가는 그림"></svg>
+<div class="playrow"><span id="s2Hint">그림을 누르면 멈춰요</span><button id="s2Play">Ⅱ 멈춤</button></div>
+<p class="note" id="n2" aria-live="polite"></p>
+<table>
+<tr><th>전기</th>
+<th>자기</th></tr>
+<tr><td>전하 Q (쿨롬 [C])</td>
+<td>자하 m (웨버 [Wb])</td></tr>
+<tr><td>전기장(전계)</td>
+<td>자기장(자계)</td></tr>
+<tr><td>전기력선</td>
+<td>자기력선</td></tr>
+<tr><td>전속 · 전속밀도</td>
+<td>자속 · 자속밀도</td></tr>
+<tr><td>유전율 ε</td>
+<td>투자율 μ</td></tr>
+</table>
+<p class="small">자하 m = 자극의 세기(자석 끝이 가진 자기의 양)<br>자기(마그네티즘) = 자석이 끌어당기는 성질의 근원 · 자석(마그네트) = 그 성질을 띤 물체</p>
+</section>
+
+<section class="card">
+<h2><span>03</span>자기력선의 성질 · 투자율<span class="star">★ 자주</span></h2>
+<div class="rows">
+<div><b>1</b>N극에서 나와서 S극으로 들어가요</div>
+<div><b>2</b>같은 방향의 선끼리는 서로 밀어내요 (옆으로 퍼져요)</div>
+<div><b>3</b>선 자신은 고무줄처럼 줄어들려고 해요 (장력)</div>
+<div><b>4</b>서로 교차하지 않아요</div>
+<div><b>5</b>선이 빽빽한 곳이 자기장이 센 곳이에요 (눈에는 보이지 않아요)</div>
+<div><b>6</b>자석이 세면 선 수가 많아요</div>
+</div>
+<p class="formula">자기력선 수 N = m / μ <span style="font-weight:400">(전기는 Q / ε)</span></p>
+<p class="small">m = 자하(자극의 세기) [Wb], μ = 투자율. 전기의 가우스 정리와 짝이에요.</p>
+<table>
+<tr><th></th>
+<th>전기</th>
+<th>자기</th></tr>
+<tr><td>이름</td>
+<td>유전율 ε</td>
+<td>투자율 μ</td></tr>
+<tr><td>진공 값</td>
+<td>ε₀ = 8.855×10⁻¹²</td>
+<td>μ₀ = 4π×10⁻⁷</td></tr>
+<tr><td>단위</td>
+<td>F/m<br>패럿 퍼 미터</td>
+<td>H/m<br>헨리 퍼 미터</td></tr>
+</table>
+<p class="analogy">외우는 법: 단위가 <b>H</b>(헨리) → "휴먼(H)에 투자". 투자율은 H/m 이에요.</p>
+<p class="formula">μ = μ₀ · μ<sub>s</sub> <span style="font-weight:400">(μ<sub>s</sub> 비투자율)</span></p>
+<p class="small">μ는 "자기력선이 그 재료를 얼마나 잘 통과하나"예요. 진공 대비 몇 배인지가 비투자율이에요.</p>
+</section>
+
+<section class="card">
+<h2><span>04</span>쿨롱의 법칙(자기) · 자기장의 세기<span class="star">★ 계산</span></h2>
+<div class="analogy">전기 쿨롱과 똑같아요. 거리가 2배 멀어지면 힘은 ¼, 3배면 1/9.</div>
+<div class="pick" id="m4"><button>거리 ×1</button><button>거리 ×2</button><button>거리 ×3</button></div>
+<svg id="s4" viewBox="0 0 340 200" role="img" aria-label="거리가 멀어질수록 두 자극이 서로 미는 힘 화살표가 짧아지는 그림"></svg>
+<div class="playrow"><span id="s4Hint">그림을 누르면 멈춰요</span><button id="s4Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o4" aria-live="polite"></p>
+<p class="formula">F = 6.33×10⁴ · m₁ m₂ / r² <span style="font-weight:400">[N]</span></p>
+<p class="small">진공일 때 값이에요. (전기 쿨롱은 9×10⁹) · 1 Wb 두 개가 1 m 떨어져 있으면 6.33×10⁴ N</p>
+<p class="formula">H = 6.33×10⁴ · m / r² <span style="font-weight:400">[AT/m]</span></p>
+<div class="rows">
+<div><b>H</b>자기장의 세기. 단위는 AT(암페어턴) 퍼 미터 [AT/m] (전기장 V/m 과 짝)</div>
+<div><b>F</b>기자력. 코일이 자기력선을 만들어 내는 힘 F = N I [AT] (N 감은 수 × I 전류)</div>
+<div><b>H</b>= 기자력 ÷ 길이 → 코일 안쪽 H = N I / l</div>
+<div><b>F</b>자극이 받는 힘 F = m H [N] (전기는 F = Q E)</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>05</span>자속 · 자속밀도<span class="star">★ 계산</span></h2>
+<div class="analogy">자속 = 비처럼 내리는 빗줄기 수. 자속밀도 = 같은 면적에 줄이 얼마나 빽빽하게 지나가나.</div>
+<div class="pick" id="m5"><button>면적 ½배</button><button>면적 1배</button><button>면적 2배</button></div>
+<svg id="s5" viewBox="0 0 340 230" role="img" aria-label="같은 수의 자속이 넓은 면적을 지나면 자속밀도가 작아지는 그림"></svg>
+<div class="playrow"><span id="s5Hint">그림을 누르면 멈춰요</span><button id="s5Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o5" aria-live="polite"></p>
+<p class="formula">B = Φ / A <span style="font-weight:400">[Wb/m²]</span></p>
+<div class="rows">
+<div><b>Φ</b>자속. 자하 1 Wb 에서 1가닥으로 정해요 [Wb]</div>
+<div><b>B</b>자속밀도. 단위 Wb/m² = <strong>T(테슬라)</strong></div>
+<div><b>B</b>= μ H = μ₀ μ<sub>s</sub> H [Wb/m²]</div>
+<div><b>단위</b><span>1 Wb/m² = 1 T = <strong>10⁴ 가우스</strong> (만 가우스)</span></div>
+</div>
+<p class="small">면적이 cm² 로 나오면 먼저 m² 로 바꿔요. 1 cm² = 10⁻⁴ m²</p>
+</section>
+
+<section class="card">
+<h2><span>06</span>자성체 4가지<span class="star">★ 자주</span></h2>
+<div class="analogy">자석 곁에 물체를 두면, 물체 속 작은 자석들이 줄을 서요. 어느 쪽으로 얼마나 서느냐로 4가지가 나뉘어요.</div>
+<div class="pick" id="m6"><button>강자성체</button><button>상자성체</button><button>반자성체</button><button>비자성체</button></div>
+<svg id="s6" viewBox="0 0 340 220" role="img" aria-label="자석 가까이 놓인 물체 속 작은 자석의 방향과 끌림 정도 그림"></svg>
+<div class="playrow"><span id="s6Hint">그림을 누르면 멈춰요</span><button id="s6Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o6" aria-live="polite"></p>
+<table>
+<tr><th>종류</th>
+<th>반응</th>
+<th>재료</th></tr>
+<tr><td>강자성체</td>
+<td class="l">같은 방향으로 <b>세게</b><br>비투자율이 매우 커요</td>
+<td class="l">니켈·코발트·철·망간<br>"니코철망"</td></tr>
+<tr><td>상자성체</td>
+<td class="l">같은 방향으로 약하게</td>
+<td class="l">알루미늄·백금·주석<br>이리듐</td></tr>
+<tr><td>반자성체</td>
+<td class="l"><b>반대 방향</b>으로<br>자석에 밀려나요</td>
+<td class="l">비스무트·탄소·실리콘<br>은·납·아연·구리</td></tr>
+<tr><td>비자성체</td>
+<td class="l">아무 반응 없음</td>
+<td class="l">공기·나무 등</td></tr>
+</table>
+<p class="small">강자성체는 <b>정전차폐</b>(전기를 막는 상자) 재료와 같아요. 자석은 고온이 되면 자력을 잃어요.</p>
+</section>
+
+<section class="card">
+<h2><span>07</span>자기 모멘트 · 토크(돌리는 힘)</h2>
+<div class="analogy">자석 바늘을 자기장 속에 비스듬히 놓으면 돌아서 줄을 맞추려고 해요. 이 돌리는 힘이 전동기(모터)가 도는 원리예요.</div>
+<div class="pick" id="m7"><button>0°</button><button>30°</button><button>60°</button><button>90°</button></div>
+<svg id="s7" viewBox="0 0 340 244" role="img" aria-label="자기장과 자석 바늘 사이 각도가 90도일 때 돌리는 힘이 가장 큰 그림"></svg>
+<div class="playrow"><span id="s7Hint">그림을 누르면 멈춰요</span><button id="s7Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o7" aria-live="polite"></p>
+<p class="formula">M = m · l <span style="font-weight:400">[Wb·m]</span></p>
+<p class="formula">T = M H sinθ = m l H sinθ <span style="font-weight:400">[N·m]</span></p>
+<p class="small">M 자기 모멘트 = 자극의 세기 × 자극 사이 길이<br>θ = 자기장과 바늘 사이 각도. 90°에서 최대, 0°에서 0.<br>실제 직류 전동기는 자석 대신 전자석(코일)을 써서 이 힘으로 돌려요.</p>
+</section>
+
+<section class="card">
+<h2><span>08</span>공식 한 장</h2>
+<table>
+<tr><th>무엇</th>
+<th>식</th></tr>
+<tr><td class="l">자기력선 수</td>
+<td>N = m / μ</td></tr>
+<tr><td class="l">진공 투자율</td>
+<td>μ₀ = 4π×10⁻⁷ [H/m]</td></tr>
+<tr><td class="l">투자율</td>
+<td>μ = μ₀ μ<sub>s</sub></td></tr>
+<tr><td class="l">자극 사이 힘</td>
+<td>F = 6.33×10⁴ m₁m₂ / r² [N]</td></tr>
+<tr><td class="l">자기장의 세기</td>
+<td>H = 6.33×10⁴ m / r² [AT/m]</td></tr>
+<tr><td class="l">기자력</td>
+<td>F = N I [AT(암페어턴)]</td></tr>
+<tr><td class="l">자극이 받는 힘</td>
+<td>F = m H [N]</td></tr>
+<tr><td class="l">자속밀도</td>
+<td>B = Φ / A = μ H [Wb/m²]</td></tr>
+<tr><td class="l">단위 바꾸기</td>
+<td>1 Wb/m² = 1 T = 10⁴ 가우스</td></tr>
+<tr><td class="l">자기 모멘트</td>
+<td>M = m l [Wb·m]</td></tr>
+<tr><td class="l">토크</td>
+<td>T = M H sinθ [N·m]</td></tr>
+</table>
+<p class="small">팁: 문제 맨 끝의 <b>단위</b>를 보면 어떤 식을 쓸지 보여요.</p>
+</section>
+
+<section class="card" id="quiz">
+<h2><span>09</span>영상 문제 풀이 24문제</h2>
+<p class="small" style="margin-top:0">숫자키 1~4로 답하고, 해설을 본 뒤 아무 숫자나 Enter로 다음 문제.</p>
+<div class="bar"><i id="qbar"></i></div>
+<div id="qbox"></div>
+</section>
+
+</main>
+<footer>영상 대조 전 시안<br>강사님이 교재 문제를 말로 읽어서, 영상에서 들린 내용으로 문제를 다시 적었어요. 문제 번호·숫자·답은 영상 그대로이고, 보기 글은 일부 연습용이에요. 영상 소리 인식이 흐린 곳은 문제 아래에 따로 적었어요.</footer>
+
+<script>
+const $=function(id){return document.getElementById(id)};
+const BLUE='#215bc6',RED='#c93e28',INK='#263951',GRAY='#70839e';
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||20)+'" font-weight="'+(o.bold?700:500)+'" fill="'+(o.col||INK)+'" text-anchor="'+(o.anchor||'middle')+'">'+s+'</text>'}
+function choose(id,fn){
+ const b=$(id).children;
+ for(let i=0;i<b.length;i++)b[i].onclick=function(){
+  for(let j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',i===j?'true':'false');
+  fn(i)};
+ b[0].click();
+}
+const scenes=[];
+function scene(id,draw){
+ const svg=$(id),btn=$(id+'Play'),hint=$(id+'Hint');
+ const s={t:0,play:true,vis:true};
+ s.render=function(){svg.innerHTML=draw(s.t)};
+ function toggle(){s.play=!s.play;btn.textContent=s.play?'Ⅱ 멈춤':'▶ 이어서';hint.textContent=s.play?'그림을 누르면 멈춰요':'누르면 이어서 재생돼요'}
+ svg.onclick=btn.onclick=toggle;
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){s.vis=e[0].isIntersecting}).observe(svg);
+ scenes.push(s);s.render();return s;
+}
+let last=null;
+function loop(ts){
+ if(last!==null){const dt=Math.min(.1,(ts-last)/1000);scenes.forEach(function(s){if(s.play&&s.vis){s.t+=dt;s.render()}})}
+ last=ts;requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function along(pts,u){
+ let L=0;const seg=[];
+ for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+ let r=clamp(u,0,1)*L;
+ for(let i=0;i<seg.length;i++){
+  if(r<=seg[i]){const f=seg[i]?r/seg[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}
+  r-=seg[i];
+ }
+ return pts[pts.length-1];
+}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+
+function bez(p,u){const m=1-u;return [m*m*m*p[0][0]+3*m*m*u*p[1][0]+3*m*u*u*p[2][0]+u*u*u*p[3][0],m*m*m*p[0][1]+3*m*m*u*p[1][1]+3*m*u*u*p[2][1]+u*u*u*p[3][1]]}
+function mag(x0,w,y,h,nLeft,cut){
+ /* 막대자석: 왼쪽 반이 nLeft ? N(빨강) : S(파랑) */
+ const a=nLeft?RED:BLUE,b=nLeft?BLUE:RED,la=nLeft?'N':'S',lb=nLeft?'S':'N',hw=w/2;
+ return '<rect x="'+x0+'" y="'+y+'" width="'+hw+'" height="'+h+'" rx="4" fill="'+a+'"/><rect x="'+(x0+hw)+'" y="'+y+'" width="'+hw+'" height="'+h+'" rx="4" fill="'+b+'"/>'+T(x0+hw/2,y+h/2+7,la,{bold:1,col:'#fff'})+T(x0+hw+hw/2,y+h/2+7,lb,{bold:1,col:'#fff'});
+}
+
+/* 01 N·S */
+let m1=0;
+function poles(t){
+ const tc=t%8;let g='';
+ if(m1===2){
+  const cut=tc>2.2,sp=cut?ease((tc-2.2)/1.2)*18:0;
+  if(!cut){g+=mag(90,160,86,44,true)+'<path d="M170 70V146" stroke="'+GRAY+'" stroke-width="3" stroke-dasharray="6 5"/>'+T(170,60,'✂ 반으로',{col:GRAY,bold:1})}
+  else{g+=mag(90-sp,76,86,44,true)+mag(174+sp,76,86,44,true)}
+  return g+T(170,190,cut?'잘라도 각각 N·S가 생겨요':'막대자석 하나',{bold:1,col:BLUE});
+ }
+ const d=m1===0?(tc<2?tc/2:tc<4?1-(tc-2)/2:0):(tc<2?tc/2:tc<6?1:Math.max(0,1-(tc-6)/1));
+ const gap=m1===0?120-90*ease(d):120-120*ease(d);
+ const xl=170-gap/2-80,xr=170+gap/2;
+ g+=mag(xl,80,80,44,m1===1)+mag(xr,80,80,44,m1===0);
+ return g+T(170,40,m1===0?'N극 ↔ N극 (같은 극)':'S극 ↔ N극 (다른 극)',{bold:1})+T(170,170,m1===0?'가까워지면 밀어내요':'가까워지면 철썩 붙어요',{bold:1,col:RED});
+}
+const sc1=scene('s1',poles);
+choose('m1',function(i){m1=i;sc1.t=0;$('o1').textContent=['같은 극 = 반발 (밀어냄)','다른 극 = 흡인 (끌어당김)','단독 N극·단독 S극은 없어요'][i];sc1.render()});
+
+/* 02 자기력선 */
+let m2=0;
+function lines(t){
+ let g='',arcs=[];
+ const y=115;
+ if(m2===0){
+  g+=mag(110,120,y-18,36,true);
+  [1,2,3].forEach(function(k){arcs.push([[110,y],[110-34*k,y-48*k],[230+34*k,y-48*k],[230,y]]);arcs.push([[110,y],[110-34*k,y+48*k],[230+34*k,y+48*k],[230,y]])});
+ }else if(m2===1){
+  g+=mag(40,100,y-18,36,false)+mag(200,100,y-18,36,false);
+  [-1,0,1].forEach(function(k){arcs.push([[140,y+k*10],[152,y+k*10],[188,y+k*10],[200,y+k*10]])});
+  [1,2].forEach(function(k){arcs.push([[300,y],[330,y-55*k],[10,y-55*k],[40,y]]);arcs.push([[300,y],[330,y+55*k],[10,y+55*k],[40,y]])});
+  /* 자석 오른쪽 끝 N, 왼쪽 끝 S: 선은 N(오른쪽)에서 나와 S(왼쪽)로 */
+  g+='';
+ }else{
+  g+=mag(40,100,y-18,36,false)+mag(200,100,y-18,36,true);
+  [1,2,3].forEach(function(k){
+   arcs.push([[140,y],[140,y-30*k],[40,y-30*k],[40,y]]);arcs.push([[140,y],[140,y+30*k],[40,y+30*k],[40,y]]);
+   arcs.push([[200,y],[200,y-30*k],[300,y-30*k],[300,y]]);arcs.push([[200,y],[200,y+30*k],[300,y+30*k],[300,y]]);
+  });
+ }
+ arcs.forEach(function(p,i){
+  g+='<path d="M'+p[0][0]+' '+p[0][1]+'C'+p[1][0]+' '+p[1][1]+' '+p[2][0]+' '+p[2][1]+' '+p[3][0]+' '+p[3][1]+'" fill="none" stroke="#9fb4d2" stroke-width="2.5"/>';
+  for(let j=0;j<2;j++){const u=((t/5)+j/2+i*.07)%1,q=bez(p,u);g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5" fill="'+BLUE+'"/>'}
+ });
+ return g;
+}
+const sc2=scene('s2',lines);
+choose('m2',function(i){m2=i;sc2.t=0;$('n2').textContent=['선은 N극에서 나와 S극으로 들어가요. 자석 가까운 곳일수록 빽빽해요.','다른 극이 마주 보면 선이 사이를 곧게 이어서 서로 끌어당겨요.','같은 극이 마주 보면 선이 서로 피해서 돌아가요. 선이 만나지 않고 밀어내요.'][i];sc2.render()});
+
+/* 04 쿨롱 */
+let r4=1;
+function cou(t){
+ const d=30*r4,xl=170-d,xr=170+d,L=84/(r4*r4),wob=2*Math.sin(t*.8);
+ let g='<circle cx="'+xl+'" cy="95" r="16" fill="'+RED+'"/><circle cx="'+xr+'" cy="95" r="16" fill="'+RED+'"/>'+T(xl,102,'N',{bold:1,col:'#fff'})+T(xr,102,'N',{bold:1,col:'#fff'});
+ g+='<path d="M'+(xl-22)+' 95H'+(xl-22-L).toFixed(1)+'" stroke="#087562" stroke-width="6"/><path d="M'+(xl-22-L).toFixed(1)+' 85L'+(xl-34-L).toFixed(1)+' 95L'+(xl-22-L).toFixed(1)+' 105Z" fill="#087562"/>';
+ g+='<path d="M'+(xr+22)+' 95H'+(xr+22+L).toFixed(1)+'" stroke="#087562" stroke-width="6"/><path d="M'+(xr+22+L).toFixed(1)+' 85L'+(xr+34+L).toFixed(1)+' 95L'+(xr+22+L).toFixed(1)+' 105Z" fill="#087562"/>';
+ g+='<path d="M'+xl+' 132H'+xr+'" stroke="'+GRAY+'" stroke-width="2.5"/><path d="M'+xl+' 124V140M'+xr+' 124V140" stroke="'+GRAY+'" stroke-width="2.5"/>'+T(170,36,'거리 r ×'+r4,{col:GRAY,bold:1});
+ return g+T(170,185,'밀어내는 힘 F ×'+(r4===1?'1':'1/'+(r4*r4)),{bold:1,col:'#087562'});
+}
+const sc4=scene('s4',cou);
+choose('m4',function(i){r4=i+1;$('o4').textContent='거리 ×'+r4+' → 힘 '+(r4===1?'그대로':'1/'+(r4*r4)+'배')+' (거리의 제곱에 반비례)';sc4.render()});
+
+/* 05 자속밀도 */
+let a5=1;
+function dens(t){
+ const W=120*a5,x0=170-W/2,n=6;
+ let g='<rect x="'+x0.toFixed(1)+'" y="150" width="'+W.toFixed(1)+'" height="12" rx="3" fill="'+INK+'"/>';
+ for(let i=0;i<n;i++){
+  const x=x0+W*(i+.5)/n;
+  g+='<path d="M'+x.toFixed(1)+' 38V150" stroke="#9fb4d2" stroke-width="2.5"/>';
+  for(let j=0;j<2;j++){const u=((t/3)+j/2+i*.11)%1;g+='<circle cx="'+x.toFixed(1)+'" cy="'+(38+u*112).toFixed(1)+'" r="4" fill="'+BLUE+'"/>'}
+ }
+ g+=T(170,26,'자속 Φ = 6가닥 (그대로)',{bold:1,col:BLUE})+T(170,196,'면적 A ×'+(a5===1?'1':a5<1?'½':'2'),{bold:1})+T(170,222,a5<1?'빽빽 → B 큼':a5>1?'듬성 → B 작음':'기준',{col:GRAY});
+ return g;
+}
+const sc5=scene('s5',dens);
+choose('m5',function(i){a5=[.5,1,2][i];$('o5').textContent=['면적 ½배 → 자속밀도 B 2배 (같은 자속이 좁은 곳에)','면적 1배 → 자속밀도 B 기준','면적 2배 → 자속밀도 B ½배 (같은 자속이 넓은 곳에)'][i];sc5.render()});
+
+/* 06 자성체 */
+let m6=0;
+function ferro(t){
+ const dx=[-26,-8,12,0][m6],sw=Math.sin(t*1.2)*.5+.5,off=dx*sw,len=[34,14,22,0][m6],dir=m6===2?-1:1;
+ let g=mag(14,100,84,44,false);
+ const bx=170+off;
+ g+='<rect x="'+bx.toFixed(1)+'" y="46" width="150" height="120" rx="12" fill="#e6edf7" stroke="#8fa3bf" stroke-width="3"/>';
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+  const cx=bx+30+i*45,cy=84+j*52;
+  if(m6===3){g+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="5" fill="#9aa8bd"/>'}
+  else{
+   const x1=cx-dir*len/2,x2=cx+dir*len/2;
+   g+='<path d="M'+x1.toFixed(1)+' '+cy+'H'+x2.toFixed(1)+'" stroke="'+(m6===2?BLUE:RED)+'" stroke-width="'+(m6===1?3:6)+'"/><path d="M'+x2.toFixed(1)+' '+(cy-8)+'L'+(x2+dir*12).toFixed(1)+' '+cy+'L'+x2.toFixed(1)+' '+(cy+8)+'Z" fill="'+(m6===2?BLUE:RED)+'"/>';
+  }
+ }
+ return g+T(170,196,['세게 끌려와요','약하게 끌려와요','밀려나요','아무 일 없어요'][m6],{bold:1,col:m6===2?RED:BLUE});
+}
+const sc6=scene('s6',ferro);
+choose('m6',function(i){m6=i;$('o6').textContent=['강자성체: 같은 방향으로 세게 · 니코철망','상자성체: 같은 방향으로 약하게','반자성체: 반대 방향 · 자석에 반발','비자성체: 자석에 무반응'][i];sc6.render()});
+
+/* 07 토크 */
+let th7=0;
+function torque(t){
+ const ang=[0,30,60,90][th7],s=Math.sin(ang*Math.PI/180),a=ang+(ang===0?0:2*Math.sin(t*.9));
+ let g='';
+ [60,115,170].forEach(function(y){g+='<path d="M22 '+y+'H70" stroke="#9fb4d2" stroke-width="3"/><path d="M70 '+(y-7)+'L82 '+y+'L70 '+(y+7)+'Z" fill="#9fb4d2"/><path d="M258 '+y+'H306" stroke="#9fb4d2" stroke-width="3"/><path d="M306 '+(y-7)+'L318 '+y+'L306 '+(y+7)+'Z" fill="#9fb4d2"/>'});
+ g+=T(170,26,'자기장 H →',{bold:1,col:GRAY});
+ g+='<g transform="rotate('+(-a).toFixed(1)+' 170 115)">'+mag(110,120,97,36,false)+'</g>';
+ g+='<rect x="60" y="196" width="220" height="14" rx="7" fill="#e3eaf4"/><rect x="60" y="196" width="'+(220*s).toFixed(1)+'" height="14" rx="7" fill="'+RED+'"/>';
+ return g+T(170,238,'돌리는 힘 T = '+(Math.round(s*100)/100)+' (최대 1)',{bold:1,col:RED});
+}
+const sc7=scene('s7',torque);
+choose('m7',function(i){th7=i;const s=[0,.5,.87,1][i];$('o7').textContent='θ = '+[0,30,60,90][i]+'° → sinθ = '+(i===0?'0':i===1?'1/2':i===2?'0.87':'1')+(i===3?' (최대)':i===0?' (힘 없음)':'');sc7.render()});
+
+const Q=[
+ {q:'자기력선에 대한 설명 중 옳은 것은?',c:['N극에서 시작해 S극에서 끝난다.','자기력선은 서로 교차한다.','S극에서 시작해 N극에서 끝난다.','자기력선은 눈에 보인다.'],a:1,e:'선은 <b>N극 → S극</b>이에요. 서로 교차하지 않고, 눈에는 보이지 않아요.'},
+ {q:'자석의 일반적인 성질로 틀린 것은?',c:['자력이 강할수록 자기력선 수가 많다.','자기력선은 고무줄처럼 수축하려는 장력이 있다.','자석은 고온이 되면 자력이 증가한다.','같은 방향의 자기력선끼리는 서로 반발한다.'],a:3,e:'자석은 고온이 되면 자력을 <b>잃어요</b>. 증가한다는 ③이 틀렸어요.<br><span class="tag">보기 순서는 영상이 흐려서 연습용으로 다시 정리했어요</span>'},
+ {q:'진공 중에서 1[Wb]의 자극에서 나오는 자기력선의 수는?',c:['6.33×10⁴ 개','8.855×10⁻¹² 개','7.9×10⁵ 개','9×10⁹ 개'],a:3,e:'N = m / μ₀ = 1 / (4π×10⁻⁷)<br>≈ <b>7.9×10⁵ 개</b> (전기의 Q / ε 과 짝)'},
+ {q:'전기력선의 밀도를 이용하여 대칭 정전계의 세기를 구하기 편리한 법칙은?',c:['쿨롱의 법칙','가우스의 정리','패러데이의 법칙','앙페르의 법칙'],a:2,e:'전기력선 수 N = Q / ε 를 이용하는 것이 <b>가우스의 정리</b>예요.'},
+ {q:'다음 중 비투자율이 가장 큰 것은?',c:['구리','알루미늄','은','니켈'],a:4,e:'강자성체(니코철망: 니켈·코발트·철·망간)는 비투자율이 매우 커요. 보기 중 <b>니켈</b>.'},
+ {q:'다음 중 강자성체가 아닌 것은?',c:['철','니켈','백금','코발트'],a:3,e:'백금은 <b>상자성체</b>예요. 강자성체는 니코철망.'},
+ {q:'자석에 가까이 가져가면 반발하는 물체는?',c:['강자성체','상자성체','반자성체','비자성체'],a:3,e:'자석에 밀려나는 건 <b>반자성체</b>예요.'},
+ {q:'반자성체에 해당하는 것은?',c:['비스무트, 구리, 아연 등','철, 니켈, 코발트','알루미늄, 백금, 주석','철, 망간, 코발트'],a:1,e:'반자성체: 비스무트·탄소·실리콘·은·납·아연·구리 등.'},
+ {q:'자석에 아무 반응이 없는 물체는?',c:['강자성체','반자성체','비자성체','상자성체'],a:3,e:'자석에 전혀 반응하지 않는 건 <b>비자성체</b>예요.'},
+ {q:'정전차폐와 관계가 깊은 것은?',c:['상자성체','강자성체','반자성체','비자성체'],a:2,e:'정전차폐 재료는 <b>강자성체</b>와 같아요.'},
+ {q:'자극 가까이에 놓았을 때, 자극과 반대 방향으로 자화되는 자성체는?',c:['강자성체','반자성체','상자성체','비자성체'],a:2,e:'반대 방향 = <b>반자성체</b>'},
+ {q:'진공 중에서 두 자극 m₁, m₂ 사이에 작용하는 힘의 식은? (r 거리)',c:['F = 9×10⁹ m₁m₂ / r²','F = 6.33×10⁴ m₁m₂ / r²','F = 6.33×10⁴ m₁m₂ / r','F = 8.855×10⁻¹² m₁m₂ / r²'],a:2,e:'자기 쿨롱: <b>F = 6.33×10⁴ · m₁m₂ / r²</b> (9×10⁹ 은 전기 쿨롱)'},
+ {q:'진공 중에서 1[Wb]의 두 자극이 1[m] 떨어져 있을 때 작용하는 힘은?',c:['6.33×10⁴ [N]','9×10⁹ [N]','1 [N]','4π×10⁻⁷ [N]'],a:1,e:'m₁ = m₂ = 1, r = 1 → F = <b>6.33×10⁴ [N]</b>'},
+ {q:'1×10⁻⁵[Wb]와 1.2×10⁻⁵[Wb]의 두 자극을 공기 중에서 2[cm] 떨어뜨렸을 때 작용하는 힘은?',c:['1.9×10⁻² [N]','1.9×10⁻⁴ [N]','1.9 [N]','19 [N]'],a:1,e:'F = 6.33×10⁴ × (1×10⁻⁵ × 1.2×10⁻⁵) / (0.02)²<br>2 cm = 0.02 m 로 먼저 바꿔요<br>= 7.6×10⁻⁶ ÷ 4×10⁻⁴ ≈ <b>1.9×10⁻² [N]</b>'},
+ {q:'자극 사이에 작용하는 힘(쿨롱의 법칙)에 대한 설명으로 틀린 것은?',c:['두 자극의 세기의 곱에 비례한다.','거리의 제곱에 반비례한다.','같은 극끼리는 반발력이 작용한다.','거리에 비례한다.'],a:4,e:'힘은 거리의 <b>제곱에 반비례</b>예요. 거리에 비례한다는 ④가 틀렸어요.<br><span class="tag">영상의 해설이 흐려서 보기 글은 연습용이에요</span>'},
+ {q:'투자율의 단위는?',c:['F/m','H/m','Wb/m','AT/m'],a:2,e:'"휴먼(H)에 투자" → <b>H/m</b> (헨리 퍼 미터)'},
+ {q:'진공의 투자율 μ₀ 는?',c:['8.855×10⁻¹² [F/m]','9×10⁹','4π×10⁻⁷ [H/m]','6.33×10⁴'],a:3,e:'μ₀ = <b>4π×10⁻⁷ [H/m]</b> (8.855×10⁻¹² 는 유전율)'},
+ {q:'자기장의 세기에 대한 설명으로 잘못된 것은?',c:['단위는 [AT/m]이다.','기자력을 길이로 나눈 값이다.','자속밀도에 투자율을 곱한 것이다.','자극이 받는 힘은 F = mH 이다.'],a:3,e:'B = μH 이므로 H = B / μ 예요. <b>자속밀도에 투자율을 곱한 것</b>은 H가 아니라 잘못이에요.'},
+ {q:'비투자율이 1인 물질을 10인 물질로 바꾸면, 같은 자기장의 세기에서 자속밀도는?',c:['같다','10배','100배','1/10'],a:2,e:'B = μ₀ μ<sub>s</sub> H 에서 μ<sub>s</sub> 가 10배 → B 도 <b>10배</b>'},
+ {q:'공심 솔레노이드 안의 자기장의 세기가 500[AT/m]일 때 자속밀도는?',c:['3.14×10⁻⁴ [Wb/m²]','6.28×10⁻⁴ [Wb/m²]','6.28×10⁻³ [Wb/m²]','1.26×10⁻³ [Wb/m²]'],a:2,e:'공심 = 속이 비어 있어 μ<sub>s</sub> = 1<br>B = μ₀ H = 4π×10⁻⁷ × 500 ≈ <b>6.28×10⁻⁴ [Wb/m²]</b>'},
+ {q:'같은 방식으로 자기장의 세기가 800[AT/m]일 때 자속밀도는?',c:['5.0×10⁻⁴ [Wb/m²]','1.0×10⁻³ [Wb/m²]','1.0×10⁻² [Wb/m²]','8.0×10⁻⁴ [Wb/m²]'],a:2,e:'B = 4π×10⁻⁷ × 800 ≈ <b>1.0×10⁻³ [Wb/m²]</b><br><span class="tag">영상 숫자가 흐려서 계산으로 확인했어요</span>'},
+ {q:'1[Wb/m²]는 몇 가우스인가?',c:['10²','10³','10⁴','10⁶'],a:3,e:'1 Wb/m² = 1 T = <b>10⁴ 가우스</b> (만 가우스)'},
+ {q:'단면적이 4[cm²]인 철심에 2.8×10⁻⁴[Wb]의 자속이 지날 때 자속밀도는?',c:['0.07 [Wb/m²]','0.7 [Wb/m²]','7 [Wb/m²]','70 [Wb/m²]'],a:2,e:'4 cm² = 4×10⁻⁴ m² 로 먼저 바꿔요<br>B = Φ / A = 2.8×10⁻⁴ / 4×10⁻⁴ = <b>0.7 [Wb/m²]</b>'},
+ {q:'자기 모멘트는?',c:['자극의 세기 ÷ 길이','자극의 세기 × 길이','자극의 세기 × 자기장의 세기','자기장의 세기 × 길이'],a:2,e:'M = m × l (자극의 세기 × 자극 사이 길이) [Wb·m]'}
+];
+
+let qi=0,qdone=false,qscore=0,qwrong=[],list=Q.slice();
+function showQ(){
+ const box=$('qbox');
+ if(qi>=list.length){
+  $('qbar').style.width='100%';
+  box.innerHTML='<p class="big">'+qscore+' / '+list.length+' 맞았어요</p>'+(qwrong.length?'<p>틀린 문제: '+qwrong.map(function(n){return n+'번'}).join(', ')+'</p><button class="next" id="again">틀린 것만 다시</button>':'<p>모두 맞았어요.</p>')+'<button class="next" id="all" style="background:#fff;color:#1d2d47">처음부터 다시</button>';
+  if($('again'))$('again').onclick=function(){const w=qwrong.slice();startQ(Q.filter(function(x,i){return w.indexOf(i+1)>=0}))};
+  $('all').onclick=function(){startQ(Q.slice())};
+  return;
+ }
+ const q=list[qi];qdone=false;
+ $('qbar').style.width=(qi/list.length*100)+'%';
+ box.innerHTML='<b>'+(Q.indexOf(q)+1)+'번 <span style="font-weight:400">('+(qi+1)+'/'+list.length+')</span></b> <span class="tag">영상 문제</span><div class="qtext">'+q.q+'</div>'+(q.fig?figure(JSON.parse(JSON.stringify(q.fig))):'')+'<div class="choices" id="ch"></div><div class="exp" id="ex" hidden></div><button class="next" id="nx" hidden>다음 문제 ▶</button>';
+ q.c.forEach(function(t,i){const b=document.createElement('button');b.innerHTML=(i+1)+'&nbsp; '+t;b.onclick=function(){pickQ(i+1)};$('ch').appendChild(b)});
+ $('nx').onclick=nextQ;
+}
+function startQ(l){list=l;qi=0;qscore=0;qwrong=[];showQ()}
+function pickQ(n){
+ if(qdone)return;qdone=true;
+ const q=list[qi],ok=n===q.a,bs=$('ch').children;
+ bs[q.a-1].classList.add('ok');
+ if(!ok){bs[n-1].classList.add('bad');qwrong.push(Q.indexOf(q)+1)}else qscore++;
+ $('ex').innerHTML=(ok?'<b class="r">정답!</b> ':'<b style="color:#8c2415">정답은 '+q.a+'번.</b> ')+q.e;
+ $('ex').hidden=false;$('nx').hidden=false;
+}
+function nextQ(){qi++;showQ()}
+document.addEventListener('keydown',function(e){
+ if(qi>=list.length)return;
+ if(e.key>='1'&&e.key<='4'){if(!qdone)pickQ(+e.key);else nextQ()}
+ else if(e.key==='Enter'&&qdone)nextQ();
+});
+showQ();
+</script>
+</body></html>
