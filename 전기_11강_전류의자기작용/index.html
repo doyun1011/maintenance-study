@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11강 전류의 자기작용 — 전기가 자석을 만들어요</title>
+<style>
+:root{--ink:#263951;--blue:#215bc6;--red:#c93e28;--line:#d5deea;--bg:#eef3fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+header{background:#1d2d47;color:#fff;padding:18px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:14px 10px 10px;display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 1px 3px rgba(30,50,80,.12)}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.04em}
+h2 span{color:var(--blue);margin-right:9px}
+.star{color:var(--red);font-size:15px;margin-left:6px}
+.analogy{background:#eaf3ff;border-radius:12px;padding:10px 12px;margin:8px 0;color:#1b3f7e;font-weight:600}
+p{margin:8px 0}
+svg{display:block;width:100%;background:#f3f7fc;border-radius:14px;touch-action:manipulation;cursor:pointer}
+svg text{font-family:inherit}
+button{font:inherit;font-weight:700;min-height:46px;cursor:pointer;touch-action:manipulation;border:1px solid #ced7e4;background:#fff;border-radius:10px;color:#33445e;padding:0 4px}
+button[aria-pressed=true]{background:#1d2d47;color:#fff;border-color:#1d2d47}
+.pick{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.pick button{flex:1;min-width:72px;letter-spacing:-.04em}
+.lab{font-size:15px;color:#526079;margin:6px 0 0}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#526079;margin:6px 0}
+.playrow button{width:104px;color:#194eb0}
+.note{margin:6px 0 0}
+.big{text-align:center;font-weight:700;font-size:19px;padding:9px;margin:6px 0;color:#134fa7;background:#eaf3ff;border-radius:10px}
+.formula{text-align:center;font-weight:700;font-size:19px;padding:8px;margin:6px 0;border-top:1px solid var(--line)}
+.small{color:#495872;text-align:center}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center;vertical-align:middle}
+th{background:#eef3fa}
+td.l{text-align:left}
+.rows{display:grid;gap:6px;margin:8px 0}
+.rows div{display:flex;gap:8px;align-items:flex-start;background:#f6f9fd;border-radius:10px;padding:7px 10px}
+.rows b{color:var(--blue);min-width:20px}
+.tag{display:inline-block;font-size:14px;background:#eef3fa;color:#526079;border-radius:8px;padding:1px 8px}
+.qtext{font-size:18px;font-weight:700;margin:10px 0;letter-spacing:-.02em}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;padding:10px 12px;min-height:50px;font-weight:600;line-height:1.45}
+.choices button.ok{background:#e4f5ea;border-color:#2f9a58;color:#14633a}
+.choices button.bad{background:#fdeceb;border-color:#c93e28;color:#8c2415}
+.exp{margin-top:10px;background:#f6f9fd;border-radius:12px;padding:10px 12px}
+.exp[hidden]{display:none}
+.exp b.r{color:#14633a}
+.next{width:100%;margin-top:10px;background:#1d2d47;color:#fff}
+.bar{height:8px;background:#e3eaf4;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.fig{background:#f3f7fc;border-radius:12px;margin:8px 0;cursor:default}
+footer{max-width:560px;margin:0 auto;padding:6px 14px 30px;color:#546176;text-align:center;font-size:15px}
+</style>
+</head><body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<header><h1>11강 전류의 자기작용</h1>
+<p>전기가 흐르면 자석이 생겨요. 모터·발전기·변압기의 첫걸음이에요.<br>영상을 보며 그림을 눌러 멈춰 보세요.</p></header>
+<main>
+
+<section class="card">
+<h2><span>01</span>전선에 전류가 흐르면 자기장이 생겨요<span class="star">★</span></h2>
+<div class="analogy">전선을 오른손으로 꽉 쥐어 보세요. 엄지 = 전류가 가는 방향, 감싼 네 손가락 = 자기장이 도는 방향이에요.</div>
+<div class="pick" id="m1"><button>전류가 나와요 ⊙</button><button>전류가 들어가요 ⊗</button></div>
+<svg id="s1" viewBox="0 0 340 230" role="img" aria-label="전선 둘레에 자기장이 원을 그리며 도는 그림"></svg>
+<div class="playrow"><span id="s1Hint">그림을 누르면 멈춰요</span><button id="s1Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o1" aria-live="polite"></p>
+<div class="rows">
+<div><b>·</b><span>이 규칙 이름이 <strong>앙페르의 오른나사 법칙</strong>(오른손 법칙)이에요. 나사를 돌려 넣는 방향 = 자기장이 도는 방향</span></div>
+<div><b>·</b><span>종이에서 나오는 전류는 점 ⊙, 들어가는 전류는 가위표 ⊗로 그려요 (화살이 나오면 촉이 점, 들어가면 꼬리가 ×)</span></div>
+<div><b>·</b><span>전기와 자기는 따로가 아니에요. 나침반이 전선 옆에서 돌아가는 걸 우연히 본 <strong>외르스테드</strong>가 처음 발견했어요</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>02</span>코일을 감으면 전자석이 돼요<span class="star">★</span></h2>
+<div class="analogy">전선을 여러 번 감으면 작은 자기장들이 한 방향으로 모여서 막대자석 하나처럼 돼요.</div>
+<div class="pick" id="m2"><button>전원 (+)가 왼쪽</button><button>전원 (+)가 오른쪽</button></div>
+<svg id="s2" viewBox="0 0 340 230" role="img" aria-label="코일에 전류를 흘리면 한쪽이 N극, 다른 쪽이 S극이 되는 전자석 그림"></svg>
+<div class="playrow"><span id="s2Hint">그림을 누르면 멈춰요</span><button id="s2Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o2" aria-live="polite"></p>
+<div class="rows">
+<div><b>·</b><span>이번엔 <strong>오른손 네 손가락 = 전류가 도는 방향</strong>, 엄지 = N극이에요 (01번과 거꾸로 쓰는 것에 주의)</span></div>
+<div><b>·</b><span>전류 방향을 바꾸면 N·S가 뒤집혀요. 원하는 방향의 자석을 만들 수 있어요</span></div>
+<div><b>·</b><span><strong>솔레노이드</strong> 가는 전선을 원통으로 촘촘히 감은 코일. 전자석의 기본 모양이에요</span></div>
+<div><b>·</b><span><strong>전자석</strong> 전류로 만든 자석. 전류를 끊으면 자력도 사라져요</span></div>
+<div><b>·</b><span><strong>쓰임</strong> 솔레노이드 밸브 = 전기를 켜고 끄면 물길을 열고 닫아요 (화장실 밸브, 물 펌프)</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>03</span>자기장의 세기 H · 3가지 모양<span class="star">★ 외우기</span></h2>
+<div class="analogy">전류가 클수록 세고, 전선에서 멀어질수록 약해져요. 비례와 반비례만 잡으면 돼요.</div>
+<div class="pick" id="m3"><button>거리 r ×1</button><button>거리 r ×2</button><button>거리 r ×3</button></div>
+<svg id="s3" viewBox="0 0 340 220" role="img" aria-label="전선에서 멀어질수록 자기장 화살표가 짧아지는 그림"></svg>
+<div class="playrow"><span id="s3Hint">그림을 누르면 멈춰요</span><button id="s3Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o3" aria-live="polite"></p>
+<table>
+<tr><th>모양</th>
+<th>자기장의 세기 H [AT/m]</th></tr>
+<tr><td>무한장 직선 도체</td>
+<td><b>I / (2π r)</b></td></tr>
+<tr><td>원형 코일 (중심)</td>
+<td><b>N I / (2 r)</b></td></tr>
+<tr><td>환상 솔레노이드<br><small>(반지 모양 코일)</small></td>
+<td><b>N I / (2π r)</b></td></tr>
+</table>
+<div class="rows">
+<div><b>·</b><span><strong>외우기</strong> 환상 솔레노이드 <strong>N I / (2π r)</strong> 하나만 외워요</span></div>
+<div><b>·</b><span><strong>→ 원형</strong> π를 지워요 → N I / (2 r)</span></div>
+<div><b>·</b><span><strong>→ 직선</strong> 권수 N을 지워요 → I / (2π r)  (한 줄이라 감은 수가 없어요)</span></div>
+<div><b>·</b><span>환상 솔레노이드 <strong>바깥의 H는 0</strong>이에요 (자기장이 안쪽 고리에만 갇혀요)</span></div>
+</div>
+<p class="small">I 전류 [A] · N 권수(감은 횟수) · r 반지름 또는 거리 [m]<br>단위 AT/m = AT(암페어턴) 퍼 미터. 무한장 = 길이 제한이 없는 일직선 전선</p>
+<p class="formula">전류 I 에는 비례, 거리 r 에는 반비례</p>
+</section>
+
+<section class="card">
+<h2><span>04</span>자기장의 세기를 구하는 두 법칙</h2>
+<table>
+<tr><th>이름</th>
+<th>뜻</th>
+<th>기억</th></tr>
+<tr><td>비오·사바르의 법칙<br><small>(두 사람 이름)</small></td>
+<td class="l">전류와 <b>자기장의 세기</b>의 관계.<br>작은 토막이 만드는 자기장은 전류에 비례, 거리의 <b>제곱</b>에 반비례, sinθ (90°에 가까울수록 커요)</td>
+<td class="l">식 고르기: <b>"I sinθ / r²"</b> 꼴 (아싸제곱)</td></tr>
+<tr><td>앙페르의 주회 적분 법칙</td>
+<td class="l">전선 둘레의 자기장을 다 더하면 전선에 흐르는 전류와 같아요</td>
+<td class="l">클램프 미터(전선을 안 자르고 전류 재는 고리 모양 측정기)·전류 변성기의 원리</td></tr>
+</table>
+<p class="small">비오·사바르 식은 <b>계산 문제는 안 나오고</b>, "식이 뭐냐"만 물어봐요.</p>
+</section>
+
+<section class="card">
+<h2><span>05</span>자기 회로 = 전기 회로의 쌍둥이<span class="star">★ 자주</span></h2>
+<div class="analogy">철심 고리에 전선을 감으면, 자기장이 철심 안을 한 바퀴 돌아와요. 전기가 도는 회로처럼 "자기가 도는 길"이에요.</div>
+<div class="pick" id="m4"><button>기본</button><button>감은 수 2배</button><button>전류 2배</button><button>철심 길이 2배</button></div>
+<svg id="s4" viewBox="0 0 340 230" role="img" aria-label="철심 고리를 도는 자속 알갱이가 감은 수·전류·길이에 따라 많아지거나 적어지는 그림"></svg>
+<div class="playrow"><span id="s4Hint">그림을 누르면 멈춰요</span><button id="s4Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o4" aria-live="polite"></p>
+<table>
+<tr><th>전기 회로</th>
+<th>자기 회로</th></tr>
+<tr><td>기전력 V [V]</td>
+<td><b>기자력</b> F = N I [AT(암페어턴)]</td></tr>
+<tr><td>전류 I [A]</td>
+<td><b>자속</b> Φ [Wb(웨버)]</td></tr>
+<tr><td>전기 저항 R [Ω]</td>
+<td><b>자기 저항</b> R<sub>m</sub> [AT/Wb]</td></tr>
+<tr><td>도전율 k</td>
+<td><b>투자율</b> μ</td></tr>
+<tr><td>전류 밀도</td>
+<td><b>자속밀도</b> B</td></tr>
+</table>
+<p class="formula">Φ = F / R<sub>m</sub> <span style="font-weight:400">(전기의 I = V / R)</span></p>
+<p class="formula">R<sub>m</sub> = l / (μ S) <span style="font-weight:400">[AT/Wb]</span></p>
+<div class="rows">
+<div><b>l</b><span>자로(자기가 도는 길)의 길이 → 길수록 저항이 <strong>커요(비례)</strong></span></div>
+<div><b>S</b><span>철심 단면적 → 넓을수록 저항이 <strong>작아요(반비례)</strong></span></div>
+<div><b>μ</b><span>투자율 → 클수록 저항이 <strong>작아요(반비례)</strong></span></div>
+</div>
+<p class="small">전기 저항은 R = ρ l / A 에서 고유저항 ρ가 위에 있었어요.<br>자기 저항은 <b>투자율 μ가 아래</b>에 있는 것만 달라요. 그래서 투자율 ↔ <b>도전율</b>이 짝이에요 (유전율 아님).</p>
+<p class="analogy" style="margin-bottom:0">가장 다른 점: 전기는 전선으로만 가지만, 자기는 <b>공기 중으로도</b> 가요. 그래서 전기를 자기로 바꾸면 전자파(무선)가 돼요.</p>
+</section>
+
+<section class="card">
+<h2><span>06</span>전자력 · 플레밍의 왼손 법칙<span class="star">★ 자주</span></h2>
+<div class="analogy">자석 사이에 전선을 놓고 전류를 흘리면 전선이 밀려 움직여요. 이게 전동기(모터)가 도는 힘이에요.</div>
+<div class="pick" id="m5"><button>전류가 나와요 ⊙</button><button>전류가 들어가요 ⊗</button></div>
+<svg id="s5" viewBox="0 0 340 230" role="img" aria-label="N극과 S극 사이의 도체에 전류를 흘리면 위나 아래로 힘이 작용하는 그림"></svg>
+<div class="playrow"><span id="s5Hint">그림을 누르면 멈춰요</span><button id="s5Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o5" aria-live="polite"></p>
+<table>
+<tr><th></th>
+<th>왼손 (전동기)</th>
+<th>오른손 (발전기)</th></tr>
+<tr><td>엄지</td>
+<td>도체(힘)의 방향</td>
+<td>도체(움직임)의 방향</td></tr>
+<tr><td>검지</td>
+<td>자속의 방향</td>
+<td>자속의 방향</td></tr>
+<tr><td>중지</td>
+<td>전류의 방향</td>
+<td>기전력의 방향</td></tr>
+</table>
+<p class="big">우발 좌전 = <b>오</b>른손 <b>발</b>전기, <b>왼</b>손 <b>전</b>동기</p>
+<p class="small">엄지·검지·중지가 서로 직각. 순서는 <b>도·자·기</b> (도체 · 자속 · 기전력·전류)<br>전류 방향을 바꾸면 힘의 방향도 반대가 돼요.</p>
+</section>
+
+<section class="card">
+<h2><span>07</span>전자력의 크기<span class="star">★ 계산</span></h2>
+<div class="analogy">자기장과 전선이 직각일 때 가장 세게 밀리고, 나란하면 아예 안 밀려요.</div>
+<div class="pick" id="m6"><button>30°</button><button>60°</button><button>90°</button></div>
+<svg id="s6" viewBox="0 0 340 244" role="img" aria-label="자기장과 전선 사이 각도가 90도일 때 힘이 가장 큰 그림"></svg>
+<div class="playrow"><span id="s6Hint">그림을 누르면 멈춰요</span><button id="s6Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o6" aria-live="polite"></p>
+<p class="formula">F = B I l sinθ <span style="font-weight:400">[N]</span></p>
+<div class="rows">
+<div><b>B</b>자속밀도 [Wb/m²] → 클수록 힘이 세요</div>
+<div><b>I</b>전류 [A] → 많이 흘릴수록 세요</div>
+<div><b>l</b>자기장 안에 있는 도체의 길이 [m] → 길수록 세요</div>
+<div><b>θ</b>자기장과 도체 사이의 각도 → 90°에서 최대</div>
+</div>
+<p class="small">문제 숫자 위에 기호(B, θ, l, I)를 먼저 써 보면 어떤 식인지 보여요.<br>"직각"이라는 말은 90°, 길이가 cm면 m로 먼저 바꿔요.</p>
+</section>
+
+<section class="card">
+<h2><span>08</span>나란한 두 전선 사이의 힘<span class="star">★ 자주</span></h2>
+<div class="analogy">전류가 같은 방향이면 서로 끌어안고(흡인), 반대 방향이면 서로 밀어내요(반발).</div>
+<div class="pick" id="m7"><button>같은 방향</button><button>반대 방향</button></div>
+<svg id="s7" viewBox="0 0 340 230" role="img" aria-label="나란한 두 전선에서 전류가 같은 방향이면 끌어당기고 반대 방향이면 밀어내는 그림"></svg>
+<div class="playrow"><span id="s7Hint">그림을 누르면 멈춰요</span><button id="s7Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o7" aria-live="polite"></p>
+<p class="formula">F = 2 I₁ I₂ / r × 10⁻⁷ <span style="font-weight:400">[N/m]</span></p>
+<div class="rows">
+<div><b>r</b>두 전선 사이의 거리 [m] → 멀수록 힘이 작아져요 (반비례)</div>
+<div><b>·</b>왕복 도선(갔다 오는 선)은 I₁ = I₂ 로 계산해요</div>
+<div><b>·</b>답이 안 보이면 보기의 숫자를 하나씩 넣어서 맞는 걸 골라도 돼요</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>09</span>공식 한 장</h2>
+<table>
+<tr><th>무엇</th>
+<th>식</th></tr>
+<tr><td class="l">직선 도체의 H</td>
+<td>I / (2π r)</td></tr>
+<tr><td class="l">원형 코일 중심의 H</td>
+<td>N I / (2 r)</td></tr>
+<tr><td class="l">환상 솔레노이드 안의 H</td>
+<td>N I / (2π r)<br>바깥은 0</td></tr>
+<tr><td class="l">기자력</td>
+<td>F = N I [AT(암페어턴)]</td></tr>
+<tr><td class="l">자속</td>
+<td>Φ = F / R<sub>m</sub> [Wb(웨버)]</td></tr>
+<tr><td class="l">자기 저항</td>
+<td>R<sub>m</sub> = l / (μ S) [AT/Wb]</td></tr>
+<tr><td class="l">자극이 받는 힘</td>
+<td>F = m H [N]</td></tr>
+<tr><td class="l">전자력</td>
+<td>F = B I l sinθ [N]</td></tr>
+<tr><td class="l">평행 도선 사이의 힘</td>
+<td>F = 2 I₁ I₂ / r × 10⁻⁷ [N/m]</td></tr>
+</table>
+<p class="small">방향 규칙: 전선 → <b>오른나사</b>(앙페르) · 코일 → 오른손 · 전동기 → <b>왼손</b> · 발전기 → <b>오른손</b></p>
+</section>
+
+<section class="card" id="quiz">
+<h2><span>10</span>영상 문제 풀이 32문제</h2>
+<p class="small" style="margin-top:0">숫자키 1~4로 답하고, 해설을 본 뒤 아무 숫자나 Enter로 다음 문제.</p>
+<div class="bar"><i id="qbar"></i></div>
+<div id="qbox"></div>
+</section>
+
+</main>
+<footer>영상 대조 전 시안<br>강사님이 교재 문제를 말로 읽어서, 영상에서 들린 내용으로 문제를 다시 적었어요. 문제의 숫자·답은 영상 그대로이고, 보기 글은 일부 연습용이에요. 그림이 있던 문제는 영상 설명대로 글로 풀어 썼어요.</footer>
+
+<script>
+const $=function(id){return document.getElementById(id)};
+const BLUE='#215bc6',RED='#c93e28',INK='#263951',GRAY='#70839e';
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||20)+'" font-weight="'+(o.bold?700:500)+'" fill="'+(o.col||INK)+'" text-anchor="'+(o.anchor||'middle')+'">'+s+'</text>'}
+function choose(id,fn){
+ const b=$(id).children;
+ for(let i=0;i<b.length;i++)b[i].onclick=function(){
+  for(let j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',i===j?'true':'false');
+  fn(i)};
+ b[0].click();
+}
+const scenes=[];
+function scene(id,draw){
+ const svg=$(id),btn=$(id+'Play'),hint=$(id+'Hint');
+ const s={t:0,play:true,vis:true};
+ s.render=function(){svg.innerHTML=draw(s.t)};
+ function toggle(){s.play=!s.play;btn.textContent=s.play?'Ⅱ 멈춤':'▶ 이어서';hint.textContent=s.play?'그림을 누르면 멈춰요':'누르면 이어서 재생돼요'}
+ svg.onclick=btn.onclick=toggle;
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){s.vis=e[0].isIntersecting}).observe(svg);
+ scenes.push(s);s.render();return s;
+}
+let last=null;
+function loop(ts){
+ if(last!==null){const dt=Math.min(.1,(ts-last)/1000);scenes.forEach(function(s){if(s.play&&s.vis){s.t+=dt;s.render()}})}
+ last=ts;requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function along(pts,u){
+ let L=0;const seg=[];
+ for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+ let r=clamp(u,0,1)*L;
+ for(let i=0;i<seg.length;i++){
+  if(r<=seg[i]){const f=seg[i]?r/seg[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}
+  r-=seg[i];
+ }
+ return pts[pts.length-1];
+}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+
+function bez(p,u){const m=1-u;return [m*m*m*p[0][0]+3*m*m*u*p[1][0]+3*m*u*u*p[2][0]+u*u*u*p[3][0],m*m*m*p[0][1]+3*m*m*u*p[1][1]+3*m*u*u*p[2][1]+u*u*u*p[3][1]]}
+const GREEN='#087562';
+function arrowR(x1,y,x2,col,w){const d=x2>x1?1:-1;return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="'+col+'" stroke-width="'+(w||4)+'"/><path d="M'+x2+' '+(y-7)+'L'+(x2+d*12)+' '+y+'L'+x2+' '+(y+7)+'Z" fill="'+col+'"/>'}
+function arrowV(x,y1,y2,col,w){const d=y2>y1?1:-1;return '<path d="M'+x+' '+y1+'V'+y2+'" stroke="'+col+'" stroke-width="'+(w||4)+'"/><path d="M'+(x-7)+' '+y2+'L'+x+' '+(y2+d*12)+'L'+(x+7)+' '+y2+'Z" fill="'+col+'"/>'}
+
+/* 01 직선 전류 자기장 (위에서 본 단면) */
+let m1=0;
+function wire(t){
+ const cx=170,cy=105,dir=m1===0?-1:1;
+ let g='';
+ [38,68,98].forEach(function(r,i){
+  g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#9fb4d2" stroke-width="2.5"/>';
+  for(let j=0;j<3;j++){
+   const a=dir*(t*.5/(1+i*.3))+j*2.0944+i*.4;
+   const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+   g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="'+BLUE+'"/>';
+  }
+ });
+ g+='<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="#fff" stroke="'+INK+'" stroke-width="4"/>';
+ g+=m1===0?'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+INK+'"/>':'<path d="M'+(cx-8)+' '+(cy-8)+'L'+(cx+8)+' '+(cy+8)+'M'+(cx+8)+' '+(cy-8)+'L'+(cx-8)+' '+(cy+8)+'" stroke="'+INK+'" stroke-width="4"/>';
+ return g+T(170,222,m1===0?'엄지가 나를 향함 → 반시계 방향':'엄지가 안쪽으로 → 시계 방향',{bold:1,col:BLUE});
+}
+const sc1=scene('s1',wire);
+choose('m1',function(i){m1=i;sc1.t=0;$('o1').textContent=i===0?'전류 나옴 ⊙ → 자기장은 반시계 방향':'전류 들어감 ⊗ → 자기장은 시계 방향';sc1.render()});
+
+/* 02 코일 전자석 */
+let m2=0;
+function coil(t){
+ const nl=m2===0,y=115;
+ const xN=nl?80:260,xS=nl?260:80;
+ let g='<rect x="100" y="86" width="140" height="58" rx="6" fill="#e1e8f3" stroke="#8fa3bf" stroke-width="3"/>';
+ for(let i=0;i<7;i++){const x=108+i*20;g+='<path d="M'+x+' 76L'+(x+12)+' 154" stroke="#b9702a" stroke-width="5" stroke-linecap="round"/>'}
+ g+='<rect x="'+(nl?60:240)+'" y="95" width="40" height="40" rx="6" fill="'+RED+'"/><rect x="'+(nl?240:60)+'" y="95" width="40" height="40" rx="6" fill="'+BLUE+'"/>';
+ g+=T(nl?80:260,122,'N',{bold:1,col:'#fff'})+T(nl?260:80,122,'S',{bold:1,col:'#fff'});
+ const arcs=[];
+ [1,2].forEach(function(k){arcs.push([[xN,y-20],[xN+(nl?-1:1)*24*k,y-50*k],[xS+(nl?1:-1)*24*k,y-50*k],[xS,y-20]]);arcs.push([[xN,y+20],[xN+(nl?-1:1)*24*k,y+50*k],[xS+(nl?1:-1)*24*k,y+50*k],[xS,y+20]])});
+ arcs.forEach(function(p,i){
+  g+='<path d="M'+p[0][0]+' '+p[0][1]+'C'+p[1][0]+' '+p[1][1]+' '+p[2][0]+' '+p[2][1]+' '+p[3][0]+' '+p[3][1]+'" fill="none" stroke="#9fb4d2" stroke-width="2.5"/>';
+  for(let j=0;j<2;j++){const u=((t/5)+j/2+i*.08)%1,q=bez(p,u);g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5" fill="'+BLUE+'"/>'}
+ });
+ /* 전원 */
+ g+='<path d="M'+(nl?150:190)+' 200H'+(nl?100:240)+'V154M'+(nl?190:150)+' 200H'+(nl?240:100)+'V154" stroke="'+INK+'" stroke-width="3" fill="none"/><path d="M'+(nl?150:190)+' 188V212M'+(nl?190:150)+' 194V206" stroke="'+INK+'" stroke-width="5"/>';
+ g+=T(nl?136:204,186,'+',{bold:1,col:RED})+T(nl?204:136,186,'−',{bold:1,col:BLUE});
+ return g+T(170,24,'N극이 '+(nl?'왼쪽':'오른쪽'),{bold:1,col:RED});
+}
+const sc2=scene('s2',coil);
+choose('m2',function(i){m2=i;sc2.t=0;$('o2').textContent=i===0?'전원 (+)가 왼쪽 → 왼쪽 끝이 N극':'전류를 거꾸로 하면 → 오른쪽 끝이 N극';sc2.render()});
+
+/* 03 직선 도체: 거리 */
+let r3=1;
+function straight(t){
+ const x=60+50*r3,L=84/r3;
+ let g='';
+ [1,2,3].forEach(function(k){g+='<circle cx="60" cy="110" r="'+(50*k)+'" fill="none" stroke="#dbe5f2" stroke-width="2" stroke-dasharray="5 5"/>'});
+ g+='<circle cx="60" cy="110" r="16" fill="#fff" stroke="'+INK+'" stroke-width="4"/><circle cx="60" cy="110" r="5" fill="'+INK+'"/>'+T(60,160,'전선',{bold:1});
+ g+='<path d="M60 110H'+x+'" stroke="'+GRAY+'" stroke-width="2.5"/><circle cx="'+x+'" cy="110" r="6" fill="'+INK+'"/>';
+ g+=arrowV(x,110,110-L,GREEN,6)+T(x,200,'거리 r ×'+r3,{col:GRAY,bold:1});
+ return g+T(250,70,'H ×'+(r3===1?'1':'1/'+r3),{bold:1,col:GREEN});
+}
+const sc3=scene('s3',straight);
+choose('m3',function(i){r3=i+1;$('o3').textContent='거리 ×'+r3+' → H '+(r3===1?'그대로':'1/'+r3+'배')+' (거리에 반비례)';sc3.render()});
+
+/* 04 자기 회로 */
+let m4=0;
+function circ(t){
+ const rel=[1,2,2,.5][m4],n=Math.round(4*rel);
+ const P=[[90,60],[270,60],[270,170],[90,170],[90,60]];
+ let g='<rect x="90" y="60" width="180" height="110" fill="none" stroke="#b6c4d8" stroke-width="22"/>'+(m4===3?'<path d="M90 60H270V170H90Z" fill="none" stroke="#eef3fa" stroke-width="0"/>':'');
+ const nt=m4===1?8:4;
+ for(let i=0;i<nt;i++){const y=72+i*(88/(nt-1));g+='<path d="M72 '+(y-5).toFixed(1)+'L108 '+(y+5).toFixed(1)+'" stroke="#b9702a" stroke-width="4" stroke-linecap="round"/>'}
+ for(let i=0;i<n;i++){const q=along(P,((t/6)+i/n)%1);g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="6" fill="'+BLUE+'"/>'}
+ return g+T(170,30,'자속 Φ  ×'+(rel===.5?'½':rel),{bold:1,col:BLUE})+T(170,216,['철심 고리 + 코일','감은 수 N 2배 → 기자력 2배','전류 I 2배 → 기자력 2배','길이 l 2배 → 자기 저항 2배'][m4],{col:GRAY,bold:1});
+}
+const sc4=scene('s4',circ);
+choose('m4',function(i){m4=i;$('o4').textContent=['기준: 기자력 N I → 자속 Φ','감은 수 2배 → 기자력 2배 → 자속 2배','전류 2배 → 기자력 2배 → 자속 2배','길이 2배 → 자기 저항 2배 → 자속 ½배'][i];sc4.render()});
+
+/* 05 플레밍 왼손 */
+let m5=0;
+function fleming(t){
+ const up=m5===0,sw=Math.sin(t*1.1)*.5+.5,cy=115+(up?-1:1)*26*sw;
+ let g='<rect x="8" y="40" width="46" height="150" rx="8" fill="'+RED+'"/><rect x="286" y="40" width="46" height="150" rx="8" fill="'+BLUE+'"/>'+T(31,122,'N',{bold:1,col:'#fff'})+T(309,122,'S',{bold:1,col:'#fff'});
+ [60,115,170].forEach(function(y){g+=arrowR(66,y,262,'#c5d3e8',3)});
+ g+=T(170,34,'자속 →',{col:GRAY,bold:1});
+ g+='<circle cx="170" cy="'+cy.toFixed(1)+'" r="20" fill="#fff" stroke="'+INK+'" stroke-width="4"/>';
+ g+=up?'<circle cx="170" cy="'+cy.toFixed(1)+'" r="6" fill="'+INK+'"/>':'<path d="M162 '+(cy-8).toFixed(1)+'L178 '+(cy+8).toFixed(1)+'M178 '+(cy-8).toFixed(1)+'L162 '+(cy+8).toFixed(1)+'" stroke="'+INK+'" stroke-width="4"/>';
+ g+=up?arrowV(228,150,80,GREEN,7):arrowV(228,80,150,GREEN,7);
+ return g+T(244,up?96:146,'힘',{bold:1,col:GREEN,anchor:'start'})+T(170,222,up?'전류 나옴 → 도체가 위로':'전류 들어감 → 도체가 아래로',{bold:1,col:GREEN});
+}
+const sc5=scene('s5',fleming);
+choose('m5',function(i){m5=i;$('o5').textContent=i===0?'자속 →, 전류 ⊙ → 힘은 위 (왼손: 검지 →, 중지 나옴, 엄지 위)':'자속 →, 전류 ⊗ → 힘은 아래 (전류를 바꾸면 힘도 반대)';sc5.render()});
+
+/* 06 sinθ */
+let a6=0;
+function sinf(t){
+ const ang=[30,60,90][a6],s=Math.sin(ang*Math.PI/180),a=ang+2*Math.sin(t*.9);
+ let g='';
+ [60,115,170].forEach(function(y){g+=arrowR(22,y,70,'#c5d3e8',3)+arrowR(258,y,306,'#c5d3e8',3)});
+ g+=T(170,26,'자기장 →  ·  막대 = 도체',{bold:1,col:GRAY});
+ g+='<g transform="rotate('+(-a).toFixed(1)+' 170 115)"><rect x="100" y="108" width="140" height="14" rx="7" fill="'+INK+'"/></g>';
+ g+='<rect x="60" y="196" width="220" height="14" rx="7" fill="#e3eaf4"/><rect x="60" y="196" width="'+(220*s).toFixed(1)+'" height="14" rx="7" fill="'+GREEN+'"/>';
+ return g+T(170,238,'전자력 F = '+(Math.round(s*100)/100)+' (최대 1)',{bold:1,col:GREEN});
+}
+const sc6=scene('s6',sinf);
+choose('m6',function(i){a6=i;$('o6').textContent='θ = '+[30,60,90][i]+'° → sinθ = '+['1/2','0.87','1 (최대)'][i];sc6.render()});
+
+/* 07 평행 도선 */
+let m7=0;
+function para(t){
+ const same=m7===0,x1=105,x2=235,wob=3*Math.sin(t*1.2);
+ let g='';
+ [[x1,-1],[x2,same?-1:1]].forEach(function(w,k){
+  g+='<path d="M'+w[0]+' 36V190" stroke="'+INK+'" stroke-width="10" stroke-linecap="round"/>';
+  for(let j=0;j<3;j++){const u=((t/3)+j/3)%1,y=w[1]<0?190-u*154:36+u*154;g+='<circle cx="'+w[0]+'" cy="'+y.toFixed(1)+'" r="5" fill="#ffd54a"/>'}
+  g+=T(w[0],24,(k===0?'I₁ ':'I₂ ')+(w[1]<0?'↑':'↓'),{bold:1,col:RED});
+ });
+ const ya=112;
+ if(same){g+=arrowR(x1+14,ya,x1+46+wob,GREEN,6)+arrowR(x2-14,ya,x2-46-wob,GREEN,6)}
+ else{g+=arrowR(x1-14,ya,x1-42-wob,GREEN,6)+arrowR(x2+14,ya,x2+42+wob,GREEN,6)}
+ return g+T(170,222,same?'서로 끌어당겨요 (흡인력)':'서로 밀어내요 (반발력)',{bold:1,col:GREEN});
+}
+const sc7=scene('s7',para);
+choose('m7',function(i){m7=i;sc7.t=0;$('o7').textContent=i===0?'전류가 같은 방향 → 흡인력 (끌어당김)':'전류가 반대 방향 → 반발력 (밀어냄)';sc7.render()});
+
+const Q=[
+ {q:'전류에 의해 만들어지는 자기장의 방향을 간단하게 알아보는 법칙은?',c:['앙페르의 오른나사 법칙','비오·사바르의 법칙','플레밍의 왼손 법칙','패러데이의 법칙'],a:1,e:'<b>방향</b> = 앙페르의 오른나사 법칙. (세기는 비오·사바르)'},
+ {q:'코일이 왼쪽 끝은 전원 (+), 오른쪽 끝은 (−)로 연결되어 감겨 있다. 왼쪽 끝 A와 오른쪽 끝 B의 극성은?',c:['A는 N극, B는 S극','A는 S극, B는 N극','A, B 모두 N극','A, B 모두 S극'],a:1,e:'오른손 네 손가락을 전류 방향으로 감으면 엄지가 왼쪽 → 왼쪽 A가 <b>N극</b>, B는 S극<br><span class="tag">그림 문제를 영상 설명대로 글로 풀어 썼어요</span>'},
+ {q:'환상 철심에 감은 코일에 5[A]의 전류를 흘려 2,000[AT]의 기자력을 만들려면 코일의 권수는?',c:['100 회','200 회','300 회','400 회'],a:4,e:'F = N I → 2000 = N × 5<br>N = <b>400 회</b>'},
+ {q:'무한장 직선 도체에 전류 I [A]가 흐를 때, 거리 r [m] 떨어진 점의 자기장의 세기는?',c:['I / (2π r)','I / (2 r)','2π r / I','I / (π r)'],a:1,e:'직선은 권수 N이 없어요. <b>H = I / (2π r)</b>'},
+ {q:'반지름 r [m], 권수 N 인 원형 코일 중심의 자기장의 세기는?',c:['N I / (2 r)','N I / (2π r)','N I / (4π r)','I / (2 r)'],a:1,e:'원형 코일 = <b>N I / (2 r)</b> (환상 솔레노이드식에서 π를 지운 것)'},
+ {q:'환상 솔레노이드 내부의 자기장에 대한 설명으로 옳은 것은?',c:['권수에 반비례한다.','권수와 관계없다.','평균 반지름에 비례한다.','자기장의 세기는 전류에 비례한다.'],a:4,e:'H = N I / (2π r) → 전류에 <b>비례</b>, 권수에도 비례, 반지름에는 반비례.'},
+ {q:'평균 반지름이 10[cm]이고 권수 10회인 원형 코일에 20[A]의 전류를 흘리면 코일 중심의 자기장의 세기는?',c:['500 [AT/m]','800 [AT/m]','1000 [AT/m]','2000 [AT/m]'],a:3,e:'H = N I / (2 r) = 10 × 20 / (2 × 0.1) = 200 / 0.2 = <b>1000 [AT/m]</b><br>10 cm = 0.1 m 로 먼저 바꿔요'},
+ {q:'공기 중에서 반지름 10[cm]인 원형 도체에 1[A]의 전류가 흐를 때 원의 중심의 자기장의 크기는?',c:['5 [AT/m]','10 [AT/m]','50 [AT/m]','100 [AT/m]'],a:1,e:'권수가 안 나오면 1회로 계산해요.<br>H = 1 × 1 / (2 × 0.1) = <b>5 [AT/m]</b>'},
+ {q:'반지름 10[cm], 권수 20회인 원형 코일에 30[A]의 전류가 흐를 때 코일 중심의 자기장의 세기는?',c:['1500 [AT/m]','2000 [AT/m]','3000 [AT/m]','6000 [AT/m]'],a:3,e:'H = N I / (2 r) = 20 × 30 / 0.2 = 600 / 0.2 = <b>3000 [AT/m]</b>'},
+ {q:'반지름 5[cm], 권수 100회인 원형 코일에 15[A]의 전류가 흐를 때 자기장의 세기는?',c:['1500 [AT/m]','5000 [AT/m]','15000 [AT/m]','30000 [AT/m]'],a:3,e:'H = 100 × 15 / (2 × 0.05) = 1500 / 0.1 = <b>15000 [AT/m]</b><br>숫자만 바뀌어 자주 나오는 유형이에요.'},
+ {q:'반지름 r [m], 권수 N 인 환상 솔레노이드에 I [A]의 전류가 흐를 때 내부의 자기장의 세기는?',c:['N I / (2 r)','N I / (4π r)','N I / r','N I / (2π r)'],a:4,e:'환상 솔레노이드 = <b>N I / (2π r)</b>'},
+ {q:'환상 솔레노이드 외부의 자기장의 세기는?',c:['0','N I / (2π r)','N I / (2 r)','I / (2π r)'],a:1,e:'자기장이 안쪽 고리에만 갇혀서 바깥은 <b>0</b>이에요.'},
+ {q:'비오·사바르의 법칙은 어느 것과 관계가 있는가?',c:['전류의 방향과 자기장의 방향','전압과 자기장의 방향','전류와 자기장의 세기','전류와 힘의 방향'],a:3,e:'비오·사바르 = 전류와 <b>자기장의 세기</b>. (방향은 앙페르)'},
+ {q:'전류에 의한 자기장의 세기를 구하는 비오·사바르의 법칙을 옳게 나타낸 것은?',c:['ΔH = I Δl sinθ / (4π r)','ΔH = I Δl sinθ / (4π r²)','ΔH = I Δl cosθ / (4π r²)','ΔH = I Δl / (2π r)'],a:2,e:'"I sinθ / r²" 꼴(아싸제곱)을 찾으면 돼요. <b>I Δl sinθ / (4π r²)</b><br><span class="tag">보기 글은 연습용이에요</span>'},
+ {q:'비오·사바르의 법칙으로 옳게 설명한 것은?',c:['전류의 크기에 비례하고 거리의 제곱에 반비례한다.','전류의 크기에 반비례하고 거리에 비례한다.','전류의 제곱에 비례한다.','거리에 비례한다.'],a:1,e:'작은 토막의 자기장은 전류에 <b>비례</b>, 거리의 <b>제곱에 반비례</b>예요.<br><span class="tag">보기 글은 연습용이에요</span>'},
+ {q:'전기 회로와 자기 회로의 요소를 대응시킨 것 중 옳지 않은 것은?',c:['자속 — 전압','자기 저항 — 전기 저항','기자력 — 기전력','자속밀도 — 전류밀도'],a:1,e:'자속은 전기의 <b>전류</b>와 짝이에요. 전압(기전력)과 짝인 건 기자력.'},
+ {q:'전기와 자기의 요소를 서로 대칭되게 나타내지 않은 것은?',c:['유전율 — 투자율','자기 저항 — 전기 저항','기자력 — 기전력','자속 — 전류'],a:1,e:'투자율의 짝은 유전율이 아니라 <b>도전율</b>이에요.'},
+ {q:'자기 저항은 자기 회로의 길이에 (  ) 하고, 자로의 단면적과 투자율의 곱에 (  ) 한다. 빈칸에 들어갈 말은?',c:['비례, 반비례','반비례, 비례','비례, 비례','반비례, 반비례'],a:1,e:'R<sub>m</sub> = l / (μ S) → 길이에 <b>비례</b>, 단면적×투자율에 <b>반비례</b>'},
+ {q:'자기 회로의 자기 저항이 5000 [AT/Wb]이고 기자력이 5만 [AT]이면 자속은?',c:['1 [Wb]','5 [Wb]','10 [Wb]','25 [Wb]'],a:3,e:'Φ = F / R<sub>m</sub> = 50000 / 5000 = <b>10 [Wb]</b> (전기의 I = V / R)'},
+ {q:'플레밍의 왼손 법칙에서 엄지손가락이 뜻하는 것은?',c:['자속의 방향','도체(힘)의 방향','전류의 방향','전압의 방향'],a:2,e:'도·자·기 → 엄지 = <b>도체(힘)의 방향</b>, 검지 = 자속, 중지 = 전류'},
+ {q:'발전기의 유도 전압의 방향을 나타내는 법칙은?',c:['앙페르의 오른나사 법칙','렌츠의 법칙','플레밍의 왼손 법칙','플레밍의 오른손 법칙'],a:4,e:'우발 좌전 → 오른손은 <b>발전기</b>'},
+ {q:'다음 중 전동기의 원리에 적용되는 법칙은?',c:['플레밍의 오른손 법칙','앙페르의 오른나사 법칙','플레밍의 왼손 법칙','렌츠의 법칙'],a:3,e:'우발 좌전 → 왼손은 <b>전동기</b>'},
+ {q:'N극(왼쪽)과 S극(오른쪽) 사이에 놓인 도체에 전류가 종이 밖으로 나오는 방향으로 흐를 때, 힘은 어느 방향으로 작용하는가?',c:['위쪽 ↑','아래쪽 ↓','왼쪽 ←','오른쪽 →'],a:1,e:'왼손: 검지(자속) →, 중지(전류) 나옴, 엄지(힘) <b>위</b>.<br><span class="tag">그림 문제를 영상 설명대로 글로 풀어 썼어요</span>'},
+ {q:'공기 중 자기장의 세기가 20 [AT/m]인 곳에 8×10⁻³ [Wb]의 자극을 놓으면 작용하는 힘은?',c:['0.16 [N]','1.6 [N]','0.016 [N]','16 [N]'],a:1,e:'F = m H = 8×10⁻³ × 20 = <b>0.16 [N]</b>'},
+ {q:'자속밀도 2 [Wb/m²]인 평등 자기장 중에, 자기장과 30°의 방향으로 길이 0.5 [m]인 도체에 8 [A]의 전류가 흐를 때 전자력은?',c:['2 [N]','4 [N]','8 [N]','16 [N]'],a:2,e:'F = B I l sinθ = 2 × 8 × 0.5 × sin30°<br>= 8 × ½ = <b>4 [N]</b>'},
+ {q:'자속밀도 0.3 [Wb/m²]인 평등 자기장 속에 5 [A]가 흐르는 2 [m] 직선 도체를 60°의 각도로 놓았을 때 힘은?',c:['1.3 [N]','2.6 [N]','3.0 [N]','5.2 [N]'],a:2,e:'F = 0.3 × 5 × 2 × sin60° = 3 × 0.87 = <b>2.6 [N]</b>'},
+ {q:'공기 중에서 자속밀도 3 [Wb/m²]의 평등 자기장 속에 길이 10 [cm]의 직선 도선을 자장의 방향과 직각으로 놓고 4 [A]의 전류를 흘릴 때 힘은?',c:['0.12 [N]','1.2 [N]','12 [N]','120 [N]'],a:2,e:'직각 = 90° (sin90° = 1), 10 cm = 0.1 m<br>F = 3 × 4 × 0.1 × 1 = <b>1.2 [N]</b>'},
+ {q:'평행한 두 도체에 같은 방향의 전류가 흐를 때 두 도체 사이에 작용하는 힘은?',c:['반발력','회전력','흡인력','작용하지 않는다'],a:3,e:'같은 방향 → 서로 끌어당기는 <b>흡인력</b> (반대 방향이면 반발력)'},
+ {q:'무한히 긴 평행한 두 직선 도선에 같은 방향으로 일정한 전류가 흐를 때, 두 도선 사이에 작용하는 힘은?',c:['흡인력이며 거리가 멀수록 작아진다.','흡인력이며 거리가 멀수록 커진다.','반발력이며 거리가 멀수록 작아진다.','반발력이며 거리가 멀수록 커진다.'],a:1,e:'같은 방향 = 흡인력, 힘은 거리에 <b>반비례</b>라 멀수록 작아져요.<br><span class="tag">보기 글은 연습용이에요</span>'},
+ {q:'무한히 긴 평행한 두 직선 도선에 전류가 흐를 때, 단위 길이당 작용하는 힘의 식은? (r 거리)',c:['F = I₁ I₂ / r × 10⁻⁷ [N/m]','F = I₁ I₂ / (2 r) × 10⁻⁷ [N/m]','F = 4 I₁ I₂ / r × 10⁻⁷ [N/m]','F = 2 I₁ I₂ / r × 10⁻⁷ [N/m]'],a:4,e:'<b>F = 2 I₁ I₂ / r × 10⁻⁷ [N/m]</b>'},
+ {q:'공기 중에 10 [cm] 떨어져 평행하게 놓인 두 무한히 긴 도선에 왕복 전류가 흐를 때 단위 길이당 0.04 [N]의 힘이 작용한다면 흐르는 전류는?',c:['14.1 [A]','100 [A]','141 [A]','200 [A]'],a:3,e:'왕복이라 I₁ = I₂ = I<br>0.04 = 2 × I² / 0.1 × 10⁻⁷ → I² = 2×10⁴<br>I = <b>약 141 [A]</b><br>막히면 보기 숫자를 넣어 0.04가 나오는지 확인해도 돼요.'},
+ {q:'공기 중에서 5 [cm] 간격의 두 평행 도선에 각각 10 [A]의 전류가 같은 방향으로 흐를 때 1 [m]당 발생하는 힘은?',c:['4×10⁻⁴ [N]','2×10⁻⁴ [N]','8×10⁻⁴ [N]','4×10⁻³ [N]'],a:1,e:'F = 2 × 10 × 10 / 0.05 × 10⁻⁷ = 4000 × 10⁻⁷ = <b>4×10⁻⁴ [N]</b>'}
+];
+
+let qi=0,qdone=false,qscore=0,qwrong=[],list=Q.slice();
+function showQ(){
+ const box=$('qbox');
+ if(qi>=list.length){
+  $('qbar').style.width='100%';
+  box.innerHTML='<p class="big">'+qscore+' / '+list.length+' 맞았어요</p>'+(qwrong.length?'<p>틀린 문제: '+qwrong.map(function(n){return n+'번'}).join(', ')+'</p><button class="next" id="again">틀린 것만 다시</button>':'<p>모두 맞았어요.</p>')+'<button class="next" id="all" style="background:#fff;color:#1d2d47">처음부터 다시</button>';
+  if($('again'))$('again').onclick=function(){const w=qwrong.slice();startQ(Q.filter(function(x,i){return w.indexOf(i+1)>=0}))};
+  $('all').onclick=function(){startQ(Q.slice())};
+  return;
+ }
+ const q=list[qi];qdone=false;
+ $('qbar').style.width=(qi/list.length*100)+'%';
+ box.innerHTML='<b>'+(Q.indexOf(q)+1)+'번 <span style="font-weight:400">('+(qi+1)+'/'+list.length+')</span></b> <span class="tag">영상 문제</span><div class="qtext">'+q.q+'</div>'+(q.fig?figure(JSON.parse(JSON.stringify(q.fig))):'')+'<div class="choices" id="ch"></div><div class="exp" id="ex" hidden></div><button class="next" id="nx" hidden>다음 문제 ▶</button>';
+ q.c.forEach(function(t,i){const b=document.createElement('button');b.innerHTML=(i+1)+'&nbsp; '+t;b.onclick=function(){pickQ(i+1)};$('ch').appendChild(b)});
+ $('nx').onclick=nextQ;
+}
+function startQ(l){list=l;qi=0;qscore=0;qwrong=[];showQ()}
+function pickQ(n){
+ if(qdone)return;qdone=true;
+ const q=list[qi],ok=n===q.a,bs=$('ch').children;
+ bs[q.a-1].classList.add('ok');
+ if(!ok){bs[n-1].classList.add('bad');qwrong.push(Q.indexOf(q)+1)}else qscore++;
+ $('ex').innerHTML=(ok?'<b class="r">정답!</b> ':'<b style="color:#8c2415">정답은 '+q.a+'번.</b> ')+q.e;
+ $('ex').hidden=false;$('nx').hidden=false;
+}
+function nextQ(){qi++;showQ()}
+document.addEventListener('keydown',function(e){
+ if(qi>=list.length)return;
+ if(e.key>='1'&&e.key<='4'){if(!qdone)pickQ(+e.key);else nextQ()}
+ else if(e.key==='Enter'&&qdone)nextQ();
+});
+showQ();
+</script>
+</body></html>
