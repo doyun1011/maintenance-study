@@ -29,6 +29,14 @@
 .vt td:first-child{white-space:normal}
 .stp li{margin:6px 0}
 @media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
 </style>
 </head>
 <body>
@@ -56,8 +64,11 @@
 <div class="sec" id="exam-air">
 <section class="card">
   <h2>공기와 배기가스가 가는 길 <span class="star">핵심</span></h2>
-  <p class="lead">운전 상태를 고르고, 그림 속 <b>부품을 눌러</b> 보세요. 무슨 일을 하는지 아래에 나와요.</p>
-  <div class="two three">
+  <p class="lead">운전 상태를 고르세요.</p>
+  <p class="lead">그림 속 <b>부품을 눌러</b> 보세요.</p>
+  <p class="lead">무슨 일을 하는지 아래에 나와요.</p>
+  
+    <div class="two three">
     <button data-md="idle">공회전</button><button data-md="cruise" class="on">살살 달림</button><button data-md="cold">덜 데워짐</button>
     <button data-md="full">세게 밟음</button><button data-md="regen">DPF 재생</button><button data-md="off">시동 끌 때</button>
   </div>
@@ -68,79 +79,148 @@
   <div class="actl"><button data-pl="f_big">⏸ 멈춤</button></div>
   <div class="pinfo" id="bigInfo" aria-live="polite">👆 그림 속 <b>부품을 눌러 보세요.</b></div>
   <div class="fold"><button aria-expanded="false">부품 전부 보기 (누르지 않고 읽기)</button><div class="fb" id="partList"></div></div>
-</section>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>공기가 가는 길</span><b>새 공기 → 터보 → 인터쿨러 → ACV → 흡기</b></div><div><span>배기가 가는 길</span><b>배기 → 터빈 → DOC → DPF → SCR → 머플러</b></div><div><span>다시 넣는 배기</span><b>EGR</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span>은 왜 해요? <span class="star">자주</span></h2>
   <div class="def">배기가스를 조금 섞으면 <em>덜 뜨겁게</em> 타서<br><em>NOx가 줄어요</em></div>
-  <ol class="stp">
-    <li>배기가스에는 산소가 적어요 → 섞으면 실린더 속 <b>산소가 줄어요</b></li>
-    <li>배기가스는 이미 탄 가스라 열을 <b>받아 주기만</b> 해요 → 불꽃 <b>최고 온도가 내려가요</b></li>
-    <li>NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span>는 <b>아주 뜨거울 때</b> 공기 속 질소가 타서 생겨요 → 온도가 내려가면 <b>덜 생겨요</b></li>
-  </ol>
-  <div class="key"><b>대신</b>: 너무 많이 넣으면 산소가 모자라 <b>매연(PM <span class=ab>(Particulate Matter, 매연 알갱이)</span>)</b>이 늘고 힘이 떨어져요. 그래서 세게 밟을 때는 닫아요.<br>PM <span class=ab>(Particulate Matter, 입자상 물질 = 매연 알갱이)</span></div>
-  <h3>언제 열고 닫아요? <small>교재 기준, 차마다 달라요</small></h3>
-  <table class="vt">
-    <tr><th>상태</th><th>EGR</th><th>왜?</th></tr>
-    <tr><td>공회전 · 냉간 시동</td><td>닫힘</td><td>연소가 불안정하기 쉬워 시동·안정이 먼저</td></tr>
-    <tr><td>저·중부하 (보통 주행)</td><td><b>열림</b></td><td>산소가 남아 섞어도 괜찮고, NOx를 줄일 때</td></tr>
-    <tr><td>고부하 (세게 밟음)</td><td>닫힘</td><td>힘을 내려면 산소가 많이 필요</td></tr>
-  </table>
-  <p class="cond">교재 문장: "공회전 또는 냉간 시동 중에는 닫혀 있고, 저·중부하에서는 적극적으로 열리며, 고부하에서는 닫혀 있다."</p>
-</section>
+  <ul>
+    <li>배기가스에는 산소가 적어요</li>
+    <li>섞으면 실린더 속 <b>산소가 줄어요</b></li>
+    <li>이미 탄 가스라 열을 <b>받아 주기만</b> 해요</li>
+    <li>불꽃 최고 온도가 <b>내려가요</b></li>
+    <li>NOx는 아주 뜨거울 때 생겨요</li>
+    <li>온도가 내려가면 <b>덜 생겨요</b></li>
+  </ul>
+  <p class="lead">너무 많이 넣으면 산소가 모자라요.</p>
+  <p class="lead">그러면 매연(PM)이 늘고 힘이 떨어져요.</p>
+  <h3>언제 열고 닫아요? <small>교재 기준</small></h3>
+  <ul>
+    <li><b>공회전·냉간 시동</b>: 닫힘</li>
+    <li><b>저·중부하</b>: <b>열림</b></li>
+    <li><b>고부하</b>: 닫힘</li>
+  </ul>
+  <p class="cond">NOx = 질소산화물, PM = 매연 알갱이</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>EGR이 줄이는 가스</span><b>NOx</b></div><div><span>EGR의 부작용</span><b>매연(PM) 증가</b></div><div><span>EGR이 열리는 때</span><b>저·중부하</b></div><div><span>EGR이 닫히는 때</span><b>공회전 · 냉간 · 고부하</b></div><div><span>EGR 피드백 제어를 하는 센서</span><b>AFS (공기량 센서)</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span>를 조금 닫으면 왜 EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span>이 들어와요?</h2>
-  <p class="lead">가스는 <b>압력이 높은 곳 → 낮은 곳</b>으로만 가요. EGR 밸브를 열어도 흡기 쪽 압력이 배기 쪽만큼 높으면 잘 안 들어와요.</p>
-  <div class="two"><button data-acvq="0" class="on">ACV 활짝</button><button data-acvq="1">ACV 조금 닫음</button></div>
+  <p class="lead">가스는 압력이 <b>높은 곳 → 낮은 곳</b>으로만 가요.</p>
+  <p class="lead">흡기 압력이 배기만큼 높으면 EGR이 안 들어와요.</p>
+  
+    <div class="two"><button data-acvq="0" class="on">ACV 활짝</button><button data-acvq="1">ACV 조금 닫음</button></div>
   <svg class="fig" id="f_acv" viewBox="0 0 360 330"></svg>
   <div class="actl"><button data-pl="f_acv">⏸ 멈춤</button></div>
   <div class="capt" id="c_acv">ACV <b>활짝</b>: 흡기 쪽 압력이 배기 쪽과 비슷해요 → EGR 밸브를 열어도 배기가스가 <b>잘 안 들어와요</b></div>
   <h3>ACV가 닫히는 3가지 경우 <span class="star">자주</span></h3>
-  <table class="vt">
-    <tr><th>얼마나</th><th>언제</th><th>왜?</th></tr>
-    <tr><td>조금</td><td>EGR을 넣을 때</td><td>흡기 압력을 낮춰 배기가스가 <b>들어오게</b></td></tr>
-    <tr><td>조금</td><td>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span> 재생 때</td><td>공기를 줄여 연료 비율이 <b>진해지고</b> → 배기 온도↑</td></tr>
-    <tr><td>완전히</td><td>시동 끌 때</td><td>엔진이 관성으로 돌며 공기를 누르는 <b>덜컹 진동↓</b></td></tr>
-  </table>
-  <div class="key">진단기: 시동 중 <b>0%</b>(활짝) · 키 OFF 순간 <b>100%</b>(닫힘) 뒤 원위치. 엔진 정지 중에도 0%.<br><b>함정</b>: "ACV로 엔진 출력을 조절한다" → <b>X</b>. 디젤 힘은 <b>연료 양</b>으로 조절해요.</div>
-</section>
+  <ul>
+    <li><b>EGR을 넣을 때</b>: 조금 닫아 흡기 압력을 낮춰요</li>
+    <li><b>DPF 재생 때</b>: 조금 닫아 배기 온도를 올려요</li>
+    <li><b>시동 끌 때</b>: 완전히 닫아 진동을 줄여요</li>
+  </ul>
+  <p class="cond">진단기: 시동 중 0%(활짝), 키 OFF 순간 100%(닫힘)</p>
+  <p class="cond">"ACV로 출력을 조절한다"는 틀려요. 힘은 연료 양으로 조절해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>ACV 기능</span><b>EGR 시 공기량 제어 · 재생 시 배기 온도 상승 · 시동 정지 시 흡입 차단</b></div><div><span>시동 끌 때 흡입 통로를 차단</span><b>공기 조절 밸브(ACV)</b></div><div><span>ACV가 아닌 것</span><b>가속 페달에 따른 흡입 공기량 조절</b></div><div><span>ACV는 입력일까 출력일까</span><b>출력 요소 (액추에이터)</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>고압 EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span> ↔ 저압 EGR</h2>
-  <table class="vt">
-    <tr><th></th><th>고압 EGR</th><th>저압 EGR</th></tr>
-    <tr><td>어디서 빼요?</td><td>터보 <b>앞</b> (배기 매니폴드)</td><td>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span> <b>뒤</b> (깨끗한 배기)</td></tr>
-    <tr><td>어디로 넣어요?</td><td>ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span> <b>뒤</b> 흡기</td><td>압축기 <b>앞</b></td></tr>
-    <tr><td>좋은 점</td><td>길이 짧아 <b>반응이 빨라요</b></td><td>깨끗해서 흡기가 <b>덜 더러워져요</b>. 터빈을 다 돌린 뒤 배기라 터보 힘을 안 뺏어요</td></tr>
-    <tr><td>아쉬운 점</td><td>매연이 섞여 흡기에 <b>카본</b>이 쌓여요</td><td>길이 길어 <b>반응이 느려요</b></td></tr>
-  </table>
-  <p class="cond">교재: 고압 EGR 밸브는 "고압 EGR 쿨러와 배기 라인 사이", 저압 EGR 밸브는 "저압 EGR 쿨러와 배기 라인 사이". 저압 EGR 차압 센서는 저압 EGR 입구와 DPF 출구의 압력 차이를 재요.</p>
-  <div class="pair"><b>EGR 쿨러</b><div>냉각수로 배기가스를 식혀요. 식혀 넣으면 온도가 더 내려가 NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span>가 더 줄어요. 냉각수와 가스는 <b>섞이지 않아요</b>(벽 사이로 열만).</div></div>
-  <div class="pair"><b>EGR 쿨러 바이패스</b><div>냉각수가 <b>차가운 시동 초기</b>에는 쿨러를 <b>건너뛰어요</b> → 시동성↑, 배기가스↓ (구 교재: 약 55℃ 이하)</div></div>
-  <div class="pair"><b>인터쿨러 바이패스</b><div><b>흡기 온도</b>에 따라 인터쿨러를 건너뛰어요. EGR 쿨러 바이패스와 <b>헷갈리지 않기</b>: 하나는 <b>배기가스</b>, 하나는 <b>새 공기</b>를 돌려요.</div></div>
-</section>
+  <h3>고압 EGR</h3>
+  <ul>
+    <li>터보 <b>앞</b>(배기 매니폴드)에서 빼요</li>
+    <li>ACV <b>뒤</b> 흡기로 넣어요</li>
+    <li>길이 짧아 <b>반응이 빨라요</b></li>
+    <li>매연이 섞여 흡기에 <b>카본</b>이 쌓여요</li>
+  </ul>
+  <h3>저압 EGR</h3>
+  <ul>
+    <li>DPF <b>뒤</b>(깨끗한 배기)에서 빼요</li>
+    <li>압축기 <b>앞</b>으로 넣어요</li>
+    <li>흡기가 덜 더러워지고 터보 힘을 안 뺏어요</li>
+    <li>길이 길어 <b>반응이 느려요</b></li>
+  </ul>
+  <p class="cond">저압 EGR 차압 센서는 저압 EGR 입구와 DPF 출구의 압력 차이를 재요.</p>
+  <h3>쿨러와 바이패스</h3>
+  <ul>
+    <li><b>EGR 쿨러</b>: 냉각수로 배기가스를 식혀요 (냉각수와 가스는 안 섞여요)</li>
+    <li><b>EGR 쿨러 바이패스</b>: 차가운 시동 초기에 쿨러를 건너뛰어요</li>
+    <li><b>인터쿨러 바이패스</b>: 흡기 온도에 따라 인터쿨러를 건너뛰어요</li>
+  </ul>
+  <p class="cond">하나는 배기가스, 하나는 새 공기를 돌려요. 헷갈리지 않기.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>고압 EGR을 빼는 곳</span><b>터보 앞</b></div><div><span>저압 EGR을 빼는 곳</span><b>DPF 뒤</b></div><div><span>고압 EGR의 단점</span><b>흡기 카본 퇴적</b></div><div><span>저압 EGR의 단점</span><b>반응이 느림</b></div><div><span>시동 초기에 쿨러를 건너뜀</span><b>EGR 쿨러 바이패스</b></div><div><span>흡기 온도에 따라 우회</span><b>인터쿨러 바이패스 밸브</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>터보와 베인 VGT <span class=ab>(Variable Geometry Turbocharger, 가변 터보)</span></h2>
-  <p class="lead">배기가스가 <b>터빈</b>을 돌리면, 한 축으로 묶인 <b>압축기</b>가 새 공기를 눌러 넣어요. 배기가스와 새 공기는 <b>섞이지 않아요</b>. 넘어가는 건 축의 <b>회전</b>뿐이에요.</p>
-  <div class="two"><button data-vgt="low" class="on">저속 (배기 약함)</button><button data-vgt="high">고속 (배기 셈)</button></div>
+  <p class="lead">배기가스가 <b>터빈</b>을 돌려요.</p>
+  <p class="lead">한 축의 <b>압축기</b>가 새 공기를 눌러 넣어요.</p>
+  <p class="lead">배기와 새 공기는 안 섞여요. 축의 회전만 넘어가요.</p>
+  
+    <div class="two"><button data-vgt="low" class="on">저속 (배기 약함)</button><button data-vgt="high">고속 (배기 셈)</button></div>
   <svg class="fig" id="f_vgt" viewBox="0 0 360 350"></svg>
   <div class="actl"><button data-pl="f_vgt">⏸ 멈춤</button></div>
   <div class="capt" id="c_vgt"><b>저속</b>: 베인을 <b>좁혀요</b> → 약한 배기가스도 빠르게 불어 → 터빈이 빨리 돌아 <b>공기를 많이</b> 넣어요</div>
-  <div class="pair"><b>베인은 누가 움직여요?</b><div>베인은 터빈 입구 둘레에 붙은 <b>안내 날개</b>예요. 터빈처럼 빙글빙글 돌지 않고, <b>액추에이터</b>가 날개 <b>각도만</b> 바꿔요(좁힘·넓힘).<br>터빈을 돌리는 건 <b>배기가스</b>예요. 베인은 그 배기가스가 터빈에 부딪히는 <b>속도와 방향</b>만 바꿔 줘요.</div></div>
-  <div class="pair"><b>ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span>은 무엇을 보고 정해요?</b><div>BPS <span class=ab>(Boost Pressure Sensor, 부스트 압력 센서)</span>가 잰 압력이 목표보다 <b>너무 높으면</b> → VGT로 터빈 회전을 낮춰요. 터보가 고장 나 압력이 지나치면 <b>출력을 제한</b>해 엔진을 지켜요.</div></div>
-  <div class="key"><b>듀티와 방향</b> (교재 진단 쪽): "듀티가 <b>높다</b> = 터빈 회전수를 <b>낮춘다</b>, 듀티가 <b>낮다</b> = 회전수를 <b>올린다</b>". 교재 표: 공회전 <b>70~90%</b>, 4,500rpm <b>20~60%</b>.<br>듀티 방향은 액추에이터 방식마다 달라요. 시험은 문제 조건대로 답해요.</div>
-</section>
+  <h3>베인은 누가 움직여요?</h3>
+  <ul>
+    <li>터빈 입구 둘레의 <b>안내 날개</b>예요</li>
+    <li>빙글빙글 돌지 않아요</li>
+    <li><b>액추에이터</b>가 각도만 바꿔요</li>
+    <li>터빈을 돌리는 건 <b>배기가스</b>예요</li>
+  </ul>
+  <h3>ECM은 무엇을 보고 정해요?</h3>
+  <ul>
+    <li>BPS가 잰 압력이 목표보다 높으면 터빈 회전을 낮춰요</li>
+    <li>압력이 지나치면 <b>출력을 제한</b>해 엔진을 지켜요</li>
+  </ul>
+  <h3>듀티와 방향 <small>교재 진단</small></h3>
+  <ul>
+    <li>듀티가 <b>높다</b> = 터빈 회전수를 <b>낮춘다</b></li>
+    <li>듀티가 <b>낮다</b> = 회전수를 <b>올린다</b></li>
+    <li>공회전 <b>70~90%</b>, 4,500rpm <b>20~60%</b></li>
+  </ul>
+  <p class="cond">방향은 방식마다 달라요. 시험은 문제 조건대로 답해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>저속(배기 약함)</span><b>베인을 좁혀요</b></div><div><span>고속(배기 셈)</span><b>베인을 넓혀요</b></div><div><span>과급 압력이 과하면</span><b>출력 제한 (엔진 보호)</b></div><div><span>VGT 액추에이터 듀티 공회전</span><b>70~90%</b></div><div><span>VGT 액추에이터 듀티 4,500rpm</span><b>20~60%</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>공기 쪽 센서</h2>
-  <div class="pair"><b>AFS <span class=ab>(Air Flow Sensor, 공기량 센서)</span></b><div>새 공기의 <b>양(무게)</b>. 핫 필름, <b>주파수</b> 신호. 주 기능은 <b>EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span> 열림 양 피드백</b>, 그다음 매연을 막는 부스트·연료 제한.<br>공기 많음 → 가속·고부하로, 적음 → 감속·공회전으로 판단해요.</div></div>
-  <div class="pair"><b>흡기 온도 센서 1 · 2</b><div>1번은 AFS 안(터보 <b>입구</b>), 2번은 인터쿨러 파이프(터보 <b>출구</b>, ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span> 앞). 둘을 비교해 더 정확히. 부 특성 서미스터.</div></div>
-  <div class="pair"><b>BPS <span class=ab>(Boost Pressure Sensor, 부스트 압력 센서)</span></b><div>흡기 매니폴드 압력(터보가 만든 압력). <b>VGT <span class=ab>(Variable Geometry Turbocharger, 가변 터보)</span> 작동량</b> 결정, EGR 보정, 너무 높으면 출력 제한. MAP <span class=ab>(Manifold Absolute Pressure, 흡기관 압력)</span>과 같은 소자. MAP은 대기압 <b>아래</b>, BPS는 대기압 <b>위</b>. 디젤 공회전 약 <b>100kPa(1bar)</b>.</div></div>
-  <div class="pair"><b>람다 센서</b><div>배기 매니폴드, <b>광대역</b> 산소 센서. EGR을 정밀하게, 고부하 <b>매연</b> 억제. 450~600℃에서 잘 일해서 <b>히터</b> 내장. 펌핑 전류: 희박이면 (+) 공급, 농후면 (−) 회수.</div></div>
-  <div class="pair"><b>가변 와류 밸브</b><div>저속·저부하: <b>닫힘</b> → 와류↑ → 잘 섞임 → <b>EGR률↑</b> → 나쁜 가스↓<br>고속·고부하: <b>열림</b> → 와류↓ → 공기 잘 들어감(충진 효율↑) → 출력↑</div></div>
-</section>
+  <h3>AFS <small>공기량 센서</small></h3>
+  <ul>
+    <li>새 공기의 <b>양(무게)</b>을 재요</li>
+    <li>핫 필름 방식, <b>주파수</b> 신호예요</li>
+    <li>주 기능은 <b>EGR 피드백 제어</b>예요</li>
+  </ul>
+  <h3>흡기 온도 센서 1·2</h3>
+  <ul>
+    <li>1번은 AFS 안 (터보 <b>입구</b>)</li>
+    <li>2번은 인터쿨러 파이프 (터보 <b>출구</b>)</li>
+    <li>부특성 서미스터(NTC)예요</li>
+  </ul>
+  <h3>BPS <small>부스트 압력 센서</small></h3>
+  <ul>
+    <li>흡기 매니폴드의 <b>과급 압력</b>을 재요</li>
+    <li>VGT 작동량을 정하고 EGR을 보정해요</li>
+    <li>너무 높으면 출력을 제한해요</li>
+    <li>가솔린 MAP과 <b>같은 소자</b>예요</li>
+    <li>MAP은 대기압 <b>아래</b>, BPS는 대기압 <b>위</b></li>
+  </ul>
+  <h3>람다 센서</h3>
+  <ul>
+    <li>배기 매니폴드, <b>광대역</b> 산소 센서예요</li>
+    <li>EGR을 정밀 제어하고 매연을 억제해요</li>
+    <li>450~600℃에서 잘 일해 <b>히터</b>가 있어요</li>
+    <li>펌핑 전류: 희박 (+), 농후 (−)</li>
+  </ul>
+  <h3>가변 와류 밸브</h3>
+  <ul>
+    <li><b>저속·저부하</b>: 닫힘 → 와류↑ → EGR률↑</li>
+    <li><b>고속·고부하</b>: 열림 → 충진 효율↑ → 출력↑</li>
+    <li>교환 뒤에는 <b>학습치 초기화</b>를 해요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>과급 압력을 재는 센서</span><b>부스트 압력 센서(BPS)</b></div><div><span>BPS와 같은 소자</span><b>가솔린 MAP 센서</b></div><div><span>EGR 피드백 제어 센서</span><b>AFS</b></div><div><span>광대역 산소 센서</span><b>람다 센서</b></div><div><span>배기 쪽에 안 다는 센서</span><b>BPS (흡기 쪽)</b></div><div><span>와류를 만드는 액추에이터</span><b>가변 와류 밸브</b></div></div></div>
+  </section>
 <button class="prt nx" data-go="exam/base">다음: 기본 →</button>
 </div>
 
@@ -148,53 +228,103 @@
 <div class="sec" id="exam-base">
 <section class="card">
   <h2>디젤은 가솔린과 뭐가 달라요?</h2>
-  <table class="vt">
-    <tr><th></th><th>가솔린</th><th>디젤</th></tr>
-    <tr><td>불 붙이기</td><td>점화 플러그 불꽃</td><td>공기를 세게 눌러 <b>뜨겁게</b> → 경유가 <b>스스로</b> 붙음 (압축 착화)</td></tr>
-    <tr><td>힘 조절</td><td>스로틀로 <b>공기 양</b></td><td>인젝터로 <b>연료 양</b></td></tr>
-    <tr><td>공기</td><td>14.7 : 1에 맞춤</td><td>공기가 <b>남는</b> 채로 탐 (희박)</td></tr>
-    <tr><td>주로 문제 되는 가스</td><td>CO <span class=ab>(Carbon monoxide, 일산화탄소)</span>·HC <span class=ab>(Hydrocarbon, 탄화수소)</span>·NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span> (삼원 촉매)</td><td><b>NOx와 PM <span class=ab>(Particulate Matter, 매연 알갱이)</span>(매연)</b></td></tr>
-  </table>
-  <div class="key"><b>NOx와 PM은 시소</b>: 뜨겁게 잘 태우면 매연↓ NOx↑, 덜 뜨겁게 태우면 NOx↓ 매연↑. 그래서 EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span>(NOx↓) + DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span>(매연↓)를 <b>같이</b> 써요.</div>
-  <h3>시험에 나오는 헷갈리는 말</h3>
-  <table class="vt">
-    <tr><th>이 말이 나오면</th><th>답</th><th>왜 그렇게 불러요?</th></tr>
-    <tr><td>"가솔린의 <b>디젤화</b>"</td><td><b>GDI <span class=ab>(Gasoline Direct Injection, 가솔린 직접 분사)</span></b></td><td>연료를 실린더 <b>안에 직접</b> 뿌리는 점이 디젤을 닮아서</td></tr>
-    <tr><td>"디젤의 <b>가솔린화</b>"</td><td><b>커먼레일</b></td><td>컴퓨터가 분사를 <b>전자 제어</b>하는 점이 가솔린을 닮아서</td></tr>
-  </table>
-  <p class="cond">닮은 건 한 부분뿐이에요. 불 붙이는 방식은 그대로예요: 가솔린은 <b>불꽃</b>, 디젤은 <b>압축 착화</b>.</p>
-  <table class="vt">
-    <tr><th>단위</th><th>좋은 쪽</th><th>뜻</th></tr>
-    <tr><td>연료 <b>소비율</b> (g/kWh)</td><td><b>작을수록</b></td><td>같은 일을 하는 데 쓴 연료</td></tr>
-    <tr><td><b>연비</b> (km/L)</td><td><b>클수록</b></td><td>연료 1L로 간 거리</td></tr>
-  </table>
-</section>
+  <h3>불 붙이기</h3>
+  <ul>
+    <li><b>가솔린</b>: 점화 플러그 불꽃</li>
+    <li><b>디젤</b>: 공기를 눌러 뜨겁게 → 경유가 스스로 붙어요 (압축 착화)</li>
+  </ul>
+  <h3>힘 조절</h3>
+  <ul>
+    <li><b>가솔린</b>: 스로틀로 공기 양</li>
+    <li><b>디젤</b>: 인젝터로 연료 양</li>
+  </ul>
+  <h3>공기</h3>
+  <ul>
+    <li><b>가솔린</b>: 14.7 : 1에 맞춰요</li>
+    <li><b>디젤</b>: 공기가 남는 채로 타요 (희박)</li>
+  </ul>
+  <h3>문제 되는 가스</h3>
+  <ul>
+    <li><b>가솔린</b>: CO · HC · NOx (삼원 촉매)</li>
+    <li><b>디젤</b>: <b>NOx와 PM(매연)</b></li>
+  </ul>
+  <p class="lead">NOx와 PM은 <b>시소</b>예요.</p>
+  <p class="lead">뜨겁게 태우면 매연↓ NOx↑</p>
+  <p class="lead">덜 뜨겁게 태우면 NOx↓ 매연↑</p>
+  <p class="lead">그래서 EGR(NOx↓)과 DPF(매연↓)를 같이 써요.</p>
+  <h3>헷갈리는 말</h3>
+  <ul>
+    <li>"가솔린의 <b>디젤화</b>" → <b>GDI</b> (연료를 실린더 안에 직접 분사)</li>
+    <li>"디젤의 <b>가솔린화</b>" → <b>커먼레일</b> (분사를 전자 제어)</li>
+  </ul>
+  <p class="cond">닮은 건 한 부분뿐이에요. 불 붙이는 방식은 그대로예요.</p>
+  <h3>단위</h3>
+  <ul>
+    <li><b>연료 소비율</b> (g/kWh): 작을수록 좋아요</li>
+    <li><b>연비</b> (km/L): 클수록 좋아요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>디젤의 불 붙이기</span><b>압축 착화</b></div><div><span>디젤의 힘 조절</span><b>연료 양 (인젝터)</b></div><div><span>디젤의 주 문제 가스</span><b>NOx와 PM</b></div><div><span>가솔린의 디젤화</span><b>GDI</b></div><div><span>디젤의 가솔린화</span><b>커먼레일</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>센서 → ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span> → 작동기</h2>
-  <p class="lead">펌프는 <b>압력을 만들고</b>, 레일은 <b>저장하고</b>, 센서는 <b>재고</b>, ECM은 <b>판단하고</b>, 밸브는 <b>양을 조절하고</b>, 인젝터는 <b>뿌려요</b>.</p>
-  <table class="vt">
-    <tr><th>입력 (센서)</th><th>출력 (작동기)</th></tr>
-    <tr><td>AFS · 흡기 온도 · BPS · WTS <span class=ab>(Water Temperature Sensor, 냉각수온 센서)</span> · CKPS <span class=ab>(Crankshaft Position Sensor, 크랭크축 위치 센서)</span> · CMPS <span class=ab>(Camshaft Position Sensor, 캠축 위치 센서)</span> · APS <span class=ab>(Accelerator Position Sensor, 가속 페달 센서)</span> · RPS <span class=ab>(Rail Pressure Sensor, 레일 압력 센서)</span> · FTS <span class=ab>(Fuel Temperature Sensor, 연료 온도 센서)</span> · 람다 · 차압 · 배기 온도 · PM <span class=ab>(Particulate Matter, 매연 알갱이)</span>/NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span> 센서 · 연료 수분 감지 · 브레이크 스위치</td><td>인젝터 · ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span> · VGT <span class=ab>(Variable Geometry Turbocharger, 가변 터보)</span> · 고압/저압 EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span> · EGR 바이패스 · 인터쿨러 바이패스 · 연료 압력 조절 밸브(입구·출구) · 가변 와류 · 글로 릴레이 · 냉각팬 · 연료펌프 릴레이 · 경고등</td></tr>
-  </table>
-  <p class="cond">교재 〈표 1-1〉을 줄인 것. <b>함정</b>: "입력이 아닌 것" → 이름이 <b>밸브·액추에이터·릴레이</b>로 끝나는 걸 골라요.</p>
-</section>
+  <p class="lead">펌프는 압력을 만들고 레일은 저장해요.</p>
+  <p class="lead">센서는 재고, ECM은 판단해요.</p>
+  <p class="lead">밸브는 양을 조절하고 인젝터는 뿌려요.</p>
+  <div class="io">
+    <div class="ioi"><h4>입력 <small>센서</small></h4><span>AFS</span><span>흡기 온도</span><span>BPS</span><span>수온</span><span>크랭크각</span><span>캠각</span><span>페달</span><span>레일 압력</span><span>연료 온도</span><span>람다</span><span>차압</span><span>배기 온도</span><span>PM·NOx</span><span>수분 감지</span><span>브레이크 스위치</span></div>
+    <div class="ioo"><h4>출력 <small>작동기</small></h4><span>인젝터</span><span>ACV</span><span>VGT</span><span>고압·저압 EGR</span><span>EGR 바이패스</span><span>인터쿨러 바이패스</span><span>압력 조절 밸브</span><span>가변 와류</span><span>글로 릴레이</span><span>냉각팬</span><span>연료펌프 릴레이</span><span>경고등</span></div>
+  </div>
+  <p class="cond">교재 〈표 1-1〉을 줄인 것이에요.</p>
+  <p class="cond">"입력이 아닌 것"은 밸브·액추에이터·릴레이로 끝나는 걸 골라요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>입력 요소 예</span><b>센서류 · 브레이크 스위치 · 배터리</b></div><div><span>출력 요소 예</span><b>인젝터 · ACV · 압력 조절 밸브 · EGR 액추에이터</b></div><div><span>입력이 아닌 것</span><b>인젝터 · 연료펌프 릴레이 · 경고등</b></div><div><span>출력이 아닌 것</span><b>브레이크 스위치 · 센서류</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>회전 센서 두 개</h2>
-  <div class="pair"><b>CKPS <span class=ab>(Crankshaft Position Sensor, 크랭크축 위치 센서)</span></b><div>피스톤 위치 → <b>분사 시작 시점</b>. 톤 휠 돌기 <b>60개</b>(빠진 곳 2개) = 360° → 한 칸 <b>6°</b>, ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span>이 8등분해 <b>0.75°</b>까지 봐요. 마그네틱(사인파, 빨라지면 전압 커짐) 또는 홀 방식(디지털).</div></div>
-  <div class="pair"><b>CMPS <span class=ab>(Camshaft Position Sensor, 캠축 위치 센서)</span></b><div>캠 1바퀴(= 크랭크 <b>2바퀴</b>)에 펄스 <b>1개</b> → <b>1번 실린더 압축 상사점</b>을 찾아 <b>분사 순서</b>를 정해요. 홀 IC.</div></div>
-  <div class="pair"><b>APS <span class=ab>(Accelerator Position Sensor, 가속 페달 센서)</span> 1 · 2</b><div>1번으로 <b>연료량·분사 시기</b>를 정하고, 2번은 1번을 <b>검사</b>(급출발 방지). 2번 = 1번의 <b>1/2</b>. 비율이 어긋나면 고장.</div></div>
-  <div class="pair"><b>WTS <span class=ab>(Water Temperature Sensor, 냉각수온 센서)</span></b><div>차가우면 연료를 <b>늘려요</b>. 글로 플러그 시간·냉각팬에도 써요. 고장(페일 세이프)이면 <b>80℃</b>로 보고, 크랭킹 때는 <b>−10℃</b>로 봐요. 팬: 저속 95℃, 고속 115℃ (교재).</div></div>
-</section>
+  <h3>CKPS <small>크랭크축 위치 센서</small></h3>
+  <ul>
+    <li>피스톤 위치 → <b>분사 시작 시점</b></li>
+    <li>톤 휠 돌기 60개 (빠진 곳 2개)</li>
+    <li>한 칸 <b>6°</b>, ECM이 8등분해 <b>0.75°</b></li>
+    <li>마그네틱(사인파) 또는 홀 방식(디지털)</li>
+  </ul>
+  <h3>CMPS <small>캠축 위치 센서</small></h3>
+  <ul>
+    <li>캠 1바퀴(크랭크 2바퀴)에 펄스 1개</li>
+    <li><b>1번 실린더 압축 상사점</b>을 찾아요</li>
+    <li><b>분사 순서</b>를 정해요 (홀 IC)</li>
+  </ul>
+  <h3>APS <small>가속 페달 센서</small></h3>
+  <ul>
+    <li>1번: <b>연료량·분사 시기</b>를 정해요</li>
+    <li>2번: 1번을 검사해요 (급출발 방지)</li>
+    <li>2번 = 1번의 <b>1/2</b>. 어긋나면 고장</li>
+  </ul>
+  <h3>WTS <small>냉각수온 센서</small></h3>
+  <ul>
+    <li>차가우면 연료를 <b>늘려요</b></li>
+    <li>글로 플러그 시간·냉각팬에도 써요</li>
+    <li>고장이면 <b>80℃</b>로 보고, 크랭킹은 −10℃</li>
+    <li>냉각팬 저속 95℃, 고속 115℃ (교재)</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>캠축에 달려 1번 압축 상사점 검출</span><b>CMPS</b></div><div><span>분사 순서를 정하는 센서</span><b>CMPS</b></div><div><span>톤 휠 돌기 한 칸</span><b>6° (0.75°까지 분석)</b></div><div><span>APS2는 APS1의</span><b>1/2</b></div><div><span>수온 센서 고장 시</span><b>80℃로 간주</b></div><div><span>분사량 결정의 핵심 센서 (회전 속도)</span><b>크랭크각 센서(CKPS)</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>글로 플러그 (예열 플러그)</h2>
-  <p>차가울 때 연소실을 <b>전기 열선</b>으로 데워 → 경유가 잘 붙고(냉간 착화) 시동 뒤 <b>매연↓</b>.</p>
-  <div class="pair"><b>순서</b><div>ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span> → <b>글로 릴레이(유닛)</b> → 글로 플러그에 12V</div></div>
-  <div class="pair"><b>급속 승온 예열</b><div>옛 방식은 차가운 공기·와류에 열선 온도가 확 떨어지는 단점 → ECM + <b>FET <span class=ab>(Field Effect Transistor, 전계 효과 트랜지스터)</span></b> 소자 유닛으로 제어해 보완.</div></div>
-  <div class="key">연료 <b>필터 히터</b>(경유를 데움)와 <b>글로 플러그</b>(연소실을 데움)는 다른 부품이에요.</div>
-</section>
+  <p class="lead">차가울 때 연소실을 <b>전기 열선</b>으로 데워요.</p>
+  <p class="lead">경유가 잘 붙고 시동 뒤 <b>매연이 줄어요</b>.</p>
+  <h3>순서</h3>
+  <div class="flowc"><span>ECM</span><i>→</i><span>글로 릴레이(유닛)</span><i>→</i><span class="k">글로 플러그 12V</span></div>
+  <h3>급속 승온 예열</h3>
+  <ul>
+    <li>옛 방식은 차가운 공기에 열선 온도가 확 떨어져요</li>
+    <li>ECM + <b>FET</b> 소자 유닛으로 제어해 보완해요</li>
+  </ul>
+  <p class="cond">연료 필터 히터(경유를 데움)와 글로 플러그(연소실을 데움)는 달라요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>냉간 시동 때 연소실을 가열</span><b>글로 플러그(예열 플러그)</b></div><div><span>글로 플러그로 12V를 보내는 것</span><b>글로 릴레이(유닛)</b></div><div><span>연료 자체를 가열</span><b>연료 가열장치(필터 히터)</b></div></div></div>
+  </section>
 <button class="prt nx" data-go="exam/fuel">다음: 연료·압력 →</button>
 </div>
 
@@ -207,61 +337,125 @@
   <svg class="fig" id="f_rail" viewBox="0 0 360 380"></svg>
   <div class="actl"><button data-pl="f_rail">⏸ 멈춤</button></div>
   <div class="capt" id="c_rail"><b>보통</b>: ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span>이 RPS 값(실제)과 목표를 비교해 두 밸브를 계속 조금씩 맞춰요</div>
-  <table class="vt">
-    <tr><th>부품</th><th>하는 일</th></tr>
-    <tr><td>저압 펌프</td><td>탱크 연료를 고압 펌프까지 <b>날라요</b>. 기계식(고압 펌프와 한 몸, 캠축·체인으로) / 전기식(ECM → 펌프 릴레이 → 모터)</td></tr>
-    <tr><td>고압 펌프</td><td>플런저로 눌러 <b>고압</b>을 만들어요. 처음 최대 <b>1,350bar</b> → 요즘 최대 <b>2,000bar</b>. 혼자서는 압력을 못 맞추고 <b>조절 밸브 듀티</b>가 꼭 있어야 해요</td></tr>
-    <tr><td>커먼레일</td><td>고압 연료를 <b>저장</b>하고 출렁임을 <b>줄이고</b> 실린더마다 <b>나눠요</b>. 언제 어느 실린더에 뿌릴지는 레일이 아니라 ECM·인젝터가 정해요</td></tr>
-    <tr><td>RPS <span class=ab>(Rail Pressure Sensor, 레일 압력 센서)</span></td><td>레일의 <b>실제 압력</b>을 재요(압력 ↑ → 전압 ↑). ECM이 목표와 다르면 조절 밸브를 움직여요</td></tr>
-  </table>
-  <p class="cond">보통 주행 레일 압력은 <b>250~1,000bar</b>, 가장 높을 때는 <b>급가속</b> (교재). 1bar = 0.1MPa → 2,000bar = 200MPa. 그림의 숫자는 예시예요.</p>
-</section>
+  <h3>저압 펌프</h3>
+  <ul>
+    <li>탱크 연료를 고압 펌프까지 <b>날라요</b></li>
+    <li>기계식: 고압 펌프와 한 몸 (캠축·체인)</li>
+    <li>전기식: ECM → 펌프 릴레이 → 모터</li>
+  </ul>
+  <h3>고압 펌프</h3>
+  <ul>
+    <li>플런저로 눌러 <b>고압</b>을 만들어요</li>
+    <li>처음 최대 <b>1,350bar</b> → 요즘 최대 <b>2,000bar</b></li>
+    <li>혼자서는 못 맞춰요. <b>조절 밸브 듀티</b>가 꼭 있어야 해요</li>
+  </ul>
+  <h3>커먼레일</h3>
+  <ul>
+    <li>고압 연료를 <b>저장</b>해요</li>
+    <li>출렁임(압력 변화)을 <b>줄여요</b></li>
+    <li>실린더마다 <b>나눠요</b></li>
+    <li>언제 뿌릴지는 ECM·인젝터가 정해요</li>
+  </ul>
+  <h3>RPS <small>레일 압력 센서</small></h3>
+  <ul>
+    <li>레일의 <b>실제 압력</b>을 재요</li>
+    <li>압력 ↑ → 전압 ↑ (피에조 저항 효과)</li>
+    <li>목표와 다르면 ECM이 조절 밸브를 움직여요</li>
+    <li>기준 전원 <b>5±0.2V</b></li>
+  </ul>
+  <p class="cond">보통 주행 250~1,000bar, 가장 높을 때는 급가속 (교재)</p>
+  <p class="cond">1bar = 0.1MPa → 2,000bar = 200MPa</p>
+  <h3>저압 라인 · 고압 라인</h3>
+  <div class="io">
+    <div class="ioi"><h4>저압 라인</h4><span>연료 탱크</span><span>연료 필터</span><span>저압 펌프</span><span>프라이밍 펌프</span><span>연료 가열장치</span><span>연료 온도 스위치</span></div>
+    <div class="ioo"><h4>고압 라인</h4><span>고압 펌프</span><span>커먼레일</span><span>인젝터</span><span>압력 조절 밸브</span><span>레일 압력 센서</span></div>
+  </div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>연료 공급 순서</span><b>탱크 → 저압 펌프 → 필터 → 고압 펌프 → 레일 → 인젝터</b></div><div><span>고압 펌프에서 온 연료를 저장·분배</span><b>커먼레일</b></div><div><span>레일 순간 압력을 재는 센서</span><b>레일 압력 센서(RPS)</b></div><div><span>RPS가 쓰는 효과</span><b>피에조 저항 효과</b></div><div><span>고압 펌프 단독으로는 못 하는 것</span><b>압력 제어 (조절 밸브 필요)</b></div><div><span>저압 라인이 아닌 것</span><b>커먼레일 · 고압 펌프 · 인젝터</b></div><div><span>고압 라인이 아닌 것</span><b>프라이밍 펌프 · 연료 가열장치</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>입구 제어 ↔ 출구 제어 <span class="star">시험 중요</span></h2>
-  <table class="vt">
-    <tr><th></th><th>입구: IMV <span class=ab>(Inlet Metering Valve, 입구 조절 밸브)</span></th><th>출구: PRV <span class=ab>(Pressure Regulating Valve, 출구 조절 밸브)</span></th></tr>
-    <tr><td>이름</td><td>연료 압력 조절 밸브 (고압 <b>펌프 쪽</b>)</td><td>레일 압력 조절 밸브 (<b>레일 쪽</b>)</td></tr>
-    <tr><td>조절하는 것</td><td>펌프로 <b>들어가 눌릴 연료 양</b></td><td>레일에서 <b>리턴되는 양</b></td></tr>
-    <tr><td>압력 올리려면</td><td><b>더 연다</b></td><td><b>더 닫는다</b></td></tr>
-  </table>
+  <h3>입구 제어 <small>IMV</small></h3>
+  <ul>
+    <li>고압 <b>펌프 쪽</b>에 있어요 (저압~고압 펌프 사이)</li>
+    <li>펌프로 <b>들어가 눌릴 연료 양</b>을 조절해요</li>
+    <li>압력을 올리려면 <b>더 열어요</b></li>
+  </ul>
+  <h3>출구 제어 <small>PRV</small></h3>
+  <ul>
+    <li><b>레일 쪽</b>(레일 출구)에 있어요</li>
+    <li>레일에서 <b>리턴되는 양</b>을 조절해요</li>
+    <li>압력을 올리려면 <b>더 닫아요</b></li>
+  </ul>
   <div class="def">입구는 <em>열수록</em>, 출구는 <em>닫을수록</em><br>레일 압력 ↑</div>
-  <div class="key"><b>NO 형식</b> <span class=ab>(Normal Open, 전기 안 주면 열림)</span>: 듀티 0%에 가까우면 <b>완전히 열리고</b>, 듀티가 100%에 가까울수록 <b>닫혀요</b>.<br>요즘은 빨리 맞추려고 입구·출구를 <b>둘 다</b> 쓰는 차가 많아요. 입구 제어는 필요한 만큼만 눌러 <b>버리는 고압 연료가 적어요</b>.</div>
-  <p class="cond">연료 온도가 너무 높으면 압력을 일부러 낮추기도 해요 (교재).</p>
-</section>
+  <h3>NO 형식 <small>Normal Open</small></h3>
+  <ul>
+    <li>전기 안 주면 <b>열려요</b></li>
+    <li>듀티 0%에 가까우면 <b>완전히 열려요</b></li>
+    <li>듀티 100%에 가까울수록 <b>닫혀요</b></li>
+  </ul>
+  <p class="cond">요즘은 입구·출구를 <b>둘 다</b> 쓰는 차가 많아요.</p>
+  <p class="cond">입구 제어는 버리는 고압 연료가 적어요.</p>
+  <p class="cond">연료 온도가 너무 높으면 압력을 일부러 낮춰요 (교재).</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>고압 펌프로 들어가는 연료량 조절</span><b>입구 제어 (IMV)</b></div><div><span>입구 제어 밸브 위치</span><b>저압 펌프와 고압 펌프 사이</b></div><div><span>출구 제어 밸브 위치</span><b>커먼레일 출구</b></div><div><span>입구 압력 올리려면</span><b>더 연다</b></div><div><span>출구 압력 올리려면</span><b>더 닫는다</b></div><div><span>NO 형식 듀티 0%</span><b>통로 완전히 열림</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>연료 필터에 붙은 것들</h2>
-  <table class="vt">
-    <tr><th>부품</th><th>하는 일</th></tr>
-    <tr><td>1차 여과기</td><td>탱크 안 그물망. <b>큰</b> 이물질</td></tr>
-    <tr><td>2차 여과기</td><td>엔진룸 연료 필터. <b>작은</b> 이물질 + <b>수분</b></td></tr>
-    <tr><td>수분 감지 센서</td><td>필터 아래 모인 물을 <b>감지</b>해 경고. 물을 빼는 펌프가 <b>아니에요</b></td></tr>
-    <tr><td>오버플로 밸브</td><td>(전기식 저압 펌프) <b>저압</b> 라인 압력 유지. 레일 고압 밸브와 다른 것</td></tr>
-    <tr><td>프라이밍 펌프</td><td>(기계식) 손으로 눌러 연료를 채우고 <b>공기 빼기</b></td></tr>
-    <tr><td>온도 스위치 + 히팅 코일</td><td>차가우면 필터 속 연료를 <b>직접 데워요</b></td></tr>
-  </table>
-</section>
+  <ul>
+    <li><b>1차 여과기</b>: 탱크 안 그물망. 큰 이물질</li>
+    <li><b>2차 여과기</b>: 엔진룸 필터. 작은 이물질과 <b>수분</b></li>
+    <li><b>수분 감지 센서</b>: 모인 물을 감지해 경고해요</li>
+    <li>물을 빼는 펌프가 <b>아니에요</b></li>
+    <li><b>오버플로 밸브</b>: (전기식) 저압 라인 압력을 유지해요</li>
+    <li><b>프라이밍 펌프</b>: (기계식) 손으로 눌러 연료를 채우고 공기를 빼요</li>
+    <li><b>온도 스위치 + 히팅 코일</b>: 차가우면 필터 속 연료를 데워요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>큰 이물질 거르는 곳</span><b>1차 여과기(탱크 안 그물망)</b></div><div><span>작은 이물질·수분</span><b>2차 여과기(연료 필터)</b></div><div><span>손으로 눌러 연료 채움·공기 빼기</span><b>프라이밍 펌프</b></div><div><span>필터 속 연료를 데움</span><b>온도 스위치 + 히팅 코일</b></div><div><span>연료 필터의 구성이 아닌 것</span><b>레일 압력 센서</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>왜 켜는 온도와 끄는 온도가 달라요?</h2>
-  <p class="lead">추우면 경유 속 <b>파라핀</b>이 굳어(약 −4℃ 이하, 왁싱) 필터를 막아요. 그래서 히터로 데워요.</p>
-  <svg class="fig" id="f_heat" viewBox="0 0 360 220"></svg>
+  <p class="lead">추우면 경유 속 <b>파라핀</b>이 굳어요.</p>
+  <p class="lead">약 −4℃ 이하에서 <b>왁싱</b>이 생겨 필터를 막아요.</p>
+  <p class="lead">그래서 히터로 데워요.</p>
+  
+    <svg class="fig" id="f_heat" viewBox="0 0 360 220"></svg>
   <div class="actl"><button data-pl="f_heat">⏸ 멈춤</button></div>
   <div class="def">−3±3℃ 이하 + 키 ON → <em>켬</em><br>+5±3℃ → <em>끔</em></div>
-  <p>한 온도로만 켜고 끄면 그 근처에서 <b>켰다 껐다</b>를 계속해요. 간격을 두면 0℃일 때 <b>데우던 중이면 계속 켜고</b>, <b>식던 중이면 계속 꺼 둬요</b>(히스테리시스).</p>
-</section>
+  <ul>
+    <li>한 온도로만 켜고 끄면 그 근처에서 계속 켰다 꺼요</li>
+    <li>간격을 두면 안정돼요 (히스테리시스)</li>
+    <li>0℃에서 데우던 중이면 계속 켜요</li>
+    <li>0℃에서 식던 중이면 계속 꺼 둬요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>필터 히터 켜는 온도</span><b>−3±3℃ 이하 + 키 ON</b></div><div><span>필터 히터 끄는 온도</span><b>+5±3℃</b></div><div><span>서모 스위치 역할</span><b>차가울 때 히팅 코일 작동</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>공기 빼기가 왜 필요해요?</h2>
-  <p>필터를 갈거나 연료가 바닥나면 라인에 <b>공기</b>가 들어가요. 공기는 쉽게 <b>눌려서</b> 고압 펌프가 압력을 못 만들어요 → <b>시동 불량</b>.</p>
-  <div class="pair"><b>방법</b><div>기계식: 프라이밍 펌프를 눌러 연료를 채워요. 전기식·교재 실습: 필터 교환 뒤 <b>스캔 툴로 공기 빼기</b> 기능을 실행해요.</div></div>
-</section>
+  <p class="lead">필터를 갈거나 연료가 바닥나면 라인에 <b>공기</b>가 들어가요.</p>
+  <p class="lead">공기는 쉽게 눌려서 고압 펌프가 압력을 못 만들어요.</p>
+  <p class="lead">그러면 <b>시동 불량</b>이에요.</p>
+  <h3>방법</h3>
+  <ul>
+    <li>기계식: 프라이밍 펌프를 눌러 연료를 채워요</li>
+    <li>전기식: 필터 교환 뒤 스캔 툴 <b>공기 빼기</b> 기능을 실행해요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>필터를 갈면 필요한 작업</span><b>공기 빼기</b></div><div><span>공기 빼기를 안 하면</span><b>시동 불량</b></div><div><span>에어빼기 대상이 아닌 것</span><b>연료탱크 캡</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>연료 온도 센서 FTS <span class=ab>(Fuel Temperature Sensor, 연료 온도 센서)</span></h2>
-  <p>연료 라인의 경유 온도. 부 특성 서미스터. 너무 뜨거우면 <b>분사량을 제한</b>해요 → <b>베이퍼 록</b>과 연료 <b>유막 파괴</b>(윤활↓ → 고압 펌프·인젝터 손상)를 막아요.</p>
-</section>
+  <ul>
+    <li>연료 라인의 경유 온도를 재요</li>
+    <li>부특성 서미스터(NTC)예요</li>
+    <li>너무 뜨거우면 <b>분사량을 제한</b>해요</li>
+    <li>베이퍼 록과 <b>유막 파괴</b>를 막아요</li>
+    <li>유막이 깨지면 고압 펌프·인젝터가 손상돼요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>연료 온도를 감시하는 센서</span><b>연료 온도 센서(FTS)</b></div><div><span>FTS 소자</span><b>NTC 서미스터</b></div><div><span>너무 뜨거우면</span><b>분사량 제한</b></div></div></div>
+  </section>
 <button class="prt nx" data-go="exam/inj">다음: 인젝터·분사 →</button>
 </div>
 
@@ -274,14 +468,28 @@
   <svg class="fig" id="f_inj" viewBox="0 0 360 380"></svg>
   <div class="actl"><button data-pl="f_inj">⏸ 멈춤</button></div>
   <div class="capt" id="c_inj"></div>
-  <table class="vt">
-    <tr><th></th><th>솔레노이드</th><th>피에조</th></tr>
-    <tr><td>움직이는 힘</td><td>코일 <b>전자석</b></td><td>쌓은 압전 소자가 전압에 <b>늘어남</b> (<b>역</b>압전 효과)</td></tr>
-    <tr><td>빠르기</td><td>보통</td><td><b>더 빠르고 정밀</b> → 여러 번 나눠 뿌리기 좋음</td></tr>
-    <tr><td>저항 (문제 예시)</td><td>약 0.2~0.5Ω</td><td><b>150~210kΩ</b> (킬로옴)</td></tr>
-  </table>
-  <div class="key">피에조는 늘어나는 길이가 아주 작아서 <b>유압 커플러</b>(큰 피스톤·작은 피스톤 사이 연료)로 움직임을 키워 밸브를 열어요. 교재: 피에조는 최대 <b>1,800bar</b>에서도 빠르고 정밀.<br><b>함정</b>: 압력은 <b>펌프</b>가 만들어요. 인젝터는 <b>언제·얼마나</b>를 정해요.</div>
-</section>
+  <div class="io">
+    <div class="ioi"><h4>솔레노이드</h4><span>코일 전자석이 당김</span><span>속도 보통</span><span>저항 약 0.2~0.5Ω</span></div>
+    <div class="ioo"><h4>피에조</h4><span>압전 소자가 늘어남</span><span>더 빠르고 정밀</span><span>저항 150~210kΩ</span></div>
+  </div>
+  <ul>
+    <li>피에조는 전압을 주면 <b>늘어나요</b> (역압전 효과)</li>
+    <li>늘어나는 길이가 작아 <b>유압 커플러</b>로 키워요</li>
+    <li>큰 피스톤 → 연료 → 작은 피스톤 순서예요</li>
+    <li>최대 <b>1,800bar</b>에서도 빠르고 정밀해요</li>
+  </ul>
+  <h3>인젝터가 열리는 4단계</h3>
+  <ol class="steps">
+    <li>닫힘: 위쪽에 고압이 걸려 있어요</li>
+    <li>열림: 작은 밸브가 열려 위 압력이 빠져요 (분사 시작)</li>
+    <li>완전 열림: 니들이 끝까지 올라가요</li>
+    <li>닫힘: 밸브가 닫혀 압력이 다시 걸려요 (분사 끝)</li>
+  </ol>
+  <p class="cond">피에조 구동 전압 약 <b>150~200V</b></p>
+  <p class="cond">열릴 때 +5~6A, 닫힐 때 −5~6A 전류가 흘러요 (쌤 확인).</p>
+  <p class="cond"><b>함정</b>: 압력은 펌프가 만들어요. 인젝터는 언제·얼마나를 정해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>니들을 올리는 방식</span><b>위쪽 압력을 빼서 (직접 당기지 않음)</b></div><div><span>피에조 작동 원리</span><b>역압전 효과</b></div><div><span>피에조 장점</span><b>빠르고 정밀 → 다단 분사에 좋음</b></div><div><span>피에조 저항</span><b>150~210kΩ</b></div><div><span>솔레노이드 저항</span><b>약 0.2~0.5Ω</b></div><div><span>움직임을 키우는 장치</span><b>유압 커플러</b></div><div><span>인젝터가 정하는 것</span><b>분사 시기와 분사량</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>한 번에 여러 번 나눠 뿌려요 <span class="star">자주</span></h2>
@@ -289,31 +497,76 @@
   <svg class="fig" id="f_pil" viewBox="0 0 360 270"></svg>
   <div class="actl"><button data-pl="f_pil">⏸ 멈춤</button></div>
   <div class="capt" id="c_pil">예비 분사가 먼저 <b>조금</b> 타 두면 주 분사 연료가 <b>부드럽게</b> 타요 → 압력이 천천히 올라 <b>소음·진동↓</b></div>
-  <table class="vt">
-    <tr><th>분사</th><th>목적 (교재 〈표 1-2〉)</th></tr>
-    <tr><td>예비 1 (파일럿)</td><td>압력 오르는 속도를 늦춰 <b>노킹↓</b>, 냉간 불완전 연소 방지</td></tr>
-    <tr><td>예비 2</td><td>예비 1과 주 분사 사이를 메워 연소를 부드럽게 → PM <span class=ab>(Particulate Matter, 매연 알갱이)</span>·NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span>↓</td></tr>
-    <tr><td>주 분사</td><td><b>힘</b>을 내요. APS <span class=ab>(Accelerator Position Sensor, 가속 페달 센서)</span>·회전수·냉각수 온도·대기압으로 양을 정해요</td></tr>
-    <tr><td>사후 1 (포스트)</td><td>배기 온도↑, 연소 안정</td></tr>
-    <tr><td>사후 2</td><td>더 늦게. 주로 <b>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span> 재생</b>용 배기 온도↑</td></tr>
-  </table>
-  <p class="cond">사후 분사는 LNT <span class=ab>(Lean NOx Trap, 질소산화물 저장 촉매)</span>에 HC <span class=ab>(Hydrocarbon, 탄화수소)</span>(연료 성분)를 줘서 NOx를 환원할 때도 해요 (교재).</p>
+  <h3>분사 순서</h3>
+  <div class="flowc"><span>예비 1</span><span>예비 2</span><span>주 분사</span><span>사후 1</span><span>사후 2</span></div>
+  <ul>
+    <li><b>예비 1</b>: 압력 오르는 속도를 늦춰요. 노킹↓, 냉간 연소 안정</li>
+    <li><b>예비 2</b>: 예비 1과 주 분사 사이를 메워요. 매연·질소산화물↓</li>
+    <li><b>주 분사</b>: <b>힘</b>을 내요</li>
+    <li>양은 가속 페달·회전수·냉각수 온도·대기압으로 정해요</li>
+    <li><b>사후 1</b>: 배기 온도↑, 연소 안정</li>
+    <li><b>사후 2</b>: 더 늦게. 주로 <b>DPF 재생</b>용 배기 온도↑</li>
+  </ul>
+  <p class="cond">사후 분사는 LNT 촉매에 연료 성분(HC)을 줘서 질소산화물을 줄일 때도 써요 (교재).</p>
   <h3>예비 분사를 멈추는 때 (교재)</h3>
   <ul>
-    <li>주 분사를 너무 앞지르거나 회전수 <b>3,000rpm 이상</b></li>
-    <li>분사량이 너무 적거나 주 분사량이 부족</li>
-    <li>엔진 정지 오류, 연료 압력 <b>100bar 이하</b></li>
+    <li>회전수 <b>3,000rpm 이상</b></li>
+    <li>주 분사를 너무 앞지를 때</li>
+    <li>분사량이 너무 적거나 주 분사량이 부족할 때</li>
+    <li>엔진 정지 오류</li>
+    <li>연료 압력 <b>100bar 이하</b></li>
   </ul>
   <h3>사후 분사를 멈추는 때</h3>
-  <ul><li><b>AFS <span class=ab>(Air Flow Sensor, 공기량 센서)</span>·람다 센서</b> 고장</li><li><b>EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span></b> 계통 고장</li></ul>
-</section>
+  <ul>
+    <li>공기량 센서 · 람다 센서 고장</li>
+    <li>EGR 계통 고장</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>예비 분사 목적</span><b>노킹·소음·진동↓</b></div><div><span>주 분사 목적</span><b>엔진 힘</b></div><div><span>사후 분사 목적</span><b>배기 온도↑ (DPF 재생)</b></div><div><span>예비 분사 멈춤 회전수</span><b>3,000rpm 이상</b></div><div><span>예비 분사 멈춤 연료압</span><b>100bar 이하</b></div><div><span>사후 분사 멈춤 고장</span><b>공기량 센서 · 람다 · EGR</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>인젝터 점검·교환</h2>
-  <div class="pair"><b>리턴량 (백리크)</b><div>인젝터 속 밸브가 닳으면 리턴이 <b>늘어</b> 레일 압력이 잘 안 올라요(시동 불량). 교재 예: 아이들 1~3mL/min, 다른 인젝터보다 <b>2배 이상</b>이면 불량 의심. 문제 예: 5초 크랭킹·1,000bar에서 튜브 높이 <b>200mm 초과</b>면 불량 (mm는 <b>높이</b>, mL 아님).</div></div>
-  <div class="pair"><b>동 와셔</b><div>인젝터와 헤드 사이를 막는 <b>구리</b> 와셔. 상하면 압축 가스가 새고 인젝터 주변에 <b>검은 카본</b>이 쌓여요 → 압축 부족·시동 불량.</div></div>
-  <div class="pair"><b>교환 뒤</b><div>고압 파이프 2.5~2.9kgf·m (교재 예). 새 인젝터는 스캔 툴로 <b>인젝터 보정 코드</b>를 그 <b>실린더 번호에 맞게</b> 입력해요(같은 부품도 분사량이 조금씩 달라서).</div></div>
-</section>
+  <h3>리턴량 (백리크)</h3>
+  <ul>
+    <li>인젝터 속 밸브가 닳으면 리턴이 <b>늘어요</b></li>
+    <li>그러면 레일 압력이 안 올라 <b>시동 불량</b>이에요</li>
+    <li>교재: 예열 상태 아이들 1~3mL/min</li>
+    <li>다른 인젝터보다 <b>2배 이상</b>이면 불량 의심</li>
+  </ul>
+  <h3>정적 리턴량 시험 (쌤 확인)</h3>
+  <ol class="steps">
+    <li>모든 인젝터 커넥터를 뽑아요</li>
+    <li>5초 동안 크랭킹해요</li>
+    <li>레일 압력이 <b>1,000bar 이상</b>이어야 해요</li>
+    <li>리턴 튜브 속 연료 높이를 봐요</li>
+    <li><b>200mm 이하</b>면 정상, 넘으면 불량이에요</li>
+  </ol>
+  <p class="cond">mm는 <b>높이</b>예요 (mL 아님).</p>
+  <h3>동적 리턴량 시험 (쌤 확인)</h3>
+  <ol class="steps">
+    <li>시동 걸고 1분 공회전</li>
+    <li>4,000rpm으로 30초 유지</li>
+    <li>2회 이상 반복해서 재요</li>
+    <li>최소 리턴량의 <b>2배 이상</b>이면 정밀 점검</li>
+  </ol>
+  <h3>동 와셔</h3>
+  <ul>
+    <li>인젝터와 헤드 사이를 막는 <b>구리</b> 와셔예요</li>
+    <li>상하면 압축 가스가 새요</li>
+    <li>인젝터 주변에 <b>검은 카본</b>이 쌓여요</li>
+    <li>압축 부족·시동 불량이 생겨요</li>
+  </ul>
+  <h3>교환 뒤</h3>
+  <ul>
+    <li>고압 파이프 조임 2.5~2.9kgf·m (교재 예)</li>
+    <li>스캔 툴로 <b>인젝터 보정 코드</b>를 입력해요</li>
+    <li>그 <b>실린더 번호에 맞게</b> 넣어요</li>
+    <li>같은 부품도 분사량이 조금씩 달라서예요</li>
+  </ul>
+  <h3>압축압력이 낮을 때</h3>
+  <p class="lead">기계 원인이 아니라면 <b>인젝터 전기 고장</b>을 의심해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>리턴량이 늘면</span><b>레일 압력 저하 → 시동 불량</b></div><div><span>정적 시험 레일 압력</span><b>1,000bar 이상</b></div><div><span>정적 시험 정상 기준</span><b>튜브 높이 200mm 이하</b></div><div><span>동적 시험 불량 기준</span><b>최소 리턴량의 2배 이상</b></div><div><span>동 와셔 재질</span><b>구리</b></div><div><span>교환 뒤 필수</span><b>인젝터 보정 코드 입력</b></div></div></div>
+  </section>
 <button class="prt nx" data-go="exam/after">다음: 매연 정화 →</button>
 </div>
 
@@ -322,15 +575,31 @@
 <section class="card">
   <h2>배기가 깨끗해지는 순서</h2>
   <div class="def">터보 → <em>DOC</em> → <em>DPF</em> → 요소수 → <em>SCR</em> → 머플러</div>
-  <table class="vt">
-    <tr><th>장치</th><th>무엇을</th><th>어떻게</th></tr>
-    <tr><td>DOC <span class=ab>(Diesel Oxidation Catalyst, 디젤 산화 촉매)</span></td><td>CO <span class=ab>(Carbon monoxide, 일산화탄소)</span>·HC <span class=ab>(Hydrocarbon, 탄화수소)</span></td><td>태워서(산화) CO₂·물로. 재생 때 연료를 태워 <b>열</b>을 만듦</td></tr>
-    <tr><td>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span></td><td><b>PM <span class=ab>(Particulate Matter, 매연 알갱이)</span></b>(매연)</td><td>벽에 <b>걸러</b> 쌓고 → 약 600℃로 <b>태워</b> 재생</td></tr>
-    <tr><td>SCR <span class=ab>(Selective Catalytic Reduction, 선택적 촉매 환원)</span></td><td><b>NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span></b></td><td>요소수 → 암모니아 → NOx를 <b>질소 + 물</b>로</td></tr>
-    <tr><td>LNT <span class=ab>(Lean NOx Trap, 질소산화물 저장 촉매)</span></td><td><b>NOx</b></td><td>평소(희박) <b>저장</b> → 가끔 연료를 진하게(리치) 해 N₂로 <b>환원</b></td></tr>
-  </table>
-  <div class="key"><b>헷갈리지 않기</b>: DPF는 알갱이를 <b>거르고</b>, LNT·SCR은 가스를 <b>화학적으로 바꿔요</b>. NOx는 기체라 필터로 못 걸러요.</div>
-</section>
+  <h3>DOC <small>디젤 산화 촉매</small></h3>
+  <ul>
+    <li>일산화탄소(CO)·탄화수소(HC)를 <b>태워요</b></li>
+    <li>이산화탄소와 물로 바뀌어요</li>
+    <li>재생 때 연료를 태워 <b>열</b>을 만들어요</li>
+  </ul>
+  <h3>DPF <small>매연 필터</small></h3>
+  <ul>
+    <li><b>매연 알갱이(PM)</b>를 벽에 걸러 쌓아요</li>
+    <li>약 <b>600℃</b>로 태워 재생해요</li>
+  </ul>
+  <h3>SCR <small>선택적 촉매 환원</small></h3>
+  <ul>
+    <li><b>질소산화물(NOx)</b>을 줄여요</li>
+    <li>요소수 → 암모니아 → <b>질소 + 물</b></li>
+  </ul>
+  <h3>LNT <small>질소산화물 저장 촉매</small></h3>
+  <ul>
+    <li>평소(희박)에는 NOx를 <b>저장</b>해요</li>
+    <li>가끔 연료를 진하게(리치) 해 질소로 <b>환원</b>해요</li>
+  </ul>
+  <div class="def">DPF는 알갱이를 <em>거르고</em><br>LNT·SCR은 가스를 <em>화학적으로 바꿔요</em></div>
+  <p class="cond">NOx는 기체라 필터로 못 걸러요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>배기 정화 순서</span><b>터보 → DOC → DPF → 요소수 → SCR → 머플러</b></div><div><span>매연(PM)을 걸러내는 장치</span><b>DPF</b></div><div><span>NOx를 줄이는 장치</span><b>SCR · LNT</b></div><div><span>CO·HC를 산화시키는 장치</span><b>DOC</b></div><div><span>SCR이 쓰는 약품</span><b>요소수 (암모니아로 변함)</b></div><div><span>DPF 재생 온도</span><b>약 600℃</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span>와 SCR <span class=ab>(Selective Catalytic Reduction, 선택적 촉매 환원)</span> 속을 들여다보면</h2>
@@ -338,41 +607,73 @@
   <svg class="fig" id="f_af" viewBox="0 0 360 300"></svg>
   <div class="actl"><button data-pl="f_af">⏸ 멈춤</button></div>
   <div class="capt" id="c_af"><b>① 걸러요</b>: 통로 끝이 번갈아 막혀 있어 배기가 <b>벽을 뚫고</b> 지나가요. 매연 알갱이(검정)는 벽에 <b>걸려 쌓여요</b> → 차압↑</div>
-</section>
+  </section>
 
 <section class="card">
   <h2>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span> 재생은 어떻게 알고 해요?</h2>
-  <ol class="stp">
-    <li><b>얼마나 쌓였나</b>: DPS <span class=ab>(Differential Pressure Sensor, 차압 센서)</span> 신호 + 주행 거리 + 계산값으로 ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span>이 판단</li>
-    <li><b>데우기</b>: 배기 행정에 <b>사후 분사 2번</b> + ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span> 조금 닫기 → 배기 온도를 <b>약 600℃</b>로</li>
-    <li><b>지켜보기</b>: EGTS <span class=ab>(Exhaust Gas Temperature Sensor, 배기 온도 센서)</span>로 온도를 보며 너무 뜨겁지 않게 조절</li>
-    <li><b>결과</b>: 수트는 타서 CO₂로 나가고 <b>재</b>만 남아요</li>
+  <ol class="steps">
+    <li><b>얼마나 쌓였나</b>: 차압 센서 신호 + 주행 거리 + 계산값으로 ECM이 판단해요</li>
+    <li><b>데우기</b>: 사후 분사 2번 + 공기 조절 밸브를 조금 닫아요</li>
+    <li>배기 온도를 <b>약 600℃</b>로 올려요</li>
+    <li><b>지켜보기</b>: 배기 온도 센서로 보며 너무 뜨겁지 않게 조절해요</li>
+    <li><b>결과</b>: 매연은 타서 이산화탄소로 나가고 <b>재</b>만 남아요</li>
   </ol>
-  <table class="vt">
-    <tr><th>센서</th><th>어디·무엇</th></tr>
-    <tr><td>차압 센서</td><td>DPF <b>앞·뒤 압력 차이</b>. 막힐수록 전압↑ (교재: 막힘 없음 1.0V/0kPa, 30kPa 3.1V). 피에조식</td></tr>
-    <tr><td>배기 온도 센서</td><td>배기 매니폴드 1 · DPF 1 · SCR <span class=ab>(Selective Catalytic Reduction, 선택적 촉매 환원)</span> 1 = <b>3개</b>. 뜨거우면 저항·전압↓</td></tr>
-    <tr><td>PM <span class=ab>(Particulate Matter, 매연 알갱이)</span> 센서</td><td>센터 머플러. DPF <b>뒤</b>로 매연이 새는지(필터 이상) → CAN <span class=ab>(Controller Area Network, 차량 통신망)</span> 통신</td></tr>
-    <tr><td>NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span> 센서</td><td><b>2개</b>. 지르코니아 다층, CAN 통신</td></tr>
-  </table>
-  <div class="key">차압은 수트 <b>무게를 직접</b> 재는 게 아니에요. 배기가 많이 흘러도 차압이 커지니 운전 조건과 같이 봐요. 문제풀이의 "재생 기준 20~35kPa"는 그 문제 값이에요.</div>
-</section>
+  <h3>차압 센서</h3>
+  <ul>
+    <li>DPF <b>앞·뒤 압력 차이</b>를 재요</li>
+    <li>막힐수록 전압↑ (교재: 막힘 없음 1.0V/0kPa → 30kPa 3.1V)</li>
+    <li>피에조식이에요</li>
+  </ul>
+  <h3>배기 온도 센서</h3>
+  <ul>
+    <li>매니폴드 1 · DPF 1 · SCR 1 = <b>3개</b></li>
+    <li>뜨거우면 저항·전압↓</li>
+  </ul>
+  <h3>PM 센서</h3>
+  <ul>
+    <li>센터 머플러에 있어요</li>
+    <li>DPF <b>뒤</b>로 매연이 새는지 봐요 (필터 이상)</li>
+    <li>CAN 통신을 써요</li>
+  </ul>
+  <h3>NOx 센서</h3>
+  <ul>
+    <li><b>2개</b>예요</li>
+    <li>지르코니아 다층, CAN 통신</li>
+  </ul>
+  <p class="cond">차압은 매연 <b>무게</b>를 직접 재는 게 아니에요. 배기가 많이 흘러도 커져요.</p>
+  <p class="cond">문제풀이의 "재생 기준 20~35kPa"는 그 문제 값이에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>재생 중 사후 분사 횟수</span><b>2번</b></div><div><span>쌓임을 알려 주는 센서</span><b>차압 센서 (DPF 앞·뒤)</b></div><div><span>DPF 뒤 매연 누출 감시</span><b>PM 센서</b></div><div><span>배기 온도 센서 개수</span><b>3개</b></div><div><span>NOx 센서 개수</span><b>2개</b></div><div><span>재생 뒤 남는 것</span><b>재(애쉬)</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>요소수 SCR <span class=ab>(Selective Catalytic Reduction, 선택적 촉매 환원)</span></h2>
   <ul>
-    <li>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span>와 SCR <b>사이</b>에 요소수를 뿌려요</li>
-    <li>DCU <span class=ab>(Dosing Control Unit, 요소수 분사 제어기)</span>가 NOx <span class=ab>(Nitrogen Oxides, 질소산화물)</span> 양을 계산해 <b>얼마나 뿌릴지</b> 정해요</li>
-    <li>요소수 → 배기관 안에서 <b>암모니아</b> → SCR에서 NOx와 만나 <b>N₂ + H₂O</b></li>
+    <li>DPF와 SCR <b>사이</b>에 요소수를 뿌려요</li>
+    <li>요소수 제어기(DCU)가 NOx 양을 계산해 <b>얼마나 뿌릴지</b> 정해요</li>
+    <li>요소수 → 배기관 안에서 <b>암모니아</b></li>
+    <li>SCR에서 NOx와 만나 <b>질소 + 물</b>이 돼요</li>
   </ul>
-</section>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>요소수를 뿌리는 위치</span><b>DPF와 SCR 사이</b></div><div><span>양을 정하는 제어기</span><b>DCU (요소수 분사 제어기)</b></div><div><span>요소수가 변하는 물질</span><b>암모니아</b></div><div><span>SCR 결과물</span><b>질소 + 물</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>매연 검사 <small>교재</small></h2>
-  <div class="pair"><b>광 투과식</b><div>배기에 빛을 쏴 반대편에 닿은 양을 봐요. 매연 많음 → 빛이 덜 통과 → <b>불투과율(%)↑</b>. 불투과율 = 100% − 투과율.</div></div>
-  <div class="pair"><b>무부하 급가속</b><div>가속 페달을 <b>4초 이내</b>로 끝까지 밟아 최고 회전에 닿게 했다가 놓아요. 예비로 몇 번 급가속해 배기관 속 매연을 털고 측정해요.</div></div>
-  <p class="cond">차종·제작 연도별 기준(%)은 교재 〈표 2-30〉과 현행 법규로 확인해요.</p>
-</section>
+  <h3>광 투과식</h3>
+  <ul>
+    <li>배기에 빛을 쏴 반대편에 닿은 양을 봐요</li>
+    <li>매연 많음 → 빛이 덜 통과 → <b>불투과율(%)↑</b></li>
+    <li>불투과율 = 100% − 투과율</li>
+  </ul>
+  <h3>무부하 급가속</h3>
+  <ul>
+    <li>가속 페달을 <b>4초 이내</b>로 끝까지 밟아요</li>
+    <li>최고 회전에 닿게 했다가 놓아요</li>
+    <li>먼저 몇 번 급가속해 배기관 속 매연을 털어요</li>
+    <li>그다음 측정해요</li>
+  </ul>
+  <p class="cond">차종·연식별 기준(%)은 교재 〈표 2-30〉과 현행 법규로 확인해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>매연이 많으면</span><b>불투과율 ↑</b></div><div><span>불투과율 계산</span><b>100% − 투과율</b></div><div><span>급가속 페달 밟는 시간</span><b>4초 이내</b></div><div><span>측정 전 준비</span><b>몇 번 급가속해 매연 털기</b></div></div></div>
+  </section>
 <button class="prt nx" data-go="exam/diag">다음: 진단 값 →</button>
 </div>
 
@@ -398,20 +699,33 @@
 
 <section class="card">
   <h2>부품을 바꾼 뒤 리셋(학습값 초기화)</h2>
-  <p>교재가 꼭 리셋하라는 부품: <b>ECM <span class=ab>(Engine Control Module, 엔진 컴퓨터)</span>, 람다 센서, 레일 압력 센서, AFS <span class=ab>(Air Flow Sensor, 공기량 센서)</span>, DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span>, 차압 센서, 가변 스월 액추에이터, ACV <span class=ab>(Air Control Valve, 공기 조절 밸브)</span>, EGR <span class=ab>(Exhaust Gas Recirculation, 배기가스 재순환)</span> 액추에이터</b>.</p>
-  <div class="key">새 부품의 특성을 ECM이 다시 배우게 하는 거예요. 안 하면 옛 부품 기준으로 제어해 어긋날 수 있어요.</div>
-</section>
+  <p class="lead">교재가 꼭 리셋하라는 부품이에요.</p>
+  <ul>
+    <li>엔진 컴퓨터(ECM)</li>
+    <li>람다 센서 · 레일 압력 센서</li>
+    <li>공기량 센서 · 차압 센서</li>
+    <li>DPF · 가변 스월 액추에이터</li>
+    <li>공기 조절 밸브 · EGR 액추에이터</li>
+  </ul>
+  <p class="cond">새 부품의 특성을 ECM이 다시 배우게 하는 거예요.</p>
+  <p class="cond">안 하면 옛 부품 기준으로 제어해 어긋날 수 있어요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>부품 교환 뒤 하는 일</span><b>학습값 초기화(리셋)</b></div><div><span>리셋하는 이유</span><b>ECM이 새 부품 특성을 다시 배우게</b></div><div><span>리셋 대상 예</span><b>레일 압력 센서 · 차압 센서 · 람다 센서</b></div></div></div>
+  </section>
 
 <section class="card">
   <h2>진단 순서</h2>
-  <ol class="stp">
-    <li>엔진오일·냉각수·공회전 등 <b>기본 점검</b></li>
-    <li>스캔 툴 <b>고장 코드</b> → 화면 저장 → 지우고 <b>다시 시동</b>해 현재/과거 고장 구분</li>
-    <li><b>센서 데이터</b> (공회전·가속·감속하며)</li>
-    <li>필요하면 <b>오실로스코프</b> 파형</li>
-    <li>출력 부품은 <b>강제 구동</b>으로 움직이는지 확인 (움직여도 내부 고장은 남을 수 있음)</li>
+  <ol class="steps">
+    <li><b>기본 점검</b>: 엔진오일·냉각수·공회전</li>
+    <li>스캔 툴 <b>고장 코드</b>를 읽고 화면을 저장해요</li>
+    <li>코드를 지우고 <b>다시 시동</b>해요</li>
+    <li>다시 나오면 <b>현재</b>, 안 나오면 <b>과거</b> 고장이에요</li>
+    <li><b>센서 데이터</b>를 봐요 (공회전·가속·감속)</li>
+    <li>필요하면 <b>오실로스코프</b> 파형을 봐요</li>
+    <li>출력 부품은 <b>강제 구동</b>으로 확인해요</li>
   </ol>
-</section>
+  <p class="cond">움직여도 내부 고장은 남을 수 있어요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>진단 첫 단계</span><b>기본 점검</b></div><div><span>고장 코드 구분 방법</span><b>지우고 재시동 → 다시 뜨면 현재</b></div><div><span>출력 부품 확인</span><b>강제 구동</b></div><div><span>파형 확인 도구</span><b>오실로스코프</b></div></div></div>
+  </section>
 </div>
 </div>
 
@@ -1190,7 +1504,18 @@ const QLIST=[
 {cat:"시험",g:"흡기·EGR",q:"ACV는 후처리 장치 재생 때 배기 온도를 <b>낮추려고</b> 작동한다.",o:["X", "O"],why:"배기 온도를 <b>올리려고</b> 조금 닫아요."},
 {cat:"시험",g:"흡기·EGR",q:"EGR 피드백 제어와 스모그 제한 부스트 압력 제어를 맡는 것은 레일 압력 센서다.",o:["X", "O"],why:"흡기 쪽 <b>AFS</b> 신호를 써요. 레일 압력 센서는 연료 압력만 재요."},
 {cat:"시험",g:"진단 값",q:"교재 <b>단품 검사표</b>에서 공회전 때 부스트 압력 센서 조건으로 적힌 값은?",o:["60kPa / 450mmHg", "90kPa / 700mmHg", "0mmHg", "15kPa / 100mmHg"],why:"교재 개요의 '약 100kPa'와 달라요. 시험 지문이 <b>단품 검사</b>인지 보고 답해요."},
-{cat:"시험",g:"연료·압력",q:"GDI 레일 압력 센서는 연료 압력이 높아지면 출력 전압이?",o:["올라간다", "내려간다", "그대로다", "0V가 된다"],why:"커먼레일 RPS처럼 압력↑ → 전압↑. 디젤 문제 사이에 GDI도 섞여 나와요."}
+{cat:"시험",g:"연료·압력",q:"GDI 레일 압력 센서는 연료 압력이 높아지면 출력 전압이?",o:["올라간다", "내려간다", "그대로다", "0V가 된다"],why:"커먼레일 RPS처럼 압력↑ → 전압↑. 디젤 문제 사이에 GDI도 섞여 나와요."},
+{cat:"시험",g:"연료·압력",q:"정적 리턴량 시험에서 레일 압력은 몇 bar 이상이어야 해요?",o:["1,000bar 이상", "500bar 이상", "200bar 이상", "100bar 이하"],why:"모든 인젝터 커넥터를 뽑고 5초 크랭킹해요. 레일 압력 1,000bar 이상에서 튜브 높이를 봐요."},
+{cat:"시험",g:"연료·압력",q:"정적 리턴량 시험에서 정상으로 보는 튜브 속 연료 높이는?",o:["200mm 이하", "200mm 초과", "2mm 이하", "20mL 이하"],why:"mm는 높이예요(mL 아님). 200mm를 넘으면 불량이에요."},
+{cat:"시험",g:"연료·압력",q:"동적 리턴량 시험에서 정밀 점검이 필요한 기준은?",o:["최소 리턴량의 2배 이상", "최소 리턴량의 절반", "평균과 같음", "1mL 이하"],why:"시동 후 1분 공회전 → 4,000rpm 30초, 2회 이상 반복해서 재요(쌤 확인)."},
+{cat:"시험",g:"연료·압력",q:"전동 저압 펌프 점검 때 더미 저항을 다는 이유는?",o:["ECM이 단선·단락으로 보고 펌프를 구동하지 않아서", "펌프 속도를 높이려고", "연료 압력을 낮추려고", "소음을 줄이려고"],why:"부품을 떼면 ECM이 단선·단락으로 인식해 펌프를 구동하지 않아요. 그래서 더미 저항이 필요해요."},
+{cat:"시험",g:"연료·압력",q:"피에조 인젝터 구동 전압은 약 얼마인가요?",o:["150~200V", "12V", "5V", "0.5V"],why:"피에조는 높은 전압을 줘서 소자를 늘려요(쌤 확인)."},
+{cat:"시험",g:"연료·압력",q:"인젝터가 열리는 순서로 맞는 것은?",o:["닫힘(고압 적용) → 열림(분사 개시) → 완전 열림 → 닫힘(분사 완료)", "완전 열림 → 닫힘 → 열림 → 닫힘", "열림 → 닫힘 → 완전 열림", "닫힘 → 완전 열림 → 열림"],why:"4단계로 움직여요. 위쪽 압력을 빼서 니들이 올라가요."},
+{cat:"시험",g:"연료·압력",q:"다음 중 저압 라인에 속하는 부품은?",o:["프라이밍 펌프", "커먼레일", "고압 펌프", "인젝터"],why:"저압: 탱크·필터·프라이밍 펌프·연료 가열장치·저압 펌프·온도 스위치. 고압: 고압 펌프·레일·인젝터·압력 조절 밸브·레일 압력 센서."},
+{cat:"시험",g:"연료·압력",q:"다음 중 고압 라인에 속하지 않는 부품은?",o:["연료 가열장치", "커먼레일", "레일 압력 센서", "압력 조절 밸브"],why:"연료 가열장치는 저압 라인이에요."},
+{cat:"시험",g:"연료·압력",q:"커먼레일 디젤(CRDI)의 장점으로 틀린 것은?",o:["소음·진동이 커진다", "연비가 좋아진다", "배출가스가 줄어든다", "성능이 좋아진다"],why:"다단 분사로 소음·진동은 오히려 줄어요. 콤팩트하고 가벼워(약 20kgf 감소)요."},
+{cat:"시험",g:"연료·압력",q:"엔진 압축압력이 낮은데 기계적 원인이 아니라면 의심할 것은?",o:["인젝터 전기 고장", "실린더 헤드 균열", "피스톤 링 마모", "밸브 마모"],why:"기계 원인이 아니라면 인젝터 전기 고장을 점검해요."},
+{cat:"시험",g:"연료·압력",q:"연료 필터 안에서 차가울 때 연료를 데우는 부품은?",o:["온도 스위치 + 히팅 코일", "수분 감지 센서", "오버플로 밸브", "프라이밍 펌프"],why:"온도 스위치가 차가움을 알아 히팅 코일을 켜요."}
 ];
 QLIST.forEach(x=>{const a=abbrLine(x.q+' '+(x.o||[]).join(' ')+' '+x.why);if(a)x.why+='<br>'+a});
 const QZ=makeQuiz({box:'quiz',key:'diesel2',list:QLIST});
@@ -1221,6 +1546,67 @@ document.addEventListener('keydown',e=>{
   if(b&&!b.disabled){e.preventDefault();b.click()}
 });
 
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
 </script>
 </body>
 </html>

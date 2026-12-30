@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>냉·난방장치 요약</title>
-<link rel="stylesheet" href="lib/edu.css?v=2612301328">
-<link rel="stylesheet" href="lib/sum.css?v=2612301328">
+<link rel="stylesheet" href="lib/edu.css?v=2612302017">
+<link rel="stylesheet" href="lib/sum.css?v=2612302017">
 <style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
@@ -74,7 +74,7 @@
   <p class="lead">손에 알코올을 바르면 <b>시원</b>하죠?<br>액체가 기체로 <b>바뀔 때</b> 열을 가져가요.</p>
   <div class="def">실내에서 <em>열을 먹고</em>(증발기)<br>차 앞에서 <em>열을 버려요</em>(응축기)</div>
   <p class="cond">냉방장치는 <b>증발 잠열</b>을 이용해요.<br>액체가 증발할 때 열을 흡수해요.</p>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>냉·난방장치 역할</span><b>온도·습도·환기·성에 방지</b></div><div><span>역할이 아닌 것</span><b>엔진오일 점도</b></div></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>다른 이름</span><b>공기조화장치 (HVAC)</b></div><div><span>냉·난방장치 역할</span><b>온도·습도·환기·성에 방지</b></div><div><span>역할이 아닌 것</span><b>엔진오일 점도</b></div></div></div>
 </section>
 
 <section class="card">
@@ -271,11 +271,11 @@
     <tr><th>방식</th><th>열</th><th>주로</th></tr>
     <tr><td>온수식</td><td>엔진 <b>냉각수 폐열</b> → 히터코어 (워밍업 뒤 90℃ 이상)</td><td>대부분의 엔진 차</td></tr>
     <tr><td>가열플러그 <span class=ab>(프리히터)</span></td><td>히터로 가는 <b>냉각수를 미리 데움</b></td><td>추운 날</td></tr>
-    <tr><td>PTC</td><td>전기 발열체가 <b>공기를 직접</b> 데움</td><td>디젤·하이브리드·전기차</td></tr>
+    <tr><td>PTC</td><td>전기 발열체가 <b>공기를 직접</b> 데움<br><b>시동이 걸린 상태에서만</b> 작동해요</td><td>디젤·하이브리드·전기차</td></tr>
     <tr><td>연소식</td><td>따로 <b>연료를 태워요</b><br>직접형 = 공기를 데움<br>간접형 = 냉각수를 데움<br>자동차는 주로 간접형</td><td>커먼레일 디젤 승합·대형차</td></tr>
     <tr><td>히트펌프</td><td>냉방 사이클을 <b>거꾸로</b> (냉매 흐름 전환)</td><td>전기차·하이브리드</td></tr>
   </table>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>난방 종류가 아닌 것</span><b>NTC 난방장치</b></div><div><span>프리히터</span><b>가열 플러그</b></div><div><span>연소식</span><b>독립된 외부 연소기</b></div></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>난방 종류가 아닌 것</span><b>NTC 난방장치</b></div><div><span>프리히터</span><b>가열 플러그</b></div><div><span>연소식</span><b>독립된 외부 연소기</b></div><div><span>PTC 히터 작동</span><b>시동이 걸린 상태에서만</b></div></div></div>
 </section>
 
 <section class="card">
@@ -319,14 +319,15 @@
     <tr><td>실내 온도</td><td>실내 공기 · 앞 패널</td><td>NTC<br>정확히 재려고 공기를 빨아들여요<br>(작은 DC 모터 또는 송풍기 부압)<br>블로워·온도 문·내외기를 보정해요</td></tr>
     <tr><td>외기 온도 <span class=ab>AMB (Ambient, 바깥 공기)</span></td><td>앞 범퍼 ↔ 라디에이터 사이</td><td>NTC. 토출 온도·풍량 보정, AMB 버튼 누르면 표시. AQS와 한 몸인 차도</td></tr>
     <tr><td>냉각수 온도 <span class=ab>ECTS (Engine Coolant Temperature Sensor)</span></td><td>실린더 냉각수 통로</td><td>NTC. 난방 가동 제어 + 엔진 ECU 연료량에도 씀</td></tr>
-    <tr><td>일사량 <span class=ab>(포토 센서)</span></td><td>대시보드 윗면 가운데</td><td><b>광기전성 다이오드</b> → <b>전원이 필요 없어요</b>. 작업등 비추면 약 <b>0.8V</b>면 정상. <b>자기진단에 안 잡혀요</b></td></tr>
-    <tr><td>AQS <span class=ab>(Air Quality System, 공기 오염 감지)</span></td><td>범퍼 안, 응축기 부근</td><td>오염이면 <b>약 5V</b> → 내기 / 깨끗하면 약 <b>0V</b> → 외기</td></tr>
+    <tr><td>일사량 <span class=ab>(포토 센서)</span></td><td>메인 크래시 패드 중앙<br>(대시보드 윗면 가운데)</td><td><b>광기전성 다이오드</b> → <b>전원이 필요 없어요</b>. 작업등 비추면 약 <b>0.8V</b>면 정상. <b>자기진단에 안 잡혀요</b></td></tr>
+    <tr><td>AQS <span class=ab>(Air Quality System, 공기 오염 감지)</span></td><td>범퍼 안, 응축기 부근</td><td>NO·NOx·SO₂·HC·CO 같은 유해가스를 감지해요<br>오염이면 <b>약 5V</b> → 내기 / 깨끗하면 약 <b>0V</b> → 외기</td></tr>
     <tr><td>습도</td><td>실내(실내 온도 센서 옆인 차도)</td><td>고분자 임피던스형. <b>습도↑ → 출력 주파수↓</b>(반비례). 유리 김 서림 막기</td></tr>
+    <tr><td>통합형 레인센서</td><td>비·빛·햇빛을 한 센서로</td><td>강우량·빛 밝기·일조량 감지 → <b>전방 와이퍼 · 오토 라이트 · 중앙 공조</b> 3가지를 제어</td></tr>
     <tr><td>트리플·APT</td><td>고압 라인</td><td>APT 정상 작동 약 <b>2.5V</b></td></tr>
   </table>
-  <div class="pair"><b>AQS 제어</b><div>Key ON 뒤 약 <b>35초</b> 데워요<br>데운 뒤에 정상 작동해요<br>문이 닫히는 데 4~6초 걸려요<br>내기로 바뀌면 <b>약 20초</b> 유지해요<br>문이 자꾸 오가지 않게 하려는 거예요<br>잡는 가스: NOx · SO₂ · CO · 탄화수소</div></div>
+  <div class="pair"><b>AQS 제어</b><div>Key ON 뒤 약 <b>35초</b> 데워요<br>데운 뒤에 정상 작동해요<br>문이 닫히는 데 4~6초 걸려요<br>내기로 바뀌면 <b>약 20초</b> 유지해요<br>문이 자꾸 오가지 않게 하려는 거예요<br>잡는 가스: NO · NOx · SO₂ · CO · 탄화수소(HC)</div></div>
   <div class="pair"><b>습도 센서에 물기가 남으면</b><div>에어컨이 계속 돌 수 있어요<br>커넥터를 뽑아 보세요<br>에어컨이 멈추면 센서 불량이에요</div></div>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>외기 센서 위치</span><b>앞 범퍼~라디에이터 사이</b></div><div><span>일사량 센서</span><b>밝을수록 출력 커짐 (약 0.8V)</b></div><div><span>AQS 5V</span><b>오염 → 내기</b></div><div><span>습도 센서 주파수</span><b>습도와 정비례 아님</b></div></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>외기 센서 위치</span><b>앞 범퍼~라디에이터 사이</b></div><div><span>일사량 센서</span><b>밝을수록 출력 커짐 (약 0.8V)</b></div><div><span>일사량 센서 위치</span><b>메인 크래시 패드 중앙</b></div><div><span>AQS 5V</span><b>오염 → 내기</b></div><div><span>습도 센서 주파수</span><b>습도와 정비례 아님</b></div></div></div>
 </section>
 
 <section class="card">
@@ -357,22 +358,23 @@
   <div class="capt" id="c_blower"></div>
   <table class="vt">
     <tr><th></th><th>속도 조절</th><th>특징</th></tr>
-    <tr><td>수동</td><td><b>레지스터</b> (저항)</td><td>단수별 (교재: 8단 이하)</td></tr>
+    <tr><td>수동</td><td><b>레지스터</b> (저항)</td><td>단수별로 속도를 바꿔요</td></tr>
     <tr><td>자동</td><td><b>파워 TR</b> <span class=ab>(TR, Transistor · NPN형)</span></td><td>ECU가 <b>베이스 전류</b> 조절, 컬렉터 전압을 보고 속도 유지</td></tr>
     <tr><td>자동(진보형)</td><td><b>파워 MOSFET</b> <span class=ab>(모스펫 · Metal Oxide Semiconductor Field Effect Transistor, 전계효과 트랜지스터)</span></td><td><b>게이트 전압</b>으로 조절, <b>무단</b>. 내부 저항이 작아 손실↓·큰 전류 OK → <b>Hi 블로워 릴레이 필요 없음</b></td></tr>
   </table>
   <p class="cond">FET 단자: 게이트(G)·드레인(D)·소스(S). TR 단자: 베이스·컬렉터·이미터.</p>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>수동</span><b>저항 (8단)</b></div><div><span>자동</span><b>파워 TR 또는 파워 MOSFET</b></div><div><span>파워 MOSFET</span><b>무단 · Hi 릴레이 불필요</b></div><div><span>파워 TR 3요소</span><b>베이스·컬렉터·이미터</b></div></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>수동</span><b>저항 (단계별)</b></div><div><span>자동</span><b>파워 TR 또는 파워 MOSFET</b></div><div><span>파워 MOSFET</span><b>수동 8단 · 자동 무단 · Hi 릴레이 불필요</b></div><div><span>파워 TR 3요소</span><b>베이스·컬렉터·이미터</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>자기진단 <span class="star">자주</span></h2>
   <ol class="stp">
     <li>점화스위치 ON → <b>MODE</b>를 누른 채 <b>AMB</b>를 <b>2초 안에 4번 이상</b></li>
+    <li>표시부가 <b>0.5초 간격으로 3번</b> 깜박인 뒤 코드가 나와요</li>
     <li>코드가 여러 개면 <b>2번씩</b> 차례로</li>
     <li><b>OFF</b>를 누르면 끝. 진단기는 운전석 아래 <b>DLC</b> <span class=ab>(Data Link Connector, 진단 커넥터)</span>에 연결</li>
   </ol>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>진입</span><b>점화 ON + MODE 누른 채 AMB 2초 안에 4회 이상</b></div><div><span>코드가 2개 이상</span><b>각각 2회씩 깜박여요</b></div></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>진입</span><b>점화 ON + MODE 누른 채 AMB 2초 안에 4회 이상</b></div><div><span>진입 직후 표시</span><b>0.5초 주기로 3회 점멸 후 코드</b></div><div><span>코드가 2개 이상</span><b>각각 2회씩 깜박여요</b></div></div></div>
 </section>
 </div>
 
@@ -387,7 +389,7 @@
     <tr><td>GWP</td><td>매우 큼</td><td><b>1,430</b></td><td><b>4</b></td></tr>
     <tr><td>가연성</td><td>-</td><td>없음</td><td><b>약간 있음</b></td></tr>
   </table>
-  <p class="cond">CFC <span class=ab>(Chloro Fluoro Carbon, 염화불화탄소)</span> · HFC <span class=ab>(Hydro Fluoro Carbon, 수소불화탄소)</span> · HFO <span class=ab>(Hydro Fluoro Olefin, 수소불화올레핀)</span><br>ODP <span class=ab>(Ozone Depletion Potential, 오존층 파괴 지수)</span> · GWP <span class=ab>(Global Warming Potential, 지구온난화 지수: CO₂를 1로 볼 때)</span></p>
+  <p class="cond">CFC <span class=ab>(Chloro Fluoro Carbon, 염화불화탄소)</span> · HFC <span class=ab>(Hydro Fluoro Carbon, 수소불화탄소)</span> · HFO <span class=ab>(Hydro Fluoro Olefin, 탄화불화올레핀)</span><br>ODP <span class=ab>(Ozone Depletion Potential, 오존층 파괴 지수)</span> · GWP <span class=ab>(Global Warming Potential, 지구온난화 지수: CO₂를 1로 볼 때)</span></p>
   <h3>지구를 데우는 힘 (GWP) 비교</h3>
   <div class="gwp">
     <div>R-134a<span style="width:100%;background:#e0582b">1,430</span></div>
@@ -607,10 +609,10 @@
 <section class="card" id="blankList"></section>
 </div>
 </main>
-<script src="lib/edu.js?v=2612301328"></script>
-<script src="lib/quiz.js?v=2612301328"></script>
-<script src="lib/blank.js?v=2612301328"></script>
-<script src="lib/hvac.js?v=2612301328"></script>
+<script src="lib/edu.js?v=2612302017"></script>
+<script src="lib/quiz.js?v=2612302017"></script>
+<script src="lib/blank.js?v=2612302017"></script>
+<script src="lib/hvac.js?v=2612302017"></script>
 <script>
 /* ---------- 버튼·표시 그림 ---------- */
 const IC=(label,inner,col)=>`<svg viewBox="0 0 48 48" role="img" aria-label="${label}"><rect width="48" height="48" rx="10" fill="#2f3542"/><g fill="none" stroke="${col||'#ffb020'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
@@ -1038,6 +1040,13 @@ E('블로워 모터가 돌지 않는 원인으로 보기 어려운 것은?',['�
 E('찬바람이 나오지 않는 원인으로 보기 어려운 것은?',['수온 센서 단선','냉매 부족','냉매 과충전','응축기 막힘'],'AI캠퍼스 회독: 수온 센서는 난방(CELO) 쪽 신호예요.');
 GRP='냉방 사이클';
 E('압축기에 액체 냉매가 들어가 충격으로 손상되는 현상은?',['액압축','캐비테이션','베이퍼 록','서징'],'어큐뮬레이터(CCOT)·건조기가 액냉매가 압축기로 넘어가는 것을 막아요.');
+
+GRP='점검·충전';
+S('자동차 냉·난방장치의 다른 이름으로, 쾌적한 실내 환경을 만드는 장치는? (영문 약자 가능)',['공기조화장치','HVAC','공조장치','공기조화'],'냉방·난방·혼합·환기를 모두 하는 장치예요. HVAC = Heating, Ventilating, Air Conditioning.');
+S('메인 크래시 패드 중앙에서 태양광 세기를 재는 포토 센서는?',['일사량 센서','일사량센서','일조량 센서','일사량','일조량'],'광기전성 다이오드가 들어 있어 별도 전원이 필요 없어요. 작업등을 비추면 약 0.8V가 나와요.');
+S('강우량·빛의 밝기·일조량을 감지해 전방 와이퍼·오토 라이트·중앙 공조를 제어하는 센서는?',['통합형 레인센서','통합 레인센서','레인센서','레인 센서'],'비 · 빛 · 햇빛을 한 센서로 읽어 세 시스템에 알려 줘요.');
+O('PTC 히터는 시동이 걸린 상태에서만 작동한다.','배터리 방전을 막기 위해서예요.');
+E('자기진단에 들어가면 표시부는 처음에 어떻게 되나?',['0.5초 주기로 3회 점멸한 뒤 코드를 표시','0.5초 주기로 5회 점멸한 뒤 코드를 표시','1초 주기로 2회 점멸한 뒤 코드를 표시','점멸 없이 바로 코드를 표시'],'MODE + AMB로 진입하면 3회 점멸 후 고장 코드가 나와요.');
 
 /* ---------- 약어 풀이 붙이고 문제 만들기 ---------- */
 QLIST.forEach(x=>{if(!x.g)delete x.g;const a=abbrLine(x.q+' '+(x.o||[]).join(' ')+' '+x.why);if(a)x.why+='<br>'+a});

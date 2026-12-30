@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>편의장치 요약</title>
-<link rel="stylesheet" href="lib/edu.css?v=2612301217">
-<link rel="stylesheet" href="lib/sum.css?v=2612301217">
+<link rel="stylesheet" href="lib/edu.css?v=2612302136">
+<link rel="stylesheet" href="lib/sum.css?v=2612302136">
 <style>
 #exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
 ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
@@ -27,6 +27,16 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 .sw{display:block;width:16px;height:16px;border-radius:50%;border:1px solid #6b7280;margin:0 auto 3px}
 .lbl{font-weight:800;font-size:15px;color:#3b5bdb;margin:14px 0 2px}.vq{margin-bottom:12px}.vq button[data-vq=ok].on{background:#16a34a;border-color:#16a34a}.vq button[data-vq=bad].on{background:#e0582b;border-color:#e0582b}
 .capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+</style>
+<style>
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.lamp p{font-size:17px}.cz .ex{font-size:17px;color:#2b3445}.ft{font-size:15px;color:#2b3445}.card .cond{color:#2b3445}}
 </style>
 </head>
 <body>
@@ -58,45 +68,49 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <h2>레인센서는 "비를 보는 눈"이에요 <span class="star">핵심</span></h2>
   <p class="lead">스위치를 <b>Auto</b>에 두면</p>
   <p class="lead">앞유리 안쪽 센서가 <b>빗물 양</b>을 봐요.</p>
-  <p class="lead">그리고 와이퍼의 작동 시간과 저속·고속을 알아서 정해요.</p>
-  <div class="def">빗물이 늘면 → 와이퍼가 빨라져요<br><em>운전자가 스위치를 만지지 않아도</em></div>
-    <div class="key">시험에는 센서 이름을 쓰라고 해요 → <b>레인센서</b>. 강우량·빛·일조량을 함께 보면 <b>통합형 레인센서</b>예요.</div>
+  <p class="lead">와이퍼 속도를 알아서 정해요.</p>
+  <div class="def">빗물이 늘면 → 와이퍼가 빨라져요<br><em>스위치를 만지지 않아도</em></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>비를 보고 와이퍼를 제어</span><b>레인센서</b></div><div><span>비·빛·일조량을 함께 봄</span><b>통합형 레인센서</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>세 가지 종류 <span class="star">구분</span></h2>
-  <table class="vt">
-    <tr><th>종류</th><th>제어</th><th>특징</th></tr>
-    <tr><td><b>릴레이 직접 제어</b></td><td>센서가 와이퍼 릴레이를 <b>바로</b> 켜요</td><td>IG On이면 센서가 깨어나 계속 빗물을 봐요</td></tr>
-    <tr><td><b>릴레이 간접 제어</b></td><td><b>통신 라인</b>으로 신호를 보내요</td><td>배선이 줄고, <b>고장 코드(DTC)</b>를 읽을 수 있어서 진단이 쉬워요</td></tr>
-    <tr><td><b>통합형</b></td><td>비·빛·일조량을 모두 봐요</td><td><b>3가지</b>를 제어: 전방 와이퍼 · 오토 라이트 · 중앙 공조(에어컨)</td></tr>
-  </table>
-  <p class="cond">DTC = Diagnostic Trouble Code, 고장 코드.</p>
-  <div class="key"><b>분류로 틀린 것</b>(예: 진공 방식)이나 <b>구성품으로 틀린 것</b>(예: 압력 센서)을 고르게 해요.<br>통합형 구성품은 발광·수광 다이오드, 광학섬유, 커플링 패드예요.</div>
+  <ul>
+    <li><b>릴레이 직접 제어</b>: 센서가 릴레이를 바로 켜요</li>
+    <li><b>릴레이 간접 제어</b>: 통신선으로 신호를 보내요</li>
+    <li><b>통합형</b>: 비·빛·일조량을 모두 봐요</li>
+  </ul>
+  <h3>간접(통신) 방식의 좋은 점</h3>
+  <ul>
+    <li>배선이 줄어요</li>
+    <li>고장 코드(DTC)로 진단이 쉬워요</li>
+  </ul>
+  <p class="cond">DTC = Diagnostic Trouble Code, 고장 코드</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>분류 3가지</span><b>직접 · 간접(통신) · 통합형</b></div><div><span>분류가 아닌 것</span><b>릴레이 원격 · 진공 제어</b></div><div><span>통합형이 제어하는 것</span><b>와이퍼 · 오토 라이트 · 중앙 공조</b></div><div><span>통합형이 안 하는 것</span><b>시트 · 습도 · 온도</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>빗물을 어떻게 알아요? <span class="star">원리</span></h2>
   <p class="lead">손전등을 유리에 비추는 것과 같아요.</p>
-  <p class="lead">마른 유리는 거울처럼 빛을 <b>되돌려 보내고</b>, 물방울이 붙으면 빛이 <b>밖으로 새요</b>. 센서는 돌아온 빛의 양으로 비를 알아요.</p>
-  <div class="flowc"><span>발광 다이오드가 빛을 쏨</span><i>→</i><span>유리 바깥 면에서 <b>전반사</b>(전부 되튐)</span><i>→</i><span>수광 다이오드가 받음</span></div>
+  <p class="lead">마른 유리는 빛을 <b>되돌려 보내요</b>.</p>
+  <p class="lead">물방울이 붙으면 빛이 <b>밖으로 새요</b>.</p>
+  <p class="lead">돌아온 빛의 양으로 비를 알아요.</p>
+  <div class="flowc"><span>발광 다이오드가 빛을 쏨</span><i>→</i><span>유리 바깥 면에서 <b>전반사</b></span><i>→</i><span>수광 다이오드가 받음</span></div>
   <div class="two"><button data-rn="dry" class="on">마른 유리</button><button data-rn="wet">물이 묻음</button></div>
   <svg class="fig" id="f_rain" style="max-width:440px" viewBox="0 0 360 280" role="img" aria-label="레인센서 빛 반사"></svg>
   <div class="actl"><button data-pl="f_rain">⏸ 멈춤</button></div>
   <div class="capt" id="c_rn"><b>마른 유리</b>: 빛이 바깥 면에서 <b>전반사</b>로 거의 다 돌아와요 → 와이퍼 대기</div>
-  <div class="pair"><b>유리가 말랐을 때</b><div>빛이 <b>거의 다</b> 돌아와요.</div></div>
-  <div class="pair"><b>물이 묻었을 때</b><div>전반사가 깨져서 빛이 밖으로 새요 → <b>덜 돌아와요</b>. 줄어든 빛의 양 = 젖은 정도.</div></div>
-  <h3>통합형을 이루는 4가지, 누르면 그림에서 보여 줘요</h3>
+  <h3>통합형을 이루는 4가지 (눌러 보세요)</h3>
   <div class="two"><button data-rp="led">발광 다이오드</button><button data-rp="pd">수광 다이오드</button><button data-rp="fib">광학섬유</button><button data-rp="pad">커플링 패드</button></div>
   <div class="capt" id="c_rp">부품을 눌러 보세요. 그림에서 그 부품이 켜져요.</div>
   <table class="vt">
     <tr><th>부품</th><th>하는 일</th></tr>
-    <tr><td><b>발광 다이오드</b><br>(Light Emitting Diode)</td><td>유리 쪽으로 빛(Beam)을 쏴요</td></tr>
-    <tr><td><b>수광 다이오드</b><br>(Photo Diode)</td><td>되돌아온 빛의 양을 재요.<br>잃은 빛 = 유리가 젖은 정도</td></tr>
-    <tr><td><b>광학섬유</b><br>(Optic fiber)</td><td>빛이 지나가는 길이에요.<br>교재에는 이름만 나와요 (쌤 확인)</td></tr>
-    <tr><td><b>커플링 패드</b><br>(Coupling pad)</td><td>센서를 유리에 붙이는 투명 패드예요.<br>기포가 있으면 신호가 약해져요</td></tr>
+    <tr><td><b>발광 다이오드</b></td><td>유리 쪽으로 빛을 쏴요</td></tr>
+    <tr><td><b>수광 다이오드</b></td><td>되돌아온 빛의 양을 재요</td></tr>
+    <tr><td><b>광학섬유</b></td><td>빛이 지나가는 길이에요 (쌤 확인)</td></tr>
+    <tr><td><b>커플링 패드</b></td><td>센서를 유리에 붙여요.<br>기포가 있으면 신호가 약해져요</td></tr>
   </table>
-  <div class="key">시험에는 <b>구성품 4가지 이름</b>과, 먼지·기포가 신호를 약하게 만든다는 것이 나와요.<br>젤 패드를 갈 때는 훼손된 패드를 <b>완전히 떼어내고 신품으로 교체</b>해요.<br>기포가 있으면 감도가 떨어지니 그냥 장착하면 안 돼요.</div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>빗물 감지 원리</span><b>유리 바깥 면 전반사</b></div><div><span>젖으면</span><b>돌아오는 빛이 줄어요</b></div><div><span>통합형 구성품 4가지</span><b>발광·수광 다이오드 · 광학섬유 · 커플링 패드</b></div><div><span>구성품이 아닌 것</span><b>반사판 · 압력 센서</b></div><div><span>젤 패드 수리</span><b>훼손 패드 완전 제거 후 신품</b></div></div></div>
 </section>
 
 <section class="card">
@@ -104,38 +118,42 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <table class="vt">
     <tr><th>무엇을</th><th>어디에 써요</th></tr>
     <tr><td><b>강우량</b></td><td>와이퍼 속도</td></tr>
-    <tr><td><b>빛의 밝기</b> (위쪽·앞쪽 2방향, 적외선 다이오드)</td><td>낮·밤 구분 → 헤드라이트와 실내 조명</td></tr>
-    <tr><td><b>일조량</b> (좌/우)</td><td>햇빛 쪽 에어컨 바람 조절</td></tr>
+    <tr><td><b>빛의 밝기</b></td><td>오토 라이트(헤드라이트·실내등)</td></tr>
+    <tr><td><b>일조량</b></td><td>중앙 공조(에어컨 바람)</td></tr>
   </table>
-  <p class="cond">오른쪽 다기능 스위치 Auto = 비 감지, 왼쪽 Auto = 빛 감지, 중앙 공조 Auto = 일조량 감지.</p>
-  <div class="key">강우량→와이퍼 / 빛→오토 라이트 / 일조량→중앙 공조를 <b>선으로 잇게</b> 하거나, 제어하지 <b>않는</b> 것(시트 등)을 고르게 해요.</div>
+  <p class="cond">오른쪽 스위치 Auto = 비 감지</p>
+  <p class="cond">왼쪽 Auto = 빛 감지</p>
+  <p class="cond">중앙 공조 Auto = 일조량 감지</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>강우량 →</span><b>와이퍼</b></div><div><span>빛 →</span><b>오토 라이트</b></div><div><span>일조량 →</span><b>중앙 공조</b></div><div><span>레인센서가 작동하는 조건</span><b>와이퍼 스위치 Auto</b></div></div></div>
+  <p class="cond">"전조등 Auto에 따라 빗물을 감지한다"는 틀린 말이에요.</p>
 </section>
 
 <section class="card">
-  <h2>작동 모드와 안전 기능</h2>
-  <table class="vt">
-    <tr><th>모드</th><th>언제</th></tr>
-    <tr><td>Direct</td><td>Auto인데 유리가 말랐을 때의 기본 상태. 여기서 빗물 양·시간을 보고 판단</td></tr>
-    <tr><td>간헐 (INT)</td><td>0.5~5초 쉬는 사이를 두고 <b>두 번 이상</b> 연속으로 닦였을 때</td></tr>
-    <tr><td>Low / High</td><td>저속·고속으로 계속</td></tr>
-  </table>
+  <h2>작동 모드와 특수 조건</h2>
+  <ul>
+    <li><b>Direct</b>: Auto인데 유리가 마른 기본 상태</li>
+    <li><b>간헐(INT)</b>: 0.5~5초 쉬며 두 번 이상 닦일 때</li>
+    <li><b>Low / High</b>: 저속·고속으로 계속</li>
+  </ul>
+  <h3>특수 감지 조건 3가지</h3>
   <table class="vt">
     <tr><th>상황</th><th>센서의 대응</th></tr>
-    <tr><td><b>Splash</b> (흙탕물이 확 튐)</td><td>High로 한 번, Low로 한 번 닦고, 상태가 안 변하면 원래대로</td></tr>
-    <tr><td><b>Smearing</b> (기름막, 낡은 블레이드)</td><td>동작 신호를 주면 안 돼요</td></tr>
-    <tr><td><b>Dirt</b> (쓰레기·오염)</td><td>닦아도 변화가 없으면 동작 신호를 주면 안 돼요.<br>유리가 깨끗해지면(워셔 등) 정상 복귀</td></tr>
+    <tr><td><b>Splash</b><br>흙탕물이 확 튐</td><td>High 1회 → Low 1회 닦아요</td></tr>
+    <tr><td><b>Smearing</b><br>기름막·낡은 블레이드</td><td>동작 신호를 주면 안 돼요</td></tr>
+    <tr><td><b>Dirt</b><br>쓰레기·오염</td><td>변화가 없으면 동작 신호를 주면 안 돼요</td></tr>
   </table>
-  <p class="cond">손상된 와이퍼 블레이드·헤드램프로도 오작동할 수 있다고 적혀 있어요.</p>
-  <div class="key">Splash · Smearing · Dirt 셋의 대응을 <b>짝짓게</b> 해요.<br>이 셋이 "특수 감지 조건"이에요.<br>아닌 것(예: 에어컨 작동)을 고르는 문제도 나와요.</div>
+  <p class="cond">손상된 블레이드로도 오작동할 수 있어요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>특수 감지 조건 3가지</span><b>Splash · Smearing · Dirt</b></div><div><span>특수 조건이 아닌 것</span><b>에어컨 작동 · 차고 측정</b></div><div><span>Splash 대응</span><b>High 1회 → Low 1회</b></div><div><span>Smearing · Dirt 대응</span><b>동작 신호를 주지 않음</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>레인센서 점검</h2>
-  <ol class="ord">
-    <li>이그니션 On + 와이퍼 <b>Auto</b> → 빗물과 상관없이 와이퍼가 <b>1회</b> 움직여야 해요.<br>안 움직이면 Auto 스위치 신호·센서 전원·접지를 봐요.</li>
-    <li>고장 진단 항목은 <b>입력 신호 불량 · 출력 신호 불량 · 내부 이상 · 글라스 접촉 불량</b>이에요.<br>타이어 공기압 같은 건 레인센서 고장 진단 항목이 아니에요.</li>
-  </ol>
-  <div class="key">시험: 빗물과 상관없이 와이퍼가 1회 움직이는 조건 = <b>이그니션 On + Auto</b>.</div>
+  <ul>
+    <li>IG On + 와이퍼 <b>Auto</b></li>
+    <li>빗물과 상관없이 와이퍼가 <b>1회</b> 움직여요</li>
+    <li>안 움직이면 Auto 신호·전원·접지를 봐요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>빗물 없이 1회 움직이는 조건</span><b>IG On + Auto</b></div><div><span>고장 진단 항목</span><b>입력 · 출력 · 내부 이상 · 글라스 접촉 불량</b></div><div><span>진단 항목이 아닌 것</span><b>타이어 공기압 변화</b></div></div></div>
 </section>
 </div>
 
@@ -143,12 +161,16 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 <div class="sec" id="exam-win">
 <section class="card">
   <h2>세이프티 파워 윈도우 <span class="star">핵심</span></h2>
-  <p class="lead">엘리베이터 문에 손이 끼면 문이 다시 열리는 것과 같아요.</p>
-  <p class="lead">오토 업(한 번에 끝까지 올림)으로 올라가다가 <b>물체가 끼면 다시 내려요</b>.</p>
+  <p class="lead">엘리베이터 문에 손이 끼면 다시 열리는 것과 같아요.</p>
+  <p class="lead">오토 업으로 올라가다 물체가 끼면 <b>다시 내려요</b>.</p>
   <h3>끼임을 어떻게 알아요?</h3>
-  <p>모터에 <b>홀 센서 2개</b>가 있어서 모터 <b>회전수와 방향</b>을 펄스(짧은 전기 신호)로 세요.</p>
-  <p>회전수로 창문 위치를, 속도 변화로 끼임을 알아요.</p>
-  <div class="key">시스템 이름을 주관식으로 물어요 → <b>세이프티 파워 윈도우</b>(끼임 방지).</div>
+  <ul>
+    <li>모터에 <b>홀 센서 2개</b>가 있어요</li>
+    <li>회전수와 방향을 펄스(짧은 전기 신호)로 세요</li>
+    <li>회전수로 창문 위치를 알아요</li>
+    <li>속도가 변하면 끼임으로 알아요</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>끼임 방지 시스템 이름</span><b>세이프티 파워 윈도우</b></div><div><span>모터의 홀 센서 수</span><b>2개</b></div><div><span>위치는 무엇으로 알아요</span><b>모터 회전수(펄스)</b></div></div></div>
 </section>
 
 <section class="card">
@@ -157,42 +179,49 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <svg class="fig" id="f_win" style="max-width:440px" viewBox="0 0 360 348" role="img" aria-label="파워 윈도우 끼임 반전"></svg>
   <div class="actl"><button data-pl="f_win">⏸ 멈춤</button></div>
   <p class="cond">4mm는 눈에 보이게 크게 그렸어요.</p>
-  <p class="cond">숫자는 아래 표가 기준이에요.</p>
   <table class="vt">
     <tr><th>상황</th><th>되돌림</th></tr>
-    <tr><td>오토 업 <b>아닌</b> 상태, B필라 기준 <b>4~250mm</b> 구간에서 감지</td><td>B필라 기준 <b>300mm</b>까지 반전 후 정지</td></tr>
-    <tr><td>같은 상태, <b>250mm 이상</b> 구간에서 감지</td><td>감지한 곳에서 <b>50mm</b> 반전 후 정지 (최하단보다 내려가야 하면 최하단까지)</td></tr>
-    <tr><td>오토 업 스위치를 <b>당긴 채로 유지</b><br>(5초가 되기 <b>전</b>)</td><td>오토 업은 해요.<br>끼임을 감지하면 끼임 위치에서 <b>25mm</b> 반전 (패닉 기능)</td></tr>
-    <tr><td>오토 업 스위치를 <b>5초 넘게</b> 계속 당김</td><td>오토 업이 <b>꺼지고 수동 업</b>으로 바뀌어요.<br>세이프티(끼임 반전)도 <b>작동 안 해요</b></td></tr>
-    <tr><td>창틀 끝에서 <b>4mm 이하</b></td><td>끼임을 <b>검출하지 않아요</b> (오반전 방지)</td></tr>
+    <tr><td>B필라 기준 <b>4~250mm</b>에서 감지</td><td><b>300mm</b>까지 반전 후 정지</td></tr>
+    <tr><td><b>250mm 이상</b>에서 감지</td><td>그 자리에서 <b>50mm</b> 반전 후 정지</td></tr>
+    <tr><td>오토 업 스위치를 당긴 채<br>(5초 <b>전</b>)</td><td>끼이면 <b>25mm</b> 반전 (패닉)</td></tr>
+    <tr><td>스위치를 <b>5초 넘게</b> 당김</td><td>오토 업·끼임 반전 <b>모두 꺼져요</b></td></tr>
+    <tr><td>창틀 끝 <b>4mm 이하</b></td><td>끼임을 <b>검출하지 않아요</b></td></tr>
   </table>
-  <p class="cond">B필라 = 앞문과 뒷문 사이의 기둥.</p>
-  <div class="key">두 줄의 차이는 <b>5초</b>예요.<br>5초 전에는 끼임 반전이 되고(25mm), 5초를 넘기면 오토 업도 반전도 모두 꺼져요.</div>
-  <div class="key">이 숫자는 객관식·주관식·O/X로 돌려 나와요.<br>4mm 자리에 25mm를 넣어 <b>틀린 문장</b>으로 내기도 해요(25mm는 패닉 기능의 반전 거리).</div>
+  <p class="cond">B필라 = 앞문과 뒷문 사이의 기둥</p>
+  <p class="cond">5초 전: 끼임 반전 25mm</p>
+  <p class="cond">5초 넘으면: 모두 꺼져요</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>B필라 4~250mm 감지</span><b>300mm 반전</b></div><div><span>250mm 이상 감지</span><b>50mm 반전</b></div><div><span>패닉 기능 반전 거리</span><b>25mm</b></div><div><span>오토 업이 꺼지는 때</span><b>스위치 5초 넘게 당김</b></div><div><span>끼임을 검출 안 하는 구간</span><b>창틀 끝 4mm 이하</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>언제 창문이 움직여요?</h2>
   <ul>
-    <li>시동을 끈 뒤 LOCK·ACC 상태여도 <b>약 30초</b>는 움직여요.<br>단 <b>운전석·동승석 문을 열면</b> 30초 안이라도 안 움직여요.</li>
-    <li><b>윈도우 록</b>을 누르면 운전석 말고는 열고 닫을 수 없어요.</li>
+    <li>시동을 끈 뒤에도 <b>약 30초</b>는 움직여요</li>
+    <li>운전석·동승석 문을 열면 바로 안 움직여요</li>
+    <li><b>윈도우 록</b>: 운전석 말고는 못 열고 닫아요</li>
   </ul>
-  <div class="key">Lock 스위치의 기능과 "문을 열지 않으면 약 몇 초 움직이나(30초)"를 물어요.</div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>LOCK 뒤 창문이 움직이는 시간</span><b>약 30초</b></div><div><span>윈도우 록 스위치 기능</span><b>운전석 외 개폐 막음</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>초기화 — 언제 필요해요?</h2>
-  <p class="lead">위치 정보를 모터가 기억하는데, <b>전원이 끊기면 그 기억이 지워져요</b>. 그래서 다시 가르쳐 줘야 해요.</p>
-  <h3>언제 필요해요?</h3>
-  <p>배터리 교환·방전, 퓨즈 교환 등으로 윈도우 모터 전원이 끊겼을 때.</p>
-  <div class="key">"초기화가 필요 <b>없는</b> 상황"을 골라요.<br>배터리·퓨즈 교환, 방전은 필요하고 엔진 오일 교환 같은 건 필요 없어요.</div>
+  <p class="lead">모터가 위치를 기억해요.</p>
+  <p class="lead">전원이 끊기면 <b>기억이 지워져요</b>.</p>
+  <p class="lead">그래서 다시 가르쳐 줘야 해요.</p>
+  <h3>필요한 때</h3>
+  <ul>
+    <li>배터리 교환·방전</li>
+    <li>퓨즈 교환</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>초기화가 필요한 때</span><b>배터리·퓨즈 교환, 방전</b></div><div><span>초기화가 필요 없는 때</span><b>엔진 오일 교환</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>선루프 초기화</h2>
-  <p class="lead">선루프도 전원이 끊기면(배터리 탈거 등) 위치 기억이 지워져요.</p>
-  <p class="lead">그래서 배터리를 뺐다 끼운 뒤에는 <b>초기화</b>를 해야 세이프티 기능이 돌아와요.</p>
-  <div class="key">"선루프 세이프티 기능을 되살리려고 배터리 탈거 뒤에 하는 작업"은 <b>초기화</b>예요.<br>선루프 열림 경보는 <b>선루프가 열린 채 키를 가지고 내릴 때</b> 울려요.</div>
+  <p class="lead">선루프도 전원이 끊기면 위치 기억이 지워져요.</p>
+  <p class="lead">배터리를 뺐다 끼우면 <b>초기화</b>를 해요.</p>
+  <p class="lead">그래야 세이프티 기능이 돌아와요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>배터리 탈거 뒤 세이프티 복구</span><b>초기화</b></div><div><span>선루프 열림 경보가 울리는 때</span><b>열린 채 키를 가지고 내릴 때</b></div></div></div>
 </section>
 </div>
 
@@ -200,7 +229,6 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 <div class="sec" id="exam-wiper">
 <section class="card">
   <h2>와이퍼·워셔 장치는 8가지 부품이에요 <span class="star">핵심</span></h2>
-  <p class="lead">비 오는 날 앞유리를 닦는 장치예요.</p>
   <p class="lead">스위치 → 릴레이 → 모터 → 링크 → 암·블레이드로 힘이 이어져요.</p>
   <ol>
     <li>앞유리 와이퍼 암 &amp; 블레이드</li>
@@ -209,43 +237,51 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
     <li>워셔 리저버 탱크 (<span class="ab">워셔액 통</span>)</li>
     <li>워셔액 레벨 센서</li>
     <li>워셔 모터</li>
-    <li>와이퍼 모터 &amp; 링케이지 (<span class="ab">모터의 회전을 왔다 갔다 움직임으로 바꾸는 연결 막대</span>)</li>
+    <li>와이퍼 모터 &amp; 링케이지</li>
     <li>와이퍼/워셔 릴레이</li>
   </ol>
-    <div class="key">"구성 부품이 <b>아닌</b> 것"을 골라요(점화 코일 같은 것).</div>
+  <p class="cond">링케이지 = 모터의 회전을 왕복 운동으로 바꾸는 연결 막대</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>구성 부품 수</span><b>8가지</b></div><div><span>구성 부품이 아닌 것</span><b>점화 코일 · 오토 라이트 센서</b></div><div><span>주행 속도에 따라 속도 조절</span><b>차속 감응 와이퍼</b></div></div></div>
 </section>
-
-
 
 <section class="card">
   <h2>스위치를 꺼도 "제자리"까지 가는 이유 <span class="star">파킹</span></h2>
-  <p class="lead">자동문이 중간에 멈추지 않고 끝까지 가서 닫히듯, 와이퍼도 아무 데서나 꺼도 블레이드가 <b>유리 아래(파킹 위치)</b>까지 내려가서 멈춰요.</p>
-  <p class="lead">모터 안에 <b>파킹 접점</b>이 있어서예요.</p>
-  <div class="flowc"><span>스위치 Off</span><i>→</i><span>모터 안 접점이 아직 닫혀 있음</span><i>→</i><span class="k">계속 회전</span><i>→</i><span>파킹 위치 도착</span><i>→</i><span>접점이 끊겨 정지</span></div>
+  <p class="lead">자동문이 끝까지 가서 닫히는 것과 같아요.</p>
+  <p class="lead">와이퍼도 유리 아래(파킹 위치)까지 가서 멈춰요.</p>
+  <p class="lead">모터 안 <b>파킹 접점</b> 덕분이에요.</p>
+  <div class="flowc"><span>스위치 Off</span><i>→</i><span>모터 안 접점이 아직 닫힘</span><i>→</i><span class="k">계속 회전</span><i>→</i><span>파킹 위치 도착</span><i>→</i><span>접점이 끊겨 정지</span></div>
   <svg class="fig" id="f_park" style="max-width:440px" viewBox="0 0 360 276" role="img" aria-label="와이퍼 파킹 동작"></svg>
   <div class="actl"><button data-pl="f_park">⏸ 멈춤</button></div>
   <div class="two"><button data-pk="with" class="on">파킹 접점 있음 (실제)</button><button data-pk="without">파킹 접점 없다면 (비교)</button></div>
   <div class="capt" id="c_pk"><b>파킹 접점이 있을 때</b>: 스위치를 꺼도 파킹 위치까지 가서 멈춰요</div>
-  <p class="cond">모터 커버의 파킹 콘택트 핀 2개가 콘택트 링으로 이어져 있다가, 정위치에 오면 끊어져요.</p>
-  <div class="key">주관식: 꺼도 정위치까지 전원을 유지하는 것 → <b>파킹 접점(콘택트)</b>.</div>
+  <p class="cond">콘택트 링에는 IG On이면 항상 전원이 와요.</p>
+  <p class="cond">정위치에 오면 접점이 끊어져 멈춰요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>꺼도 정위치까지 전원 유지</span><b>파킹 접점(콘택트)</b></div><div><span>정위치에 오면</span><b>파킹 회로가 끊겨 정지</b></div><div><span>틀린 설명 ①</span><b>물리적 스토퍼로 강제 정지</b></div><div><span>틀린 설명 ②</span><b>접지로 연결해 정지</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>점검 숫자 모음 <span class="star">외우기</span></h2>
   <table class="vt">
     <tr><th>무엇을</th><th>값</th></tr>
-    <tr><td>와이퍼 모터가 쓰는 전류</td><td><b>약 2~5A</b></td></tr>
-    <tr><td>와이퍼 릴레이 코일 저항 (85↔86)</td><td><b>약 80~110Ω</b></td></tr>
+    <tr><td>와이퍼 모터 전류</td><td><b>약 2~5A</b></td></tr>
+    <tr><td>릴레이 코일 저항 (85↔86)</td><td><b>약 80~110Ω</b></td></tr>
   </table>
-  <div class="key">주관식으로도 나와요: 모터 전류 <b>약 2~5A</b>, 코일 저항 <b>80~110Ω</b>.</div>
+  <p class="cond">저속에서 10A를 넘으면 모터 안 단락이나 링크 고착을 의심해요.</p>
+  <h3>스위치 점검 방법</h3>
+  <ul>
+    <li>멀티미터 (통전·저항)</li>
+    <li>진단장비 (자기진단·센서데이터)</li>
+    <li>오실로스코프</li>
+  </ul>
+  <p class="cond">모터에 직접 전원을 주는 건 스위치가 아니라 <b>모터</b> 점검이에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>모터 정상 전류</span><b>약 2~5A</b></div><div><span>릴레이 코일 저항</span><b>약 80~110Ω</b></div><div><span>저속에서 10A 초과</span><b>모터 단락 · 링크 고착</b></div><div><span>릴레이 코일 단자 (5핀)</span><b>85 · 86</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>워셔를 누르면 와이퍼가 같이 움직여요</h2>
-  <table class="vt">
-    <tr><th>워셔 스위치를 누른 시간</th><th>와이퍼 동작</th></tr>
-    <tr><td><b>0.16~0.56초</b> (짧게)</td><td>0.3초 뒤 → <b>0.7초 동안</b> 저속 1회</td></tr>
-  </table>
+  <p class="lead">워셔 스위치를 <b>짧게</b> 누르면</p>
+  <p class="lead">0.3초 뒤 와이퍼가 저속으로 1회 닦아요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>짧게 누른 시간</span><b>0.16~0.56초</b></div><div><span>와이퍼 동작</span><b>0.3초 뒤 0.7초 동안 저속 1회</b></div></div></div>
 </section>
 </div>
 
@@ -253,99 +289,97 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 <div class="sec" id="exam-smart">
 <section class="card">
   <h2>IBU — 네 가지를 한 상자에 <span class="star">핵심</span></h2>
-  <p class="lead">IBU(Integrated Body Control Unit, 통합 바디 제어 유닛)는 따로 있던 컴퓨터들을 <b>하나로 합친 것</b>이에요.</p>
+  <p class="lead">따로 있던 컴퓨터들을 <b>하나로 합친 것</b>이에요.</p>
   <div class="flowc"><span>BCM</span><i>+</i><span>스마트키 유닛(SMK)</span><i>+</i><span>TPMS</span><i>+</i><span>이모빌라이저</span><i>=</i><span class="k">IBU</span></div>
-  <p class="cond">TPMS = Tire Pressure Monitoring System(타이어 공기압 경보 장치). SMK = Smart Key unit.</p>
-  <div class="key">구성 네 가지를 고르거나, IBU가 관리하지 <b>않는</b> 것(연료 분사 등)을 골라요.</div>
+  <p class="cond">IBU = Integrated Body control Unit, 통합 바디 제어 유닛</p>
+  <p class="cond">TPMS = Tire Pressure Monitoring System, 타이어 공기압 경보 장치</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>IBU 구성 4가지</span><b>BCM · 스마트키 유닛 · TPMS · 이모빌라이저</b></div><div><span>IBU가 관리 안 하는 것</span><b>연료 분사</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>BCM이 하는 일</h2>
-  <table class="vt">
-    <tr><th>BCM이 하는 일</th><th>BCM이 하는 일이 아닌 것</th></tr>
-    <tr><td>파워 윈도우 타이머 제어<br>파워 도어록 제어<br>감광식 실내등 제어</td><td>와이퍼 모터의 직접적인 속도 제어<br>엔진 연료 분사 시기 결정</td></tr>
-  </table>
-  <div class="key">"BCM의 제어 영역이 <b>아닌</b> 것"을 고르게 해요.<br>BCM = Body Control Module(바디 컨트롤 모듈, 차 몸체 전기장치 컴퓨터).</div>
+  <div class="io">
+    <div class="ioi"><h4>BCM이 하는 일</h4><span>파워 윈도우 타이머</span><span>파워 도어록</span><span>감광식 실내등</span></div>
+    <div class="ioo"><h4>BCM이 안 하는 일</h4><span>와이퍼 모터 속도 직접 제어</span><span>연료 분사 시기 결정</span></div>
+  </div>
+  <p class="cond">BCM = Body Control Module, 차 몸체 전기장치 컴퓨터</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>BCM 제어 영역</span><b>윈도우 타이머 · 도어록 · 실내등</b></div><div><span>BCM 영역이 아닌 것</span><b>연료 분사 시기</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>스마트키 유닛(SMK)이 하는 일</h2>
-  <table class="vt">
-    <tr><th>기능</th><th>동작</th></tr>
-    <tr><td><b>웰컴 라이트</b></td><td>차량에 가까이 가면 조명이 켜져요</td></tr>
-    <tr><td><b>에스코트</b> (팔로우 미 홈)</td><td>내린 뒤에도 헤드램프가 일정 시간 켜져 있어요</td></tr>
-    <tr><td><b>스마트 트렁크</b></td><td>스마트키를 가지고 트렁크 뒤에 머물면 열려요</td></tr>
-    <tr><td><b>선루프 열림 경보</b></td><td>선루프가 열린 채 키를 가지고 내리면 경고</td></tr>
-    <tr><td><b>PAS(주차 보조) 경보</b></td><td>전·후방 장애물을 감지하는 주차 보조 센서</td></tr>
-    <tr><td>시동</td><td>시동 정지 버튼(SSB), 이모빌라이저, 스타트 릴레이, 전원 관리</td></tr>
-  </table>
-  <div class="key">"스마트키 기능이 <b>아닌</b> 것"이 여러 번 나와요.<br>이 표에 있는 것만 SMK의 일이에요(ABS·변속기 제어는 아니에요).</div>
+  <ul>
+    <li><b>웰컴 라이트</b>: 가까이 가면 조명이 켜져요</li>
+    <li><b>에스코트</b>: 내린 뒤에도 헤드램프가 켜져 있어요</li>
+    <li><b>스마트 트렁크</b>: 키를 가지고 뒤에 서면 열려요</li>
+    <li><b>선루프 열림 경보</b>: 열린 채 키를 가지고 내리면 울려요</li>
+    <li><b>PAS 경보</b>: 전·후방 장애물을 알려요</li>
+    <li><b>시동</b>: SSB 버튼 · 이모빌라이저 · 스타트 릴레이 · 전원 관리</li>
+  </ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>SMK 기능이 아닌 것</span><b>ABS · 변속기 제어</b></div><div><span>내린 뒤 헤드램프 유지</span><b>에스코트</b></div><div><span>가까이 가면 조명</span><b>웰컴 라이트</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>용어 풀이 <span class="star">주관식</span></h2>
   <table class="vt">
     <tr><th>이름</th><th>한 줄 뜻</th></tr>
-    <tr><td>IBU</td><td>BCM + 스마트키 유닛 + TPMS + 이모빌라이저를 합친 유닛</td></tr>
-    <tr><td>TPMS</td><td>타이어 안의 압력·온도를 계속 감시해 경고하는 장치</td></tr>
-    <tr><td>이모빌라이저</td><td>키와 차가 무선으로 암호 코드를 주고받아 일치할 때만 시동이 걸리는 도난 방지 장치</td></tr>
-    <tr><td>IMS</td><td>시트·미러·조향 휠 위치를 기억했다가 버튼 한 번으로 불러오는 장치</td></tr>
-    <tr><td>초음파 센서</td><td>초음파를 쏘고 되돌아오는 시간으로 거리를 재요 (주차 보조 센서, 학원 문제는 40kHz)</td></tr>
+    <tr><td>TPMS</td><td>타이어 안 압력·온도를 감시해 경고해요</td></tr>
+    <tr><td>이모빌라이저</td><td>키와 차가 암호를 맞춰 봐요.<br>일치할 때만 시동이 걸려요</td></tr>
+    <tr><td>IMS</td><td>시트·미러·핸들 위치를 저장했다가 불러와요</td></tr>
+    <tr><td>초음파 센서</td><td>쏜 초음파가 돌아오는 시간으로 거리를 재요</td></tr>
+    <tr><td>차속 감응 와이퍼</td><td>주행 속도에 따라 와이퍼 속도를 조절해요</td></tr>
+    <tr><td>전동 접이식 미러</td><td>잠그면 접히고 풀면 펴져요</td></tr>
+    <tr><td>이모빌라이저 인증 통신</td><td>EMS와 CAN 통신으로 인증해요 (쌤 확인)</td></tr>
   </table>
-  <p class="cond">교재에는 IBU·TPMS 구성과 이름만 있고, 이모빌라이저·IMS·초음파 센서의 뜻풀이는 학원 문제 기준이에요(쌤 확인).</p>
+  <p class="cond">초음파 센서는 학원 문제에서 40kHz로 나왔어요.</p>
+  <p class="cond">이모빌라이저·IMS·초음파 뜻풀이는 학원 문제 기준이에요 (쌤 확인).</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>타이어 압력·온도 감시</span><b>TPMS</b></div><div><span>암호가 맞아야 시동</span><b>이모빌라이저</b></div><div><span>위치를 저장해 불러옴</span><b>IMS</b></div><div><span>시간으로 거리를 재요</span><b>초음파 센서</b></div><div><span>주행 속도로 와이퍼 조절</span><b>차속 감응 와이퍼</b></div></div></div>
 </section>
-
-
-<section class="card">
-  <h2>TPMS — 타이어 안을 지켜봐요</h2>
-  <p>운행에 영향을 줄 수 있는 <b>타이어 내부 압력 변화</b>를 경고하려고, 타이어 속 <b>압력과 온도</b>를 계속 감시해요.</p>
-  </section>
-
-
 </div>
 
 <!-- ---------- 열선·기타 ---------- -->
 <div class="sec" id="exam-misc">
 <section class="card">
   <h2>뒷유리 열선(디포거) 점검 <span class="star">자주</span></h2>
-  <p class="lead">열선 스위치를 켜고, 유리 <b>가운데</b>에서 열선 전압을 재요.</p>
-  <p class="lead">열선은 (+)에서 (−)까지 한 줄로 이어져 있어서, 가운데는 <b>전압의 반</b>이에요.</p>
+  <p class="lead">열선 스위치를 켜고 유리 <b>가운데</b>에서 전압을 재요.</p>
+  <p class="lead">열선은 한 줄로 이어져 있어요.</p>
+  <p class="lead">그래서 가운데는 <b>전압의 반</b>이에요.</p>
   <div class="two"><button data-df="ok" class="on">정상</button><button data-df="pl">가운데~(+) 소손</button><button data-df="mi">가운데~(−) 소손</button></div>
   <svg class="fig" id="f_df" style="max-width:440px" viewBox="0 0 360 250" role="img" aria-label="뒷유리 열선 전압"></svg>
   <div class="actl"><button data-pl="f_df">⏸ 멈춤</button></div>
   <div class="capt" id="c_df"><b>정상</b>: 열선이 한 줄로 이어져 전압이 (+) 12V에서 (−) 0V까지 <b>고르게</b> 내려가요. 한가운데는 <b>6V</b></div>
-
   <table class="vt">
     <tr><th>가운데 전압</th><th>뜻</th></tr>
     <tr><td><b>약 6V</b></td><td>열선 양호</td></tr>
     <tr><td><b>12V</b></td><td>가운데~<b>(+)</b> 사이가 끊어짐</td></tr>
     <tr><td><b>0V</b></td><td>가운데~<b>(−)</b> 사이가 끊어짐</td></tr>
   </table>
-  <p class="cond">끊긴 곳은 테스터 리드를 옮겨 가며 <b>전압이 바뀌는 지점</b>을 찾아요.</p>
-  <p>열선은 약 <b>20분</b> 켜졌다가 자동으로 꺼져요.</p>
-  <div class="key"><b>약 20분</b>은 객관식·주관식으로 되풀이해서 나와요.<br>가운데 6V면 양호.</div>
+  <p class="cond">끊긴 곳은 리드를 옮겨 전압이 바뀌는 지점을 찾아요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정상 열선 가운데 전압</span><b>약 6V</b></div><div><span>자동으로 꺼지는 시간</span><b>약 20분</b></div><div><span>가운데가 12V</span><b>(+)쪽이 끊어짐</b></div><div><span>가운데가 0V</span><b>(−)쪽이 끊어짐</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>통합 메모리 시스템(IMS)</h2>
-  <p>운전자가 정한 <b>시트 위치·아웃사이드 미러 각도·전동 핸들 위치·룸미러</b> 등을 컨트롤 유닛에 저장해 두고, 버튼 한 번으로 <b>그 위치로 불러오는</b> 장치예요.</p>
+  <p class="lead">정한 위치를 저장해 두고 버튼 한 번에 불러와요.</p>
+  <div class="flowc"><span>시트 위치</span><span>미러 각도</span><span>핸들 위치</span><span>룸미러</span></div>
+  <h3>승하차 연동이 멈추는 때 (쌤 확인)</h3>
+  <ul>
+    <li>변속 레버가 P가 아닐 때</li>
+    <li>동작 중 전원이 끊길 때</li>
+    <li>동작 중 새 조절 명령이 들어올 때</li>
+  </ul>
+  <p class="cond">시트 스위치를 안 누르고 기다리는 건 정지 조건이 아니에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>IMS가 저장하는 것</span><b>시트 · 미러 · 핸들 · 룸미러 위치</b></div><div><span>승하차 연동 정지 조건</span><b>P 아님 · 전원 끊김 · 새 명령</b></div></div></div>
 </section>
-
-
-
-
-
 </div>
 
 <!-- ---------- 전기 점검 ---------- -->
 <div class="sec" id="exam-elec">
-
-
-
-
 <section class="card">
   <h2>"전기가 잘 오나?" 재는 기준표 <span class="star">숫자 시험</span></h2>
-  <p class="lead">전기 길에 <b>쓸데없는 저항</b>(접촉 불량 등)이 있으면 그 자리에서 전압이 <b>떨어져요</b>(전압강하). 그래서 전압을 재서 저항을 찾아내요.</p>
+  <p class="lead">전기 길에 <b>쓸데없는 저항</b>이 있으면</p>
+  <p class="lead">그 자리에서 전압이 <b>떨어져요</b>. (전압강하)</p>
+  <p class="lead">그래서 전압을 재서 저항을 찾아요.</p>
   <div class="lbl">① 어디를 잴까요?</div>
   <div class="two"><button data-vd="m" class="on">모듈 공급 전원</button><button data-vd="w">전원선 저항</button><button data-vd="c">커넥터 터미널</button><button data-vd="g">접지 볼트</button></div>
   <div class="lbl">② 어떤 상태일까요?</div>
@@ -353,19 +387,17 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <svg class="fig" id="f_vd" style="max-width:440px" viewBox="0 0 360 290" role="img" aria-label="전기 점검 기준표 측정 위치"></svg>
   <div class="actl"><button data-pl="f_vd">⏸ 멈춤</button></div>
   <div class="capt" id="c_vd"><b>모듈 공급 전원</b>: 배터리 13.8V일 때, 모듈 전원 단자의 전압을 재요. 숫자는 이해를 돕는 <b>예시 값</b>이고, 정상 기준은 표와 같아요</div>
-
   <table class="vt">
     <tr><th>어디를</th><th>어떻게</th><th>정상</th></tr>
-    <tr><td><b>모듈 공급 전원</b></td><td>배터리 13.8V일 때 모듈 전원 단자 전압</td><td>13.5V 이상 (강하 <b>0.3V 이내</b>)</td></tr>
-    <tr><td><b>전원선 저항</b> (전원 뺀 뒤)</td><td>a↔b 사이 저항</td><td><b>1Ω 이내</b></td></tr>
-    <tr><td><b>커넥터 터미널</b></td><td>전류가 흐를 때 a↔b 선간 전압</td><td>0.1V 이내 (0.2V 넘으면 수정)</td></tr>
-    <tr><td><b>접지 볼트</b></td><td>a↔b 사이 전압</td><td><b>0.2V 이내</b></td></tr>
+    <tr><td><b>모듈 공급 전원</b></td><td>모듈 전원 단자 전압</td><td>강하 <b>0.3V 이내</b></td></tr>
+    <tr><td><b>전원선 저항</b></td><td>전원 뺀 뒤 a↔b 저항</td><td><b>1Ω 이내</b></td></tr>
+    <tr><td><b>커넥터 터미널</b></td><td>전류 흐를 때 a↔b 전압</td><td><b>0.1V 이내</b></td></tr>
+    <tr><td><b>접지 볼트</b></td><td>a↔b 전압</td><td><b>0.2V 이내</b></td></tr>
   </table>
-  <p class="cond">전원이 살아 있는 회로는 저항계로 못 재요 → 전압강하로 찾고, 전원을 뺀 뒤에는 저항으로 재요.</p>
-  <p class="cond">키르히호프 제2법칙(전압강하의 합 = 전원 전압)이 바탕이에요.</p>
+  <p class="cond">살아 있는 회로는 저항계로 못 재요.</p>
+  <p class="cond">전압강하로 찾고, 전원을 뺀 뒤에 저항을 재요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>커넥터 터미널 전압강하</span><b>0.1V 이내</b></div><div><span>접지 볼트 전압강하</span><b>0.2V 이내</b></div><div><span>모듈 전원 전압강하</span><b>0.3V 이내</b></div><div><span>전원선 저항</span><b>1Ω 이내</b></div></div></div>
 </section>
-
-
 
 <section class="card">
   <h2>키르히호프 두 법칙 <span class="star">주관식</span></h2>
@@ -373,13 +405,12 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <svg class="fig" id="f_kh" style="max-width:440px" viewBox="0 0 360 250" role="img" aria-label="키르히호프 법칙"></svg>
   <div class="actl"><button data-pl="f_kh">⏸ 멈춤</button></div>
   <div class="capt" id="c_kh"><b>제1법칙(전류)</b>: 갈라지는 자리에 들어온 전류와 나간 전류의 합은 <b>같아요</b></div>
-
-  <table class="vt">
-    <tr><th>법칙</th><th>뜻</th></tr>
-    <tr><td>제1법칙 (전류)</td><td>회로에 들어온 전류와 나간 전류는 <b>같아요</b></td></tr>
-    <tr><td>제2법칙 (전압)</td><td>전압강하를 모두 더하면 <b>전원 전압</b>과 같아요</td></tr>
-  </table>
-  <p class="cond">제1법칙의 이름은 학원 문제 기준이에요(교재는 제2법칙만 나와요).</p>
+  <ul>
+    <li><b>제1법칙</b>: 들어온 전류 = 나간 전류</li>
+    <li><b>제2법칙</b>: 전압강하의 합 = 전원 전압</li>
+  </ul>
+  <p class="cond">제1법칙의 이름은 학원 문제 기준이에요. 교재는 제2법칙만 나와요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>제1법칙 (전류)</span><b>들어온 전류 = 나간 전류</b></div><div><span>제2법칙 (전압)</span><b>전압강하 합 = 전원 전압</b></div></div></div>
 </section>
 
 <section class="card">
@@ -388,21 +419,20 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <svg class="fig" id="f_cc" style="max-width:440px" viewBox="0 0 360 250" role="img" aria-label="직렬 병렬 합성 저항"></svg>
   <div class="actl"><button data-pl="f_cc">⏸ 멈춤</button></div>
   <div class="capt" id="c_cc"><b>직렬</b>: 한 줄이라 저항을 <b>더하면</b> 끝이에요. 저항이 커질수록 전류는 줄어요</div>
-
   <table class="vt">
     <tr><th>구하는 것</th><th>식</th><th>예</th></tr>
     <tr><td>전력</td><td>P = V × I</td><td>12V, 2.5A → 30W</td></tr>
     <tr><td>저항</td><td>R = V² ÷ P</td><td>12V, 24W → 6Ω</td></tr>
-    <tr><td>직렬 합성</td><td>R1 + R2 + …</td><td>2+4+6 = 12Ω → 12V면 1A</td></tr>
+    <tr><td>직렬 합성</td><td>R1 + R2 + …</td><td>2+4+6 = 12Ω</td></tr>
     <tr><td>병렬 합성</td><td>1/R = 1/R1 + 1/R2</td><td>6Ω, 3Ω → 2Ω</td></tr>
     <tr><td>병렬 전구 전류</td><td>합계 W ÷ V</td><td>55W×2 ÷ 12V ≈ 9.2A</td></tr>
   </table>
-  <p class="cond">학원 주관식에 그림과 함께 나오는 유형이에요.</p>
-  <p class="cond">교재에는 없어요.</p>
+  <p class="cond">학원 주관식에 그림과 함께 나와요. 교재에는 없어요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>전력</span><b>P = V × I</b></div><div><span>저항 (전력으로)</span><b>R = V² ÷ P</b></div><div><span>직렬 합성 저항</span><b>R1 + R2 + …</b></div><div><span>병렬 합성 저항</span><b>1/R = 1/R1 + 1/R2</b></div></div></div>
 </section>
 
 <section class="card">
-  <h2>배선 색 약자 <span class="star">쌤 확인</span></h2>
+<h2>배선 색 약자 <span class="star">쌤 확인</span></h2>
   <table class="vt">
     <tr><th>B</th><th>W</th><th>R</th><th>G</th><th>L</th><th>Y</th></tr>
     <tr><td><i class="sw" style="background:#111"></i>검정</td><td><i class="sw" style="background:#fff"></i>흰색</td><td><i class="sw" style="background:#e11d1d"></i>빨강</td><td><i class="sw" style="background:#1f9d3a"></i>녹색</td><td><i class="sw" style="background:#2563eb"></i>파랑</td><td><i class="sw" style="background:#f2c200"></i>노랑</td></tr>
@@ -411,56 +441,55 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   </table>
   <p class="cond">학원 문제 기준. T·Ll 같은 약자의 색은 쌤께 확인해요.</p>
 </section>
-
 </div>
 
 <!-- ---------- 릴레이·반도체 ---------- -->
 <div class="sec" id="exam-semi">
 <section class="card">
   <h2>5핀 릴레이 <span class="star">자주</span></h2>
-  <p class="lead">리모컨 버튼(작은 힘)으로 차고 문(큰 힘)을 여는 것과 같아요.</p>
+  <p class="lead">리모컨 버튼으로 차고 문을 여는 것과 같아요.</p>
   <p class="lead">릴레이는 <b>작은 전류로 큰 전류를 켜고 끄는 스위치</b>예요.</p>
   <p class="lead">코일이 자석이 되어 접점을 당겨요.</p>
   <div class="two"><button data-rl="off" class="on">코일 OFF</button><button data-rl="on">코일 ON</button></div>
   <svg class="fig" id="f_relay" style="max-width:440px" viewBox="0 0 360 250" role="img" aria-label="5핀 릴레이 동작"></svg>
   <div class="actl"><button data-pl="f_relay">⏸ 멈춤</button></div>
   <div class="capt" id="c_rl"><b>코일 OFF</b>: 접점 30↔87은 <b>떨어져</b> 있어요</div>
-  <table class="vt">
-    <tr><th>단자</th><th>역할</th></tr>
-    <tr><td><b>85·86</b></td><td>코일 (저항 <b>약 80~110Ω</b>)</td></tr>
-    <tr><td><b>30·87</b></td><td>접점(큰 전류가 지나가는 길) — 접촉 상태를 봐요</td></tr>
-  </table>
-  <div class="key">전자장치용 릴레이 안에는 <b>역기전력</b>으로 회로가 타는 것을 막는 부품이 들어 있어요.<br><b>커패시터 · 저항 · 프리휠링 다이오드</b> 중 하나. 그래서 점검할 때 극성·방향을 조심해요.</div>
-  <p class="cond">역기전력 = 코일에 흐르던 전류를 끊을 때 반대로 솟는 높은 전압.</p>
+  <div class="io">
+    <div class="ioi"><h4>코일 쪽 <small>작은 전류</small></h4><span>85</span><span>86</span></div>
+    <div class="ioo"><h4>접점 쪽 <small>큰 전류</small></h4><span>30</span><span>87</span></div>
+  </div>
+  <p class="cond">역기전력 = 코일 전류를 끊을 때 솟는 높은 전압</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>코일 단자</span><b>85 · 86</b></div><div><span>접점 단자</span><b>30 · 87</b></div><div><span>코일 저항</span><b>약 80~110Ω</b></div><div><span>역기전력 보호 부품</span><b>커패시터 · 저항 · 프리휠링 다이오드</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>반도체 부품 점검법 <span class="star">자주</span></h2>
-  <table class="vt">
-    <tr><th>부품</th><th>점검 방법</th></tr>
-    <tr><td><b>다이오드</b></td><td><b>정방향은 통전, 역방향은 비통전</b>인지 봐요 (P-N 접합)</td></tr>
-    <tr><td><b>트랜지스터(TR)</b></td><td>다이오드 2개를 붙인 모양 → <b>가운데 베이스</b>를 기준으로 양쪽(이미터·컬렉터)에 통전·비통전을 봐요</td></tr>
-    <tr><td><b>모스펫(MOSFET)</b></td><td><b>게이트</b> 전압으로 <b>소스↔드레인</b> 전류량을 조절.<br>드레인 전압·소스 상태·게이트 입력 전압을 정비지침서와 비교</td></tr>
-  </table>
-  <p class="cond">모스펫의 3요소 = 게이트(G) · 소스(S) · 드레인(D).</p>
+  <ul>
+    <li><b>다이오드</b>: 정방향 통전, 역방향 비통전</li>
+    <li><b>트랜지스터</b>: 가운데 베이스 기준으로 양쪽을 봐요</li>
+    <li><b>모스펫</b>: 게이트 전압으로 소스↔드레인 전류를 조절해요</li>
+  </ul>
+  <p class="cond">모스펫 3요소 = 게이트(G) · 소스(S) · 드레인(D)</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>다이오드 점검</span><b>정방향 통전 · 역방향 비통전</b></div><div><span>TR 기준 단자</span><b>가운데 베이스</b></div><div><span>모스펫 3요소</span><b>게이트 · 소스 · 드레인</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>소자 이름 쓰기 <span class="star">주관식</span></h2>
-  <p class="lead">뜻 한 줄을 읽고 이름을 쓰는 문제예요.</p>
-  <p class="lead">이름과 뜻을 짝으로 외워요.</p>
+  <p class="lead">뜻 한 줄을 읽고 이름을 써요.</p>
   <table class="vt">
     <tr><th>이름</th><th>한 줄 뜻</th></tr>
     <tr><td>다이오드</td><td>정방향으로만 전류가 흘러요</td></tr>
-    <tr><td>포토 다이오드</td><td>빛을 쪼이면 반대 방향으로도 전류가 흘러요</td></tr>
-    <tr><td>제너 다이오드</td><td>역방향 전압이 일정 크기를 넘으면 전류가 흘러요</td></tr>
-    <tr><td>달링턴 TR</td><td>TR 2개를 묶어 증폭률을 크게 한 것 (점화 회로 등)</td></tr>
-    <tr><td>사이리스터</td><td>3단자 = 애노드 · 캐소드 · 게이트</td></tr>
+    <tr><td>포토 다이오드</td><td>빛을 받으면 역방향도 흘러요</td></tr>
+    <tr><td>제너 다이오드</td><td>역전압이 일정 이상이면 흘러요</td></tr>
+    <tr><td>발광 다이오드(LED)</td><td>정방향으로 흐르며 빛을 내요</td></tr>
+    <tr><td>달링턴 TR</td><td>TR 2개로 증폭률을 키워요</td></tr>
+    <tr><td>사이리스터</td><td>애노드 · 캐소드 · 게이트</td></tr>
+    <tr><td>서미스터(NTC)</td><td>온도가 오르면 저항이 줄어요</td></tr>
   </table>
-  <p class="cond">다이오드·TR·모스펫은 교재에 있어요.</p>
-  <p class="cond">포토 다이오드·제너·달링턴·사이리스터는 학원 문제 기준(교재 밖)이에요.</p>
+  <p class="cond">LED: 긴 리드가 P극이에요.</p>
+  <p class="cond">포토·제너·달링턴·사이리스터·서미스터는 학원 문제 기준이에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>빛을 받으면 역방향 통전</span><b>포토 다이오드</b></div><div><span>역전압이 일정 이상이면 통전</span><b>제너 다이오드</b></div><div><span>TR 2개로 증폭률 극대화</span><b>달링턴 TR</b></div><div><span>온도 ↑ 저항 ↓</span><b>서미스터(NTC)</b></div><div><span>TR 작용 2가지</span><b>증폭 · 스위칭</b></div><div><span>TR 두 유형</span><b>NPN · PNP</b></div></div></div>
 </section>
-
 </div>
 
 <!-- ---------- 오토 라이트·전조등 ---------- -->
@@ -468,9 +497,11 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 <section class="card">
   <h2>오토 라이트 — "어두우면 알아서 켜요" <span class="star">핵심</span></h2>
   <p class="lead">해가 지면 가로등이 켜지는 것과 같아요.</p>
-  <p class="lead">조도 센서(<b>빛 밝기 센서</b>)가 밝기를 보고, 점등 스위치가 <b>Auto</b>일 때 <b>미등과 전조등</b>을 자동으로 켜요.</p>
-  <p class="lead">터널 출입, 비·눈·안개에서 주위가 어두워질 때도 작동해요.</p>
-  <p class="cond">구성: 오토 라이트 센서 · 전조등 · 점등 스위치(Auto 위치) · 미등 · BCM.</p>
+  <p class="lead">조도 센서가 밝기를 봐요.</p>
+  <p class="lead">스위치가 <b>Auto</b>면 미등과 전조등을 켜요.</p>
+  <p class="lead">터널·비·안개로 어두워져도 켜져요.</p>
+  <div class="flowc"><span>오토 라이트 센서</span><span>전조등</span><span>점등 스위치(Auto)</span><span>미등</span><span>BCM</span></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>자동으로 켜지는 조건</span><b>점등 스위치 Auto</b></div><div><span>켜지는 등</span><b>미등 · 전조등</b></div></div></div>
 </section>
 
 <section class="card">
@@ -478,64 +509,83 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
   <div class="def">밝으면 → 저항 ↓<br>어두우면 → 저항 ↑<br><em>광전도 소자(CdS)</em></div>
   <svg class="fig" id="f_light" style="max-width:440px" viewBox="0 0 360 250" role="img" aria-label="오토 라이트 밝기와 전압"></svg>
   <div class="actl"><button data-pl="f_light">⏸ 멈춤</button></div>
-  <p class="cond">CdS = 황화카드뮴 광전도 소자.</p>
-  <p class="cond">Lux(럭스) = 밝기의 단위.</p>
+  <p class="cond">CdS = 황화카드뮴 광전도 소자</p>
+  <p class="cond">Lux(럭스) = 밝기의 단위</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>밝을 때 저항</span><b>작아져요</b></div><div><span>어두울 때 저항</span><b>커져요</b></div><div><span>소자 이름</span><b>광전도 소자(CdS)</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>조도(밝기) 계산 <span class="star">쌤 확인</span></h2>
-  <div class="def">조도 = 광도 ÷ 거리²<br><em>광도 cd(칸델라) · 거리 m · 조도 Lux</em></div>
+  <div class="def">조도 = 광도 ÷ 거리²<br><em>광도 cd · 거리 m · 조도 Lux</em></div>
+  <ul>
+    <li>20,000cd, 20m → 20,000 ÷ 400 = <b>50 Lux</b></li>
+    <li>20,000cd, 2m → 20,000 ÷ 4 = <b>5,000 Lux</b></li>
+  </ul>
+  <p class="cond">학원 주관식 유형이에요. 교재에는 공식이 없어요.</p>
+  <h3>전조등 진폭 기준 <span class="star">주관식</span></h3>
   <table class="vt">
-    <tr><th>문제</th><th>계산</th><th>답</th></tr>
-    <tr><td>20,000cd, 20m</td><td>20,000 ÷ 400</td><td><b>50 Lux</b></td></tr>
-    <tr><td>20,000cd, 2m</td><td>20,000 ÷ 4</td><td><b>5,000 Lux</b></td></tr>
+    <tr><th>구분</th><th>기준</th></tr>
+    <tr><td>좌측 등 · 좌우</td><td>좌 <b>15cm</b> · 우 <b>30cm</b> 이내</td></tr>
+    <tr><td>우측 등 · 좌우</td><td>좌 <b>30cm</b> · 우 <b>30cm</b> 이내</td></tr>
+    <tr><td>상하 진폭</td><td>상 <b>10cm</b> · 하 <b>30cm</b> 이내</td></tr>
   </table>
-  <p class="cond">학원 주관식 유형이에요.</p>
-  <p class="cond">교재에는 공식이 없어요.</p>
-  <p class="cond">전조등 좌우 진폭·높이 기준은 숫자가 교재에 없어 정비지침서·검사 기준을 봐요.</p>
+  <p class="cond">(구) 교재 등화장치정비의 검사 기준값표예요.</p>
+  <p class="cond">"높이 70cm" 계산 문제 기준은 못 찾았어요 (쌤 확인).</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>20,000cd · 20m</span><b>50 Lux</b></div><div><span>20,000cd · 2m</span><b>5,000 Lux</b></div><div><span>좌측 등 좌 / 우</span><b>15cm / 30cm</b></div><div><span>우측 등 좌 / 우</span><b>30cm / 30cm</b></div><div><span>상 / 하 진폭</span><b>10cm / 30cm</b></div></div></div>
 </section>
-
-
-
-
-
 </div>
 
 <div class="sec" id="exam-prac">
 <section class="card">
+  <h2>섞여 나오는 제동 문제 (EBD · TCS)</h2>
+  <p class="lead">편의장치 문제에 제동 장치가 섞여 나와요.</p>
+  <h3>EBD (전자 제동력 배분)</h3>
+  <ul>
+    <li>승차 인원·하중에 따라</li>
+    <li>앞·뒤바퀴 제동력을 알맞게 나눠요</li>
+  </ul>
+  <h3>TCS (구동력 제어)</h3>
+  <ul>
+    <li>휠 스피드 센서로 슬립을 감지해요</li>
+    <li>미끄러운 길 출발 때 구동력을 줄여요</li>
+    <li>선회 가속을 안정시켜요</li>
+  </ul>
+  <p class="cond">교재(신) 편의장치에는 없어요. AI캠퍼스 기준이에요 (쌤 확인).</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>승차 인원에 따라 제동력 배분</span><b>EBD</b></div><div><span>슬립을 감지해 구동력 감소</span><b>TCS</b></div><div><span>TCS 기능이 아닌 것</span><b>급제동 때 뒷바퀴 잠김 방지</b></div></div></div>
+</section>
+
+<section class="card">
   <h2>2차 실기 — 편의장치는 8개 중 1개 <span class="star">공식</span></h2>
-  <p class="lead">한국산업인력공단 공개문제(자동차정비산업기사 V3)에 나온 작업이에요.</p>
-  <p class="lead">제1과제 <b>전기·전자장치 정비(80분)</b> 안의 <b>제2작업</b>이고, 아래 8개 중 <b>1개</b>가 뽑혀요.</p>
-  <table class="vt">
-    <tr><th>작업</th><th>해야 할 일</th></tr>
-    <tr><td>파워 윈도우 회로</td><td>이상 개소 <b>2곳</b>을 찾아 수리하고 답안지에 기록</td></tr>
-    <tr><td>와이퍼 회로 (두 번 나와요)</td><td>이상 개소 <b>2곳</b>을 찾아 수리하고 답안지에 기록</td></tr>
-    <tr><td>전조등 회로</td><td>이상 개소 <b>2곳</b>을 찾아 수리하고 답안지에 기록</td></tr>
-    <tr><td>다기능 스위치</td><td>탈거 → 감독위원 확인 → 장착 → 스위치를 작동하며 <b>와이퍼 모터 작동전류</b> 측정</td></tr>
-    <tr><td>와이퍼 모터</td><td>탈거 → 확인 → 장착 → 모터 작동 시 <b>전류</b> 측정</td></tr>
-    <tr><td>레인센서</td><td>탈거 → 확인 → 장착 → 센서 <b>전원선과 접지선의 전압</b> 측정</td></tr>
-    <tr><td>전조등 전구</td><td>탈거 → 확인 → 장착 → 전조등 <b>광도와 광축</b> 측정</td></tr>
-  </table>
-  <div class="key">회로 점검 3가지 + 전류 측정 2가지 + 전압 측정 1개 + 광도·광축 1개예요.<br>와이퍼 모터 전류는 <b>약 2~5A</b>가 정상 범위로 나와요 (점검 숫자 모음).</div>
-  <p class="cond">기준값은 시험장의 정비지침서·측정장비에서 직접 찾아 적어요.</p>
-  <p class="cond">레인센서는 전원선이 배터리 전압 쪽, 접지선이 0V 쪽이라는 기본 원리로 읽어요.</p>
+  <p class="lead">공단 공개문제(V3)에 나온 작업이에요.</p>
+  <p class="lead">제1과제 <b>전기·전자장치 정비(80분)</b> 안의 제2작업이에요.</p>
+  <p class="lead">8개 중 <b>1개</b>가 뽑혀요.</p>
+  <ul>
+    <li><b>파워 윈도우 회로</b>: 이상 2곳을 찾아 수리해요</li>
+    <li><b>와이퍼 회로</b> (두 번 나와요): 이상 2곳을 찾아 수리해요</li>
+    <li><b>전조등 회로</b>: 이상 2곳을 찾아 수리해요</li>
+    <li><b>다기능 스위치</b>: 탈거·장착 후 모터 작동전류를 재요</li>
+    <li><b>와이퍼 모터</b>: 탈거·장착 후 전류를 재요</li>
+    <li><b>레인센서</b>: 탈거·장착 후 전원선·접지선 전압을 재요</li>
+    <li><b>전조등 전구</b>: 탈거·장착 후 광도와 광축을 재요</li>
+  </ul>
+  <p class="cond">기준값은 시험장 정비지침서에서 직접 찾아요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>편의장치 작업 수</span><b>8개 중 1개</b></div><div><span>회로 이상 개소</span><b>2곳</b></div><div><span>와이퍼 모터 정상 전류</span><b>약 2~5A</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>답안지에서 틀린 것으로 보는 경우 <span class="star">공식</span></h2>
   <ol class="ord">
     <li><b>단위</b>가 없거나 틀림</li>
-    <li>의미가 달라지는 <b>단위 접두어</b>의 대소문자가 틀림</li>
-    <li>조건에 따라 변하는 값인데 <b>측정 조건</b>이 없음</li>
-    <li>교환·수리·조정을 적고 <b>후속 조치</b>를 안 적음</li>
-    <li><b>정정 날인</b> 없이 고침 (정정은 감독위원이 입회해 날인)</li>
+    <li>단위 접두어의 <b>대소문자</b>가 틀림</li>
+    <li>변하는 값인데 <b>측정 조건</b>이 없음</li>
+    <li>교환·수리를 적고 <b>후속 조치</b>가 없음</li>
+    <li><b>정정 날인</b> 없이 고침</li>
   </ol>
-  <div class="key">자동차검사 관련 기준값은 시험에서 <b>주지 않아요</b>.<br>답안지는 검은색 필기구만 쓰고, 정정은 두 줄(=)을 긋거나 수정테이프로 해요.</div>
+  <p class="cond">정정은 감독위원이 입회해 날인해요.</p>
+  <p class="cond">답안지는 검은색 필기구만 써요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>틀린 것으로 보는 경우</span><b>단위 없음 · 조건 없음 · 날인 없음</b></div><div><span>시험에서 안 주는 것</span><b>자동차검사 기준값</b></div></div></div>
 </section>
-
 </div>
-
-
 
 </div>
 
@@ -630,10 +680,10 @@ ol.ord{padding:10px 14px 10px 38px;margin:8px 0}
 <section class="card" id="blankList"></section>
 </div>
 </main>
-<script src="lib/edu.js?v=2612301217"></script>
-<script src="lib/quiz.js?v=2612301217"></script>
-<script src="lib/blank.js?v=2612301217"></script>
-<script src="lib/conv.js?v=2612301217"></script>
+<script src="lib/edu.js?v=2612302136"></script>
+<script src="lib/quiz.js?v=2612302136"></script>
+<script src="lib/blank.js?v=2612302136"></script>
+<script src="lib/conv.js?v=2612302136"></script>
 <script>
 const SYM=[
 {h:'와이퍼가 아예 안 움직여요',g:'와이퍼',see:'스위치를 올려도 앞유리 와이퍼가 꿈쩍도 안 해요.',
@@ -915,6 +965,40 @@ E('레인센서의 <b>고장 진단 항목과 거리가 먼 것</b>은?',['타�
 E('레인센서의 <b>젤 패드</b>를 고칠 때 유의 사항으로 옳은 것은?',['훼손된 젤 패드는 완전히 제거하고 신품으로 교체한다','기포가 생겨도 감도에는 지장이 없으니 그냥 장착한다','실리콘 대신 일반 접착제로 고정한다','교체 뒤에도 투명 보호 필름은 붙인 채로 장착한다'],'젤 패드는 센서와 유리 사이의 빛 길이라서 기포가 있으면 감도가 떨어져요. 그래서 훼손된 패드는 떼어내고 신품으로 바꿔요.');
 GRP='윈도우';
 GRP='스마트키·경보';
+CAT='시험';
+/* ===== 12-30 AI캠퍼스 편의장치 문제 풀(80유형)과 주관식 파일 대조 후 추가 ===== */
+GRP='와이퍼';
+S('자동차 편의장치 중 차량의 <b>주행 속도</b>에 따라 와이퍼의 작동 속도를 자동으로 조절하는 기능은?',['차속 감응 와이퍼','차속감응 와이퍼','차속 감응형 와이퍼','차속감응형 와이퍼','속도 감응 와이퍼','차속 감응'],'비의 양이 아니라 차가 달리는 속도를 보고 와이퍼 속도를 맞춰요. 교재에는 없고 AI캠퍼스 주관식에 나와요.');
+E('윈드쉴드 와이퍼 시스템의 <b>파킹(Parking) 로직</b>에 대한 설명으로 <b>틀린</b> 것은?',['와이퍼가 파킹 위치에 오면 물리적인 스토퍼가 모터 회전을 강제로 멈춘다','스위치를 Off 해도 모터는 항상 파킹 위치로 돌아온 뒤 멈춘다','모터가 돌 때는 파킹 콘택트 핀이 콘택트 링에 접속되어 전원을 받는다','콘택트 링에는 IG On 상태에서 항상 전원이 공급된다'],'교재: 정위치에 오면 모터 안 콘택트 회로가 끊어져서 멈춰요. 스토퍼로 강제로 세우는 게 아니에요. 나머지 셋은 교재 그대로예요.');
+X('와이퍼가 파킹 위치에 도달하면 모터 내부 회로가 접지로 연결되어 즉시 멈춘다.','정위치에서는 파킹 접점 회로가 <b>끊어져서</b> 멈춰요. 접지로 연결해 세우는 게 아니에요.');
+O('와이퍼 모터 내부의 파킹 콘택트 회로는 스위치를 꺼도 와이퍼가 정해진 위치까지 가서 멈추도록 접점을 유지해 준다.','맞아요. 꺼도 정위치까지 전원을 이어 주는 게 파킹 접점이에요.');
+E('와이퍼 <b>저속(Low)</b> 작동 중 소모 전류가 <b>10A를 넘게 계속</b> 흐른다면 예상되는 원인은?',['모터 내부 단락 또는 링크 고착','워셔액 리저버가 가득 차 있음','와이퍼 블레이드를 새것으로 교환함','배터리 전압이 규정보다 부족함'],'정상은 약 2~5A예요. 10A를 넘게 흐르면 모터가 힘겹게 돈다는 뜻이라 모터 안 단락이나 링크 걸림을 의심해요. 워셔액·신품 블레이드와는 상관없어요.');
+E('윈드쉴드 와이퍼·워셔 <b>스위치 점검 방법으로 부적절한</b> 것은?',['와이퍼 모터 단품에 직접 전원을 인가해 작동 여부를 본다','멀티미터로 스위치 단자 간 도통 상태를 확인한다','스위치 내부의 저항값을 측정해 회로 이상을 판단한다','진단 장비를 연결해 스위치 신호를 실시간으로 본다'],'스위치 점검은 멀티미터(통전·저항), 진단장비(BCM 자기진단·센서데이터), 오실로스코프로 해요. 모터에 직접 전원을 주는 건 모터 점검이에요.');
+E('와이퍼 시스템의 구성품과 역할이 <b>올바르게 짝지어진</b> 것은?',['와이퍼 모터 - 링크를 구동해 블레이드를 왕복시킨다','파킹 접점 - 모터 전원 회로를 열고 닫는다','와이퍼 릴레이 - 스위치 OFF 후 정위치까지 작동시킨다','레인센서 - 링크를 구동해 블레이드를 왕복시킨다'],'모터는 링크를 움직여 블레이드를 왕복시키고, 파킹 접점은 OFF 뒤 정위치까지 가게 하고, 릴레이는 모터 전원 회로를 열고 닫고, 레인센서는 빗물 양에 따라 자동 와이퍼를 요청해요.');
+GRP='레인센서';
+E('윈드쉴드 와이퍼 및 레인센서에 대한 설명으로 <b>틀린</b> 것은?',['레인센서는 다기능 스위치의 전조등 Auto 신호에 따라 빗물을 감지한다','와이퍼 작동 속도는 간헐, 저속, 고속으로 나뉜다','손상된 와이퍼 블레이드의 간섭으로 레인센서가 오작동할 수 있다','와이퍼 스위치가 Auto일 때 레인센서가 작동한다'],'레인센서는 전조등 Auto가 아니라 <b>와이퍼 스위치 Auto</b>일 때 빗물을 감지해요.');
+E('<b>통합형 레인센서</b>가 감지하고 제어하는 3가지 주요 기능으로 옳게 묶인 것은?',['강우량 감지 · 빛 감지 · 일조량 감지','강우량 감지 · 습도 감지 · 온도 감지','온도 감지 · 습도 감지 · 일조량 감지','속도 감지 · 빛 감지 · 강우량 감지'],'통합형은 비(강우량) · 빛 · 일조량 세 가지를 보고 와이퍼 · 오토 라이트 · 중앙 공조를 제어해요. 습도·온도·속도는 감지하지 않아요.');
+GRP='윈도우';
+E('세이프티 파워 윈도우의 <b>기능과 설명이 올바르게 연결된</b> 것은?',['패닉 기능 - 스위치를 지속 조작할 때 제한된 거리만 반전한다','오토 업 - 전원 손실 뒤 상·하단 위치를 다시 학습한다','초기화 - 장애물을 감지하면 유리를 반전시킨다','끼임 방지 - 스위치 한 번으로 유리가 자동 상승한다'],'오토 업 = 원터치 자동 상승, 끼임 방지 = 장애물 감지 시 반전, 패닉 기능 = 스위치를 계속 당길 때 25mm만 반전, 초기화 = 전원 손실 뒤 위치 재학습이에요.');
+O('파워 윈도우 모터 커넥터를 분리하거나 교환할 때 배터리 (-) 단자를 분리하지 않으면 세이프티 윈도우 모듈의 ECU 칩이 역기전력으로 손상될 수 있다.','교재 수행 tip이에요. 작업 전에 점화스위치 Off, 배터리 (-) 분리부터 해요.');
+GRP='스마트키·경보';
+E('<b>IBU(통합 바디 제어 유닛)가 관리하지 않는</b> 기능은?',['엔진 연소실의 연료 분사 시기 결정','스마트키(SMK) 제어','타이어 공기압(TPMS) 감시','도어 잠금 및 해제 제어'],'IBU는 BCM + 스마트키 + TPMS + 이모빌라이저를 합친 유닛이에요. 연료 분사는 엔진 제어기(ECU)의 일이에요.');
+E('스마트키 시스템의 <b>구성품과 역할이 올바르게 연결된</b> 것은?',['LF 안테나 - 차량 주변과 실내의 키 위치를 확인한다','RF 수신기 - 등록된 키인지 인증해 시동을 허가한다','시동 버튼 - 스마트키 무선 신호를 수신한다','이모빌라이저 - 운전자의 시동 요청을 입력받는다'],'LF 안테나는 키 위치 확인, RF 수신기는 키 무선 신호 수신, 시동 버튼은 운전자 시동 요청 입력, 이모빌라이저는 등록 키 인증 후 시동 허가예요. AI캠퍼스 기준이에요.');
+E('<b>바디 편의 기능과 작동 내용</b>이 올바르게 연결된 것은?',['전동 접이식 미러 - 스위치나 도어 잠금에 따라 미러가 접힌다','웰컴 라이트 - 하차 후 헤드램프를 일정 시간 유지한다','팔로우 미 홈 - 차량 접근 시 조명이 켜진다','스마트 트렁크 - 스위치나 도어 잠금에 따라 미러가 접힌다'],'웰컴 라이트 = 접근 시 조명, 팔로우 미 홈(에스코트) = 하차 후 헤드램프 유지, 스마트 트렁크 = 키를 가지고 후방에 머물면 열림, 전동 접이식 미러 = 스위치·도어 잠금에 따라 접힘이에요.');
+E('이모빌라이저 시스템에서 엔진 제어기(EMS)와의 인증 통신에 <b>주로 쓰는</b> 통신 방식은?',['고속 CAN','저속 CAN','K-line','MOST'],'교재에는 통신 방식이 없어요. 스마트키 유닛↔EMS는 고속 CAN이라는 자료를 따랐어요. 학원 정답은 해설을 못 봤으니 쌤께 확인해요.');
+S('스마트키·버튼 시동 시스템이나 이모빌라이저 차량에서 엔진 제어기(EMS)와 이모빌라이저 인증 통신에 쓰는 통신 방법은?',['CAN','CAN 통신','고속 CAN','고속CAN','캔 통신'],'주관식 모의고사에 나온 문제예요. 정답은 CAN 통신으로 보고, 객관식 보기에는 고속 CAN으로 나와요(쌤 확인).');
+E('<b>IMS 승하차 연동</b> 기능이 정지되는 경우가 <b>아닌</b> 것은?',['운전자가 시트 조작 스위치를 누르지 않고 대기하는 경우','변속 레버가 P 위치가 아닌 경우','후퇴 동작 중 차량 전원이 차단된 경우','동작 중 새로운 시트 조절 명령을 받은 경우'],'연동이 멈추는 건 P가 아닐 때 · 동작 중 전원 차단 · 동작 중 새 조절 명령이에요. 스위치를 안 누르고 기다리는 건 정지 조건이 아니에요. 교재에 없는 AI캠퍼스 문제라 쌤 확인.');
+GRP='릴레이·반도체';
+S('일반 다이오드처럼 순방향으로만 전류가 흐르며 <b>스스로 빛을 내는</b> 반도체 소자는?',['발광 다이오드','LED','발광다이오드','엘이디'],'발광 다이오드(LED)예요. 긴 리드가 P극이고 약 3V로 점검해요.');
+S('온도가 변하면 저항값이 크게 변하고, 온도가 <b>높아질수록 저항이 감소</b>하는 반도체는?',['서미스터','NTC','부특성 서미스터','NTC 서미스터','부특성서미스터'],'온도가 오를수록 저항이 줄어드는 성질(부특성)을 가진 소자가 서미스터(NTC)예요.');
+E('<b>트랜지스터의 대표적인 작용 2가지</b>로 옳은 것은?',['증폭 작용 · 스위칭 작용','정류 작용 · 증폭 작용','발광 작용 · 정류 작용','스위칭 작용 · 발전 작용'],'트랜지스터는 작은 신호를 키워 주는 증폭, 전류를 켜고 끄는 스위칭을 해요. 정류는 다이오드의 일이에요.');
+GRP='오토 라이트';
+E('전조등 검사 기준에서 <b>좌측 등</b>의 좌우 진폭은?',['좌 15cm 이내 · 우 30cm 이내','좌 30cm 이내 · 우 15cm 이내','좌 30cm 이내 · 우 30cm 이내','좌 15cm 이내 · 우 15cm 이내'],'좌측 등은 왼쪽 15cm, 오른쪽 30cm 이내예요. 우측 등은 좌·우 모두 30cm 이내예요. (구) 교재 등화장치 기준이에요.');
+E('전조등 검사 기준에서 <b>상하 진폭</b>은?',['상 10cm 이내 · 하 30cm 이내','상 30cm 이내 · 하 10cm 이내','상 10cm 이내 · 하 10cm 이내','상 15cm 이내 · 하 30cm 이내'],'위로는 10cm, 아래로는 30cm 이내예요. (구) 교재 등화장치 기준이에요.');
+GRP='스마트키·경보';
+E('<b>TCS(구동력 제어 장치)</b>의 일반 기능으로 <b>맞지 않는</b> 것은?',['주행 중 급제동 시 후륜 로크를 방지한다','휠 스피드 센서로 슬립을 감지한다','미끄러운 노면 발진 시 구동력을 제어한다','일반 노면에서 선회 가속 시 가속을 안정되게 한다'],'급제동 때 뒷바퀴 잠김을 막는 건 제동 쪽(ABS·EBD) 기능이에요. TCS는 슬립을 감지해 구동력을 줄여요. AI캠퍼스 기준.');
+E('<b>EBD(전자 제동력 배분)</b> 시스템의 주요 기능으로 옳은 것은?',['적재 하중에 따라 전·후륜 제동력을 배분한다','주차 시 브레이크가 자동으로 체결되도록 돕는 장치이다','페달을 밟는 속도를 감지해 유압을 강제로 높여 주는 장치이다','내리막길에서 일정 속도를 유지해 주는 저속 주행 장치이다'],'EBD는 앞·뒤바퀴 제동력을 상황에 맞게 나눠 줘요. 나머지는 EPB, 브레이크 어시스트, 저속 주행 장치 설명이에요. AI캠퍼스 기준.');
+
 (function(){try{var K='sumquiz_conv2',o=JSON.parse(localStorage.getItem(K)||'{}');if(o.mig==='1229'||o.mig==='1230'||o.mig==='1231'||o.mig==='1232')return;var M={"0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "13": 10, "16": 11, "17": 12, "18": 13, "19": 14, "20": 15, "21": 16, "22": 17, "23": 18, "24": 19, "25": 20, "26": 21, "27": 22, "28": 23, "29": 24, "30": 25, "33": 26, "36": 27, "37": 28, "38": 29, "39": 30, "40": 31, "41": 32, "42": 33, "43": 34, "44": 35, "45": 36, "46": 37, "51": 38, "54": 39, "55": 40, "56": 41, "57": 42, "58": 43, "60": 44, "61": 45, "62": 46, "63": 47, "64": 48, "65": 49, "66": 50, "67": 51, "68": 52, "69": 53, "70": 54, "71": 55, "72": 56, "73": 57, "74": 58, "76": 59, "78": 60, "79": 61, "80": 62, "81": 63, "82": 64, "83": 65, "91": 66, "92": 67, "93": 68, "94": 69, "95": 70, "96": 71, "97": 72, "103": 73, "104": 74, "105": 75, "110": 76, "111": 77, "112": 78, "113": 79, "114": 80, "116": 81, "117": 82, "119": 83, "120": 84, "122": 85, "123": 86, "125": 87, "126": 88, "127": 89, "128": 90, "129": 91, "130": 92, "131": 93, "132": 94, "133": 95, "134": 96, "135": 97, "136": 98, "137": 99, "138": 100, "139": 101, "140": 102, "141": 103, "142": 104, "143": 105, "144": 106, "145": 107, "146": 108, "147": 109, "148": 110, "149": 111, "150": 112, "151": 113, "152": 114};['wrong','star','done'].forEach(function(k){if(o[k])o[k]=o[k].map(function(i){return M[i]}).filter(function(i){return i!=null})});o.mig='1229';localStorage.setItem(K,JSON.stringify(o))}catch(e){}})();
 (function(){try{var K='sumquiz_conv2',o=JSON.parse(localStorage.getItem(K)||'{}');if(o.mig==='1230'||o.mig==='1231'||o.mig==='1232')return;var M={"0": 0, "1": 1, "2": 1, "3": 2, "4": 3, "5": 2, "6": 2, "7": 2, "8": 4, "9": 5, "10": 6, "11": 8, "12": 7, "13": 8, "14": 8, "15": 8, "16": 9, "17": 10, "18": 11, "19": 12, "20": 13, "21": 13, "22": 14, "23": 15, "24": 16, "25": 17, "26": 18, "27": 19, "28": 20, "29": 21, "30": 21, "31": 22, "32": 22, "33": 23, "34": 24, "35": 25, "36": 26, "37": 27, "38": 28, "39": 29, "40": 29, "41": 30, "42": 30, "43": 31, "44": 32, "45": 33, "46": 34, "47": 34, "48": 34, "49": 34, "50": 35, "51": 36, "52": 37, "53": 38, "54": 38, "55": 39, "56": 40, "57": 41, "58": 42, "59": 43, "60": 44, "61": 45, "62": 46, "63": 47, "64": 47, "65": 48, "66": 49, "67": 49, "68": 50, "69": 50, "70": 50, "71": 51, "72": 52, "73": 53, "74": 54, "75": 55, "76": 56, "77": 56, "78": 57, "79": 58, "80": 59, "81": 9, "82": 60, "83": 61, "84": 62, "85": 63, "86": 64, "87": 65, "88": 66, "89": 67, "90": 68, "91": 69, "92": 70, "93": 71, "94": 72, "95": 73, "96": 74, "97": 75, "98": 76, "99": 77, "100": 78, "101": 79, "102": 80, "103": 81, "104": 82, "105": 83, "106": 43, "107": 84, "108": 85, "109": 86, "110": 87, "111": 88, "112": 89, "113": 90, "114": 91, "115": 92, "116": 93, "117": 94, "118": 95, "119": 96, "120": 39, "121": 43, "122": 28, "123": 97, "124": 98, "125": 99, "126": 100, "127": 101, "128": 102, "129": 103};['wrong','star','done'].forEach(function(k){if(o[k]){var s={};o[k]=o[k].map(function(i){return M[i]}).filter(function(i){if(i==null||s[i])return false;s[i]=1;return true})}});o.mig='1230';localStorage.setItem(K,JSON.stringify(o))}catch(e){}})();
 (function(){try{var K='sumquiz_conv2',o=JSON.parse(localStorage.getItem(K)||'{}');if(o.mig==='1231'||o.mig==='1232')return;['wrong','star','done'].forEach(function(k){if(o[k])o[k]=o[k].filter(function(i){return i<97})});o.mig='1231';localStorage.setItem(K,JSON.stringify(o))}catch(e){}})();
@@ -946,6 +1030,67 @@ document.addEventListener('keydown',e=>{
   const b=n&&document.querySelectorAll('#quiz .qa .qopt')[n-1];
   if(b&&!b.disabled){e.preventDefault();b.click()}
 });
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
 </script>
 </body>
 </html>
