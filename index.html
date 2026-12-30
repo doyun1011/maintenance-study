@@ -138,7 +138,7 @@ function card(x) {
   const tags = x.tags.map(g => `<span>${g}</span>`).join("") + (x.pdf ? `<a class="pdf" href="${x.pdf}">PDF 받기</a>` : "");
   return `<div class="card${x.href ? "" : " off"}">${pic}<div><b>${title}</b><p>${x.d}</p><div class="tags">${tags}</div></div></div>`;
 }
-const COLORS = [["#3b6df0","#6f96ff"], ["#e8771a","#ffa955"], ["#239a5f","#52c98c"], ["#7a4de0","#a98aff"]];
+const COLORS = [["#3b6df0","#6f96ff"], ["#e8771a","#ffa955"], ["#239a5f","#52c98c"], ["#7a4de0","#a98aff"], ["#d6407a","#ff7fae"]];
 const open = g => GROUPS[g][2].filter(k => !EXCLUDE.includes(k)).map(k => ITEMS[k]);
 function draw() {
   const q = norm(document.getElementById("q").value);
