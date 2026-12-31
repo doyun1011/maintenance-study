@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자제어 현가장치</title>
+<link rel="stylesheet" href="lib/edu.css?v=1214d">
+<link rel="stylesheet" href="lib/sum.css?v=1214ds2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.chips span{background:#f1f5ff;border:1px solid #cfdcff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--L)}
+.fig.big{max-width:720px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:60px;height:60px;border-radius:12px}.lamp b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.src a{color:var(--L);font-size:14px}
+.vt .ab{display:block;font-weight:400}
+.vt td:first-child{white-space:normal}
+.stp li{margin:6px 0}
+@media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
+</style>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>전자제어 현가장치</h1>
+  <p>ECS 목적·종류 · 센서와 입력 신호 · 자세 제어 · 셀프 레벨라이저 · 고장 진단</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<main>
+<div class="page" id="exam">
+<div class="snav card"><button data-s="base">종류·구성</button><button data-s="ctl">센서·제어</button><button data-s="chk">진단</button><button data-s="pool">풀 보충</button></div>
+<div class="sec" id="exam-base">
+<section class="card">
+  <h2>전자제어 현가장치(ECS)의 목표 <span class="star">핵심</span></h2>
+  <p class="lead"><b>안정적인 주행</b>이 목표예요. 센서로 차 상태를 읽고 ECU가 쇽업소버·차고를 제어해요.</p>
+  <ul><li>주행 조건이 변해도 <b>핸들링</b>은 유지돼야 해요</li><li>노면 충격에는 <b>적절히 반응</b>해야 해요</li><li>핸들링이 좋아지려면 <b>접지력</b>이 커야 하지만, 접지력이 커지면 충격 <b>감쇠 능력은 줄어요</b></li><li>그래서 둘을 조화롭게 맞춰야 해요</li><li>고급 승용차는 <b>승차감(감쇠력)</b> 위주, 스포츠 세단은 <b>핸들링</b> 위주로 맞춰요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>ECS 목표</span><b>안정적인 주행</b></div><div><span>접지력이 커지면</span><b>충격 감쇠 능력 감소</b></div><div><span>고급 승용차</span><b>승차감 위주</b></div><div><span>스포츠 세단</span><b>핸들링 위주</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>ECS의 종류 4가지 <span class="star">핵심</span></h2>
+  <h3>1. 감쇠력 가변 방식</h3>
+  <ul><li>감쇠력을 <b>소프트 · 미디엄 · 하드 3단계</b>로 조절해요</li><li>구조가 간단해 <b>중형 승용차</b>에 써요</li></ul>
+  <h3>2. 복합 방식</h3>
+  <ul><li>쇽업소버 감쇠력(<b>소프트·하드 2단계</b>)과 차고(<b>low · normal · high 3단계</b>)를 함께 제어해요</li><li>코일 스프링 대신 <b>공기 스프링</b>을 써서 일정한 승차감과 차고를 유지해요</li></ul>
+  <h3>3. 세미 액티브</h3>
+  <ul><li><b>역방향 감쇠력 가변</b> 쇽업소버를 써요</li><li>외부의 <b>가변 솔레노이드 밸브</b>로 감쇠력을 연속 제어해요</li><li>ECU가 <b>최대 256단계</b>까지 세밀하게 제어해요</li><li>감쇠력 가변 방식의 경제성과 액티브 방식의 성능을 함께 만족시켜요</li></ul>
+  <h3>4. 액티브</h3>
+  <ul><li><b>감쇠력 제어 + 높이 조절</b>을 모두 해서 자세 변화에 유연하게 대처해요</li><li>감쇠력: <b>super soft · soft · medium · hard 4단계</b></li><li>차고: <b>low · normal · high · extra high 4단계</b></li><li>안티 롤 · 바운스 · 피치 · 다이브 · 스쿼트 제어를 해요</li><li>구조가 복잡하고 비싸 <b>일부 고급 승용차</b>에만 써요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>3단계 감쇠력</span><b>감쇠력 가변 (중형 승용)</b></div><div><span>최대 256단계</span><b>세미 액티브</b></div><div><span>감쇠 4단계+차고 4단계</span><b>액티브</b></div><div><span>공기 스프링 사용</span><b>복합 방식</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>AGCS</h2>
+  <ul><li><b>Active Geometry Control System</b>이에요</li><li>스프링 등의 완충만 하던 것과 달리 <b>뒷바퀴 토우각을 조절</b>해 주행 안정성을 높여요</li><li>토우각을 바꿔 <b>선회 구간을 연장</b>하고 무게 중심을 외측으로 분산해 안정성을 높여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>AGCS 기능</span><b>토우각 조절</b></div><div><span>AGCS 효과</span><b>선회 안정성 향상</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>공기 스프링과 구성품</h2>
+  <ul><li><b>공기 스프링</b>: 압축 공기의 탄성을 이용해요, 승차감이 좋고 차고를 조절할 수 있어요</li><li><b>에어 컴프레서(콤프레서)</b>: 공기 스프링에 압축 공기를 공급해요</li><li><b>차고 센서</b>: 차체 높이를 감지해요</li><li><b>급·배기 솔레노이드 밸브</b>: 공기를 넣고 빼요</li><li><b>ECS 컴퓨터(ECU)</b>: 센서 신호로 차고와 감쇠력을 제어해요</li><li><b>모드 선택 스위치</b>: 운전자가 주행 모드(소프트·스포츠 등)를 선택해요</li><li><b>스테빌라이저(안티 롤 바)</b>: 롤링을 줄이는 막대예요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>압축 공기 공급</span><b>에어 컴프레서</b></div><div><span>차체 높이 감지</span><b>차고 센서</b></div><div><span>공기 넣고 빼기</span><b>급·배기 솔레노이드 밸브</b></div><div><span>롤링 억제 막대</span><b>스테빌라이저</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/ctl">다음: 센서·제어 →</button>
+</div>
+
+<div class="sec" id="exam-ctl">
+<section class="card">
+  <h2>ECS 입력 센서와 스위치 <span class="star">핵심</span></h2>
+  <ul><li><b>G 센서</b>(가속도 센서): 차체의 기울어짐(롤)과 상하 가속도를 감지해요</li><li><b>조향 휠각 센서</b>: 핸들을 돌린 각도와 속도</li><li><b>차속 센서</b>: 주행 속도</li><li><b>TPS(스로틀 포지션 센서)</b>: 운전자의 가속 의지(급가속)를 감지해요</li><li><b>브레이크(정지등) 스위치</b>: 제동 조작을 감지해요</li><li><b>차고 센서</b>: 앞뒤 차체 높이</li><li><b>R 기어 신호</b>: 후진 여부</li></ul>
+  <h3>입력 요소가 아닌 것</h3>
+  <ul><li>발전기 B 단자 신호</li><li>에어백용 충돌 감지 센서</li><li>변속 충격을 제어하는 킥다운 제어는 ECS 기능이 아니에요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>기울어짐·롤 감지</span><b>G 센서</b></div><div><span>급가속 의지 감지</span><b>TPS</b></div><div><span>제동 조작 감지</span><b>정지등(브레이크) 스위치</b></div><div><span>차체 높이 감지</span><b>차고 센서</b></div><div><span>핸들 조작량 감지</span><b>조향 휠각 센서</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>G 센서</h2>
+  <ul><li>가속도(구슬 쏠림 등)로 차체의 <b>기울어짐과 진동</b>을 파악해요</li><li>롤을 감지하므로 <b>안티 롤</b> 제어에 써요</li><li>안티 스쿼트·다이브 제어에도 신호를 줘요</li><li>선회할 때 원심력으로 차체가 바깥쪽으로 쏠리는 <b>횡가속도</b>를 재요</li><li>수평일 때 정상 G 센서값이 나오는지 점검에 써요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>G 센서 역할</span><b>롤 감지, 횡가속도 측정</b></div><div><span>G 센서로 하는 제어</span><b>안티 롤</b></div><div><span>점검</span><b>수평에서 정상값 확인</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>자세 제어 5가지 <span class="star">핵심</span></h2>
+  <ul><li><b>안티 롤</b>: 선회 때 원심력으로 차체가 기우는 롤을 억제해요</li><li><b>안티 다이브</b>: 급제동 때 앞이 가라앉는 <b>노스 다운(다이브)</b>을 억제해요 → 제동 조작 감지</li><li><b>안티 스쿼트</b>: 급출발·급가속 때 <b>뒤가 가라앉고 앞이 들리는(노즈 업)</b> 스쿼트를 억제해요 → TPS로 감지</li><li><b>안티 피치</b>: 앞뒤 방향 흔들림(피칭)을 억제해요</li><li><b>안티 바운스</b>: 상하 방향 흔들림을 억제해요</li><li><b>안티 요잉</b>은 ECS 제어 요소가 아니에요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>급제동 앞이 가라앉음</span><b>안티 다이브</b></div><div><span>급가속 뒤가 가라앉음</span><b>안티 스쿼트</b></div><div><span>선회 롤 억제</span><b>안티 롤</b></div><div><span>ECS 제어 요소 아님</span><b>안티 요잉</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>감쇠력 제어 모드</h2>
+  <ul><li>모드는 <b>SOFT · MEDIUM · HARD</b> 단계예요 (Low는 제어 모드가 아니에요)</li><li><b>HARD(SPORT)</b>: 급선회 · 급제동 · 고속에서 단단하게 해서 자세를 안정시켜요</li><li><b>SOFT</b>: 평탄한 노면 · 저속에서 승차감 위주</li><li>운전자가 모드 선택 스위치로 스포츠·컴포트를 고르면 쇽업소버 감쇠력이 바뀌어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>Hard로 바꾸는 때</span><b>급선회·급제동</b></div><div><span>제어 모드</span><b>SOFT · MEDIUM · HARD</b></div><div><span>모드 선택</span><b>모드 선택 스위치</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>셀프 레벨라이저 <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 차고 센서가 높이 감지</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② ECU가 낮다고 판단</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 컴프레서가 공기 공급</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 차고가 올라감</text></svg><p>차고를 일정하게 유지해요</p><small>화면을 누르면 멈춰요</small></div>
+  <p class="lead">적재 하중이나 승차 인원이 바뀌어도 <b>차고를 일정하게</b> 유지하는 장치예요.</p>
+  <ul><li><b>자동</b>으로 작동해요 (운전자가 버튼을 눌러야 하는 장치가 아니에요)</li><li>뒤가 처지는 것을 막아 <b>차체 수평</b>을 유지해요</li><li><b>헤드램프 조사각</b>이 위로 들리는 것을 막아요</li><li>노면과의 거리(<b>로드 클리어런스</b>)를 유지해 충격이 덜 전달돼요</li><li><b>펌핑(스트로크) 기능</b>으로 차고를 맞춰요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>차고 일정 유지</span><b>셀프 레벨라이저</b></div><div><span>작동 방식</span><b>자동</b></div><div><span>헤드램프</span><b>조사각 유지</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/chk">다음: 진단 →</button>
+</div>
+
+<div class="sec" id="exam-chk">
+<section class="card">
+  <h2>ECS 고장 진단 순서</h2>
+  <ol class="steps"><li><b>경고등 · 증상</b>을 확인해요</li><li>외관 점검으로 해결이 안 되면 <b>스캐너</b>를 연결해요</li><li>스캐너 전원과 배터리 상태를 확인하고 제조사·차종·세부 모델을 선택해요</li><li><b>이상 코드</b>를 확인하고 정비지침서에서 코드를 찾아요</li><li>해당 계통(센서·회로·밸브)을 점검해요</li></ol>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>진단 시작</span><b>경고등·증상 확인</b></div><div><span>외관으로 해결 안 되면</span><b>스캐너 연결</b></div><div><span>코드 확인 후</span><b>정비지침서 확인</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>센서 계통 이상</h2>
+  <ul><li><b>G 센서</b> 이상: 차체 기울임, G 센서 회로, 차고, 롤링 다이어프램, 에어 누설을 봐요</li><li><b>저압 스위치</b> 이상: 배기 제어 후 스위치가 안 꺼지거나 리턴 펌프가 2분 정지를 반복할 때 확인, 에어 누설도 점검</li><li><b>조향 휠각 센서</b> 이상: 단선·단락 확인, 조향 중 전압 변화 확인</li><li><b>차고 센서</b> 이상: 단선·단락, 센서 전원 회로 확인</li><li><b>차속 센서</b> 이상: 계기판 속도계 움직임부터 확인</li><li><b>리어 프레셔 센서</b> 이상: 센서 전원 확인, 차를 흔들어 전압이 변하는지 봐요</li><li><b>고압 조정 이상</b>(차고 조정이 계속): 평소 적재량·인원, 앞뒤 차고 센서, 에어 라인을 봐요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>차를 흔들어 전압 확인</span><b>리어 프레셔 센서</b></div><div><span>속도계부터 확인</span><b>차속 센서</b></div><div><span>계속 차고 조정</span><b>평소 적재량·차고 센서 점검</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>증상별 조치 <span class="star">핵심</span></h2>
+  <ul><li><b>경고등이 계속 점등</b>: 전구·회로 결선, 커넥터 확인, 계속되면 ECS ECU 교환</li><li><b>차체가 계속 치우침</b>: 차고 조정 기능, 롤링 다이어프램 이물질, 리어 프레셔 센서</li><li><b>차체가 치솟음</b>: 솔레노이드 밸브, 밸브 시트의 공기</li><li><b>차고가 점점 내려감</b>: 전환 밸브, 컴프레서 작동 확인</li><li><b>안티 롤 불가</b>: 롤 제어 강제 수행, 차속 센서, 하이 프레셔 스위치, 공기 순환계</li><li><b>안티 다이브 불가</b>: 감쇠력 전환 액추에이터, 정지등 스위치 회로, G 센서 값, 차속 센서</li><li><b>안티 스쿼트 불가</b>: 감쇠력 전환 액추에이터, 스로틀 포지션 센서, 브레이크 스위치, 차속 센서</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>차체 치솟음</span><b>솔레노이드 밸브 점검</b></div><div><span>차고 점점 내려감</span><b>전환 밸브·컴프레서</b></div><div><span>안티 다이브 불가</span><b>정지등 스위치·G 센서</b></div><div><span>안티 스쿼트 불가</span><b>TPS·브레이크 스위치</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/pool">다음: 풀 보충 →</button>
+</div>
+
+<div class="sec" id="exam-pool">
+<section class="card">
+  <h2>AGCS 보충 <span class="star">핵심</span></h2>
+  <ul><li>AGCS는 <b>토우각</b>을 조절해 선회 구간을 늘리고 주행 안정성을 높여요</li><li>제어 효과: <b>급선회 안전성 · 횡가속도 감소로 슬립 방지</b> 등이에요</li><li><b>반발력이 커서 조작성을 높인다</b>는 AGCS 효과가 아니에요 (틀린 보기)</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>AGCS가 조절</span><b>토우각</b></div><div><span>AGCS 효과</span><b>급선회 안정 · 슬립 방지</b></div><div><span>효과 아닌 것</span><b>반발력으로 조작성 증대</b></div></div></div>
+</section>
+</div>
+
+</div>
+
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<script src="lib/edu.js?v=1214d"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+const QLIST=[
+{"cat": "시험", "g": "종류·구성", "q": "전자제어 현가장치(ECS)의 목표는?", "o": ["안정적인 주행", "연비 향상", "엔진 출력 증대", "제동 거리 연장"], "why": "핸들링과 승차감을 함께 맞춰요."},
+{"cat": "시험", "g": "종류·구성", "q": "접지력이 커지면 현가장치의 충격 감쇠 능력은?", "o": ["감소한다", "증가한다", "변화 없다", "사라진다"], "why": "그래서 둘을 조화롭게 맞춰야 해요."},
+{"cat": "시험", "g": "종류·구성", "q": "승차감(감쇠력) 위주로 조정하는 차량은?", "o": ["고급 승용차", "스포츠 세단", "경주차", "트랙터"], "why": "스포츠 세단은 핸들링 위주예요."},
+{"cat": "시험", "g": "종류·구성", "q": "쇽업소버 감쇠력을 소프트·미디엄·하드 3단계로 제어하는 방식은?", "o": ["감쇠력 가변 방식 ECS", "액티브 ECS", "복합 방식 ECS", "AGCS"], "why": "구조가 간단해 중형 승용차에 써요."},
+{"cat": "시험", "g": "종류·구성", "q": "구조가 간단해 주로 중형 승용차에 사용하는 ECS는?", "o": ["감쇠력 가변 방식", "액티브", "세미 액티브", "AGCS"], "why": "3단계 제어예요."},
+{"cat": "시험", "g": "종류·구성", "q": "감쇠력은 소프트·하드 2단계, 차고는 low·normal·high 3단계로 제어하는 방식은?", "o": ["복합 방식 ECS", "감쇠력 가변 방식", "액티브 ECS", "세미 액티브 ECS"], "why": "공기 스프링을 써요."},
+{"cat": "시험", "g": "종류·구성", "q": "코일 스프링 대신 공기 스프링을 쓰는 ECS는?", "o": ["복합 방식", "감쇠력 가변 방식", "세미 액티브", "AGCS"], "why": "일정한 승차감과 차고를 유지해요."},
+{"cat": "시험", "g": "종류·구성", "q": "역방향 감쇠력 가변 쇽업소버를 쓰는 ECS는?", "o": ["세미 액티브 ECS", "복합 방식", "감쇠력 가변 방식", "AGCS"], "why": "외부 솔레노이드 밸브로 제어해요."},
+{"cat": "시험", "g": "종류·구성", "q": "ECU가 최대 256단계까지 감쇠력을 세밀하게 제어하는 ECS는?", "o": ["세미 액티브 ECS", "액티브 ECS", "복합 방식 ECS", "감쇠력 가변 방식 ECS"], "why": "연속적 가변 제어예요."},
+{"cat": "시험", "g": "종류·구성", "q": "세미 액티브 ECS는 감쇠력 가변 방식의 경제성과 액티브 방식의 성능을 함께 만족시킨다.", "o": ["O", "X"], "why": "역방향 감쇠력 가변 방식을 사용해요."},
+{"cat": "시험", "g": "종류·구성", "q": "감쇠력과 차고를 각각 4단계로 제어하는 ECS는?", "o": ["액티브 ECS", "세미 액티브 ECS", "복합 방식 ECS", "감쇠력 가변 방식 ECS"], "why": "구조가 복잡하고 비싸요."},
+{"cat": "시험", "g": "종류·구성", "q": "감쇠력 제어와 차고 조절을 모두 하며 안티 롤·안티 다이브 등 자세 제어를 하는 ECS 방식은?", "a": ["액티브 ECS", "액티브"], "why": "일부 고급 승용차에 써요."},
+{"cat": "시험", "g": "종류·구성", "q": "액티브 ECS의 감쇠력 4단계로 맞는 것은?", "o": ["super soft · soft · medium · hard", "low · normal · high · extra high", "soft · hard", "soft · medium · hard"], "why": "low~extra high는 차고 단계예요."},
+{"cat": "시험", "g": "종류·구성", "q": "액티브 ECS의 차고 4단계로 맞는 것은?", "o": ["low · normal · high · extra high", "super soft · soft · medium · hard", "low · normal · high", "soft · hard"], "why": "감쇠력 단계와 구분해요."},
+{"cat": "시험", "g": "종류·구성", "q": "액티브 ECS는 차고를 조절할 수 있는 기능을 포함한다.", "o": ["O", "X"], "why": "감쇠력 제어와 높이 조절을 함께 해요."},
+{"cat": "시험", "g": "종류·구성", "q": "액티브 ECS가 하는 자세 제어에 해당하지 않는 것은?", "o": ["안티 요잉", "안티 롤", "안티 다이브", "안티 스쿼트"], "why": "안티 요잉은 ECS 제어 요소가 아니에요."},
+{"cat": "시험", "g": "종류·구성", "q": "뒷바퀴 토우각을 조절해 주행 안정성을 높이는 시스템은?", "a": ["AGCS", "Active Geometry Control System"], "why": "ECS보다 복잡한 연산을 해요."},
+{"cat": "시험", "g": "종류·구성", "q": "AGCS가 선회 안정성을 높이는 방법은?", "o": ["토우각을 변화시킨다", "감쇠력만 올린다", "차고만 올린다", "브레이크를 잡는다"], "why": "토우각 변화로 선회 구간을 연장해요."},
+{"cat": "시험", "g": "종류·구성", "q": "압축 공기의 탄성을 이용해 승차감이 좋고 차고 조절이 가능한 스프링은?", "o": ["공기 스프링", "코일 스프링", "판 스프링", "토션 바"], "why": "에어 서스펜션에 써요."},
+{"cat": "시험", "g": "종류·구성", "q": "공기 스프링에 압축 공기를 공급하는 부품은?", "o": ["에어 컴프레서", "차고 센서", "G 센서", "ECS 제어기"], "why": "콤프레서예요."},
+{"cat": "시험", "g": "종류·구성", "q": "차체 높이를 감지하는 센서는?", "o": ["차고 센서", "G 센서", "차속 센서", "TPS"], "why": "앞뒤에 설치돼요."},
+{"cat": "시험", "g": "종류·구성", "q": "하중을 지지하고 차고를 조절하는 부품은?", "o": ["공기 스프링", "차고 센서", "에어 컴프레서", "ECS 제어기"], "why": "공기압으로 높이를 바꿔요."},
+{"cat": "시험", "g": "종류·구성", "q": "센서 신호로 차고와 감쇠력을 제어하는 부품은?", "o": ["ECS 제어기(ECU)", "에어 컴프레서", "공기 스프링", "차고 센서"], "why": "ECS의 두뇌예요."},
+{"cat": "시험", "g": "종류·구성", "q": "공기를 넣고 빼는 밸브는?", "o": ["급·배기 솔레노이드 밸브", "체크 밸브", "릴리프 밸브", "팩 밸브"], "why": "ECU가 제어해요."},
+{"cat": "시험", "g": "종류·구성", "q": "운전자가 주행 모드를 선택하는 ECS 부품은?", "o": ["모드 선택 스위치", "G 센서", "차고 센서", "리턴 펌프"], "why": "스포츠·컴포트 등을 고르면 감쇠력이 바뀌어요."},
+{"cat": "시험", "g": "종류·구성", "q": "롤링을 억제하는 막대 모양의 부품은?", "o": ["스테빌라이저(안티 롤 바)", "타이로드", "컨트롤 암", "스트럿"], "why": "차체와 서스펜션을 연결해요."},
+{"cat": "시험", "g": "종류·구성", "q": "ECS 구성 부품으로 틀린 것은?", "o": ["타이로드 엔드", "코일 스프링", "스테빌라이저", "고무 스프링"], "why": "타이로드 엔드는 조향 부품이에요."},
+{"cat": "시험", "g": "센서·제어", "q": "차체의 기울어짐과 상하 가속도를 감지하는 센서는?", "o": ["G 센서", "차고 센서", "차속 센서", "TPS"], "why": "가속도 센서예요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS에서 롤을 감지하는 센서는?", "o": ["G 센서", "조향각 센서", "뒤 압력 센서", "앞 차고 센서"], "why": "가속도 센서를 기본으로 해요."},
+{"cat": "시험", "g": "센서·제어", "q": "선회할 때 원심력으로 차체가 바깥쪽으로 쏠리는 가속도 변화를 재는 센서는?", "o": ["G 센서", "수온 센서", "산소 센서", "노크 센서"], "why": "횡가속도를 재요."},
+{"cat": "시험", "g": "센서·제어", "q": "G 센서는 안티 스쿼트 제어와 전혀 관계가 없다.", "o": ["X", "O"], "why": "스쿼트·다이브·롤 제어에 신호를 줘요."},
+{"cat": "시험", "g": "센서·제어", "q": "G 센서의 신호로 안티 롤 기능이 작동한다.", "o": ["O", "X"], "why": "롤을 감지해서 제어해요."},
+{"cat": "시험", "g": "센서·제어", "q": "급가속 때 운전자의 가속 의지를 알려 스쿼트를 방지하는 데 쓰는 센서는?", "o": ["TPS(스로틀 포지션 센서)", "G 센서", "차고 센서", "차속 센서"], "why": "가속 페달 조작량을 알아요."},
+{"cat": "시험", "g": "센서·제어", "q": "제동 조작 여부를 알려 안티 다이브에 쓰는 신호는?", "o": ["정지등(브레이크) 스위치", "TPS", "R 기어 신호", "차고 센서"], "why": "제동을 감지해요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS의 입력 요소로 거리가 먼 것은?", "o": ["발전기 B 단자 신호", "조향각 센서", "TPS", "정지등 스위치"], "why": "발전 전압은 ECS 입력이 아니에요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS가 받아들이는 입력 신호가 아닌 것은?", "o": ["충돌 감지 센서(에어백용)", "차속 센서", "조향각 센서", "스로틀 포지션 센서"], "why": "에어백용 센서는 별개예요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS의 주된 기능과 가장 거리가 먼 것은?", "o": ["변속 충격을 줄이는 킥다운 제어", "감쇠력 제어", "차고 조절", "노면에 대한 실시간 대응"], "why": "킥다운은 변속기 제어예요."},
+{"cat": "시험", "g": "센서·제어", "q": "조향 핸들 조작 각도와 속도를 알리는 센서는?", "o": ["조향 휠각 센서", "차고 센서", "G 센서", "TPS"], "why": "급선회 판단에 써요."},
+{"cat": "시험", "g": "센서·제어", "q": "후진 여부를 알려 주는 ECS 입력 신호는?", "o": ["R 기어 신호", "TPS", "차고 센서", "G 센서"], "why": "급변속 완충에 써요."},
+{"cat": "시험", "g": "센서·제어", "q": "급제동 시 차체 앞쪽이 가라앉는 현상을 억제하는 제어는?", "o": ["안티 다이브", "안티 스쿼트", "안티 롤", "안티 피치"], "why": "노스 다운을 막아요."},
+{"cat": "시험", "g": "센서·제어", "q": "급출발·급가속 때 뒤쪽이 가라앉는 현상을 억제하는 제어는?", "o": ["안티 스쿼트", "안티 다이브", "안티 롤", "안티 바운스"], "why": "TPS로 가속 의지를 감지해요."},
+{"cat": "시험", "g": "센서·제어", "q": "선회할 때 원심력으로 인한 차체 기울어짐을 억제하는 제어는?", "o": ["안티 롤", "안티 스쿼트", "안티 다이브", "안티 드라이브"], "why": "G 센서로 감지해요."},
+{"cat": "시험", "g": "센서·제어", "q": "앞뒤 방향의 흔들림(피칭)을 억제하는 제어는?", "o": ["안티 피치", "안티 롤", "안티 바운스", "안티 다이브"], "why": "피칭 방지예요."},
+{"cat": "시험", "g": "센서·제어", "q": "상하 방향의 흔들림을 억제하는 제어는?", "o": ["안티 바운스", "안티 피치", "안티 롤", "안티 스쿼트"], "why": "바운싱 방지예요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS 제어 요소가 아닌 것은?", "o": ["안티 요잉 제어", "안티 스쿼트 제어", "안티 다이브 제어", "안티 롤 제어"], "why": "요잉은 ESC 쪽이에요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS 감쇠력 가변 방식의 제어 모드가 아닌 것은?", "o": ["Low", "Soft", "Medium", "Hard"], "why": "Low는 모드가 아니라 차고 단계 이름이에요."},
+{"cat": "시험", "g": "센서·제어", "q": "급선회나 급제동 때 감쇠력을 Hard로 바꾸는 이유는?", "o": ["차체 자세를 안정적으로 유지하려고", "승차감을 높이려고", "연비를 높이려고", "타이어를 보호하려고"], "why": "단단하게 해서 쏠림을 줄여요."},
+{"cat": "시험", "g": "센서·제어", "q": "평탄한 직선 도로를 저속으로 달릴 때의 감쇠력 모드로 알맞은 것은?", "o": ["Soft", "Hard", "Sport", "Extra high"], "why": "승차감 위주로 부드럽게 해요."},
+{"cat": "시험", "g": "센서·제어", "q": "운전자가 주행 모드를 바꾸면 달라지는 것은?", "o": ["쇽업소버의 감쇠력", "엔진 출력", "타이어 공기압", "배기량"], "why": "스포츠·컴포트 모드예요."},
+{"cat": "시험", "g": "센서·제어", "q": "적재 하중이나 승차 인원에 관계없이 차고를 일정하게 유지하는 장치는?", "o": ["셀프 레벨라이저", "스테빌라이저", "쇽업소버", "타이로드"], "why": "자동으로 작동해요."},
+{"cat": "시험", "g": "센서·제어", "q": "셀프 레벨라이저는 운전자가 버튼을 눌러야만 작동한다.", "o": ["X", "O"], "why": "자동으로 작동해요."},
+{"cat": "시험", "g": "센서·제어", "q": "셀프 레벨라이저는 하중이 변해도 처음 차고를 유지하는 기능을 한다.", "o": ["O", "X"], "why": "차고를 유지해요."},
+{"cat": "시험", "g": "센서·제어", "q": "셀프 레벨라이저가 장착된 차량의 장점은?", "o": ["하중이 변해도 일정한 조명 조사각과 차고 유지", "제동 거리 연장", "엔진 온도 하강", "타이어 펑크 방지"], "why": "헤드램프 조사각도 지켜 줘요."},
+{"cat": "시험", "g": "센서·제어", "q": "셀프 레벨라이저의 특징으로 맞지 않는 것은?", "o": ["핸들 정렬 유지", "차고(자세) 유지", "노면 유격 유지", "펌핑 기능"], "why": "핸들 정렬은 조향 장치의 영역이에요."},
+{"cat": "시험", "g": "센서·제어", "q": "셀프 레벨라이저에 대한 설명 중 틀린 것은?", "o": ["차륜 정렬(캠버 등) 변화를 막아 타이어 편마모를 막는다", "화물 적재 시 뒤처짐을 막는다", "헤드램프 조사각이 들리는 것을 막는다", "노면과의 거리를 유지해 충격을 줄인다"], "why": "캠버 변화 방지 기능은 아니에요."},
+{"cat": "시험", "g": "센서·제어", "q": "ECS의 주요 목적으로 맞는 것은?", "o": ["주행 안정성과 승차감 향상", "타이어 마모 가속", "연료 소비 증가", "엔진 출력 증대"], "why": "감쇠력 조절로 노면 충격을 흡수해요."},
+{"cat": "시험", "g": "진단", "q": "ECS 고장 진단에서 외관 점검으로 해결이 안 될 때 하는 것은?", "o": ["스캐너 연결", "부품 전체 교환", "ECU 교환", "바로 분해"], "why": "이상 코드를 읽어요."},
+{"cat": "시험", "g": "진단", "q": "스캐너에서 차종 선택 순서로 알맞은 것은?", "o": ["제조사 → 정식 차종 → 세부 모델", "세부 모델 → 제조사", "연식만 선택", "선택 불필요"], "why": "정식 지정 명칭으로 골라요."},
+{"cat": "시험", "g": "진단", "q": "이상 코드가 확인되었을 때 다음에 하는 일은?", "o": ["정비지침서에서 해당 코드를 확인한다", "바로 ECU를 교환한다", "코드를 지운다", "배터리를 뺀다"], "why": "코드별 점검 절차가 있어요."},
+{"cat": "시험", "g": "진단", "q": "G 센서 계통 이상 시 점검 항목이 아닌 것은?", "o": ["연료 필터", "G 센서 회로", "차고 확인", "롤링 다이어프램"], "why": "연료와는 관계없어요."},
+{"cat": "시험", "g": "진단", "q": "저압 스위치 이상으로 의심되는 상황은?", "o": ["배기 제어 후 스위치가 안 꺼지거나 리턴 펌프가 2분 정지를 반복할 때", "타이어 공기압이 낮을 때", "브레이크가 소음날 때", "엔진이 과열될 때"], "why": "에어 누설도 함께 점검해요."},
+{"cat": "시험", "g": "진단", "q": "차속 센서 이상 시 가장 먼저 확인하는 것은?", "o": ["계기판 속도계의 움직임", "ECU 교환", "배터리 교환", "엔진 오일"], "why": "이상이 없으면 커넥터를 분리해 계측해요."},
+{"cat": "시험", "g": "진단", "q": "리어 프레셔 센서 점검 때 하는 일은?", "o": ["스캐너 연결 후 차를 흔들어 전압이 변하는지 본다", "센서를 바로 교환한다", "브레이크를 밟는다", "휠을 교환한다"], "why": "센서 전원을 먼저 확인해요."},
+{"cat": "시험", "g": "진단", "q": "차고 조정이 계속 반복될 때 먼저 확인하는 것은?", "o": ["평소 적재량과 인원", "에어컨 압력", "브레이크액", "와이퍼"], "why": "앞뒤 차고 센서도 점검해요."},
+{"cat": "시험", "g": "진단", "q": "ECS 경고등이 계속 점등될 때 점검 순서로 알맞은 것은?", "o": ["전구·회로 결선 → 커넥터 → 계속되면 ECU 교환", "바로 ECU 교환", "배터리 교환", "타이어 교환"], "why": "단계적으로 좁혀요."},
+{"cat": "시험", "g": "진단", "q": "차체가 치솟는 증상에서 점검하는 부품은?", "o": ["솔레노이드 밸브와 밸브 시트 공기", "와이퍼", "에어컨", "연료 펌프"], "why": "밸브 문제를 의심해요."},
+{"cat": "시험", "g": "진단", "q": "차고가 점점 내려가는 증상의 점검 항목은?", "o": ["전환 밸브와 컴프레서 작동", "배터리 용량", "연료 압력", "점화 시기"], "why": "공기가 새거나 공급이 부족해요."},
+{"cat": "시험", "g": "진단", "q": "안티 다이브 제어가 안 될 때 점검하는 것은?", "o": ["정지등 스위치 회로, G 센서 값, 차속 센서", "에어컨 압축기", "연료 인젝터", "점화 플러그"], "why": "제동 감지와 기울기 신호예요."},
+{"cat": "시험", "g": "진단", "q": "안티 스쿼트 제어가 안 될 때 점검하는 것은?", "o": ["스로틀 포지션 센서, 브레이크 스위치, 차속 센서", "산소 센서", "에어컨", "와이퍼"], "why": "가속 의지 감지 신호예요."},
+{"cat": "시험", "g": "진단", "q": "안티 롤 제어가 안 될 때 점검하는 것은?", "o": ["차속 센서, 하이 프레셔 스위치, 공기 순환계", "연료 필터", "점화 코일", "브레이크 패드"], "why": "롤 제어에 필요한 신호와 공기 계통이에요."},
+{"cat": "시험", "g": "진단", "q": "전자제어 공기 현가 구성품과 역할의 연결로 맞는 것은?", "o": ["에어 컴프레서 — 압축 공기 공급", "차고 센서 — 공기 공급", "공기 스프링 — 센서 신호 처리", "ECS 제어기 — 차체 높이 감지"], "why": "부품마다 역할이 달라요."},
+{"cat": "시험", "g": "풀 보충(AGCS)", "q": "AGCS의 제어 효과가 아닌 것은?", "o": ["주행 시 반발력이 커서 조작성을 증대한다", "급선회 시 차량 안전성", "횡가속도를 줄여 슬립을 방지", "선회 구간 안정성 향상"], "why": "반발력은 효과가 아니에요."},
+{"cat": "시험", "g": "풀 보충(AGCS)", "q": "AGCS가 조절해 주행 안정성을 높이는 것은?", "o": ["토우각", "캠버각", "차고", "타이어 공기압"], "why": "교재 내용이에요."}
+];
+const QZ=makeQuiz({box:'quiz',key:'ecs1',list:QLIST});
+const PG=['exam','quizp'],SUB={exam:'base'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
+</script>
+</body>
+</html>

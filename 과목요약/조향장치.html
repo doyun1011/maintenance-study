@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조향장치</title>
+<link rel="stylesheet" href="lib/edu.css?v=1214d">
+<link rel="stylesheet" href="lib/sum.css?v=1214ds2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.chips span{background:#f1f5ff;border:1px solid #cfdcff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--L)}
+.fig.big{max-width:720px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:60px;height:60px;border-radius:12px}.lamp b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.src a{color:var(--L);font-size:14px}
+.vt .ab{display:block;font-weight:400}
+.vt td:first-child{white-space:normal}
+.stp li{margin:6px 0}
+@media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
+</style>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>조향장치</h1>
+  <p>조향 기어 · 동력 조향 · 전자제어 · MDPS · 유격·공기 빼기 · 고장 진단</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<main>
+<div class="page" id="exam">
+<div class="snav card"><button data-s="base">기본·조향 기어</button><button data-s="pw">동력·전자제어</button><button data-s="chk">점검·고장</button><button data-s="ps">타입·점검 보충</button></div>
+<div class="sec" id="exam-base">
+<section class="card">
+  <h2>조향장치 개요</h2>
+  <p class="lead">핸들을 돌린 힘이 <b>앞바퀴</b>까지 전달돼 진행 방향이 바뀌어요.</p>
+  <div class="flowc"><span>조향 핸들</span><i>→</i><span>조향축</span><i>→</i><span>조향 기어</span><i>→</i><span>조향 링크</span><i>→</i><span>앞바퀴</span></div>
+  <h3>언더스티어 · 오버스티어</h3>
+  <div class="io"><div class="ioi"><h4>언더스티어</h4><span>핸들을 돌린 만큼 안 돌아요</span><span>빠른 속도에서 궤적이 밖으로 밀려요</span></div><div class="ioo"><h4>오버스티어</h4><span>핸들을 돌린 것보다 더 돌아요</span><span>후륜구동에서 빠른 조향 시 많이 생겨요</span></div></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>힘 전달 순서</span><b>핸들 → 조향축 → 조향 기어 → 링크 → 앞바퀴</b></div><div><span>언더스티어</span><b>궤적이 밖으로 밀림</b></div><div><span>오버스티어</span><b>더 안쪽으로 꺾임</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>조향 핸들과 조향축</h2>
+  <h3>조향 핸들</h3>
+  <ul><li><b>림 · 스포크 · 허브</b>로 구성돼요</li><li>허브에 <b>경음기 스위치</b>와 <b>에어백</b>이 있어요</li><li><b>틸트</b> = 상하 조절, <b>텔레스코픽</b> = 앞뒤 조절</li><li>두 기능을 합친 것이 <b>틸트 & 텔레스코픽</b>이에요</li></ul>
+  <h3>조향축</h3>
+  <ul><li>핸들 회전력을 조향 기어로 전달해요</li><li>충돌 시 <b>꺾이거나 접혀</b> 운전자 가슴 충격을 줄여요</li><li>핸들과 조향축 사이는 <b>탄성체 이음</b>으로 노면 충격을 흡수해요</li><li>조향하기 쉽도록 <b>35~50°</b> 경사로 설치해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>핸들 구성</span><b>림 · 스포크 · 허브</b></div><div><span>상하 조절</span><b>틸트</b></div><div><span>앞뒤 조절</span><b>텔레스코픽</b></div><div><span>조향축 경사</span><b>35~50°</b></div><div><span>충돌 시 조향축</span><b>꺾이거나 접힘</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>조향 기어 <span class="star">핵심</span></h2>
+  <ul><li>회전 운동을 <b>직선 운동</b>으로 바꾸고 조작력을 <b>키워</b> 앞바퀴에 전달해요</li></ul>
+  <h3>형식</h3>
+  <ul><li><b>랙 앤 피니언</b>: 소형·경량, <b>승용차</b>에 많이 써요 (피니언 회전 → 랙이 좌우 직선 운동 → 타이로드)</li><li><b>웜 앤 섹터</b>: 웜(나사)과 섹터 기어가 물려요, <b>대형 트럭·버스</b>용 (피트먼 암으로 전달)</li><li><b>볼 너트</b>: 볼이 마찰을 줄여 줘요</li></ul>
+  <h3>조향 기어비</h3>
+  <ul><li>조향 기어비 = <b>조향 휠 회전각도 ÷ 피트먼 암 회전각도</b></li><li>기어비가 <b>크면</b> 조작력이 작아지지만 핸들을 더 많이 돌려야 해요</li><li>기어비가 <b>작으면</b> 신속하지만 큰 조작력이 필요해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>랙 앤 피니언</span><b>승용차용</b></div><div><span>웜 앤 섹터</span><b>대형 트럭·버스용</b></div><div><span>기어비가 크면</span><b>가벼우나 많이 돌림</b></div><div><span>기어비가 작으면</span><b>신속하나 큰 힘 필요</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>가역식 · 비가역식</h2>
+  <ul><li><b>가역식</b>: 앞바퀴 움직임이 핸들로 전달돼요 → 노면 상태를 알기 쉽고 복원성을 이용해요 (핸들이 불규칙하게 움직이면 조작이 어려울 수 있어요)</li><li><b>비가역식</b>: 바퀴 움직임이 핸들로 전달되지 않아요 → 충격은 안 오지만 반대 조작 시 부품이 파손되기 쉽고 복원성을 못 써요</li><li><b>반가역식</b>: 두 가지 특성을 함께 가져요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>바퀴 움직임이 핸들로 전달</span><b>가역식</b></div><div><span>바퀴 움직임이 핸들로 안 전달</span><b>비가역식</b></div><div><span>두 특성을 모두</span><b>반가역식</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>조향 기어의 조건</h2>
+  <ul><li>선회 반발력을 누르고 경쾌한 조향이 되도록 조작력이 알맞아야 해요</li><li>복원 성능을 방해하지 않아 핸들을 놓으면 직진으로 돌아와야 해요</li><li>주행 중 충격을 적당히 핸들에 전달해야 해요</li><li>조작이 쉽고 최소 회전 반지름이 작아야 해요</li><li>고속에서도 핸들이 떨리거나 혼자 돌지 않아야 해요</li><li>핸들 회전과 바퀴 선회가 일치해야 해요</li><li>좌우 조향력 차이가 없어야 해요</li><li>수명이 길고 정비가 쉬워야 해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>최소 회전반경 안전 기준</span><b>12m 이내</b></div><div><span>복원 성능</span><b>핸들을 놓으면 직진 복귀</b></div><div><span>좌우 조향력</span><b>차이 없을 것</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/pw">다음: 동력·전자제어 →</button>
+</div>
+
+<div class="sec" id="exam-pw">
+<section class="card">
+  <h2>유압식 동력 조향장치 <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 오일 펌프가 유압 발생</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 제어 밸브가 방향 결정</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 동력 실린더에 유압</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 조향 힘을 보조</text></svg><p>핸들을 돌릴 때 순서예요</p><small>화면을 누르면 멈춰요</small></div>
+  <p class="lead">엔진 동력으로 오일 펌프를 돌려 만든 유압으로 조향력을 줄여요.</p>
+  <h3>구성</h3>
+  <ul><li><b>동력부</b>: 오일 펌프 (엔진 동력으로 구동)</li><li><b>작동부</b>: 동력 실린더</li><li><b>제어부</b>: 컨트롤 밸브 (로터리 밸브 형식)</li><li><b>안전 체크 밸브</b>: 엔진 정지·펌프 고장 시 수동 조향이 되게 해요</li></ul>
+  <h3>장점</h3>
+  <ul><li>조향 조작력이 작아도 돼요</li><li>조향 조작력과 관계없이 기어비를 정할 수 있어요</li><li>노면 충격과 진동을 흡수해요</li><li><b>시미 현상</b>을 방지해요</li><li>조작이 경쾌하고 신속해요</li></ul>
+  <h3>단점</h3>
+  <ul><li>구조가 복잡하고 값이 비싸요</li><li>고장 나면 정비가 어려워요</li><li>오일펌프 구동에 엔진 출력이 일부 쓰여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>동력부</span><b>오일 펌프</b></div><div><span>엔진 정지 시 수동 조향</span><b>안전 체크 밸브</b></div><div><span>유압식 장점</span><b>작은 조작력 · 충격 흡수 · 시미 방지</b></div><div><span>유압식 단점</span><b>복잡 · 고가 · 엔진 출력 소비</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>전자제어 동력 조향 (ECPS) <span class="star">핵심</span></h2>
+  <p class="lead">차속에 따라 조향력을 바꿔 <b>저속은 가볍게, 고속은 무겁게</b> 해요.</p>
+  <ul><li>주차·저속: 가볍고 부드럽게</li><li>중·고속: 안정적으로 약간 무겁게</li><li>솔레노이드 밸브가 컴퓨터 신호에 따라 열림 정도를 바꿔 유압을 제어해요</li><li>차속 센서가 속도를 읽어요</li></ul>
+  <h3>유압식 ECPS 종류</h3>
+  <ul><li><b>유량 제어식(감응형)</b>: 차속·조향각에 따라 솔레노이드 전류를 바꿔 유량을 조절</li><li><b>실린더 바이패스 제어식</b>: 실린더 양쪽을 연결하는 통로를 두고 속도가 오르면 밸브 개폐 면적을 키워 압력을 줄여요 (가격이 비싸요)</li><li><b>유압 반력 제어식</b>: 속도에 따라 반력 압력을 바꿔 조향력을 제어, 급조향 시 응답 지연이 없어 승용차에 적합</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>저속 조향</span><b>가볍게</b></div><div><span>고속 조향</span><b>무겁게(안정)</b></div><div><span>실린더 양쪽 연결 통로</span><b>실린더 바이패스 제어식</b></div><div><span>반력 압력으로 제어</span><b>유압 반력 제어식</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>ECPS 기능</h2>
+  <ul><li><b>차속 감응</b>: 주행 속도에 따라 최적 조향력</li><li><b>조향 속도 감지</b>: 중속 이상 급조향 때 생기는 순간적 걸림(캐치업)을 막아요</li><li><b>주차·저속 조향력 감소</b></li><li><b>직진 안정</b>: 고속에서 중립 복원력을 높여요</li><li><b>롤링 억제</b>: 빠른 조향 때 차체 롤링을 막아요</li><li><b>페일 세이프</b>: 배터리 전압 변동, 차속·조향각 센서 고장, 솔레노이드 이상을 감지해요</li></ul>
+  <h3>입력 센서</h3>
+  <ul><li>차속 센서</li><li>조향각 센서: 조향각 속도를 감지해 <b>캐치업</b>을 방지</li><li>스로틀 포지션 센서</li><li>토크 센서: 운전자 조향력을 측정</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>급조향 순간 걸림</span><b>캐치업(조향각 센서로 방지)</b></div><div><span>ECPS 안전 기능</span><b>페일 세이프</b></div><div><span>ECPS 입력</span><b>차속 · 조향각 · 스로틀 · 토크</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>전동식 (MDPS) <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 토크 센서가 힘 감지</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② ECU가 보조량 계산</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 모터가 힘을 보탬</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 조향 힘을 보조</text></svg><p>차속에 따라 보조량이 바뀌어요</p><small>화면을 누르면 멈춰요</small></div>
+  <div class="def">유압 대신 <em>전동 모터</em>로<br>조향력을 돕는 방식</div>
+  <h3>장점</h3>
+  <ul><li>엔진 동력 소모가 적어 <b>연비가 좋아요</b> (약 5% 수준)</li><li>엔진이 정지해도 조향력을 줄 수 있어요</li><li>오일을 쓰지 않아 <b>친환경</b>이에요</li><li>유압 부품이 없어 부품이 줄고 가벼워요</li><li>조향 특성을 바꾸기 쉬워요</li></ul>
+  <h3>단점</h3>
+  <ul><li>모터 소음이 있고 설치 자유도가 낮아요</li><li>유압식보다 <b>복원력이 약해요</b></li><li>회전력이 약해 <b>대형차에 부적합</b>해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>MDPS 구동원</span><b>전동 모터</b></div><div><span>MDPS 장점</span><b>연비 · 친환경 · 엔진 정지 시 작동</b></div><div><span>MDPS 단점</span><b>복원력 약함 · 대형차 부적합</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>MDPS 종류 <span class="star">핵심</span></h2>
+  <ul><li><b>C-MDPS (칼럼식)</b>: 모터가 <b>조향 칼럼 축</b>에 있어요. 경차·소형차, 제작비 저렴, 소음 높음</li><li><b>P-MDPS (피니언식)</b>: 모터가 <b>피니언 축</b>에 있어요. 소형·준중형 (거의 안 써요)</li><li><b>R-MDPS (랙식)</b>: 모터가 <b>랙 축</b>에 있어요. 고급·고성능·중대형차, 조향감 최고, 고가, 소음 낮음</li></ul>
+  <ul><li>R-MDPS는 볼 너트·볼 스크루로 감속해요</li><li>R-MDPS ECU는 엔진룸에 있어 <b>방수 처리</b>가 돼 있어요</li><li>C-MDPS ECU는 실내 칼럼 부근에 있어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>칼럼식</span><b>C-MDPS: 칼럼 축</b></div><div><span>피니언식</span><b>P-MDPS: 피니언 축</b></div><div><span>랙식</span><b>R-MDPS: 랙 축 (고급·중대형)</b></div><div><span>조향감 가장 좋은 방식</span><b>R-MDPS</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>MDPS 구성품</h2>
+  <ul><li><b>제어기(컨트롤러)</b>: 센서 신호로 모터를 제어, 고장 시 수동 전환(페일 세이프)</li><li><b>3상 전동기</b>: 스테이터 코일 + 로터 영구자석</li><li><b>전동기 회전각도 센서</b>: 로터 위치를 검출 → 컴퓨터가 전류 위상 결정</li><li><b>토크 센서</b>: 비접촉형, 운전자의 조향 조작력을 검출 (메인·서브 2개로 서로 검증)</li><li><b>차속 센서</b>: 주행 속도 검출</li><li><b>조향 기어 박스</b>: 바퀴를 실제로 조향, 모터 회전력을 증대</li><li><b>감속기</b>: 모터 회전수를 줄여 토크를 키워요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>조향 조작력 검출</span><b>토크 센서</b></div><div><span>로터 위치 검출</span><b>전동기 회전각도 센서</b></div><div><span>모터 회전수 감속</span><b>감속기</b></div><div><span>토크 센서 방식</span><b>비접촉형 · 2개 검증</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/chk">다음: 점검·고장 →</button>
+</div>
+
+<div class="sec" id="exam-chk">
+<section class="card">
+  <h2>조향 핸들 유격 점검 <span class="star">숫자</span></h2>
+  <ul><li>핸들의 <b>자유 간극</b>이에요 (바퀴가 움직이기 전까지 핸들이 움직이는 거리)</li><li>핸들 지름에 <b>12.5%</b>를 곱해 검사 기준을 구해요</li><li>예: 360mm × 0.125 = <b>46.25mm</b></li><li>차종별 규정은 일반적으로 0~30mm예요 (정비지침서 확인)</li><li>유격이 크면 <b>요크 플러그</b>로 조정해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>유격 검사 기준</span><b>핸들 지름의 12.5% 이내</b></div><div><span>360mm 핸들 기준</span><b>46.25mm</b></div><div><span>유격 조정 부품</span><b>요크 플러그</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>유격이 과다한 원인</h2>
+  <ul><li>요크 플러그 풀림</li><li>조향 기어 장착 볼트 풀림</li><li>타이로드 엔드 볼 스터드 마모·풀림</li><li>조향 기어 웜·섹터 마모</li><li>웜축·섹터 축의 축 방향 유격</li><li>링크 부싱·볼 조인트 마모</li></ul>
+  <ul><li>핸들 유격 과다 = 조작 혼란을 일으켜요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>유격 과다 원인</span><b>요크 플러그·볼트 풀림 · 볼 조인트 마모</b></div><div><span>타이로드 엔드가 마모되면</span><b>핸들 유격 증가</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>핸들이 무거운 원인</h2>
+  <ul><li>V-벨트 미끄러짐·손상</li><li>오일 수준이 낮음 (파워 오일 부족)</li><li>오일 펌프 불량·유압 부족</li><li>타이어 공기압 부족</li><li>조향 기어 물림이 너무 팽팽함</li><li>링크가 휘거나 킹핀 부싱·스러스트 베어링 마멸</li><li>앞 차축·스핀들 휨</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>무거운 원인 1</span><b>V-벨트 미끄러짐</b></div><div><span>무거운 원인 2</span><b>오일 부족·펌프 불량</b></div><div><span>무거운 원인 3</span><b>타이어 공기압 부족</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>파워 스티어링 공기 빼기 <span class="star">숫자</span></h2>
+  <ol class="steps"><li>시동이 걸리지 않게 점화 케이블을 분리해요</li><li>크랭킹 없이 핸들을 좌우로 5~6회 완전히 돌려 오일을 채워요</li><li>앞바퀴를 들고 기동 전동기를 15~20초 주기로 돌리며 핸들을 좌우 5~6회 돌려요</li><li>점화 케이블을 연결하고 시동 후 공회전시켜요</li><li>리저버의 공기 방울이 없어질 때까지 핸들을 돌려요</li><li>오일이 탁하지 않은지, 수준이 규정 안인지 확인해요</li></ol>
+  <ul><li>오일 수준이 <b>5mm 이상</b> 차이나면 공기 빼기를 해요</li><li>핸들을 돌릴 때 오일 레벨이 오르내리면 공기 빼기가 덜 된 거예요 → 펌프에 <b>캐비테이션</b>이 생겨 손상돼요</li><li>작업 중 리저버 MAX까지 오일을 보충해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>오일 수준 차이 기준</span><b>5mm 이상이면 공기 빼기</b></div><div><span>핸들 돌리는 횟수</span><b>좌우 5~6회</b></div><div><span>공기가 남으면</span><b>펌프 캐비테이션 · 손상</b></div><div><span>공기 빼기 중 오일</span><b>MAX까지 보충</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>킥백 · 시미 · 캐치업 <span class="star">핵심</span></h2>
+  <table class="vt"><tr><th>현상</th><th>뜻</th><th>방지</th></tr><tr><td>킥백</td><td>요철에 타이어가 튕겨 핸들이 충격으로 뒤틀림</td><td>복원력·댐핑 제어</td></tr><tr><td>시미</td><td>고속에서 바퀴 불균형 등으로 핸들이 좌우로 떨림 (저속 요철에서도 가능)</td><td>복원력·댐핑 제어</td></tr><tr><td>캐치업</td><td>중속 이상 급조향 때 순간적 걸림</td><td>조향각 센서</td></tr></table>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>요철 충격으로 핸들 뒤틀림</span><b>킥백</b></div><div><span>고속 핸들 좌우 떨림</span><b>시미</b></div><div><span>급조향 순간 걸림</span><b>캐치업</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>클록 스프링 · 링크 <span class="star">핵심</span></h2>
+  <h3>클록 스프링</h3>
+  <ul><li>에어백·경음기·스위치 신호를 핸들 회전 중에도 연결해요</li><li>조립할 때 <b>정렬 마크(▶◀)</b>를 일치시켜 중심 위치를 맞춰요</li><li>시계 방향으로 끝까지 돌린 뒤 <b>반대로 약 2회전</b> 돌려 마크와 맞춰요</li></ul>
+  <h3>타이로드 토인 조정</h3>
+  <ul><li>타이로드 엔드를 돌려 조정하고, 좌우 길이가 같게 해요</li><li>타이로드가 <b>차축보다 뒤</b>에 있으면 길이를 늘릴 때 <b>토인</b>이 돼요</li><li>타이로드가 <b>차축보다 앞</b>에 있으면 길이를 늘릴 때 <b>토아웃</b>이 돼요</li><li>타이로드 엔드 교환 후에는 앞바퀴 정렬(토인·캠버)을 다시 봐요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>클록 스프링 맞춤</span><b>정렬 마크 일치(끝까지 → 반대 2회전)</b></div><div><span>뒤 타이로드 + 길이 증가</span><b>토인</b></div><div><span>앞 타이로드 + 길이 증가</span><b>토아웃</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/ps">다음: 타입·점검 보충 →</button>
+</div>
+
+<div class="sec" id="exam-ps">
+<section class="card">
+  <h2>동력 조향 타입 · 감응형 유량제어 <span class="star">핵심</span></h2>
+  <h3>유압식 동력 조향 타입</h3>
+  <ul><li><b>링키지 분리형</b>: 피트먼 암이 제어 밸브 스풀을 움직여요</li><li><b>일체형</b>: 제어 밸브가 웜축에 있어요</li><li><b>랙과 피니언</b>: 로터리 밸브 형식을 주로 써요</li><li><b>링키지 일체형</b>이라는 타입은 없어요 (틀린 보기)</li><li><b>웜과 섹터</b>는 동력 조향 타입이 아니라 기계식 기어 형식이에요</li></ul>
+  <h3>감응형 유량제어</h3>
+  <ul><li><b>주행 속도에 따라 다른 감도</b>로 조향하게 해요</li><li>차속 센서 신호로 동력 실린더 유압을 바꿔요</li><li>저속은 가볍게, 고속은 적당한 저항으로 안정성을 높여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>타입 3가지</span><b>링키지 분리형 · 일체형 · 랙과 피니언</b></div><div><span>없는 타입</span><b>링키지 일체형</b></div><div><span>속도에 따라 감도 변경</span><b>감응형 유량제어</b></div><div><span>감응형 신호</span><b>차속 센서</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>핸들 프리로드 점검 · 모터 <span class="star">핵심</span></h2>
+  <ol class="steps"><li>차를 리프트로 들어 <b>조향 바퀴가 지면에 닿지 않게</b> 해요</li><li>핸들을 끝까지 돌린 뒤 <b>직진 방향으로 정렬</b>해요</li><li>혼 스위치를 탈거해요</li><li>프리로드 측정기를 핸들 고정 너트에 설치해요</li><li>측정기 바늘로 영점을 맞추고 <b>90도 돌려</b> 값을 읽어요</li></ol>
+  <ul><li>MDPS 모터 중 <b>BLDC 모터</b>는 브러시가 없어 내구성이 좋고 정밀 제어가 가능해요 (풀 기준, 교재 밖)</li><li>정지 시 조타력은 MDPS 파워 ON 상태에서 스프링 저울로 점검해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>프리로드 점검 때 바퀴</span><b>지면에 닿지 않게 들어 올림</b></div><div><span>핸들 정렬</span><b>끝까지 돌린 뒤 직진 방향</b></div><div><span>측정기 읽는 법</span><b>90도 돌려서 읽음</b></div><div><span>브러시 없는 모터</span><b>BLDC</b></div></div></div>
+</section>
+</div>
+
+</div>
+
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<script src="lib/edu.js?v=1214d"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+const QLIST=[
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들에서 허브 내부에 장착되어 충돌 시 운전자 상해를 줄이는 것은?", "o": ["에어백", "클록 스프링", "틸트 모터", "경음기 스프링"], "why": "허브에는 경음기 스위치와 에어백이 있어요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들의 구성 요소는?", "o": ["림 · 스포크 · 허브", "기어 · 피니언 · 랙", "웜 · 섹터 · 롤러", "펌프 · 밸브 · 실린더"], "why": "림, 스포크, 허브로 구성돼요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들을 앞뒤로 조절하는 기능은?", "o": ["텔레스코픽", "틸트", "클록", "센터링"], "why": "상하 조절은 틸트예요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들 높이를 상하로 조절하는 기능은?", "o": ["틸트", "텔레스코픽", "캐스터", "킹핀"], "why": "앞뒤 조절은 텔레스코픽이에요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들을 상하로 움직여 높이를 조정하는 기능을 틸트 스티어링이라 한다.", "o": ["O", "X"], "why": "앞뒤는 텔레스코픽이에요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들의 회전력을 조향 기어로 전달하며 충돌 시 꺾이거나 접히는 축은?", "a": ["조향축", "스티어링 샤프트", "스티어링 컬럼"], "why": "운전자 흉부 충격을 완화해요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향축을 설치하는 일반적인 경사 각도는?", "o": ["35~50°", "5~10°", "60~80°", "0°"], "why": "조향하기 쉽도록 경사를 둬요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들과 조향축 사이를 탄성체 이음으로 하는 이유는?", "o": ["노면 충격이 핸들로 전달되지 않도록", "소음을 키우려고", "무게를 늘리려고", "열을 막으려고"], "why": "충격 흡수용이에요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 기어의 역할은?", "o": ["회전 운동을 직선 운동으로 바꾸고 조작력을 증대시킨다", "유압을 만든다", "바퀴를 고정한다", "차속을 감지한다"], "why": "앞바퀴에 힘을 전달해요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "승용차에 많이 쓰는 소형·경량 조향 기어 형식은?", "o": ["랙 앤 피니언", "웜 앤 섹터", "볼 너트", "리커큘레이팅 볼"], "why": "피니언 회전으로 랙이 좌우 직선 운동을 해요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 핸들의 회전 운동을 랙의 직선 운동으로 바꾸는 조향 기어 부품은?", "a": ["피니언", "피니언 기어"], "why": "조향축 하단에 결합돼 있어요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "웜 앤 섹터 조향 기어가 주로 쓰이는 차량은?", "o": ["대형 트럭·버스·건설 장비", "경차", "승용차", "이륜차"], "why": "높은 하중과 큰 조향력이 필요한 차예요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 기어비를 구하는 식은?", "o": ["조향 휠 회전각도 ÷ 피트먼 암 회전각도", "피트먼 암 회전각도 ÷ 조향 휠 회전각도", "휠 직경 ÷ 축거", "차속 ÷ 조향각"], "why": "기어비가 크면 조작력은 작아져요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 기어비가 클 때 나타나는 현상은?", "o": ["조작력은 작아지지만 핸들을 더 많이 돌려야 한다", "조작이 신속하지만 힘이 든다", "핸들이 가볍고 신속하다", "복원이 안 된다"], "why": "기어비가 작으면 신속하지만 큰 힘이 필요해요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 기어비가 15:1일 때 조향 핸들을 90° 돌리면 피트먼 암은 몇 도 도는가?", "o": ["6°", "1350°", "15°", "90°"], "why": "90 ÷ 15 = 6°예요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "앞바퀴의 움직임이 핸들로 전달되는 조향 방식은?", "a": ["가역식", "가역식 조향장치"], "why": "비가역식은 전달되지 않아요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "비가역식 조향장치의 단점은?", "o": ["반대 방향 조작 시 부품이 파손되기 쉽고 복원성을 쓸 수 없다", "노면 충격이 그대로 온다", "핸들이 가볍다", "수명이 길다"], "why": "바퀴 충격은 핸들에 안 와요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향 기어의 조건으로 틀린 것은?", "o": ["주행 중 충격을 전혀 전달하지 않아야 한다", "복원 성능을 방해하지 않아야 한다", "최소 회전 반지름이 작아야 한다", "좌우 조향력 차이가 없어야 한다"], "why": "충격을 적당히 전달해 운전자가 주행 상태를 알 수 있게 해야 해요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "조향장치의 안전 기준 최소 회전반경은?", "o": ["12m 이내", "5m 이내", "20m 이내", "30m 이내"], "why": "최소 회전반경 안전 기준이에요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "자동차 관리 법규상 최소 회전반경 안전 기준은 12m 이내이다.", "o": ["O", "X"], "why": "최소 회전반경 안전 기준이에요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "언더스티어에 대한 설명으로 맞는 것은?", "o": ["핸들을 돌려도 의도보다 덜 돌아 궤적이 밖으로 밀린다", "핸들 각도보다 더 안쪽으로 꺾인다", "바퀴가 잠긴다", "조향이 가벼워진다"], "why": "오버스티어는 반대예요."},
+{"cat": "시험", "g": "기본·조향 기어", "q": "오버스티어는 후륜구동 차에서 빠른 속도로 조향할 때 많이 발생한다.", "o": ["O", "X"], "why": "핸들을 돌린 것보다 더 돌아가는 현상이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "동력 조향장치의 장점으로 보기 어려운 것은?", "o": ["구조가 간단하고 값이 싸다", "작은 조작력", "충격 흡수", "시미 방지"], "why": "구조가 복잡하고 값이 비싼 것이 단점이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "동력 조향장치의 단점은?", "o": ["오일펌프 구동에 엔진 출력이 일부 소비된다", "조향이 무거워진다", "충격을 못 흡수한다", "시미가 생긴다"], "why": "구조 복잡·고가·정비 어려움도 단점이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "유압식 동력 조향장치의 동력부(에너지 발생)는?", "o": ["오일 펌프", "동력 실린더", "컨트롤 밸브", "조향 기어"], "why": "엔진 동력으로 구동돼요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "유압식 동력 조향장치의 오일펌프는 전기 모터로만 구동된다.", "o": ["X", "O"], "why": "엔진 동력으로 구동돼요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "엔진 정지나 유압 계통 고장 시 수동 조향이 가능하도록 하는 장치는?", "a": ["안전 체크 밸브", "안전 체크밸브"], "why": "유압이 없어도 핸들을 돌릴 수 있게 해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "안전 체크 밸브는 오일펌프 고장 시 조향 휠을 전혀 움직이지 못하게 한다.", "o": ["X", "O"], "why": "수동 조향이 되도록 해줘요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "전자제어 동력 조향장치(ECPS)의 목적은?", "o": ["저속은 가볍게, 고속은 무겁게 조향력을 바꾸는 것", "항상 무겁게 하는 것", "연료 절감", "조향각 고정"], "why": "차속에 따라 조향력을 바꿔요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "ECPS에서 속도를 읽는 센서는?", "o": ["차속 센서", "산소 센서", "노크 센서", "수온 센서"], "why": "차속에 따라 솔레노이드 밸브를 제어해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "주행 속도에 따라 다른 감도로 조향하게 하는 감응형 유량제어 방식의 약어(전자제어 동력 조향)는?", "a": ["ECPS", "EPS"], "why": "저속에서 가볍게 고속에서 안정적으로 해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "조향 기어 박스에 실린더 양쪽을 연결하는 통로를 두어 속도가 오르면 밸브 개폐 면적을 키워 압력을 줄이는 방식은?", "o": ["실린더 바이패스 제어 방식", "유량 제어식", "유압 반력 제어 방식", "전동식"], "why": "가격이 비싼 것이 단점이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "속도에 따라 반력 압력을 바꿔 조향력을 제어하며 급조향에도 응답 지연이 없는 방식은?", "o": ["유압 반력 제어 방식", "실린더 바이패스 방식", "유량 제어식", "C-MDPS"], "why": "승용차에 적합해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "ECPS에서 중속 이상 급조향 때 순간적으로 걸리는 현상은?", "o": ["캐치업", "킥백", "시미", "셀프 스티어"], "why": "조향각 센서로 방지해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "조향각 속도를 감지해 급조향 시 순간적 걸림(캐치업)을 막는 센서는?", "a": ["조향각 센서", "조향 각속도 센서"], "why": "ECPS의 입력 센서예요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "ECPS의 페일 세이프가 감지하는 것으로 틀린 것은?", "o": ["타이어 공기압 변동", "배터리 전압 변동", "차속 센서 고장", "솔레노이드 제어 이상"], "why": "배터리 전압·센서·솔레노이드 이상을 감지해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "전동식 동력 조향장치(MDPS)의 장점으로 틀린 것은?", "o": ["복원력이 유압식보다 강하다", "연비가 좋다", "엔진 정지 시에도 조향력을 낼 수 있다", "오일을 쓰지 않아 친환경이다"], "why": "복원력은 유압식보다 약해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "MDPS의 단점은?", "o": ["복원력이 약하고 대형차에 부적합하다", "연비가 나빠진다", "엔진이 꺼지면 작동 안 한다", "오일 누유가 생긴다"], "why": "모터 소음과 설치 자유도도 단점이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "엔진 동력을 직접 쓰지 않고 전기 모터로 조향력을 보조하는 시스템은?", "a": ["MDPS", "전동식 동력 조향장치"], "why": "Motor Driven Power Steering이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "MDPS가 연비에 주는 효과(교재)는?", "o": ["약 5% 저감", "약 50% 저감", "효과 없음", "연비 악화"], "why": "엔진 동력 소비가 적어요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "칼럼 구동식 MDPS(C-MDPS)의 모터 위치는?", "o": ["조향 칼럼 축", "피니언 축", "랙 축", "휠 허브"], "why": "경차·소형차에 써요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "피니언 구동식 MDPS(P-MDPS)의 모터 위치는?", "o": ["피니언 축", "조향 칼럼 축", "랙 축", "타이로드"], "why": "지금은 거의 안 써요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "랙 구동식 MDPS(R-MDPS)의 모터 위치는?", "o": ["랙 축", "조향 칼럼 축", "피니언 축", "피트먼 암"], "why": "조향감이 가장 좋고 고급·중대형에 써요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "랙 구동방식(R-MDPS)은 전동기가 피니언 축에 장착되는 방식이다.", "o": ["X", "O"], "why": "랙 구동식은 랙 축에 장착돼요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "C-MDPS는 전동기가 조향 컬럼 축에 설치되는 방식이다.", "o": ["O", "X"], "why": "경차·소형차용이에요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "R-MDPS ECU가 방수 처리된 이유는?", "o": ["엔진룸에 있어 빗물·습기에 노출되기 때문", "실내에 있기 때문", "전압이 높아서", "소음 때문"], "why": "C-MDPS ECU는 실내에 있어요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "MDPS의 토크 센서에 대한 설명으로 맞는 것은?", "o": ["운전자의 조향 조작력을 검출하는 비접촉형 센서", "차속을 검출한다", "모터 위치를 검출한다", "휠 속도를 검출한다"], "why": "보통 2개(메인·서브)로 서로 검증해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "운전자의 조향 핸들 조작력(회전력)을 검출하는 센서는?", "a": ["토크 센서", "회전력 센서"], "why": "MDPS에서 중요한 센서예요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "전동기의 로터 위치를 검출해 전류 위상을 정하게 하는 센서는?", "a": ["전동기 회전각도 센서", "모터 위치 센서"], "why": "컴퓨터가 위상을 결정해요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "MDPS에서 모터 회전수를 줄여 토크를 키우는 장치는?", "o": ["감속기", "증속기", "릴레이", "클러치 스프링"], "why": "모터 회전력을 증대시켜요."},
+{"cat": "시험", "g": "동력·전자제어", "q": "MDPS 제어기가 고장 시 하는 동작은?", "o": ["수동 조향으로 전환(페일 세이프)", "조향 잠금", "시동 꺼짐", "브레이크 작동"], "why": "안전 기능이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "조향 핸들 유격의 검사 기준은 핸들 지름의 몇 %인가요?", "o": ["12.5%", "1%", "50%", "0.5%"], "why": "예: 360mm × 0.125 = 46.25mm."},
+{"cat": "시험", "g": "점검·고장", "q": "핸들 지름이 400mm일 때 검사 기준(12.5%) 유격의 최대 허용치는 몇 mm인가요?", "a": ["50", "50mm"], "why": "400 × 0.125 = 50이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "핸들 지름 380mm인 차의 유격 허용치는?", "o": ["47.5mm", "38mm", "30mm", "95mm"], "why": "380 × 0.125 = 47.5예요."},
+{"cat": "시험", "g": "점검·고장", "q": "핸들 유격을 조정하는 부품은?", "o": ["요크 플러그", "타이로드", "킹핀", "휠 너트"], "why": "기어 박스의 요크 플러그를 조여 조정해요."},
+{"cat": "시험", "g": "점검·고장", "q": "조향 핸들 유격은 핸들 지름의 12.5% 이내여야 한다.", "o": ["O", "X"], "why": "검사 기준이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "조향 핸들 유격이 과다한 원인으로 맞는 것은?", "o": ["타이로드 엔드 볼 조인트 마모", "타이어 공기압 과다", "V-벨트 장력 증가", "배터리 방전"], "why": "요크 플러그·볼트 풀림도 원인이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "핸들이 무거워지는 원인으로 맞는 것은?", "o": ["오일 부족이나 V-벨트 미끄러짐", "타이어 공기압 과다", "타이로드 엔드 풀림", "휠 너트 과체결"], "why": "유압 부족이 대표 원인이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "핸들이 무거운 원인으로 거리가 먼 것은?", "o": ["조향 기어 유격 과다", "오일 부족", "V-벨트 미끄러짐", "타이어 공기압 부족"], "why": "유격 과다는 헐거운 쪽 문제예요."},
+{"cat": "시험", "g": "점검·고장", "q": "파워 스티어링 오일량 감소는 무엇을 의미하나요?", "o": ["누유 발생", "정상 소모", "오일 증발", "펌프 정상"], "why": "오일이 줄면 누유를 점검해요."},
+{"cat": "시험", "g": "점검·고장", "q": "파워 스티어링 공기 빼기를 해야 하는 오일 수준 차이 기준은?", "o": ["5mm 이상", "1mm 이상", "0.1mm 이상", "50mm 이상"], "why": "엔진 작동 전후 오일 수준 차이예요."},
+{"cat": "시험", "g": "점검·고장", "q": "동력 조향장치에서 오일 수준 차이가 1mm만 있어도 즉시 공기 빼기를 해야 한다.", "o": ["X", "O"], "why": "5mm 이상이면 해요."},
+{"cat": "시험", "g": "점검·고장", "q": "공기 빼기 작업 중 핸들을 좌우로 돌리는 횟수는?", "o": ["5~6회", "1회", "20회", "0회"], "why": "최대로 5~6회 돌려요."},
+{"cat": "시험", "g": "점검·고장", "q": "공기 빼기 중 핸들을 돌릴 때 오일 레벨이 오르내리면?", "o": ["공기 빼기가 부족해 펌프 캐비테이션 위험", "정상", "오일 과다", "배터리 문제"], "why": "다시 공기 빼기를 해요."},
+{"cat": "시험", "g": "점검·고장", "q": "파워 스티어링 펌프 내에 공기가 있어 기포가 생겨 펌프가 손상되는 현상은?", "a": ["캐비테이션", "공동 현상"], "why": "공기 빼기가 부족할 때 생겨요."},
+{"cat": "시험", "g": "점검·고장", "q": "공기 빼기 작업 중 리저버 탱크의 오일은?", "o": ["MAX 선까지 채운다", "MIN으로 둔다", "비워 둔다", "반만 채운다"], "why": "오일이 부족하지 않게 해요."},
+{"cat": "시험", "g": "점검·고장", "q": "요철 노면에서 타이어가 튕겨 핸들이 충격으로 뒤틀리는 현상은?", "a": ["킥백", "kick back"], "why": "복원력·댐핑 제어로 줄여요."},
+{"cat": "시험", "g": "점검·고장", "q": "고속에서 차륜 불균형 등으로 핸들이 좌우로 떨리는 현상은?", "a": ["시미", "shimmy"], "why": "저속 요철에서도 생길 수 있어요."},
+{"cat": "시험", "g": "점검·고장", "q": "킥백과 시미를 줄이는 MDPS 제어는?", "o": ["복원력과 댐핑 제어", "연료 차단", "점화 시기 변경", "배기 제어"], "why": "특히 R-MDPS에서 효과가 커요."},
+{"cat": "시험", "g": "점검·고장", "q": "클록 스프링을 조립할 때 중심 위치를 맞추는 방법은?", "o": ["정렬 마크를 일치시킨다", "그냥 끼운다", "시계 방향으로 5회전", "무조건 중립"], "why": "끝까지 돌린 뒤 반대로 약 2회전해요."},
+{"cat": "시험", "g": "점검·고장", "q": "클록 스프링 중심을 맞출 때 되돌리는 회전 수는?", "o": ["약 2회전", "약 10회전", "반 바퀴", "필요 없음"], "why": "시계 방향 끝까지 후 반대로 약 2회전이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "타이로드가 차축보다 뒤쪽에 있는 차량에서 타이로드 길이를 늘리면?", "o": ["토인이 된다", "토아웃이 된다", "변화 없다", "캠버가 변한다"], "why": "앞쪽에 있으면 토아웃이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "타이로드가 차축보다 앞쪽에 있는 차량에서 타이로드 길이를 늘리면?", "o": ["토아웃이 된다", "토인이 된다", "변화 없다", "캐스터가 변한다"], "why": "뒤쪽에 있으면 토인이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "타이로드가 차축보다 뒤쪽에 설치된 차량에서 길이를 늘리면 토아웃이 된다.", "o": ["X", "O"], "why": "뒤쪽 설치는 길이 증가 시 토인이에요."},
+{"cat": "시험", "g": "점검·고장", "q": "타이로드 엔드를 교환한 뒤 반드시 해야 하는 것은?", "o": ["앞바퀴 정렬(토인·캠버) 점검", "엔진 오일 교환", "브레이크 교환", "배터리 교환"], "why": "정렬이 틀어질 수 있어요."},
+{"cat": "시험", "g": "점검·고장", "q": "전자제어 동력 조향장치에서 스캔 툴로 하는 영점 설정 작업은?", "o": ["조향각 센서(SAS) 영점 설정", "연료 압력 설정", "타이어 공기압 입력", "엔진 오일 초기화"], "why": "교재의 SAS 영점 조정 작업이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "동력 조향장치의 타입으로 맞지 않는 것은?", "o": ["링키지 일체형 타입", "랙과 피니언 타입", "링키지 분리형 타입", "일체형 타입"], "why": "교재의 타입은 링키지 분리형, 일체형, 랙과 피니언이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "동력 조향장치 타입으로 보기 어려운 것은?", "o": ["웜과 섹터 타입", "링키지 분리형 타입", "일체형 타입", "랙과 피니언 타입"], "why": "웜과 섹터는 기계식 기어 형식이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "주행속도에 따라 다른 감도로 조향하게 하는 방식은?", "o": ["감응형 유량제어 방식", "고정 유량 방식", "수동 조향 방식", "감속형 유량제어 방식"], "why": "차속에 따라 유압을 바꿔요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "감응형 유량제어에서 저속 때 핸들은?", "o": ["가볍게 한다", "무겁게 한다", "고정한다", "유압을 끊는다"], "why": "저속은 가볍고 고속은 안정적이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "브러시가 없어 내구성이 좋고 정밀 제어가 가능한 MDPS 모터는?", "o": ["BLDC 모터", "브러시 DC 모터", "유도 모터", "스텝 모터"], "why": "풀 기준 문제예요(교재 밖)."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "조향 핸들 프리로드 점검 방법으로 맞지 않는 것은?", "o": ["핸들을 끝까지 돌린 뒤 한쪽 방향으로 정렬한다", "조향 바퀴가 땅에 닿지 않게 차를 들어 올린다", "혼 스위치를 탈거한다", "측정기를 90도 돌려 읽는다"], "why": "정렬은 직진 방향이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "프리로드를 측정하기 전에 핸들을 끝까지 돌린 뒤 직진 방향으로 정렬한다.", "o": ["O", "X"], "why": "교재 순서예요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "프리로드 측정기 값은 어떻게 읽나요?", "o": ["90도 돌려서 지시 바늘 값을 읽는다", "영점 없이 읽는다", "180도 돌려 읽는다", "핸들을 놓고 읽는다"], "why": "교재 방법이에요."},
+{"cat": "시험", "g": "풀 보충(타입·점검)", "q": "MDPS 정지 시 조타력 점검은 어떤 상태에서 하나요?", "o": ["MDPS 파워 ON 상태", "엔진 OFF 상태", "배터리 분리 상태", "고속 주행 중"], "why": "스프링 저울로 움직이기 시작할 때의 힘을 재요."}
+];
+const QZ=makeQuiz({box:'quiz',key:'str1',list:QLIST});
+const PG=['exam','quizp'],SUB={exam:'base'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
+</script>
+</body>
+</html>

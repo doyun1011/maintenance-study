@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동변속기</title>
+<link rel="stylesheet" href="lib/edu.css?v=1214d">
+<link rel="stylesheet" href="lib/sum.css?v=1214ds2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.chips span{background:#f1f5ff;border:1px solid #cfdcff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--L)}
+.fig.big{max-width:720px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:60px;height:60px;border-radius:12px}.lamp b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.src a{color:var(--L);font-size:14px}
+.vt .ab{display:block;font-weight:400}
+.vt td:first-child{white-space:normal}
+.stp li{margin:6px 0}
+@media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
+</style>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>자동변속기</h1>
+  <p>토크 컨버터 · 유성기어 · 유압·전자제어 · 스톨/타임 래그 테스트 · TCU 학습</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<main>
+<div class="page" id="exam">
+<div class="snav card"><button data-s="base">구성</button><button data-s="tc">토크 컨버터</button><button data-s="pg">유성기어</button><button data-s="ctl">전자제어</button><button data-s="chk">시험·점검</button><button data-s="pool">풀 보충</button></div>
+<div class="sec" id="exam-base">
+<section class="card">
+  <h2>자동변속기 구성</h2>
+  <p class="lead">자동변속기는 크게 <b>3부분</b>이에요.</p>
+  <ul><li><b>동력 전달 기구</b>: 토크 컨버터 · 클러치 · 브레이크류</li><li><b>윤활(유압) 기구</b>: 오일 펌프 · 밸브 보디 · 솔레노이드 밸브</li><li><b>전자제어 기구</b>: 센서 · 액추에이터 · TCU</li></ul>
+  <ul><li>토크 컨버터는 수동변속기의 <b>클러치</b> 역할을 해요</li><li>유성기어 · 다판 클러치 · 밸브 보디 · 센서 · 제어 컴퓨터로 이뤄져요</li><li>TCU = TCM = 변속기 제어 유닛(모듈)이에요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>토크 컨버터의 역할</span><b>수동변속기 클러치 역할 (발진)</b></div><div><span>TCU 뜻</span><b>변속기 제어 유닛</b></div><div><span>유압 기구</span><b>오일 펌프 · 밸브 보디 · 솔레노이드</b></div><div><span>오일 펌프 압력</span><b>약 3~7bar</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>유압 제어 기구</h2>
+  <ul><li><b>오일 펌프</b>: 유압을 만들어요</li><li><b>유압 조절 밸브</b>: 발생 유압을 제어 유압으로 조절해요</li><li><b>컨트롤 밸브</b>: 제어 유압을 받아 유로를 바꿔요</li></ul>
+  <h3>밸브 종류</h3>
+  <ul><li><b>매뉴얼 밸브</b>: 실렉터 레버를 조작하면 P·R·N·D 위치에 맞춰 유압 통로를 바꿔요</li><li><b>시프트 밸브</b>: 솔레노이드 ON-OFF로 각 단의 클러치·브레이크에 유압을 공급·차단해요</li><li><b>압력 제어 밸브</b>: 엔진 가속에 따라 주 작동 압력을 제어해 변속 충격을 줄여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>레버 위치에 따라 유로 전환</span><b>매뉴얼 밸브</b></div><div><span>변속 충격 완화·라인압 조절</span><b>압력 제어 밸브(솔레노이드)</b></div><div><span>클러치·브레이크 유압 공급</span><b>시프트 밸브</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>변속 제어 장치</h2>
+  <ul><li>각종 <b>습식 다판 클러치</b>, 밴드 브레이크, 원웨이 클러치로 구성돼요</li><li><b>클러치</b>는 유성기어의 <b>입력</b>을 제어해요</li><li><b>밴드 브레이크·원웨이 클러치</b>는 유성기어의 한 부분을 <b>고정</b>하거나 회전시켜요</li><li>어디가 입력이고 어디가 고정인지에 따라 변속비가 정해져요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>클러치 역할</span><b>유성기어 입력 제어</b></div><div><span>브레이크·원웨이 클러치 역할</span><b>고정 또는 회전</b></div><div><span>다판 클러치 종류</span><b>습식</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/tc">다음: 토크 컨버터 →</button>
+</div>
+
+<div class="sec" id="exam-tc">
+<section class="card">
+  <h2>토크 컨버터 구성 <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 240" role="img"><style>@keyframes hl5{0%,16.0%{opacity:1}20.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl5 11.0s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 엔진이 펌프를 돌림</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl5 11.0s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 오일이 터빈으로 흐름</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl5 11.0s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 터빈이 입력축을 돌림</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl5 11.0s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 스테이터가 흐름 전환</text><rect x="6" y="189" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="189" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl5 11.0s infinite;animation-delay:8.8s"/><text x="16" y="217" style="font-size:20px">⑤ 펌프로 돌아가 토크 증대</text></svg><p>오일이 돌며 힘을 전달해요</p><small>화면을 누르면 멈춰요</small></div>
+  <div class="def">엔진과 변속기 사이에서 <em>오일</em>로<br>동력을 전달하고 토크를 키워요</div>
+  <ul><li><b>펌프(임펠러)</b>: 엔진과 연결 (구동 플레이트에 체결된 하우징)</li><li><b>터빈(러너)</b>: 변속기 입력축에 스플라인으로 연결</li><li><b>스테이터</b>: 오일의 방향을 바꿔 토크를 키워요</li><li><b>원웨이 클러치</b>: 스테이터를 한쪽으로만 돌게 해요</li><li><b>댐퍼 클러치(록업)</b>: 동력 손실을 막아요</li></ul>
+  <ul><li>3요소 1단 2상형이 대부분이에요</li><li>3요소 = 펌프 · 터빈 · 스테이터</li><li>토크 변환율 <b>2~3 : 1</b>, 전달 효율 약 <b>80%</b></li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>토크 컨버터 3요소</span><b>펌프 · 터빈 · 스테이터</b></div><div><span>토크 변환율</span><b>2~3 : 1</b></div><div><span>전달 효율</span><b>약 80%</b></div><div><span>스테이터를 한쪽으로만 돌게</span><b>원웨이 클러치</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>스테이터와 클러치 포인트</h2>
+  <ul><li>터빈에서 되돌아오는 오일은 펌프를 <b>방해</b>해요</li><li>스테이터가 그 방향을 <b>펌프 회전 방향과 같게</b> 바꿔 토크를 키워요</li></ul>
+  <h3>클러치 포인트</h3>
+  <ul><li>터빈 속도가 올라 오일이 스테이터 <b>뒷면</b>을 밀면 원웨이 클러치가 풀려 스테이터가 돌기 시작해요</li><li>이 시점이 <b>클러치 포인트</b>예요</li><li>이 지점을 지나면 <b>유체 클러치</b>로 작용해요</li><li>토크 증대가 없어져 토크 변환비가 <b>1</b>이 돼요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>스테이터 역할</span><b>오일 방향 전환 → 토크 증대</b></div><div><span>클러치 포인트</span><b>스테이터가 회전을 시작하는 시점</b></div><div><span>클러치 포인트 이후</span><b>유체 클러치 · 변환비 1</b></div><div><span>프리 휠링</span><b>원웨이 클러치 작용</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>댐퍼 클러치 (록업 클러치) <span class="star">핵심</span></h2>
+  <ul><li>컨버터는 오일로 전달해서 펌프·터빈 사이에 <b>미끄럼</b>이 생겨 효율이 떨어져요</li><li>특정 조건에서 펌프와 터빈을 <b>기계적으로 직결</b>해요</li><li>미끄럼으로 인한 동력 손실을 줄여 <b>연비와 정숙성</b>을 좋게 해요</li><li>비틀림 진동을 막으려 <b>약간의 미끄럼</b>을 허용해요</li></ul>
+  <div class="flowc"><span>엔진</span><i>→</i><span>프런트 커버</span><i>→</i><span>댐퍼 클러치</span><i>→</i><span>변속기 입력축</span></div>
+  <ul><li>댐퍼 클러치가 작동하면 <b>토크 증대 작용이 없어져요</b></li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>댐퍼 클러치 목적</span><b>연비 향상 · 미끄럼 손실 방지</b></div><div><span>동력 전달 순서</span><b>엔진 → 프런트 커버 → 댐퍼 클러치 → 입력축</b></div><div><span>작동 중 토크 증대</span><b>없음</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/pg">다음: 유성기어 →</button>
+</div>
+
+<div class="sec" id="exam-pg">
+<section class="card">
+  <h2>유성기어 구성 <span class="star">핵심</span></h2>
+  <ul><li><b>선기어(sun)</b>: 중심</li><li><b>링기어(ring)</b>: 바깥 내접 기어</li><li><b>유성 기어(피니언)</b>: 선기어와 링기어 사이</li><li><b>캐리어</b>: 피니언을 지지해요</li></ul>
+  <ul><li>변속에 관여하는 것은 <b>선기어 · 링기어 · 캐리어</b> 3가지예요</li><li>피니언은 자전·공전하지만 변속에는 관여하지 않아요</li><li>하나를 <b>고정</b>하고 나머지를 입력·출력으로 써요</li><li>5대 기능: 증속 · 감속 · 직결 · 중립 · 역전</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>변속에 관여하는 3요소</span><b>선기어 · 링기어 · 캐리어</b></div><div><span>유성기어 5대 기능</span><b>증속 · 감속 · 직결 · 중립 · 역전</b></div><div><span>유성기어 구성 4가지</span><b>선기어 · 링기어 · 피니언 · 캐리어</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>유성기어 변속비 (선 20 · 링 80) <span class="star">숫자</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 선기어 고정 (공통)</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 링 → 캐리어 : 감속</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 캐리어 → 링 : 증속</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 캐리어 고정 : 후진</text></svg><p>화살표는 입력 → 출력이에요</p><small>화면을 누르면 멈춰요</small></div>
+  <p class="lead">캐리어 잇수 = 선기어 + 링기어 = <b>100</b></p>
+  <ul><li><b>캐리어 입력 → 링기어 출력</b> (선기어 고정): 증속 <b>0.8 : 1</b></li><li><b>캐리어 입력 → 선기어 출력</b> (링기어 고정): 증속 <b>0.2 : 1</b></li><li><b>링기어 입력 → 캐리어 출력</b> (선기어 고정): 감속 <b>1.25 : 1</b></li><li><b>선기어 입력 → 캐리어 출력</b> (링기어 고정): 감속 <b>5 : 1</b></li><li><b>선기어 입력 → 링기어 출력</b> (캐리어 고정): 역회전 감속 <b>4 : 1</b></li><li><b>링기어 입력 → 선기어 출력</b> (캐리어 고정): 역회전 증속 <b>0.25 : 1</b></li></ul>
+  <ul><li>캐리어를 <b>입력</b>하면 항상 <b>증속</b>이에요</li><li>캐리어가 <b>출력</b>이면 <b>감속</b>이에요</li><li>캐리어를 <b>고정</b>하면 항상 <b>역회전</b>이에요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>캐리어 입력</span><b>항상 증속</b></div><div><span>캐리어 출력</span><b>감속</b></div><div><span>캐리어 고정</span><b>항상 역회전</b></div><div><span>캐리어 잇수</span><b>선기어 + 링기어 = 100</b></div><div><span>링 입력·캐리어 출력·선 고정</span><b>1.25 : 1 감속</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/ctl">다음: 전자제어 →</button>
+</div>
+
+<div class="sec" id="exam-ctl">
+<section class="card">
+  <h2>TCU와 입력 신호 <span class="star">핵심</span></h2>
+  <ul><li>TCU는 자동변속기의 <b>두뇌</b>예요</li><li>운전 조건에 맞는 <b>최적 변속단을 판단</b>해요</li><li>판단한 단이 다르면 변속하고 <b>댐퍼 클러치 작동 여부</b>를 정해요</li><li>현재 토크로 <b>최적 라인압</b>을 계산·제어해요</li><li>자동변속기 <b>고장 여부를 진단</b>해요</li></ul>
+  <ul><li>변속 패턴을 정하는 <b>두 가지</b>: <b>차속</b>과 <b>가속 페달(스로틀) 개도</b></li><li>변속 패턴은 TCU의 <b>ROM</b>에 저장돼 있어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>변속 패턴 결정 2요소</span><b>차속 + 가속 페달 개도</b></div><div><span>패턴 저장 위치</span><b>TCU의 ROM</b></div><div><span>TCU가 계산·제어하는 압력</span><b>라인압</b></div><div><span>TCU 약어</span><b>Transmission Control Unit</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>주요 센서</h2>
+  <ul><li><b>유온 센서</b>: <b>NTC</b>(온도 오르면 저항 낮아지는 부특성) 서미스터, 변속·댐퍼 클러치 영역·유압 보정에 사용</li><li><b>입력축 속도 센서(PG-A)</b>: 입력축 회전수</li><li><b>출력축 속도 센서(PG-B)</b>: 출력축 회전수 (피드백·댐퍼·변속·라인압 제어)</li><li><b>인히비터 스위치</b>: P·N에서 시동 신호, R에서 후진등, P·R·N·D 위치 감지</li><li><b>스로틀 포지션 센서(TPS)</b>: 가속 페달을 밟았을 때 열리는 양 감지</li><li><b>솔레노이드 밸브</b>: 클러치·브레이크에 유압 공급·해제</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>유온 센서</span><b>NTC 서미스터(부특성)</b></div><div><span>P·N 위치에서 시동 허용</span><b>인히비터 스위치</b></div><div><span>R에서 후진등</span><b>인히비터 스위치</b></div><div><span>스로틀 열림 감지</span><b>TPS</b></div><div><span>입·출력축 속도</span><b>PG-A · PG-B</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>변속 제어 종류</h2>
+  <ul><li><b>업 시프트</b>: 1→6속으로 올라가는 패턴</li><li><b>다운 시프트</b>: 6→1속으로 내려가는 패턴</li><li><b>킥다운</b>: 가속 페달을 순간적으로 많이 밟아 APS 변화량이 차속 변화보다 클 때 <b>고단 → 저단</b>으로 바뀌어 가속·추월 성능이 좋아져요</li><li><b>리프트 풋업</b>: 차속에 비해 APS가 현저히 작을 때 <b>저단 → 고단</b>으로 올라가는 패턴</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>킥다운</span><b>가속 페달 급가속 → 저단</b></div><div><span>리프트 풋업</span><b>페달에서 발 뗌 → 고단</b></div><div><span>업 시프트</span><b>1속 → 6속</b></div><div><span>다운 시프트</span><b>6속 → 1속</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>TCU 학습 <span class="star">숫자</span></h2>
+  <ul><li><b>정지 학습</b>: 브레이크를 밟고 정지, 스로틀 개도 <b>0%</b>로 N→D, N→R을 <b>5회</b> 반복</li><li><b>주행 학습</b>: D단에서 스로틀을 일정하게 해 1단→최고단, 감속하며 최고단→1단</li></ul>
+  <h3>목적과 시기</h3>
+  <ul><li>변속기 제품 간 <b>편차를 보정</b>해 학습 시간을 줄이고 초기 운전성을 높여요</li><li><b>자동변속기·TCU 교환, 수리</b> 후에 해요</li><li>변속 충격이 있으면 <b>기존 학습값을 소거</b>하고 다시 학습해요</li><li>학습 조건: ATF 온도 <b>40~100℃</b></li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정지 학습 반복</span><b>5회</b></div><div><span>정지 학습 스로틀</span><b>0%</b></div><div><span>학습 시기</span><b>변속기·TCU 교환·수리 후</b></div><div><span>학습 ATF 온도</span><b>40~100℃</b></div><div><span>학습 목적</span><b>변속기 편차 보정</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/chk">다음: 시험·점검 →</button>
+</div>
+
+<div class="sec" id="exam-chk">
+<section class="card">
+  <h2>스톨 테스트 <span class="star">숫자</span></h2>
+  <div class="def">D·R에서 스로틀을 <em>전개</em>해<br>엔진 <em>최대 회전수</em>를 재는 시험</div>
+  <ul><li>토크 컨버터와 클러치·브레이크의 <b>체결 성능</b>을 알아봐요</li></ul>
+  <h3>준비와 주의</h3>
+  <ul><li>ATF <b>50~60℃</b>, 냉각수 <b>90~100℃</b>까지 워밍업</li><li>앞뒤 바퀴에 <b>고임목</b>, 차 앞뒤에 사람이 서지 않아요</li><li>주차 브레이크와 브레이크 페달을 완전히 밟아요</li><li>스로틀 전개는 <b>5초 이상</b> 하지 않아요</li><li>2회 이상은 N 레인지에서 <b>1,000rpm</b>으로 오일을 식힌 뒤 해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>스로틀 전개 시간</span><b>5초 이상 금지</b></div><div><span>연속 시험 전</span><b>N에서 1,000rpm으로 냉각</b></div><div><span>ATF 온도</span><b>50~60℃</b></div><div><span>시험 대상</span><b>D · R 레인지</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>스톨 테스트 결과 판정 <span class="star">핵심</span></h2>
+  <ul><li><b>D·R 모두 낮음</b>: 엔진 출력 부족 · 토크 컨버터 불량</li><li><b>D·R 모두 높음</b>: 낮은 라인압 · 로-리버스 브레이크 슬립</li><li><b>D만 높음</b>: 낮은 라인압 · 리어 클러치 · 원웨이 클러치</li><li><b>R만 높음</b>: 낮은 라인압 · 프런트 클러치 · 로-리버스 브레이크</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>D·R 모두 낮음</span><b>엔진 출력 부족 · 컨버터 불량</b></div><div><span>D·R 모두 높음</span><b>라인압 낮음 · 로-리버스 슬립</b></div><div><span>D만 높음</span><b>리어 클러치 · 원웨이 클러치</b></div><div><span>R만 높음</span><b>프런트 클러치 · 로-리버스 브레이크</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>타임 래그 테스트 <span class="star">숫자</span></h2>
+  <ul><li>레버를 N에서 D(또는 R)로 옮긴 뒤 <b>쇼크를 느낄 때까지</b> 시간을 재요</li><li>유압 전달 계통의 이상을 알아보는 시험이에요</li></ul>
+  <ul><li><b>N → D</b>: 1.2초 이내</li><li><b>N → R</b>: 1.6초 이내</li></ul>
+  <ul><li>시간이 길면 <b>라인압 낮음</b>, 클러치·브레이크 슬립을 의심해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>N → D 기준</span><b>1.2초 이내</b></div><div><span>N → R 기준</span><b>1.6초 이내</b></div><div><span>시간이 길면</span><b>라인압 낮음 · 슬립</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>센서 점검 기준 <span class="star">숫자</span></h2>
+  <h3>속도 센서</h3>
+  <ul><li><b>영구자석(인덕티브)</b>: P-P 전압 <b>0.8V 이상</b>이면 정상</li><li><b>홀 센서</b>: 에어 갭 0.85~1.3mm, 출력 최대 4.8~5.2V · 최소 0.8V 이하, 전원선 약 12V · 신호선 약 5V</li></ul>
+  <h3>솔레노이드 밸브</h3>
+  <ul><li>LR·2ND·UD·OD·TCC 코일 저항 <b>3.0±0.5Ω</b></li><li>VFS 솔레노이드 <b>4.35±0.5Ω</b></li><li>TCU 접지 저항 <b>약 1Ω 이하</b></li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>인덕티브 센서 정상 P-P</span><b>0.8V 이상</b></div><div><span>LR·UD·OD·TCC 저항</span><b>3.0±0.5Ω</b></div><div><span>VFS 저항</span><b>4.35±0.5Ω</b></div><div><span>TCU 접지 저항</span><b>약 1Ω 이하</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>오일 점검·교환 <span class="star">숫자</span></h2>
+  <ul><li>오일 점검은 ATF 온도 <b>약 50~60℃</b>에서 해요</li><li>레버를 P→R→N→D→N→R→P로 <b>각 2초 이상</b> 두며 2회 이동해요</li><li>레벨 플러그 개스킷은 <b>신품</b>으로 교체해요</li><li>오버플로 점검: 2분간 배출량이 900cc 초과면 <b>과다</b>, 배출이 없으면 <b>부족</b></li><li>가혹 조건·사업용은 <b>10만 km</b>마다 교환해요</li></ul>
+  <h3>가혹 조건</h3>
+  <ul><li>요철·모래·자갈·눈길·비포장·산길</li><li>단거리 반복 주행</li><li>30℃ 이상 혼잡 시가지 50% 이상</li><li>경찰차·택시·상용차·견인차</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>오일 점검 온도</span><b>약 50~60℃</b></div><div><span>가혹 조건 교환 주기</span><b>10만 km</b></div><div><span>오일 과다</span><b>2분 배출 900cc 초과</b></div><div><span>레벨 플러그 개스킷</span><b>신품 교체</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>고장 코드 소거</h2>
+  <ul><li><b>자연 소거</b>: 정상 작동 횟수가 <b>200회</b>에 이르면 지워져요</li><li><b>강제 소거</b>: 진단 장비로 지우거나 배터리 단자·백업 퓨즈를 <b>15초 이상</b> 탈거해요</li><li>소거 전에 고장 코드를 <b>먼저 읽어 기록</b>해요</li><li>수리 후 코드를 지우고 <b>자기진단을 다시</b> 해서 정상인지 확인해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>자연 소거 횟수</span><b>200회</b></div><div><span>강제 소거 탈거 시간</span><b>15초 이상</b></div><div><span>소거 순서</span><b>읽기 → 수리 → 소거 → 재진단</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/pool">다음: 풀 보충 →</button>
+</div>
+
+<div class="sec" id="exam-pool">
+<section class="card">
+  <h2>증속 · 센서 · 솔레노이드 보충 <span class="star">핵심</span></h2>
+  <ul><li><b>증속(오버드라이브)</b>: 입력 <b>캐리어</b> · 출력 <b>링기어</b> · 고정 <b>선기어</b></li><li><b>차속 센서(VSS)</b>는 홀 센서 방식을 써요</li><li>입력축 속도센서 형식은 <b>액티브(홀) · 인덕티브</b>이고 <b>네거티브 타입</b>은 틀린 보기예요</li><li><b>댐퍼 클러치</b>는 스로틀(TPS) 개도와 차속에 따라 작동·비작동을 정해요</li><li>변속 패턴은 <b>스로틀 개도와 차속</b> 두 신호로 정해요</li><li>솔레노이드 점검 항목에 <b>퍼지 컨트롤 솔레노이드</b>는 없어요 (증발가스용)</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>증속 조건</span><b>캐리어 입력 · 링기어 출력 · 선기어 고정</b></div><div><span>차속 센서</span><b>홀 센서 방식</b></div><div><span>속도센서 형식 아닌 것</span><b>네거티브 타입</b></div><div><span>변속 패턴 신호</span><b>스로틀 개도 + 차속</b></div></div></div>
+</section>
+</div>
+
+</div>
+
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<script src="lib/edu.js?v=1214d"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+const QLIST=[
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "자동변속기의 구성으로 맞는 것은?", "o": ["동력 전달 기구 · 윤활 기구 · 전자제어 기구", "엔진 · 점화 · 연료", "클러치 · 변속기 · 추진축", "브레이크 · 조향 · 현가"], "why": "크게 이 3부분이에요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "수동변속기의 클러치와 같은 역할을 하는 자동변속기 부품은?", "o": ["토크 컨버터", "유성기어", "밸브 보디", "TCU"], "why": "토크 컨버터가 발진 역할을 해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "변속기 제어 유닛의 약어를 쓰세요. (TCM과 같은 말)", "a": ["TCU", "TCM"], "why": "Transmission Control Unit이에요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터의 3요소는?", "o": ["펌프 · 터빈 · 스테이터", "펌프 · 기어 · 캐리어", "터빈 · 링기어 · 선기어", "스테이터 · 밸브 · 클러치"], "why": "3요소 1단 2상형이 대부분이에요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터에서 엔진과 연결되어 회전하는 것은?", "o": ["펌프(임펠러)", "터빈", "스테이터", "원웨이 클러치"], "why": "펌프는 구동 플레이트에 체결된 하우징에 붙어 있어요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터에서 변속기 입력축과 연결된 것은?", "o": ["터빈", "펌프", "스테이터", "댐퍼"], "why": "터빈은 입력축 스플라인에 결합돼요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "스테이터의 역할로 맞는 것은?", "o": ["오일의 방향을 바꿔 토크를 증대시킨다", "엔진을 직접 구동한다", "유압을 만든다", "변속 단을 정한다"], "why": "터빈에서 돌아오는 오일을 펌프 회전 방향과 일치시켜요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "터빈에서 되돌아오는 오일 방향을 펌프 방향으로 바꿔 토크를 증대시키는 부품은?", "a": ["스테이터", "stator"], "why": "오일 환류 에너지를 이용해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "스테이터를 한쪽 방향으로만 회전하게 하는 장치는?", "o": ["원웨이 클러치", "댐퍼 클러치", "솔레노이드", "매뉴얼 밸브"], "why": "프리 휠링 또는 일방향 클러치라고도 해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터의 토크 변환율은 대략?", "o": ["2~3 : 1", "10 : 1", "0.5 : 1", "1 : 1 고정"], "why": "일반적인 토크 변환율이에요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터의 전달 효율은 대략?", "o": ["약 80%", "약 100%", "약 30%", "약 50%"], "why": "오일을 매개로 하므로 미끄럼 손실이 있어요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "스테이터가 회전하기 시작하는 시점을 무엇이라 하나요?", "a": ["클러치 포인트", "클러치포인트"], "why": "이후 유체 클러치로 작용해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "클러치 포인트를 지나면 토크 컨버터는?", "o": ["유체 클러치로 작용하고 변환비는 1이 된다", "토크가 3배가 된다", "동력이 끊긴다", "스테이터가 고정된다"], "why": "토크 증대가 없어져요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터 오일 순환을 시작시키는 것은?", "o": ["펌프 회전", "터빈 회전", "스테이터 회전", "댐퍼 클러치"], "why": "펌프 날개 사이의 오일이 원심력으로 튀어 나가요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "댐퍼 클러치의 목적은?", "o": ["미끄럼 손실을 줄여 연비와 정숙성을 높인다", "토크를 키운다", "오일을 냉각한다", "변속을 부드럽게 한다"], "why": "펌프와 터빈을 기계적으로 직결해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터에서 펌프와 터빈을 기계적으로 직접 결합하는 클러치는?", "a": ["댐퍼 클러치", "록업 클러치", "직결 클러치"], "why": "연비를 높여요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "댐퍼 클러치 작동 시 동력 전달 순서는?", "o": ["엔진 → 프런트 커버 → 댐퍼 클러치 → 입력축", "엔진 → 펌프 → 터빈 → 입력축", "엔진 → 스테이터 → 입력축", "엔진 → 유성기어 → 입력축"], "why": "펌프·터빈을 거치지 않고 직결돼요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "댐퍼 클러치가 작동하는 동안에도 토크 증대 작용은 계속된다.", "o": ["X", "O"], "why": "직결 상태에서는 토크 증대 작용이 없어져요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "댐퍼 클러치는 비틀림 진동을 막기 위해 약간의 미끄럼을 허용한다.", "o": ["O", "X"], "why": "대부분의 차량이 그래요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터는 펌프와 터빈 사이에 항상 오일 미끄럼이 있어 효율이 떨어진다.", "o": ["O", "X"], "why": "그래서 댐퍼 클러치를 설치해요."},
+{"cat": "시험", "g": "유성기어", "q": "유성기어 장치의 구성 요소가 아닌 것은?", "o": ["릴리스 베어링", "선기어", "링기어", "캐리어"], "why": "유성기어는 선기어·링기어·피니언·캐리어예요."},
+{"cat": "시험", "g": "유성기어", "q": "유성기어에서 실제 변속에 관여하는 3요소는?", "o": ["선기어 · 링기어 · 캐리어", "선기어 · 피니언 · 링기어", "캐리어 · 피니언 · 터빈", "링기어 · 터빈 · 펌프"], "why": "피니언은 자전·공전만 해요."},
+{"cat": "시험", "g": "유성기어", "q": "유성기어 장치의 5대 기능이 아닌 것은?", "o": ["예열", "증속", "감속", "역전"], "why": "증속·감속·직결·중립·역전이에요."},
+{"cat": "시험", "g": "유성기어", "q": "캐리어를 입력으로 하고 링기어 출력, 선기어 고정이면?", "o": ["증속", "감속", "역회전", "변화 없음"], "why": "캐리어 입력은 항상 증속이에요."},
+{"cat": "시험", "g": "유성기어", "q": "캐리어를 출력으로 하고 링기어 입력, 선기어 고정이면?", "o": ["감속", "증속", "역회전", "직결"], "why": "캐리어 출력은 감속이에요."},
+{"cat": "시험", "g": "유성기어", "q": "캐리어를 고정하면?", "o": ["항상 역회전", "항상 증속", "항상 감속", "직결"], "why": "입력과 출력의 회전 방향이 반대가 돼요."},
+{"cat": "시험", "g": "유성기어", "q": "유성기어장치에서 캐리어를 고정하면 항상 증속이 발생한다.", "o": ["X", "O"], "why": "캐리어 고정은 항상 역회전이에요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 잇수 20, 링기어 잇수 80일 때 캐리어 잇수는?", "o": ["100", "60", "20", "80"], "why": "캐리어 잇수는 선기어 + 링기어예요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 캐리어 입력·링기어 출력·선기어 고정의 변속비는?", "o": ["0.8 : 1 (증속)", "1.25 : 1 (감속)", "5 : 1 (감속)", "4 : 1 (역회전)"], "why": "100 대 80 비교로 0.8:1이에요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 링기어 입력·캐리어 출력·선기어 고정의 변속비는?", "o": ["1.25 : 1 (감속)", "0.8 : 1 (증속)", "5 : 1 (감속)", "0.25 : 1"], "why": "80 대 100 비교예요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 선기어 입력·캐리어 출력·링기어 고정의 변속비는?", "o": ["5 : 1 (감속)", "1.25 : 1", "4 : 1", "0.2 : 1"], "why": "캐리어 출력이라 감속이에요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 캐리어 입력·선기어 출력·링기어 고정의 변속비는?", "o": ["0.2 : 1 (증속)", "0.8 : 1", "4 : 1", "5 : 1"], "why": "캐리어 입력이라 증속이에요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 캐리어 고정·선기어 입력·링기어 출력의 변속비는?", "o": ["4 : 1 (역회전 감속)", "0.25 : 1", "5 : 1", "1.25 : 1"], "why": "80 대 20이에요."},
+{"cat": "시험", "g": "유성기어", "q": "선기어 20·링기어 80, 캐리어 고정·링기어 입력·선기어 출력의 변속비는?", "o": ["0.25 : 1 (역회전 증속)", "4 : 1", "5 : 1", "0.8 : 1"], "why": "20 대 80이에요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 유압 제어 기구의 구성은?", "o": ["오일 펌프 · 유압 조절 밸브 · 컨트롤 밸브", "오일 펌프 · 점화 코일 · 인젝터", "배터리 · 모터 · 인버터", "클러치 · 브레이크 · 디스크"], "why": "발생 유압을 제어 유압으로 조절해 유로를 바꿔요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "오일 펌프가 만드는 유압의 범위(교재)는?", "o": ["약 3~7bar", "약 30~70bar", "약 0.3~0.7bar", "약 300bar"], "why": "오일 펌프 압력이에요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "실렉터 레버 조작에 따라 유압 통로를 전환하는 밸브는?", "a": ["매뉴얼 밸브", "수동 밸브"], "why": "밸브 피스톤 위치가 바뀌어요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "솔레노이드 ON-OFF로 각 단의 클러치·브레이크에 유압을 공급·차단하는 밸브는?", "o": ["시프트 밸브", "매뉴얼 밸브", "체크 밸브", "안전 밸브"], "why": "유압식 시프트 밸브예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "엔진 가속에 따라 주 작동 압력을 제어하고 변속 충격을 줄이는 밸브는?", "a": ["압력 제어 밸브", "압력 컨트롤 솔레노이드 밸브"], "why": "승차감 향상에 쓰여요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "클러치와 밴드 브레이크·원웨이 클러치의 역할 차이는?", "o": ["클러치는 입력 제어, 브레이크류는 고정", "클러치는 고정, 브레이크는 입력", "둘 다 고정", "둘 다 입력"], "why": "입력과 고정 조합으로 변속비가 정해져요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 변속 패턴을 정하는 가장 중요한 두 가지는?", "o": ["차속과 가속 페달 개도", "엔진 오일과 냉각수", "배터리와 점화", "타이어와 브레이크"], "why": "이 신호를 TCU ROM의 패턴과 비교해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU의 주요 기능이 아닌 것은?", "o": ["연료 분사량 계산", "최적 변속단 판단", "댐퍼 클러치 작동 판단", "자동변속기 고장 진단"], "why": "연료 분사는 엔진 ECU 일이에요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 오일 온도 센서의 특성은?", "o": ["NTC(온도가 오르면 저항이 낮아짐)", "PTC", "저항 일정", "전압 발생형"], "why": "부특성 서미스터예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "온도가 올라갈수록 저항이 낮아지는 부특성 서미스터를 쓰는 센서는?", "a": ["유온 센서", "오일 온도 센서"], "why": "ATF 온도를 감지해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "인히비터 스위치의 기능으로 맞는 것은?", "o": ["P·N에서 시동 허용, R에서 후진등 점등", "엔진 회전수 감지", "오일 압력 측정", "스로틀 개도 감지"], "why": "위치(P·R·N·D)도 감지해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "셀렉터 레버를 P 또는 N 위치에 두어야 시동이 걸리게 하는 스위치는?", "a": ["인히비터 스위치", "인히비터"], "why": "위치 정보를 TCU에 보내요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "인히비터 스위치 4단자의 입력 전원은?", "o": ["12V", "5V", "24V", "0V"], "why": "신호 조합형 출력이에요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "스로틀 포지션 센서(TPS)가 감지하는 것은?", "o": ["가속 페달을 밟았을 때 스로틀이 열리는 양", "엔진 회전수", "차속", "오일 온도"], "why": "변속단 제어에 써요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "출력축 속도 센서가 변속기에서 감지하는 것은?", "o": ["출력축 회전수", "엔진 회전수", "입력축 회전수", "오일 온도"], "why": "피드백·댐퍼·라인압 제어에 써요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "킥다운이란?", "o": ["가속 페달을 급히 밟아 고단에서 저단으로 변속하는 것", "저단에서 고단으로 변속하는 것", "변속을 고정하는 것", "시동을 끄는 것"], "why": "가속·추월 성능이 좋아져요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "가속 페달을 순간적으로 많이 밟아 변속단이 고단에서 저단으로 바뀌는 제어는?", "a": ["킥다운", "kick down"], "why": "APS 변화량이 차속 변화보다 클 때예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "주행 중 차속에 비해 APS가 현저히 작을 때 저단에서 고단으로 변속하는 패턴은?", "a": ["리프트 풋업", "리프트 풋 업"], "why": "페달에서 발을 뗐을 때예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "업 시프트란?", "o": ["1속에서 6속으로 변속단이 올라가는 것", "6속에서 1속으로 내려가는 것", "고장 상태", "유압이 오르는 것"], "why": "반대는 다운 시프트예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 6속에서 4속에서 5속으로 변속되는 것은 다운 시프트이다.", "o": ["X", "O"], "why": "4→5는 단이 올라가므로 업 시프트예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "킥다운이 발생하면 일시적으로 구동력이 줄어든다.", "o": ["X", "O"], "why": "저단으로 내려가 구동력이 커져요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU 정지 학습에서 스로틀 개도는?", "o": ["0%", "50%", "100%", "일정하게 유지"], "why": "가속 페달을 조작하지 않아요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU 정지 학습에서 N→D, N→R 조작 반복 횟수는?", "o": ["5회", "2회", "10회", "1회"], "why": "브레이크를 밟은 채 반복해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU 학습이 필요한 시기로 틀린 것은?", "o": ["엔진 오일 교환 후", "자동변속기 교환 후", "TCU 교환 후", "변속 충격 발생 후"], "why": "변속기·TCU 교환·수리 때 해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU 학습의 목적은?", "o": ["변속기 제품 간 편차 보정과 초기 운전성 향상", "연비를 줄이는 것", "오일을 냉각하는 것", "엔진 출력 증가"], "why": "학습 시간도 줄여요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU 학습 시 ATF 온도 조건은?", "o": ["40~100℃", "0~20℃", "120~150℃", "상관없음"], "why": "이 범위에서 학습해요."},
+{"cat": "시험", "g": "시험·점검", "q": "D·R 레인지에서 스로틀을 전개해 엔진 최대 회전수를 재는 시험은?", "a": ["스톨 테스트", "스톨테스트"], "why": "토크 컨버터와 클러치·브레이크 체결 성능을 알아봐요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트의 목적은?", "o": ["토크 컨버터 작동과 클러치·브레이크 체결 성능 확인", "배출가스 측정", "연비 측정", "타이어 마모 점검"], "why": "D·R에서 최고 회전수를 봐요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트에서 스로틀 전개 시간 제한은?", "o": ["5초 이내", "30초 이내", "1분 이내", "제한 없음"], "why": "5초 이상 연속하면 클러치가 과열돼요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트 주의사항으로 틀린 것은?", "o": ["한 번에 30초 이상 연속 시험한다", "바퀴에 고임목을 설치한다", "차 앞뒤에 사람이 서지 않는다", "ATF를 워밍업한다"], "why": "5초 이상 연속하면 안 돼요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트를 2회 이상 할 때는?", "o": ["N에서 1,000rpm으로 오일을 식힌 뒤 한다", "바로 이어서 한다", "시동을 끄고 한다", "P에서 가속한다"], "why": "냉각 없이 하면 클러치 열화 위험이 있어요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트 시 ATF 온도는?", "o": ["50~60℃", "20~30℃", "100~120℃", "0℃"], "why": "엔진 냉각수는 90~100℃예요."},
+{"cat": "시험", "g": "시험·점검", "q": "D·R 레인지 모두 스톨 회전수가 낮을 때 원인은?", "o": ["엔진 출력 부족 또는 토크 컨버터 불량", "라인압 낮음", "리어 클러치", "프런트 클러치"], "why": "둘 다 낮으면 컨버터·엔진 쪽이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "D·R 레인지 모두 스톨 회전수가 높을 때 원인은?", "o": ["낮은 라인압 또는 로-리버스 브레이크 슬립", "엔진 출력 부족", "컨버터 불량", "센서 불량"], "why": "유압·브레이크 슬립이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "D 레인지에서만 스톨 회전수가 높을 때 원인은?", "o": ["리어 클러치 또는 원웨이 클러치 이상", "프런트 클러치", "로-리버스 브레이크", "컨버터"], "why": "D에서만 작동하는 요소예요."},
+{"cat": "시험", "g": "시험·점검", "q": "R 레인지에서만 스톨 회전수가 높을 때 원인은?", "o": ["프런트 클러치 또는 로-리버스 브레이크 이상", "리어 클러치", "원웨이 클러치", "엔진 출력"], "why": "R에서만 쓰는 요소예요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트에서 R 레인지에서만 높게 나올 때 의심되는 클러치 두 가지 중 하나는?", "a": ["프런트 클러치", "로-리버스 브레이크"], "why": "둘 다 정답이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "N에서 D로 변환할 때 쇼크를 느낄 때까지의 시간을 재는 시험은?", "a": ["타임 래그 테스트", "타임래그 테스트"], "why": "유압 전달 이상을 봐요."},
+{"cat": "시험", "g": "시험·점검", "q": "타임 래그 테스트의 N→D 기준 시간은?", "o": ["1.2초 이내", "1.6초 이내", "3초 이내", "0.1초 이내"], "why": "N→R은 1.6초 이내예요."},
+{"cat": "시험", "g": "시험·점검", "q": "타임 래그 테스트의 N→R 기준 시간은?", "o": ["1.6초 이내", "1.2초 이내", "3초 이내", "0.5초 이내"], "why": "N→D보다 약간 길어요."},
+{"cat": "시험", "g": "시험·점검", "q": "타임 래그 시간이 기준보다 길 때 원인은?", "o": ["라인압 낮음 · 클러치 슬립", "연료 부족", "타이어 마모", "배터리 방전"], "why": "유압 전달 이상이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "영구자석(인덕티브) 속도 센서의 정상 P-P 전압은?", "o": ["0.8V 이상", "0.1V 이하", "12V 이상", "0V"], "why": "규정 이상이면 정상이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "홀 타입 속도 센서의 신호선 전압 규정값은 약?", "o": ["5V", "12V", "24V", "0V"], "why": "전원선은 약 12V예요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 솔레노이드 밸브(LR·2ND·UD·OD·TCC)의 코일 저항은?", "o": ["3.0±0.5Ω", "4.35±0.5Ω", "100Ω", "1kΩ"], "why": "VFS 솔레노이드는 4.35±0.5Ω예요."},
+{"cat": "시험", "g": "시험·점검", "q": "VFS 솔레노이드의 코일 저항은?", "o": ["4.35±0.5Ω", "3.0±0.5Ω", "50Ω", "1MΩ"], "why": "다른 솔레노이드와 값이 달라요."},
+{"cat": "시험", "g": "시험·점검", "q": "TCU 접지 회로 저항 기준은?", "o": ["약 1Ω 이하", "약 100Ω", "약 1kΩ", "약 1MΩ"], "why": "하니스 커넥터 뒤편을 점검 포인트로 해요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일 점검 시 ATF 온도는?", "o": ["약 50~60℃", "약 20℃", "약 100℃", "약 -10℃"], "why": "진단기로 온도를 확인해요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일 점검 시 레버를 움직이는 방법은?", "o": ["P→R→N→D→N→R→P, 각 2초 이상 2회", "D에 고정", "N에서 시동 끔", "R에서 가속"], "why": "각 단에서 2초 이상 유지해요."},
+{"cat": "시험", "g": "시험·점검", "q": "오일 레벨을 오버플로로 볼 때 2분간 배출량이 몇 cc 초과면 과다인가요?", "o": ["900cc", "100cc", "50cc", "3000cc"], "why": "50~60℃에서 점검해요."},
+{"cat": "시험", "g": "시험·점검", "q": "오일 레벨 플러그를 탈거 후 재체결할 때 개스킷은?", "o": ["신품으로 교체한다", "재사용한다", "없이 체결한다", "실리콘으로 대체한다"], "why": "교재의 안전 유의 사항이에요."},
+{"cat": "시험", "g": "시험·점검", "q": "가혹 조건·사업용 차량의 ATF 교환 주기는?", "o": ["10만 km", "1만 km", "50만 km", "교환 안 함"], "why": "제조사마다 일부 달라요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일의 가혹 조건에 해당하지 않는 것은?", "o": ["장거리 고속도로 주행 위주", "요철 길", "단거리 반복 주행", "택시 운행"], "why": "단거리 반복·험한 길·상용차가 해당돼요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 고장 코드의 자연 소거 기준 횟수는?", "o": ["정상 작동 200회", "10회", "50회", "1000회"], "why": "코드가 기억된 뒤 정상 작동 횟수예요."},
+{"cat": "시험", "g": "시험·점검", "q": "배터리 단자나 백업 퓨즈로 고장 코드를 강제 소거할 때 탈거 시간은?", "o": ["15초 이상", "1초", "3초", "5초"], "why": "IG ON·시동 OFF·정차 상태에서 해요."},
+{"cat": "시험", "g": "시험·점검", "q": "고장 코드를 읽기 전에 해서는 안 되는 것은?", "o": ["배터리를 분리하는 것", "진단기를 연결하는 것", "키를 ON 하는 것", "정비지침서를 확인하는 것"], "why": "코드가 지워지는 차가 있어요."},
+{"cat": "시험", "g": "시험·점검", "q": "자기진단 후 수리가 끝나면?", "o": ["코드를 지우고 자기진단을 다시 해서 정상 확인", "바로 인도", "배터리를 교체", "오일을 전량 교환"], "why": "교재의 절차예요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "유성기어의 증속 작용이 바르게 된 것은?", "o": ["입력 캐리어, 출력 링기어, 고정 선기어", "입력 선기어, 출력 링기어, 고정 캐리어", "입력 캐리어, 출력 선기어, 고정 링기어", "입력 링기어, 출력 캐리어, 고정 선기어"], "why": "캐리어로 넣고 링기어로 빼요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "변속기에 장착되어 차속을 감지하며 홀 센서 방식을 쓰는 센서는?", "o": ["차속 센서(VSS)", "산소 센서", "MAP 센서", "노크 센서"], "why": "VSS예요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "자동변속기 입력축 속도센서 형식으로 옳지 않은 것은?", "o": ["네거티브 타입", "액티브 센서 타입", "홀 센서 타입", "인덕티브 센서 타입"], "why": "네거티브는 없어요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "댐퍼 클러치 작동에 대한 설명으로 옳은 것은?", "o": ["TPS 개도와 차속에 따라 작동과 비작동을 정한다", "급가속 때 작동을 유지한다", "정차 중에도 항상 작동한다", "오일 온도와 무관하게 항상 작동한다"], "why": "엔진과 변속기를 직결하는 장치예요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "변속 패턴을 결정하는 핵심 두 신호는?", "o": ["스로틀 개도와 차속", "배터리 전압과 연료 잔량", "냉각수 온도와 흡기 온도", "산소 센서와 노크 센서"], "why": "TPS와 VSS예요."},
+{"cat": "시험", "g": "풀 보충(증속·센서)", "q": "자동변속기 솔레노이드 점검 항목으로 옳지 않은 것은?", "o": ["퍼지 컨트롤 솔레노이드", "언더드라이브 솔레노이드", "댐퍼 클러치 솔레노이드", "오버 드라이브 솔레노이드"], "why": "퍼지는 증발가스용이에요."}
+];
+const QZ=makeQuiz({box:'quiz',key:'at1',list:QLIST});
+const PG=['exam','quizp'],SUB={exam:'base'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
+</script>
+</body>
+</html>

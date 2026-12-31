@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배출가스 제어장치</title>
+<link rel="stylesheet" href="lib/edu.css?v=1214d">
+<link rel="stylesheet" href="lib/sum.css?v=1214ds2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.chips span{background:#f1f5ff;border:1px solid #cfdcff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--L)}
+.fig.big{max-width:720px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:60px;height:60px;border-radius:12px}.lamp b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.src a{color:var(--L);font-size:14px}
+.vt .ab{display:block;font-weight:400}
+.vt td:first-child{white-space:normal}
+.stp li{margin:6px 0}
+@media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
+</style>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>배출가스 제어장치</h1>
+  <p>유해가스 · 삼원촉매 · EGR · 증발가스 · DPF · SCR · 검사</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<main>
+<div class="page" id="exam">
+<div class="snav card"><button data-s="gas">유해가스</button><button data-s="benz">가솔린 장치</button><button data-s="dsl">디젤 후처리</button><button data-s="insp">검사</button><button data-s="diag">진단·수리</button><button data-s="pool">풀 보충</button></div>
+<div class="sec" id="exam-gas">
+<section class="card">
+  <h2>배출가스는 어디서 나와요? <span class="star">핵심</span></h2>
+  <p class="lead">유해가스는 <b>세 길</b>로 나와요.</p>
+  <ol class="steps"><li><b>배기가스</b>: 배기관으로 나오는 가스</li><li><b>블로바이가스</b>: 실린더 틈으로 크랭크실에 새는 가스</li><li><b>연료 증발가스</b>: 연료 계통에서 증발하는 가스</li></ol>
+  <h3>탄화수소(HC)는 이렇게 나와요</h3>
+  <ul><li>배기가스에서 약 <b>60%</b></li><li>블로바이가스에서 <b>25%</b></li><li>연료 증발가스에서 약 <b>15%</b></li></ul>
+  <p class="cond">일산화탄소(CO)는 전부 배기가스로만 나와요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>배출가스의 3경로</span><b>배기가스 · 블로바이가스 · 연료 증발가스</b></div><div><span>HC가 가장 많이 나오는 곳</span><b>배기가스 (약 60%)</b></div><div><span>CO가 나오는 곳</span><b>배기가스 전부</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>유해가스 5가지, 이렇게 외워요 <span class="star">자주</span></h2>
+  <h3>일산화탄소 CO</h3>
+  <ul><li>연료가 <b>불완전 연소</b>하면 나와요</li><li><b>무색·무취</b>의 독성 가스예요</li><li>혈액의 산소 운반을 막아요</li><li>심하면 질식, 중추신경 마비예요</li></ul>
+  <h3>탄화수소 HC</h3>
+  <ul><li>타지 않은 연료가 나와요</li><li>극단적으로 농후하거나 희박해도 나와요</li><li>발암 물질이고 <b>오존</b>을 만들어요</li></ul>
+  <h3>질소산화물 NOx</h3>
+  <ul><li><b>고온 연소</b>에서 생겨요</li><li>공기와 연료가 약간 <b>희박</b>할 때 가장 많아요</li><li>호흡기를 해치고 <b>광화학 스모그</b>를 만들어요</li><li>디젤에서 특히 많아요</li></ul>
+  <h3>입자상 물질 PM</h3>
+  <ul><li>디젤의 <b>불완전 연소</b> 매연(수트)이에요</li><li>초미세먼지가 폐 깊이 들어가요</li></ul>
+  <h3>황산화물 SOx</h3>
+  <ul><li>경유 속 <b>황</b>이 타서 생겨요</li><li>물과 만나 황산이 돼서 <b>산성비</b>가 돼요</li><li>지금은 초저유황 경유(ULSD)라 많이 줄었어요</li></ul>
+  <p class="cond">이산화탄소(CO₂)는 완전 연소의 결과예요. 인체에는 무해하고 지구온난화의 원인이에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>불완전 연소로 나오는 독성 가스</span><b>CO (일산화탄소)</b></div><div><span>고온 연소로 생기는 가스</span><b>NOx (질소산화물)</b></div><div><span>디젤 매연</span><b>PM (입자상 물질)</b></div><div><span>산성비 원인</span><b>NOx + SOx</b></div><div><span>지구온난화 원인</span><b>CO₂</b></div><div><span>광화학 스모그 원인</span><b>HC + NOx</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>공연비에 따라 가스가 달라져요</h2>
+  <ul><li><b>CO</b>: 농후할수록 늘고, 희박하면 <b>급감</b>해요</li><li><b>HC</b>: 농후할 때와 아주 희박할 때 늘어요</li><li><b>NOx</b>: 이론 공연비보다 <b>약간 희박</b>할 때 가장 많아요</li></ul>
+  <div class="def">이론 공연비 <em>14.7 : 1</em> (λ = 1) 근처에서<br>삼원촉매가 가장 잘 일해요</div>
+  <h3>가솔린과 디젤은 이렇게 달라요</h3>
+  <ul><li>가솔린: <b>CO · HC</b> 비중이 커요</li><li>디젤: <b>NOx · PM</b>이 많아요</li><li>디젤은 CO·HC는 상대적으로 적어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>NOx가 가장 많이 나오는 혼합비</span><b>이론보다 약간 희박</b></div><div><span>CO가 급감하는 영역</span><b>희박 영역</b></div><div><span>가솔린에서 비중이 큰 가스</span><b>CO · HC</b></div><div><span>디젤에서 많은 가스</span><b>NOx · PM</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>규제와 배출 규정</h2>
+  <ul><li><b>EURO</b> 규제: 유럽 기준이고 EURO 1~6으로 강해져요</li><li><b>EURO 3</b>: OBD 처음 도입</li><li><b>EURO 5</b>: 디젤 DPF 사실상 의무</li><li><b>EURO 6</b>: NOx 대폭 강화, SCR·LNT 필요</li></ul>
+  <ul><li><b>OBD</b>: 차 안에서 배출가스 상태를 계속 감시</li><li><b>K-OBD</b>: 한국형. 2005년부터 단계적으로 도입</li><li>2007년 이후 가솔린차는 <b>증발가스 누설 진단</b> 포함</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>OBD 처음 도입</span><b>EURO 3</b></div><div><span>DPF 사실상 의무</span><b>EURO 5</b></div><div><span>SCR·LNT 필요</span><b>EURO 6</b></div><div><span>한국형 OBD</span><b>K-OBD (2005년부터)</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/benz">다음: 가솔린 장치 →</button>
+</div>
+
+<div class="sec" id="exam-benz">
+<section class="card">
+  <h2>삼원촉매는 무엇을 해요? <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 148" role="img"><style>@keyframes hl3{0%,29.3%{opacity:1}33.3%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl3 6.6000000000000005s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① CO → CO2 (산화)</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl3 6.6000000000000005s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:16px">② HC → CO2+H2O (산화)</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl3 6.6000000000000005s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ NOx → N2 (환원)</text></svg><p>세 가지를 동시에 정화해요</p><small>화면을 누르면 멈춰요</small></div>
+  <p class="lead">유해가스 <b>3가지</b>를 한꺼번에 정화해요.</p>
+  <div class="io"><div class="ioi"><h4>들어가는 가스</h4><span>일산화탄소 CO</span><span>탄화수소 HC</span><span>질소산화물 NOx</span></div><div class="ioo"><h4>나오는 가스</h4><span>이산화탄소 CO₂</span><span>물 H₂O</span><span>질소 N₂</span></div></div>
+  <ul><li>CO·HC는 <b>산화</b> 반응으로 CO₂와 물이 돼요</li><li>NOx는 <b>환원</b> 반응으로 질소와 산소가 돼요</li><li>귀금속 <b>백금(Pt) · 팔라듐(Pd) · 로듐(Rh)</b>이 코팅돼 있어요</li><li>배기 매니폴드 가까이 달아요 (빨리 데우려고)</li></ul>
+  <h3>효율이 가장 좋을 때</h3>
+  <ul><li>공기과잉률 <b>λ = 1</b> 근처 (이론 공연비)</li><li>그래서 ECU가 산소센서로 혼합비를 맞춰요</li><li>촉매 정화 효율이 <b>50%</b>가 되는 온도를 <b>라이트 오프(활성 개시) 온도</b>라고 해요</li></ul>
+  <p class="cond">이산화탄소(CO₂)는 삼원촉매가 정화하는 대상이 아니에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>삼원촉매가 정화하는 3가지</span><b>CO · HC · NOx</b></div><div><span>산화되는 가스</span><b>CO · HC</b></div><div><span>환원되는 가스</span><b>NOx</b></div><div><span>귀금속</span><b>백금 · 팔라듐 · 로듐</b></div><div><span>정화율이 가장 높은 공기과잉률</span><b>λ = 1</b></div><div><span>정화율 50% 때 온도</span><b>활성 개시(라이트 오프) 온도</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>산소센서는 앞뒤로 두 개예요</h2>
+  <div class="io"><div class="ioi"><h4>앞쪽 (촉매 앞)</h4><span>위쪽(Upstream)</span><span>S1</span><span>혼합비 피드백 제어</span></div><div class="ioo"><h4>뒤쪽 (촉매 뒤)</h4><span>아래쪽(Downstream)</span><span>S2</span><span>촉매 정화 상태 감시</span></div></div>
+  <ul><li>앞 센서로 <b>공연비</b>를 맞춰요</li><li>뒤 센서 신호와 앞 센서를 비교해 <b>촉매가 늙었는지</b> 봐요</li></ul>
+  <p class="cond">촉매 감시는 뒤쪽(Down-stream) 센서가 해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>혼합비 제어용 산소센서</span><b>촉매 앞 (S1)</b></div><div><span>촉매 감시용 산소센서</span><b>촉매 뒤 (S2)</b></div><div><span>산소센서 신호로 하는 제어</span><b>공연비 피드백 제어</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>블로바이가스와 PCV</h2>
+  <p class="lead">피스톤과 실린더 사이로 <b>새는 가스</b>예요.</p>
+  <ul><li>주성분은 <b>미연소 연료(HC)</b>예요</li><li>크랭크실에 고이면 오일이 나빠져요</li><li>그래서 흡기로 되돌려 <b>다시 태워요</b></li></ul>
+  <h3>저부하일 때</h3>
+  <ul><li>공회전·감속처럼 가볍게 일할 때예요</li><li><b>PCV 밸브</b>가 열려 흡기 다기관으로 보내요</li></ul>
+  <h3>고부하일 때</h3>
+  <ul><li>가속·고부하처럼 세게 일할 때예요</li><li><b>브리더 호스</b>로 흡기(공기 청정기 쪽)로 보내요</li></ul>
+  <h3>디젤은 다르게</h3>
+  <ul><li>블로바이가스가 많고 압력도 높아요</li><li>오일이 같이 빨려 나가기 쉬워요</li><li>그래서 <b>오일 분리기</b>로 오일을 걸러요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>실린더 틈으로 새는 가스</span><b>블로바이가스</b></div><div><span>블로바이가스 주성분</span><b>HC (미연소 연료)</b></div><div><span>저부하에서 작동</span><b>PCV 밸브</b></div><div><span>가속·고부하에서 작동</span><b>브리더 호스</b></div><div><span>디젤 블로바이 오일 분리</span><b>오일 분리기</b></div><div><span>블로바이가스를 되돌리는 곳</span><b>흡기 계통</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>연료 증발가스 장치 (EVAP) <span class="star">자주</span></h2>
+  <p class="lead">연료탱크에서 증발한 <b>HC</b>를 대기로 못 나가게 해요.</p>
+  <ul><li><b>캐니스터</b>: 활성탄이 증발가스를 흡착해 저장해요</li><li><b>PCSV(퍼지 컨트롤 솔레노이드 밸브)</b>: 저장한 증기를 흡기 쪽으로 보내요</li><li><b>CCV(캐니스터 클로즈 밸브)</b>: 대기 쪽 통로예요</li><li><b>FTPS(연료탱크 압력 센서)</b>: 탱크 압력을 재요</li><li><b>연료 캡</b>: 진공 밸브·압력 밸브로 탱크를 지켜요</li></ul>
+  <ul><li>PCSV는 평소 <b>닫힘</b>이에요</li><li>CCV는 평소 <b>열림</b>이에요</li><li>PCSV는 따뜻할 때 가속에서 열려요</li></ul>
+  <h3>OBD-II에서 새로 생긴 것</h3>
+  <ul><li>증발가스 <b>누설 감시</b> 기능이 추가됐어요</li><li>추가된 부품은 <b>CCV와 FTPS</b>예요</li></ul>
+  <h3>누설 감시 방법 2가지</h3>
+  <ul><li><b>정압(가압)</b> 방식: 탱크에 압력을 가하고 유지되는지 봐요</li><li><b>진공(부압)</b> 방식: PCSV를 열어 진공을 만들고 압력 변화를 봐요</li></ul>
+  <p class="cond">연료 증발가스 장치는 가솔린차에 있어요. 경유는 증발이 적어 디젤차에는 없어요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>증발가스를 모으는 곳</span><b>캐니스터</b></div><div><span>증발가스 성분</span><b>탄화수소 (HC)</b></div><div><span>PCSV 평소 상태</span><b>닫힘</b></div><div><span>CCV 평소 상태</span><b>열림</b></div><div><span>탱크 압력 센서</span><b>FTPS</b></div><div><span>OBD-II에서 추가된 부품</span><b>CCV · FTPS</b></div><div><span>디젤차에 증발가스 장치</span><b>없음</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>EGR (배기가스 재순환)</h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 배기가스 일부를 분리</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 흡기 쪽으로 재순환</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 연소 온도가 낮아짐</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ NOx가 줄어듦</text></svg><p>연소 온도를 낮춰요</p><small>화면을 누르면 멈춰요</small></div>
+  <div class="def">배기가스를 흡기로 <em>조금 돌려보내</em><br>연소 온도를 <em>낮춰요</em></div>
+  <ul><li>목적은 <b>NOx를 줄이는 것</b>이에요</li><li>HC가 아니에요 (HC를 줄이려는 게 아니에요)</li><li>연소 온도를 <b>높이는</b> 게 아니라 <b>낮추는</b> 거예요</li></ul>
+  <h3>EGR이 멈추는 때</h3>
+  <ul><li>공회전</li><li>냉간 상태</li><li>고부하(풀 스로틀)</li><li>시동 중</li></ul>
+  <h3>EGR률 공식</h3>
+  <div class="def">EGR률 = <em>EGR 가스량</em> ÷ (<em>흡입 공기량 + EGR 가스량</em>) × 100</div>
+  <p class="cond">예: EGR 가스 900mg, 흡입 공기 1200mg이면 900 ÷ 2100 × 100 ≈ <b>42.9%</b>예요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>EGR 목적</span><b>NOx 저감</b></div><div><span>EGR이 낮추는 것</span><b>연소 온도</b></div><div><span>EGR 중지 조건</span><b>공회전 · 냉간 · 고부하 · 시동 중</b></div><div><span>EGR률</span><b>EGR량 ÷ (공기량 + EGR량) × 100</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/dsl">다음: 디젤 후처리 →</button>
+</div>
+
+<div class="sec" id="exam-dsl">
+<section class="card">
+  <h2>디젤 후처리 장치 한눈에 <span class="star">핵심</span></h2>
+  <div class="def">터보 → <em>DOC</em> → <em>DPF</em> → 요소수 → <em>SCR</em> → 머플러</div>
+  <ul><li><b>DOC (디젤 산화 촉매)</b>: CO·HC를 산화해 CO₂와 물로 만들어요</li><li><b>DPF (매연 필터)</b>: PM을 걸러요</li><li><b>SCR (선택적 촉매 환원)</b>: 요소수로 NOx를 질소와 물로 바꿔요</li><li><b>LNT (질소산화물 흡장 촉매)</b>: NOx를 저장했다가 환원해요</li></ul>
+  <ul><li>DOC는 <b>산화만</b> 해요 (삼원촉매는 산화+환원)</li><li>DOC는 DPF 앞에 있고 배기 온도를 올려 줘요</li><li>LNT는 주로 2,000cc 이하에 써요</li><li>DPF는 PM을 약 <b>90% 이상</b> 줄여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>DOC가 줄이는 것</span><b>CO · HC</b></div><div><span>DPF가 줄이는 것</span><b>PM (매연)</b></div><div><span>SCR이 줄이는 것</span><b>NOx</b></div><div><span>DPF에서 줄지 않는 것</span><b>NOx</b></div><div><span>LNT 소형 엔진 기준</span><b>2,000cc 이하</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>DPF 재생 <span class="star">자주</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 필터에 매연 포집</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 전후 압력차 증가</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 후분사로 온도 상승</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 매연이 타서 제거</text></svg><p>압력차로 재생 시기를 알아요</p><small>화면을 누르면 멈춰요</small></div>
+  <ul><li>매연이 쌓이면 <b>태워서</b> 없애요 (재생)</li><li><b>후분사</b>로 연료를 넣어 배기 온도를 올려요</li><li>쌓임은 <b>차압 센서</b>(필터 앞뒤 압력 차이)로 알아요</li><li>DPF 뒤 매연 새는 것은 <b>PM 센서</b>가 봐요</li></ul>
+  <h3>DPF 강제 재생 (진단기로)</h3>
+  <ul><li>저속(5~10km/h) 주행이나 10분 이내 단거리를 자주 하면 필요해요</li><li>시간은 보통 <b>30분 이상</b>이에요</li><li>반드시 <b>실외</b>의 안전한 곳에서 해요 (화재·화상 위험)</li><li>재생 중 가속 페달을 밟으면 <b>실패</b>해요</li><li>끝나면 수트(Soot)량이 0g 근처로 내려가요</li></ul>
+  <h3>강제 재생 조건</h3>
+  <ul><li>냉각수 온도 약 <b>70℃</b></li><li>공회전 상태, P단(자동) 또는 중립(수동)</li><li>전기 부하 ON (에어컨·블로워 최대·전조등)</li><li>엔진 후드 열림</li></ul>
+  <h3>끝난 뒤</h3>
+  <ul><li>후분사 연료가 오일에 섞여요 (<b>오일 딜루션</b>)</li><li>오일 양이 늘어나요</li><li>그래서 반복하지 말고 끝나면 <b>엔진오일을 교환</b>해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>매연 쌓임을 알려 주는 센서</span><b>차압 센서</b></div><div><span>강제 재생 장소</span><b>실외</b></div><div><span>강제 재생 시간</span><b>30분 이상</b></div><div><span>재생 때 생기는 현상</span><b>오일 딜루션</b></div><div><span>재생 뒤 할 일</span><b>엔진오일 교환</b></div><div><span>강제 재생 중 가속 페달</span><b>밟으면 실패</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>요소수와 SCR</h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 요소수를 분사</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② 열로 암모니아 생성</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 암모니아가 NOx와 반응</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ N2와 물로 변환</text></svg><p>DCU가 분사량을 정해요</p><small>화면을 누르면 멈춰요</small></div>
+  <ul><li>요소수는 <b>요소 약 32.5% + 정제수 약 67.5%</b>예요</li><li>어는점은 약 <b>−11℃</b>예요</li><li>배기관에 뿌리면 열에 의해 <b>암모니아(NH₃)</b>가 돼요 (약 180℃)</li><li>암모니아가 SCR에서 NOx와 만나 <b>질소 + 물</b>이 돼요</li></ul>
+  <ul><li>NOx 저감 효율은 <b>80~90% 이상</b>이에요</li><li>요소수 제어기(DCU)가 양을 정해요</li><li>요소수가 떨어지면 <b>경고등</b>이 켜지고 <b>출력을 제한</b>해요</li><li>SCR 앞뒤의 NOx 센서로 정화율을 감시해요</li></ul>
+  <p class="cond">피부에 닿으면 물로 씻어요. 무독성이에요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>SCR 환원제</span><b>요소수</b></div><div><span>요소수 어는점</span><b>약 −11℃</b></div><div><span>요소수 농도</span><b>요소 32.5% + 물 67.5%</b></div><div><span>요소수가 분해되면</span><b>암모니아 (NH₃)</b></div><div><span>요소수 부족 시</span><b>경고등 + 출력 제한</b></div><div><span>SCR 정화율 감시</span><b>NOx 센서</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>디젤의 EGR과 사후 분사</h2>
+  <ul><li>디젤도 NOx가 많아서 EGR을 적극 써요</li><li>가스를 식혀서(EGR 쿨러) 더 많이 보내요</li><li>EURO 6 차는 <b>고압 EGR과 저압 EGR</b>을 함께 써요</li></ul>
+  <ul><li><b>사후 분사</b>: 주 분사 뒤에 연료를 더 넣어요</li><li>목적은 배기 온도를 올려 <b>DPF 재생</b>(또는 LNT 환원)이에요</li><li>공기량 센서·람다 센서·EGR 고장이면 사후 분사를 <b>중단</b>해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>디젤 EGR 가스 식히는 장치</span><b>EGR 쿨러</b></div><div><span>EURO 6 EGR</span><b>고압 + 저압</b></div><div><span>사후 분사 목적</span><b>DPF 재생 / LNT 환원</b></div><div><span>사후 분사 중단 조건</span><b>AFS · 람다 · EGR 고장</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/insp">다음: 검사 →</button>
+</div>
+
+<div class="sec" id="exam-insp">
+<section class="card">
+  <h2>자동차 검사 종류</h2>
+  <ul><li><b>정기 검사</b>: 일정 기간마다 해요. 배출가스는 <b>공회전(무부하)</b>만 재요</li><li><b>종합 검사</b>: 정기 검사 + 배출가스 <b>정밀</b> 검사. 공회전과 <b>부하</b> 조건 둘 다 재요</li><li><b>신규 검사</b>: 새로 등록할 때</li><li><b>구조 변경 검사</b>: 구조·장치를 바꿀 때</li><li><b>임시 검사</b>: 법령 명령이나 신청으로 해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>종합 검사 구성</span><b>정기 검사 + 배출가스 정밀 검사</b></div><div><span>정기 검사 배출가스 측정</span><b>공회전(무부하)만</b></div><div><span>종합 검사 배출가스 측정</span><b>무부하 + 부하</b></div><div><span>구조·장치를 바꿀 때 검사</span><b>구조 변경 검사</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>가솔린 배출가스 검사 <span class="star">자주</span></h2>
+  <h3>방식</h3>
+  <ul><li>정기 검사: <b>공회전 무부하</b></li><li>정밀 검사: <b>ASM2525</b> 모드 (차대 동력계에서 <b>40km/h</b>, <b>25%</b> 부하 정속)</li></ul>
+  <h3>순서</h3>
+  <ol class="steps"><li>장비 0점 조정, 채취관 누설 확인</li><li>충분히 워밍업하고 전기장치 OFF</li><li>장비 워밍업 약 5분</li><li>공회전에서 채취관을 배기구에 <b>30cm 이상</b> 삽입</li><li>10초 이상 지나 값이 안정되면 읽어요</li><li>끝나면 채취관을 빼고 펌프를 3분 이상 돌려 재측정</li></ol>
+  <h3>허용 기준 (승용 가솔린)</h3>
+  <ul><li>1988~2005년: CO 1.2% 이하, HC 220ppm 이하</li><li><b>2006년 1월 1일 이후</b>: CO <b>1.0%</b> 이하, HC <b>120ppm</b> 이하</li></ul>
+  <ul><li>배기구가 2개 이상이면 <b>임의로 하나</b>에 삽입해요</li><li>오래 꽂아 두면 필터가 오염돼 오차가 생겨요</li><li>λ &lt; 1이면 농후, λ &gt; 1이면 희박이에요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정밀 검사 모드</span><b>ASM2525 (40km/h · 25% 부하)</b></div><div><span>채취관 삽입 깊이</span><b>30cm 이상</b></div><div><span>2006년 이후 HC 허용치</span><b>120ppm 이하</b></div><div><span>2006년 이후 CO 허용치</span><b>1.0% 이하</b></div><div><span>λ &lt; 1</span><b>농후</b></div><div><span>듀얼 배기</span><b>한 개에만 삽입</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>디젤 매연 검사 <span class="star">자주</span></h2>
+  <h3>방식</h3>
+  <ul><li>정기 검사: <b>무부하 급가속</b></li><li>정밀 검사: <b>Lug-Down 3모드</b>, <b>KD147</b></li></ul>
+  <ul><li>Lug-Down 3모드: 1모드 가속 페달 최대, 2모드 정격 회전수의 <b>90%</b>, 3모드 <b>80%</b></li><li>KD147: K=Korea, D=Diesel, 147=<b>147초</b> 검사 (최고 91.2km/h)</li></ul>
+  <h3>광학식(광투과식) 무부하 급가속 순서</h3>
+  <ol class="steps"><li>렌즈를 닦고 광학 표준시험지로 <b>영점 조정</b></li><li>워밍업 후 중립에서 급가속을 <b>3회</b> 해서 배기관 매연을 털어요</li><li>채취관을 벽에서 <b>5mm 이상</b> 떨어뜨리고 약 <b>5cm</b> 깊이로 넣어요</li><li>페달을 <b>4초</b> 동안 끝까지 밟아 최고 회전에 닿게 해요</li><li><b>3회 연속</b> 측정해 산술 평균을 써요</li></ol>
+  <h3>3회 값이 들쭉날쭉하면</h3>
+  <ul><li>최댓값과 최솟값 차이가 <b>5%</b>를 넘으면 2회 더 재요</li><li>총 5회 중 최대·최소를 빼고 나머지 <b>3회</b>를 평균해요</li><li>평균의 소수점 이하는 버려요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정기 검사 매연 측정</span><b>무부하 급가속</b></div><div><span>Lug-Down 2모드</span><b>정격 회전수의 90%</b></div><div><span>KD147의 147</span><b>검사 시간 147초</b></div><div><span>페달 밟는 시간</span><b>4초</b></div><div><span>추가 측정 기준</span><b>3회 차이 5% 초과</b></div><div><span>최종값 계산</span><b>5회 중 최대·최소 제외 3회 평균</b></div><div><span>채취관 위치</span><b>벽에서 5mm 이상, 5cm 삽입</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>매연 허용 기준 (광투과식)</h2>
+  <h3>승용·소형 (화물·승합·특수 소형 포함)</h3>
+  <ul><li>2001~2003년: <b>45%</b> 이하</li><li>2004~2007년: <b>40%</b> 이하</li><li>2008.1.1~2016.8.31: <b>20%</b> 이하</li><li><b>2016.9.1 이후: 10% 이하</b></li></ul>
+  <h3>중형·대형</h3>
+  <ul><li>2001.1~2004.9: 45% 이하</li><li>2004.10~2007년: 40% 이하</li><li>2008.1.1 이후: 20% 이하</li></ul>
+  <p class="cond">매연이 많으면 빛이 덜 통과해 <b>불투과율(%)</b>이 올라가요. 허용 기준은 오래될수록 느슨하고 새 차일수록 엄격해요.</p>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>2016.9.1 이후 승용 매연</span><b>10% 이하</b></div><div><span>2008~2016.8 승용 매연</span><b>20% 이하</b></div><div><span>2004~2007년 승용 매연</span><b>40% 이하</b></div><div><span>2001~2003년 승용 매연</span><b>45% 이하</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/diag">다음: 진단·수리 →</button>
+</div>
+
+<div class="sec" id="exam-diag">
+<section class="card">
+  <h2>OBD와 고장 코드(DTC) <span class="star">자주</span></h2>
+  <ul><li><b>OBD</b>: 전자제어 시스템에 넣은 <b>자가진단</b> 기능이에요</li><li>배출가스 관련 이상을 감지해 <b>MIL</b>(엔진 경고등)을 켜요</li><li>고장은 <b>DTC</b>(고장 코드)로 저장해요</li><li>스캔 툴로 코드와 실시간 데이터를 봐요</li></ul>
+  <h3>OBD-I과 OBD-II</h3>
+  <ul><li>OBD-I: 1988년 미국 캘리포니아. 제조사마다 방식이 달라요</li><li>OBD-II: 1996년 미국 전체. <b>국제 표준</b>, 16핀 DLC 통일</li></ul>
+  <ul><li>OBD 모니터링: 연료 계통, 산소 센서, 촉매, 증발가스 누설을 검사해요</li><li>MIL: 배출가스 관련 부품이 고장나면 계기판에 켜져요</li></ul>
+  <h3>고장 코드 첫 글자</h3>
+  <ul><li><b>P</b>: 엔진·변속기·배출가스 (Powertrain)</li><li><b>B</b>: 차체</li><li><b>C</b>: 섀시 (브레이크·조향)</li><li><b>U</b>: 통신 (네트워크)</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>OBD</span><b>차량 자기진단 시스템</b></div><div><span>경고등 약자</span><b>MIL</b></div><div><span>고장 코드 약자</span><b>DTC</b></div><div><span>엔진·변속기 고장 코드 첫 글자</span><b>P</b></div><div><span>통신 고장 코드 첫 글자</span><b>U</b></div><div><span>통일된 진단 커넥터</span><b>16핀 DLC (OBD-II)</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>수리와 교환 뒤에 할 일</h2>
+  <ul><li>부품을 바꾸면 스캔 툴로 <b>학습값 초기화(리셋)</b>나 영점 조정을 해요</li><li>리셋 방법은 차마다 달라서 <b>스캔 툴 안내</b>를 따라요</li><li>수리 뒤에는 <b>DTC</b>를 다시 확인해요</li></ul>
+  <h3>카본 청소</h3>
+  <ul><li>EGR 때문에 <b>흡기관에 카본</b>이 쌓여요 (가솔린·디젤 모두)</li><li>GDI 엔진은 <b>연소실 카본</b> 때문에 노킹·출력 저하가 생겨요</li><li>그래서 흡기 클리닝과 연소실 클리닝을 같이 해요</li></ul>
+  <h3>람다 센서 청소</h3>
+  <ul><li>배기가스로 오염된 람다 센서는 주기적으로 <b>클리닝 보정</b>을 해요</li><li>진단기에서 선택하고, 점화 스위치를 OFF한 뒤 <b>2분</b> 기다려요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>부품 교환 뒤 필수</span><b>학습값 초기화(리셋)</b></div><div><span>GDI 엔진의 카본 문제</span><b>노킹 · 출력 저하</b></div><div><span>람다 센서 클리닝 대기</span><b>점화 스위치 OFF 후 2분</b></div><div><span>수리 뒤 확인</span><b>DTC 재확인</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/pool">다음: 풀 보충 →</button>
+</div>
+
+<div class="sec" id="exam-pool">
+<section class="card">
+  <h2>삼원촉매 · 예비분사 · 증발가스 보충 <span class="star">핵심</span></h2>
+  <ul><li>삼원촉매 촉매 물질은 <b>백금 · 파라듐(팔라듐) · 로듐</b>이에요</li><li>배기 매니폴드에 아주 가깝게 설치하는 촉매는 <b>WCC</b>예요</li><li>촉매 작동 온도는 <b>400~800℃</b> 정도가 좋아요 (풀 기준)</li><li><b>예비 분사(파일럿)</b>는 연소실 압력 상승을 부드럽게 해 <b>연소 소음과 NOx</b>를 줄여요</li><li>SCR의 요소수 분사량은 독립 제어 유닛 <b>DCU</b>가 계산해요</li><li>블로바이가스 제어는 <b>PCV</b>, 연료 증발가스 제어는 <b>PCSV · 캐니스터</b>예요</li><li>증발가스 누설 감시는 <b>가압식 · 부압식</b>이에요</li><li>연료탱크 압력센서(FTPS)는 탱크 내 <b>증기 압력</b>을 감지해 누설 진단에 써요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>촉매 물질</span><b>백금 · 파라듐 · 로듐</b></div><div><span>매니폴드 가까운 촉매</span><b>WCC</b></div><div><span>예비 분사 효과</span><b>소음 · NOx 감소</b></div><div><span>요소수 분사량 계산</span><b>DCU</b></div><div><span>블로바이 제어</span><b>PCV</b></div></div></div>
+</section>
+</div>
+
+</div>
+
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<script src="lib/edu.js?v=1214d"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+const QLIST=[
+{"cat": "시험", "g": "유해가스", "q": "질소산화물(NOx)이 많이 생기는 조건으로 맞는 것은?", "o": ["고온 연소", "저온 연소", "불완전 연소", "연료 증발"], "why": "NOx는 <b>고온 연소</b>에서 생겨요. 이론 공연비보다 약간 희박할 때 가장 많아요."},
+{"cat": "시험", "g": "유해가스", "q": "무색·무취의 독성 가스로 불완전 연소 때 많이 나오는 것은?", "o": ["일산화탄소(CO)", "탄화수소(HC)", "질소산화물(NOx)", "이산화탄소(CO₂)"], "why": "CO는 농후할수록 늘고 혈액의 산소 운반을 막아요."},
+{"cat": "시험", "g": "유해가스", "q": "호흡기 질환과 광화학 스모그를 일으키는, 주로 고온 연소에서 생기는 가스는?", "o": ["질소산화물(NOx)", "이산화탄소(CO₂)", "일산화탄소(CO)", "수증기"], "why": "고온·희박 연소에서 생겨요. HC와 NOx가 햇빛을 만나면 오존이 만들어져요."},
+{"cat": "시험", "g": "유해가스", "q": "지구온난화의 주범이고 완전 연소의 결과로 나오는 가스는?", "o": ["이산화탄소(CO₂)", "일산화탄소(CO)", "탄화수소(HC)", "질소산화물(NOx)"], "why": "CO₂는 인체에 직접 해는 없지만 온난화를 일으켜요."},
+{"cat": "시험", "g": "유해가스", "q": "산성비의 원인이 되는 물질로 맞는 것은?", "o": ["질소산화물(NOx)과 황산화물(SOx)", "일산화탄소와 탄화수소", "이산화탄소와 물", "질소와 산소"], "why": "NOx·SOx가 대기 중 수분과 만나 질산·황산이 돼요."},
+{"cat": "시험", "g": "유해가스", "q": "황산화물(SOx)이 생기는 주된 원인은?", "o": ["연료(경유) 속 황 성분", "공기 속 질소", "오일 증발", "배터리 가스"], "why": "경유 속 황이 타서 이산화황이 돼요. 지금은 초저유황 경유라 많이 줄었어요."},
+{"cat": "시험", "g": "유해가스", "q": "혼합비가 이론 공연비보다 약간 희박할 때 가장 많이 나오는 가스는?", "o": ["NOx", "CO", "HC", "PM"], "why": "NOx는 이론보다 약간 희박한 영역에서 최대예요."},
+{"cat": "시험", "g": "유해가스", "q": "공연비와 배출가스 관계로 맞는 것은?", "o": ["CO는 희박 영역에서 급감한다", "CO는 희박할수록 늘어난다", "NOx는 농후할수록 늘어난다", "HC는 이론 공연비에서 가장 많다"], "why": "CO는 농후에서 늘고 희박에서 급감해요."},
+{"cat": "시험", "g": "유해가스", "q": "디젤차에서 가솔린차보다 상대적으로 많이 나오는 유해가스 조합은?", "o": ["NOx와 PM", "CO와 HC", "CO와 CO₂", "HC와 SOx"], "why": "가솔린은 CO·HC, 디젤은 NOx·PM이 많아요."},
+{"cat": "시험", "g": "유해가스", "q": "자동차가 배출하는 유해가스가 나오는 3경로가 아닌 것은?", "o": ["엔진오일 증발", "배기가스", "블로바이가스", "연료 증발가스"], "why": "세 경로는 배기가스, 블로바이가스, 연료 증발가스예요."},
+{"cat": "시험", "g": "유해가스", "q": "탄화수소(HC) 발생량 중 가장 큰 비중을 차지하는 경로는?", "o": ["배기가스 (약 60%)", "블로바이가스 (약 60%)", "연료 증발가스 (약 60%)", "모두 같다"], "why": "배기가스 60%, 블로바이 25%, 증발가스 15% 정도예요."},
+{"cat": "시험", "g": "유해가스", "q": "일산화탄소(CO)는 전량 배기가스를 통해 배출된다.", "o": ["O", "X"], "why": "CO는 배기가스로만 나와요. HC는 세 경로로 나와요."},
+{"cat": "시험", "g": "유해가스", "q": "탄화수소(HC)는 혼합비가 매우 농후할 때만 발생하고 희박할 때는 발생하지 않는다.", "o": ["X", "O"], "why": "너무 농후해도, 아주 희박해도 늘어요."},
+{"cat": "시험", "g": "유해가스", "q": "CO₂는 인체에 무해한 가스지만 지구온난화의 원인이다.", "o": ["O", "X"], "why": "맞아요. 완전 연소의 결과예요."},
+{"cat": "시험", "g": "유해가스", "q": "디젤엔진의 불완전 연소로 생기는 매연(수트) 입자를 영문 약자 두 글자로 쓰세요.", "a": ["PM"], "why": "입자상 물질(Particulate Matter)이에요."},
+{"cat": "시험", "g": "유해가스", "q": "경유의 황 함유량을 크게 낮춘 초저유황 경유의 영문 약자 네 글자는?", "a": ["ULSD"], "why": "Ultra Low Sulfur Diesel이에요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매가 동시에 정화하는 3가지는?", "o": ["CO · HC · NOx", "CO · HC · CO₂", "CO · NOx · PM", "HC · NOx · SOx"], "why": "이름의 '삼원'은 CO·HC·NOx 세 가지예요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매가 정화하는 유해가스가 아닌 것은?", "o": ["이산화탄소(CO₂)", "일산화탄소(CO)", "탄화수소(HC)", "질소산화물(NOx)"], "why": "CO₂는 무해한 가스라 정화 대상이 아니에요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매에서 NOx에 일어나는 반응은?", "o": ["환원", "산화", "연소", "흡착"], "why": "CO·HC는 산화, NOx는 환원이에요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매에 쓰는 귀금속이 아닌 것은?", "o": ["구리", "백금", "팔라듐", "로듐"], "why": "백금(Pt), 팔라듐(Pd), 로듐(Rh)이 코팅돼 있어요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매의 정화율이 가장 높은 공기과잉률은?", "o": ["λ = 1 근처", "λ = 0.5", "λ = 2", "λ = 3"], "why": "이론 공연비(14.7:1) 근처에서 가장 잘 일해요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매의 정화 효율이 50%가 되는 온도를 무엇이라고 하나요?", "o": ["활성 개시(라이트 오프) 온도", "자연 발화 온도", "응고점", "임계 온도"], "why": "이 온도 이상이 돼야 제 기능을 해요. 그래서 배기 매니폴드 가까이에 달아요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매 앞쪽(전단)에 있는 산소센서의 주된 역할은?", "o": ["공연비 피드백 제어", "촉매 온도 측정", "배기 압력 측정", "흡기량 측정"], "why": "앞 센서는 혼합비를 이론 공연비로 맞추는 데 써요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매의 상태를 감시하는 센서는?", "o": ["촉매 뒤쪽(Downstream) 산소센서", "촉매 앞쪽 산소센서", "수온 센서", "흡기온 센서"], "why": "뒤 센서 신호와 앞 센서를 비교해 촉매 열화를 알아요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매 앞쪽 산소센서는 S1, 뒤쪽 산소센서는 S2로 표시한다.", "o": ["O", "X"], "why": "앞=S1(공연비 제어), 뒤=S2(촉매 감시)예요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "삼원촉매는 CO와 HC를 환원하고 NOx를 산화시킨다.", "o": ["X", "O"], "why": "반대예요. CO·HC는 산화, NOx는 환원이에요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "가솔린·LPG 엔진에서 CO, HC, NOx를 동시에 정화하는 촉매 장치의 영문 약자는?", "a": ["TWC", "삼원촉매"], "why": "Three-Way Catalyst예요."},
+{"cat": "시험", "g": "삼원촉매·산소센서", "q": "디젤 엔진의 CO와 HC를 산화시키는 촉매의 영문 약자는?", "a": ["DOC"], "why": "Diesel Oxidation Catalyst예요. 산화만 해요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "피스톤과 실린더 사이로 크랭크실에 새는 가스를 무엇이라고 하나요?", "a": ["블로바이가스", "블로우바이가스", "블로바이 가스"], "why": "압축·폭발 행정 때 틈으로 새요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "블로바이가스의 주성분은?", "o": ["탄화수소(HC)", "질소산화물(NOx)", "일산화탄소(CO)", "이산화황(SO₂)"], "why": "타지 않은 연료(HC)가 대부분이에요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "가속·고부하 운전 때 블로바이가스를 보내는 통로는?", "o": ["브리더 호스", "PCV 밸브", "PCSV", "EGR 밸브"], "why": "저부하에서는 PCV 밸브, 고부하에서는 브리더 호스예요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "공회전·감속 같은 저부하에서 작동하는 블로바이가스 제어 장치는?", "o": ["PCV 밸브", "브리더 호스", "캐니스터", "EGR 밸브"], "why": "PCV 밸브가 열려 흡기 다기관으로 보내요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "디젤 엔진에서 블로바이가스에 섞인 오일을 걸러 주는 장치는?", "o": ["오일 분리기", "캐니스터", "PCSV", "DPF"], "why": "디젤은 블로바이가스가 많고 압력도 높아 오일이 같이 빨려 나가기 쉬워요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "연료 증발가스의 주성분은?", "o": ["탄화수소(HC)", "일산화탄소(CO)", "질소산화물(NOx)", "이산화탄소(CO₂)"], "why": "연료의 휘발성 때문에 HC가 증발해요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "연료 증발가스를 활성탄으로 흡착해 저장하는 부품은?", "o": ["캐니스터", "PCSV", "CCV", "FTPS"], "why": "플라스틱 케이스 안에 활성탄이 들어 있어요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "캐니스터에 저장된 증발가스를 흡기관으로 보내는 밸브는?", "o": ["PCSV (퍼지 컨트롤 솔레노이드 밸브)", "CCV", "PCV", "EGR 밸브"], "why": "PCSV는 평소 닫혀 있고 따뜻할 때 가속에서 열려요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "연료탱크 압력을 재서 증발가스 누설 감시에 쓰는 센서의 약자는?", "o": ["FTPS", "MAP", "TPS", "CKPS"], "why": "Fuel Tank Pressure Sensor예요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "PCSV와 CCV의 평소 상태로 맞는 것은?", "o": ["PCSV 닫힘, CCV 열림", "PCSV 열림, CCV 닫힘", "둘 다 열림", "둘 다 닫힘"], "why": "PCSV는 엔진 쪽 문(평소 닫힘), CCV는 대기 쪽 문(평소 열림)이에요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "OBD-II에서 증발가스 누설 감시를 위해 새로 추가된 부품은?", "o": ["CCV와 FTPS", "캐니스터와 PCSV", "PCV와 EGR", "산소센서와 촉매"], "why": "캐니스터와 PCSV는 OBD-I에도 있었어요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "증발가스 누설을 탱크에 압력을 가해 압력 유지 정도로 보는 방식은?", "o": ["정압(가압) 방식", "진공(부압) 방식", "차압 방식", "유량 방식"], "why": "PCSV를 열어 진공을 만드는 방식은 진공(부압) 방식이에요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "증발가스 제어 장치와 관련이 없는 것은?", "o": ["EGR 밸브", "캐니스터", "PCSV", "FTPS"], "why": "EGR은 NOx 저감 장치예요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "연료 증발가스 제어 장치는 가솔린차뿐 아니라 디젤차에도 적용된다.", "o": ["X", "O"], "why": "경유는 증발이 적어 가솔린(LPI 포함)차에 쓰는 장치예요. 디젤차에는 없어요."},
+{"cat": "시험", "g": "블로바이·증발가스", "q": "증발가스를 모았다가 흡기관으로 보내 태우는 장치의 영문 약자는?", "a": ["EVAP"], "why": "Evaporative Emission Control System이에요."},
+{"cat": "시험", "g": "EGR", "q": "EGR 장치의 목적은?", "o": ["질소산화물(NOx) 저감", "탄화수소(HC) 저감", "일산화탄소(CO) 저감", "출력 증가"], "why": "배기가스 일부를 흡기로 돌려 연소 온도를 낮추면 NOx가 줄어요."},
+{"cat": "시험", "g": "EGR", "q": "EGR이 NOx를 줄이는 이유는?", "o": ["연소 온도를 낮추기 때문", "연소 온도를 높이기 때문", "공기를 더 넣기 때문", "연료를 늘리기 때문"], "why": "NOx는 고온에서 생겨요. 불활성 배기가스가 열을 흡수해요."},
+{"cat": "시험", "g": "EGR", "q": "EGR 작동을 중지하는 조건이 아닌 것은?", "o": ["저·중부하 주행", "공회전", "냉간 상태", "고부하(전부하)"], "why": "공회전·냉간·고부하·시동 중에는 EGR을 닫아요."},
+{"cat": "시험", "g": "EGR", "q": "EGR률을 바르게 나타낸 식은?", "o": ["EGR 가스량 ÷ (흡입 공기량 + EGR 가스량) × 100", "EGR 가스량 ÷ 흡입 공기량 × 100", "흡입 공기량 ÷ EGR 가스량 × 100", "(공기량 − EGR량) ÷ 공기량 × 100"], "why": "분모는 공기와 EGR 가스를 합친 양이에요."},
+{"cat": "시험", "g": "EGR", "q": "EGR 가스량이 900mg, 흡입 공기량이 1,200mg일 때 EGR률은 약 얼마인가요?", "o": ["약 42.9%", "약 75%", "약 133%", "약 25%"], "why": "900 ÷ (1,200 + 900) × 100 ≈ 42.9%예요."},
+{"cat": "시험", "g": "EGR", "q": "디젤에서 EGR 가스를 식혀서 더 많이 보내려고 쓰는 장치는?", "o": ["EGR 쿨러", "인터쿨러", "DPF", "캐니스터"], "why": "가스 밀도를 높이면 NOx를 더 줄일 수 있어요."},
+{"cat": "시험", "g": "EGR", "q": "EGR 장치는 연소실 온도를 높여서 NOx 발생을 줄인다.", "o": ["X", "O"], "why": "온도를 낮춰서 줄여요."},
+{"cat": "시험", "g": "EGR", "q": "EGR 밸브 제어의 주된 목적은 탄화수소(HC)를 줄이는 것이다.", "o": ["X", "O"], "why": "NOx를 줄이는 게 목적이에요."},
+{"cat": "시험", "g": "EGR", "q": "디젤 전자제어에서 EGR 밸브 제어의 주 목적인 줄이려는 가스는?", "a": ["NOx", "질소산화물"], "why": "연소 온도를 낮춰 NOx를 줄여요."},
+{"cat": "시험", "g": "EGR", "q": "배기가스 일부를 흡기로 재순환하는 장치의 영문 약자는?", "a": ["EGR"], "why": "Exhaust Gas Recirculation이에요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "디젤 배기가스 중 PM(매연)을 물리적으로 걸러 내는 장치는?", "o": ["DPF", "DOC", "SCR", "LNT"], "why": "DPF는 다공성 벽으로 PM을 걸러요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF가 줄일 수 있는 물질이 아닌 것은?", "o": ["질소산화물(NOx)", "PM", "매연", "미세먼지"], "why": "NOx는 기체라 필터로 못 걸러요. SCR·LNT가 줄여요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "SCR 시스템이 주로 줄이는 유해가스는?", "o": ["질소산화물(NOx)", "일산화탄소(CO)", "입자상 물질(PM)", "이산화황(SO₂)"], "why": "요소수를 분사해 NOx를 질소와 물로 바꿔요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "SCR 시스템의 환원제로 쓰는 것은?", "o": ["요소수", "경유", "휘발유", "엔진오일"], "why": "요소수가 열로 암모니아가 돼서 NOx를 환원해요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "요소수의 구성으로 맞는 것은?", "o": ["요소 약 32.5% + 정제수 약 67.5%", "요소 67.5% + 정제수 32.5%", "요소 50% + 정제수 50%", "요소 100%"], "why": "어는점은 약 −11℃예요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "요소수가 암모니아로 바뀌어 NOx를 환원하면 최종 생성물은?", "o": ["질소와 물", "이산화탄소와 물", "일산화탄소와 수소", "질소산화물과 물"], "why": "NOx → N₂ + H₂O예요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "요소수가 떨어졌을 때 일어나는 일로 맞는 것은?", "o": ["경고등 점등과 출력 제한", "경고 없이 계속 정상 출력", "배기 온도만 내려감", "요소수 대신 경유가 분사됨"], "why": "NOx가 처리되지 않아 경고등이 켜지고 출력을 제한해요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 앞뒤 압력 차이를 재서 매연 포집량을 예측하는 센서는?", "o": ["차압 센서", "산소센서", "흡기온 센서", "레일 압력 센서"], "why": "필터가 막힐수록 앞뒤 압력 차이가 커져요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 뒤 배기관에서 미세먼지(PM) 농도를 감지하는 센서는?", "o": ["PM 센서", "차압 센서", "NOx 센서", "MAP 센서"], "why": "DPF가 샐 때 이상을 알려요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 재생을 위해 배기 온도를 올리려고 하는 분사 방식은?", "o": ["사후(후) 분사", "예비 분사", "주 분사", "정지 분사"], "why": "주 분사 뒤에 연료를 더 넣어요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 강제 재생에 대한 설명으로 틀린 것은?", "o": ["실내에서 해도 안전하다", "실외에서 해야 한다", "보통 30분 이상 걸린다", "재생 중 가속 페달을 밟으면 실패한다"], "why": "고온 배기가스라 반드시 화재 위험 없는 실외에서 해요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 강제 재생이 끝난 뒤 반드시 해야 하는 것은?", "o": ["엔진오일 교환", "타이어 교환", "냉각수 교환", "브레이크액 교환"], "why": "후분사 연료가 오일에 섞여(오일 딜루션) 오일 양이 늘어요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 강제 재생 조건으로 맞는 것은?", "o": ["냉각수 약 70℃, 공회전, P단 또는 중립", "주행 중 고속", "시동 OFF", "냉간 시동 직후"], "why": "전기 부하를 켜고 후드를 열고 해요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "LNT(질소산화물 흡장 촉매)에 대한 설명으로 맞는 것은?", "o": ["NOx를 저장했다가 연료 후분사로 환원한다", "PM을 걸러 낸다", "CO를 산화시킨다", "요소수를 쓴다"], "why": "주로 2,000cc 이하 엔진에 써요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "디젤 후처리 장치의 배기 흐름 순서로 맞는 것은?", "o": ["DOC → DPF → 요소수 분사 → SCR", "SCR → DOC → DPF", "DPF → DOC → SCR", "DOC → SCR → DPF"], "why": "요소수는 DPF와 SCR 사이에 뿌려요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF는 NOx를 줄이기 위해 요소수를 사용한다.", "o": ["X", "O"], "why": "요소수는 SCR이 써요. DPF는 PM을 걸러요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 차압 센서로 잰 앞뒤 압력이 같으면 필터가 완전히 막힌 것이다.", "o": ["X", "O"], "why": "압력이 같으면 막히지 않은 상태예요. 막힐수록 차이가 커져요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 강제 재생은 고온의 배기가스가 나오므로 반드시 실외에서 한다.", "o": ["O", "X"], "why": "화재·화상 위험이 있어 실외에서 해요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "SCR은 요소수로 NOx를 질소와 물로 바꾼다.", "o": ["O", "X"], "why": "맞아요. 효율은 80~90% 이상이에요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF 재생 시기를 판단하려고 필터 앞뒤 압력 차이를 재는 센서는?", "a": ["차압 센서", "DPS"], "why": "매연이 쌓일수록 차압이 커져요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "DPF·LNT 재생을 위해 주 분사 뒤에 하는 연료 분사는?", "a": ["사후 분사", "후분사", "포스트 분사"], "why": "배기 온도를 올리는 게 목적이에요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "SCR 시스템에서 요소수 분사를 제어하는 제어기의 영문 약자는?", "a": ["DCU"], "why": "Dosing Control Unit이에요."},
+{"cat": "시험", "g": "디젤 후처리", "q": "SCR 시스템의 환원제로 쓰는 수용액의 이름은?", "a": ["요소수", "AdBlue"], "why": "독성이 없어요."},
+{"cat": "시험", "g": "검사·진단", "q": "가솔린 차량의 정밀 검사 모드는?", "o": ["ASM2525", "Lug-Down 3모드", "KD147", "무부하 급가속"], "why": "차대 동력계에서 40km/h, 부하 25%로 달려요."},
+{"cat": "시험", "g": "검사·진단", "q": "ASM2525 검사의 주행 속도와 부하는?", "o": ["40km/h, 25% 부하", "25km/h, 40% 부하", "50km/h, 25% 부하", "40km/h, 50% 부하"], "why": "숫자를 뒤집어 외우지 않게 주의해요."},
+{"cat": "시험", "g": "검사·진단", "q": "디젤 차량의 정기 검사에 쓰는 방식은?", "o": ["무부하 급가속", "Lug-Down 3모드", "ASM2525", "KD147"], "why": "정밀 검사는 Lug-Down 3모드나 KD147이에요."},
+{"cat": "시험", "g": "검사·진단", "q": "Lug-Down 3모드에서 2모드의 조건은?", "o": ["엔진 정격 회전수의 90%", "엔진 정격 회전수의 80%", "가속 페달 최대", "공회전"], "why": "1모드는 가속 페달 최대, 3모드는 정격 80%예요."},
+{"cat": "시험", "g": "검사·진단", "q": "KD147 검사에서 147의 뜻은?", "o": ["총 검사 시간 147초", "최고 속도 147km/h", "부하 147%", "회전수 147rpm"], "why": "K=Korea, D=Diesel이에요. 최고 91.2km/h까지 달려요."},
+{"cat": "시험", "g": "검사·진단", "q": "가솔린 배출가스 검사에서 채취관(프로브)의 삽입 깊이는?", "o": ["30cm 이상", "10cm 이하", "5cm", "배기구 입구까지만"], "why": "오래 꽂아 두면 필터가 오염돼 오차가 커져요."},
+{"cat": "시험", "g": "검사·진단", "q": "2006년 1월 1일 이후 제작된 가솔린 승용차의 HC 허용 기준은?", "o": ["120ppm 이하", "220ppm 이하", "1,200ppm 이하", "12ppm 이하"], "why": "CO는 1.0% 이하예요."},
+{"cat": "시험", "g": "검사·진단", "q": "2006년 1월 1일 이후 가솔린 승용차의 CO 허용 기준은?", "o": ["1.0% 이하", "1.2% 이하", "4.5% 이하", "0.1% 이하"], "why": "1988~2005년은 1.2% 이하였어요."},
+{"cat": "시험", "g": "검사·진단", "q": "광투과식 무부하 급가속 검사에서 페달을 끝까지 밟는 시간은?", "o": ["4초", "1초", "10초", "30초"], "why": "4초 동안 밟아 최고 회전에 닿게 해요."},
+{"cat": "시험", "g": "검사·진단", "q": "매연 측정 때 채취관을 배기관 벽에서 떨어뜨리는 최소 거리는?", "o": ["5mm 이상", "50mm 이상", "5cm 이상", "30cm 이상"], "why": "삽입 깊이는 약 5cm예요."},
+{"cat": "시험", "g": "검사·진단", "q": "3회 측정한 매연 농도의 최댓값과 최솟값 차이가 몇 %를 넘으면 추가 측정하나요?", "o": ["5%", "1%", "10%", "3%"], "why": "2회를 더 재서 총 5회 중 최대·최소를 빼고 3회를 평균해요."},
+{"cat": "시험", "g": "검사·진단", "q": "매연 추가 측정 뒤 최종값을 구하는 방법은?", "o": ["5회 중 최대·최소를 뺀 3회의 산술 평균", "5회 전체의 평균", "가장 큰 값", "가장 작은 값"], "why": "평균의 소수점 이하는 버려요."},
+{"cat": "시험", "g": "검사·진단", "q": "2016년 9월 1일 이후 제작된 승용차의 광투과식 매연 허용 기준은?", "o": ["10% 이하", "20% 이하", "40% 이하", "45% 이하"], "why": "2008~2016년 8월은 20% 이하예요."},
+{"cat": "시험", "g": "검사·진단", "q": "2004~2007년 제작 승용차의 광투과식 매연 허용 기준은?", "o": ["40% 이하", "45% 이하", "20% 이하", "10% 이하"], "why": "2001~2003년은 45% 이하예요."},
+{"cat": "시험", "g": "검사·진단", "q": "종합 검사의 구성은?", "o": ["정기 검사 + 배출가스 정밀 검사", "정기 검사만", "신규 검사 + 임시 검사", "구조 변경 검사 + 정기 검사"], "why": "정기 검사는 공회전만, 종합 검사는 부하 조건까지 재요."},
+{"cat": "시험", "g": "검사·진단", "q": "자동차 검사 중 구조·장치를 변경했을 때 받는 검사는?", "o": ["구조 변경 검사", "정기 검사", "신규 검사", "임시 검사"], "why": "법령 명령이나 신청으로 하는 건 임시 검사예요."},
+{"cat": "시험", "g": "검사·진단", "q": "OBD 시스템의 설명으로 맞는 것은?", "o": ["배출가스 관련 고장을 감지해 경고등으로 알리고 고장 코드를 저장한다", "정비 이력을 저장한다", "타이어 공기압만 감시한다", "연료 잔량만 감시한다"], "why": "차 스스로 고장을 찾는 자가진단 시스템이에요."},
+{"cat": "시험", "g": "검사·진단", "q": "배출가스 관련 고장이 생겼을 때 계기판에 켜지는 경고등의 약자는?", "o": ["MIL", "ABS", "SRS", "TPMS"], "why": "엔진 모양 경고등이에요."},
+{"cat": "시험", "g": "검사·진단", "q": "고장 코드(DTC) 첫 글자가 P이면 어느 계통인가요?", "o": ["엔진·변속기·배출가스(Powertrain)", "차체", "섀시", "통신"], "why": "B=차체, C=섀시, U=통신이에요."},
+{"cat": "시험", "g": "검사·진단", "q": "국제 표준 16핀 진단 커넥터(DLC)가 쓰이기 시작한 OBD 단계는?", "o": ["OBD-II", "OBD-I", "K-line 전용", "제조사 전용 방식"], "why": "OBD-II는 1996년 미국 전체와 국제 표준이에요."},
+{"cat": "시험", "g": "검사·진단", "q": "국내에서 K-OBD를 점진적으로 도입하기 시작한 연도는?", "o": ["2005년", "1988년", "1996년", "2014년"], "why": "2007년 이후 가솔린차는 증발가스 누설 진단이 포함돼요."},
+{"cat": "시험", "g": "검사·진단", "q": "OBD 모니터링 항목이 아닌 것은?", "o": ["실내 온도", "연료 계통", "산소 센서", "증발가스 누설"], "why": "촉매, 산소센서, 연료 계통, 증발가스 누설을 감시해요."},
+{"cat": "시험", "g": "검사·진단", "q": "배출가스 관련 부품을 교환한 뒤에 하는 작업은?", "o": ["스캔 툴로 학습값 초기화(리셋)", "배터리 교환", "타이어 위치 교환", "와이퍼 교환"], "why": "리셋 방법은 차마다 달라서 스캔 툴 안내를 따라요."},
+{"cat": "시험", "g": "검사·진단", "q": "정기 검사의 배출가스 측정은 공회전 무부하 상태에서만 한다.", "o": ["O", "X"], "why": "맞아요. 부하 조건은 종합 검사에서 재요."},
+{"cat": "시험", "g": "검사·진단", "q": "디젤 차량의 정기 검사 방식은 Lug-Down 3모드이다.", "o": ["X", "O"], "why": "정기 검사는 무부하 급가속이에요. Lug-Down 3모드는 정밀 검사예요."},
+{"cat": "시험", "g": "검사·진단", "q": "ASM2525 모드는 차대 동력계에서 40km/h로 정속 주행하며 25% 부하를 건다.", "o": ["O", "X"], "why": "맞아요. 가솔린 정밀 검사예요."},
+{"cat": "시험", "g": "검사·진단", "q": "광투과식은 매연이 많을수록 불투과율이 낮아진다.", "o": ["X", "O"], "why": "매연이 많으면 빛이 덜 통과해 불투과율이 높아져요."},
+{"cat": "시험", "g": "검사·진단", "q": "가솔린차 정밀 검사 모드 이름을 쓰세요.", "a": ["ASM2525", "ASM 2525"], "why": "40km/h, 25% 부하예요."},
+{"cat": "시험", "g": "검사·진단", "q": "배출가스 고장 경고등의 영문 약자를 쓰세요.", "a": ["MIL"], "why": "Malfunction Indicator Lamp예요."},
+{"cat": "시험", "g": "검사·진단", "q": "자가진단 시스템의 영문 약자를 쓰세요.", "a": ["OBD"], "why": "On-Board Diagnostics예요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "삼원촉매의 촉매 물질로 알맞은 것은?", "o": ["백금, 파라듐, 로듐", "백금, 파라듐, 구리", "백금, 파라듐, 은", "백금, 파라듐, 이리듐"], "why": "로듐이 들어가요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "촉매 정화 효율을 높이려고 배기 매니폴드에 가깝게 설치하는 촉매는?", "o": ["WCC", "MCC", "LCC", "UCC"], "why": "WCC예요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "삼원촉매 정화율과 수명을 위한 작동 온도는?", "o": ["400~800℃", "200~300℃", "300~400℃", "900℃ 이상"], "why": "풀 기준이에요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "연소실 압력 상승을 부드럽게 해 연소 소음과 NOx를 줄이는 분사는?", "o": ["예비 분사(Pilot)", "주 분사", "사후 분사", "후분사"], "why": "파일럿 분사예요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "SCR에서 요소수 분사량을 계산·결정하는 독립 제어 유닛은?", "o": ["DCU", "BCM", "ECM", "TCU"], "why": "DCU예요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "블로바이가스 제어와 관계있는 것은?", "o": ["PCV", "PCSV", "EGR", "차콜 캐니스터"], "why": "PCV는 크랭크케이스 환기예요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "연료탱크에 압력을 가해 유지 정도로 증발가스 누출을 판단하는 방식은?", "o": ["가압식", "부압식", "가열식", "냉각식"], "why": "가압해서 봐요."},
+{"cat": "시험", "g": "풀 보충(촉매·분사)", "q": "연료탱크 압력센서(FTPS)가 감지하는 것은?", "o": ["탱크 내 연료 증기 압력", "연료 잔량", "연료 온도", "연료 점도"], "why": "퍼지·누설 진단에 써요."}
+];
+const QZ=makeQuiz({box:'quiz',key:'emi1',list:QLIST});
+const PG=['exam','quizp'],SUB={exam:'gas'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
+</script>
+</body>
+</html>

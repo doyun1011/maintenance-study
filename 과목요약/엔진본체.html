@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔진본체</title>
+<link rel="stylesheet" href="lib/edu.css?v=1214d">
+<link rel="stylesheet" href="lib/sum.css?v=1214ds2">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;padding:4px}
+.two button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two.three{grid-template-columns:repeat(3,1fr)}
+.capt{font-size:16px;text-align:center;margin:6px 0;min-height:48px;line-height:1.5}
+#exam .snav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.chips span{background:#f1f5ff;border:1px solid #cfdcff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--L)}
+.fig.big{max-width:720px;width:100%}
+.pinfo{background:#fffbea;border:2px solid #f2d36b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin-top:8px;min-height:60px}
+.pinfo .pn{display:block;font-size:17px;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px;margin-top:4px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lamp{display:flex;gap:10px;align-items:center;background:#f6f8fc;border-radius:12px;padding:8px 10px;flex:1 1 260px}.lamp svg{flex:none;width:60px;height:60px;border-radius:12px}.lamp b{display:block;font-size:15px;margin-bottom:2px}.lamp span{display:block;font-size:14px;line-height:1.5;color:#394255}.lampnote{font-size:13px;color:#566074;margin:0 0 6px}
+.cz .ex{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:15px;line-height:1.6;color:#394255}.cz .ex b.q{display:block;color:var(--L);margin-top:8px}.cz .ex b.q:first-child{margin-top:0}.ask li i{display:block;font-style:normal;font-size:14px;color:var(--L)}
+.abl{font-size:13px;line-height:1.5;margin:8px 0 0}
+.src a{color:var(--L);font-size:14px}
+.vt .ab{display:block;font-weight:400}
+.vt td:first-child{white-space:normal}
+.stp li{margin:6px 0}
+@media print{.two,.actl,.chips{display:none!important}}
+.key{font-size:17px;line-height:1.7}.ex2{font-size:17px!important;line-height:1.75;margin-top:14px}.ex2 b:first-child{color:#b45309}.cond{font-size:17px;line-height:1.7;color:#2b3445}.cond b{color:#111}
+@media screen{body{font-size:18px}.card p,.card li,.pair div{font-size:18px;line-height:1.75}.vt{font-size:17px}.vt td,.vt th{padding:9px 10px;line-height:1.6}.ab{font-size:.92em;color:#4a5468}.warnb{font-size:17px;line-height:1.7}.star{font-size:14px}.lead{font-size:18px}.pair b{font-size:18px}.ex2 li{font-size:18px}.ex2 .exh{font-size:19px}}
+@media screen and (max-width:640px){.vs tr:first-child{display:none}.vs,.vs tbody,.vs tr,.vs td{display:block;width:auto}.vs tr{border:2px solid #cfd6e4;border-radius:12px;margin:10px 0;padding:6px 4px}.vs td{border:0!important;padding:5px 10px;white-space:normal!important}.vs td:first-child{font-size:19px}.vs td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:#1f3a8a}}
+@media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
+@media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
+.fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
+@media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
+</style>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<body>
+<header>
+  <a href="../index.html">← 모음</a>
+  <h1>엔진본체</h1>
+  <p>구조 · 압축 압력·누설·밸브 점검 · 측정·수리 · 센서·가변 밸브 · 연료·공연비·진단</p>
+</header>
+<nav class="tabs" id="nav">
+  <button data-p="exam">시험용</button>
+  <button data-p="quizp">점검 문제</button>
+</nav>
+<main>
+<div class="page" id="exam">
+<div class="snav card"><button data-s="str">구조</button><button data-s="insp">점검</button><button data-s="rep">측정·수리</button><button data-s="ctl">센서·가변</button><button data-s="fuel">연료·진단</button><button data-s="cat">촉매 보충</button></div>
+<div class="sec" id="exam-str">
+<section class="card">
+  <h2>엔진본체와 4행정 <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 250"><style>@keyframes pst{0%{transform:translateY(0)}25%{transform:translateY(78px)}50%{transform:translateY(0)}75%{transform:translateY(78px)}100%{transform:translateY(0)}}@keyframes fl{0%,49%{opacity:0}52%,73%{opacity:1}76%,100%{opacity:0}}@keyframes e0{0%,0%{opacity:0}0%,24%{opacity:1}25%,100%{opacity:0}}@keyframes e1{0%,24.9%{opacity:0}25%,49%{opacity:1}50%,100%{opacity:0}}@keyframes e2{0%,49.9%{opacity:0}50%,74%{opacity:1}75%,100%{opacity:0}}@keyframes e3{0%,74.9%{opacity:0}75%,99%{opacity:1}100%,100%{opacity:0}}</style><rect x="110" y="10" width="120" height="130" fill="#eef4ff" stroke="#2b3445" stroke-width="3"/><circle cx="170" cy="40" r="22" fill="#ff9a3c" style="opacity:0;animation:fl 8s infinite"/><rect x="113" y="10" width="114" height="30" fill="#7aa7ff" stroke="#1b2740" stroke-width="2" style="animation:pst 8s linear infinite"/><g style="opacity:0;animation:e0 8s infinite"><text x="170" y="182" text-anchor="middle" style="font-size:26px">① 흡입</text><text x="170" y="220" text-anchor="middle" style="font-size:20px">피스톤↓ 혼합기가 들어와요</text></g><g style="opacity:0;animation:e1 8s infinite"><text x="170" y="182" text-anchor="middle" style="font-size:26px">② 압축</text><text x="170" y="220" text-anchor="middle" style="font-size:20px">피스톤↑ 혼합기를 눌러요</text></g><g style="opacity:0;animation:e2 8s infinite"><text x="170" y="182" text-anchor="middle" style="font-size:26px">③ 폭발</text><text x="170" y="220" text-anchor="middle" style="font-size:20px">점화·연소로 피스톤↓ (동력)</text></g><g style="opacity:0;animation:e3 8s infinite"><text x="170" y="182" text-anchor="middle" style="font-size:26px">④ 배기</text><text x="170" y="220" text-anchor="middle" style="font-size:20px">피스톤↑ 배기가스가 나가요</text></g></svg><p>피스톤이 4번 움직이면 한 사이클이에요</p><small>화면을 누르면 멈춰요</small></div>
+  <p class="lead">엔진본체는 <b>실린더 헤드 · 실린더 블록 · 피스톤 · 커넥팅 로드 · 크랭크축 · 플라이휠</b>로 이루어져요.</p>
+  <div class="flowc"><span>흡입</span><i>→</i><span>압축</span><i>→</i><span>폭발</span><i>→</i><span>배기</span></div>
+  <ul><li><b>흡입</b>: 흡기 밸브가 열리고 혼합기(또는 공기)가 들어와요</li><li><b>압축</b>: 두 밸브가 닫히고 혼합기를 눌러요</li><li><b>폭발</b>: 연소 압력으로 피스톤이 내려가요</li><li><b>배기</b>: 배기 밸브가 열리고 연소 가스가 나가요</li></ul>
+  <h3>피스톤 위치 용어</h3>
+  <ul><li><b>상사점(TDC)</b>: 피스톤이 가장 위에 있는 위치</li><li><b>하사점(BDC)</b>: 피스톤이 가장 아래에 있는 위치</li><li><b>압축 상사점</b>: 흡기·배기 밸브가 닫힌 압축 종료 위치</li><li><b>참조점</b>: 톤 휠에서 이가 빠진 기준 위치</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>상사점</span><b>피스톤이 가장 위</b></div><div><span>하사점</span><b>피스톤이 가장 아래</b></div><div><span>압축 상사점</span><b>두 밸브가 닫힌 압축 종료</b></div><div><span>참조점</span><b>톤 휠의 빠진 이</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>실린더 헤드 <span class="star">핵심</span></h2>
+  <p class="lead">엔진 가장 위에서 실린더 블록을 덮고 <b>연소실을 밀봉</b>해요.</p>
+  <h3>설치되는 것</h3>
+  <ul><li>연소실 · 밸브 기구 · 점화 플러그</li><li>물 재킷(냉각수 통로) · 오일 통로</li><li>흡기·배기 매니폴드 · 인젝터(GDI·디젤)</li><li>헤드 가스켓으로 블록과 기밀을 유지해요</li><li>코어 플러그는 냉각수 누설과 동결 손상을 막아 줘요</li></ul>
+  <h3>재질과 조임</h3>
+  <ul><li>지금은 대부분 <b>알루미늄 합금</b>이에요 (예전에는 주철)</li><li>헤드 볼트는 제조사 기준의 <b>규정 토크</b>로 조여요</li><li>헤드는 항상 <b>평면도</b>가 유지돼야 해요</li><li>헤드 가스켓은 세척해서 쓰지 않고 <b>새것</b>으로 교환해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>헤드 역할</span><b>연소실 덮고 밀봉</b></div><div><span>헤드 재질</span><b>알루미늄 합금</b></div><div><span>헤드 가스켓</span><b>새것으로 교환</b></div><div><span>헤드 볼트</span><b>규정 토크로 조임</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>연소실 · 캠축</h2>
+  <h3>연소실 모양</h3>
+  <ul><li><b>반구형</b>: 흡·배기 흐름이 연소실을 가로질러요, 체적 효율이 좋고 열손실이 적어요, 압축 와류는 얻기 어려워요</li><li><b>지붕형</b>: DOHC에서 밸브 위치를 안정되게 두기 쉬워 많이 써요, 피스톤에 돔을 둘 수 있어요</li><li><b>쐐기형</b>: 강한 와류를 얻지만 밸브 배치가 어려워요</li><li><b>욕조형</b>: 와류는 쉽지만 체적 효율이 낮아요</li><li><b>다구형</b>: 압축 와류가 강하지만 가공이 복잡해요</li></ul>
+  <h3>SOHC와 DOHC</h3>
+  <ul><li><b>SOHC</b>: 캠축 1개, 지금은 거의 안 써요</li><li><b>DOHC</b>: 캠축 2개, 실린더당 밸브 4개, 흡·배기 효율이 좋아 출력이 높아요</li><li>DOHC는 구조가 복잡하고 소음이 더 커요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>DOHC 캠축 수</span><b>2개 (실린더당 밸브 4개)</b></div><div><span>DOHC 연소실</span><b>지붕형이 많음</b></div><div><span>반구형</span><b>체적 효율 좋음</b></div><div><span>SOHC</span><b>캠축 1개</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>실린더 블록</h2>
+  <p class="lead">엔진의 <b>뼈대</b>예요. 위에 헤드, 아래 중앙에 크랭크축이 설치돼요.</p>
+  <ul><li>실린더 길이는 피스톤 행정의 약 <b>2배</b>예요</li><li>주변에 <b>물 재킷</b>과 오일 통로가 있어요</li><li><b>일체형</b>: 블록과 같은 재질, 승용차에 많이 써요</li><li><b>라이너 방식</b>: 별도 라이너를 끼워요, 습식과 건식이 있어요</li><li>크랭크 앵글 센서·노킹 센서·기동 전동기 같은 부품의 설치대 역할도 해요</li></ul>
+  <h3>안지름과 행정 비율</h3>
+  <ul><li><b>장행정</b>(언더 스퀘어): 행정 &gt; 안지름</li><li><b>정방형</b>(스퀘어): 행정 = 안지름</li><li><b>단행정</b>(오버 스퀘어): 안지름 &gt; 행정</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>블록 역할</span><b>엔진의 뼈대</b></div><div><span>실린더 길이</span><b>행정의 약 2배</b></div><div><span>장행정</span><b>행정이 안지름보다 큼</b></div><div><span>단행정</span><b>안지름이 행정보다 큼</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>피스톤 어셈블리 <span class="star">핵심</span></h2>
+  <p class="lead">폭발력을 크랭크축에 전달해 <b>왕복 운동을 회전 운동으로</b> 바꿔요.</p>
+  <h3>피스톤 종류</h3>
+  <ul><li><b>캠 연마 피스톤</b>: 상온에서는 타원, 정상 온도에서 진원에 가까워져요</li><li><b>스플릿 피스톤</b>: 스커트 윗부분에 홈을 파서 열 전달을 막아요</li><li><b>슬리퍼 피스톤</b>: 측압 없는 스커트를 잘라 무게와 슬랩을 줄여요</li><li><b>인바 스트럿 피스톤</b>: 열팽창이 적은 인바 강을 넣어 간극을 일정하게 해요</li><li><b>오프셋 피스톤</b>: 핀을 1.5mm 정도 편심시켜 측압을 줄여요</li><li><b>솔리드 피스톤</b>: 홈이 없어 강하고 디젤에 써요</li></ul>
+  <h3>피스톤링의 3대 작용</h3>
+  <ul><li><b>기밀 유지</b>(밀봉): 연소 가스가 크랭크케이스로 새지 않게 해요</li><li><b>오일 제어</b>: 실린더 벽의 오일을 긁어 연소실로 올라가지 않게 해요</li><li><b>열전달</b>: 피스톤 열을 실린더 벽을 통해 냉각수로 보내요</li></ul>
+  <ul><li>링은 실린더 벽보다 경도가 <b>조금 낮아야</b> 벽 마멸이 줄어요</li><li>링은 <b>압축링과 오일링</b>이 있고 3~5개 설치해요</li><li>링 조립 시 <b>각인된 면은 피스톤 헤드(위쪽)</b>를 향해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>피스톤링 3대 작용</span><b>기밀 · 오일 제어 · 열전달</b></div><div><span>핀을 편심</span><b>오프셋 피스톤</b></div><div><span>디젤용 강한 피스톤</span><b>솔리드 피스톤</b></div><div><span>링 각인 면</span><b>위쪽(헤드 쪽)</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>피스톤 핀 · 커넥팅 로드 · 크랭크축</h2>
+  <h3>피스톤 핀 고정 방식</h3>
+  <ul><li><b>고정식</b>: 핀을 피스톤 보스에 고정, 로드 소단부에는 부싱</li><li><b>반부동식</b>: 핀을 커넥팅 로드 소단부에 고정</li><li><b>전부동식</b>: 어디에도 고정하지 않고 스냅 링으로 이탈 방지</li><li>핀은 <b>속이 빈 중공</b>으로 만들어 가볍게 하고 오일 통로로도 써요</li></ul>
+  <h3>커넥팅 로드 · 크랭크축</h3>
+  <ul><li>로드 <b>소단부</b>는 피스톤 핀, <b>대단부</b>는 크랭크 핀에 연결돼요</li><li>크랭크축은 메인 저널 베어링으로 블록에 지지돼요</li><li>폭발 압력을 회전 운동으로 바꿔 엔진 출력으로 내보내요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>핀 어디에도 안 고정</span><b>전부동식</b></div><div><span>로드 소단부</span><b>피스톤 핀 쪽</b></div><div><span>로드 대단부</span><b>크랭크 핀 쪽</b></div><div><span>피스톤 핀 모양</span><b>중공</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>베어링 · 플라이휠</h2>
+  <h3>베어링</h3>
+  <ul><li><b>베어링 크러시</b>: 베어링 바깥 둘레를 하우징 안 둘레보다 크게 한 값, <b>0.025~0.075mm</b>예요 (밀착과 열전도를 위해)</li><li><b>베어링 스프레드</b>: 끼우기 전 베어링 바깥지름이 하우징 안지름보다 큰 차이예요 (끼웠을 때 안쪽으로 찌그러지는 것을 막아요)</li><li>재질은 배빗 메탈 · 켈밋 메탈 · 알루미늄 합금 · 트리 메탈 등이에요</li></ul>
+  <h3>플라이휠</h3>
+  <ul><li>폭발 행정의 회전력을 저장했다가 나머지 행정에 전달해요</li><li>중앙은 얇고 둘레는 두꺼워 <b>관성은 크고 무게는 가벼워요</b></li><li>뒷면은 클러치 마찰면이고, 바깥 <b>링 기어</b>는 기동 전동기 피니언과 물려요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>베어링 크러시</span><b>0.025~0.075mm</b></div><div><span>베어링 끼우기 전 외경 차이</span><b>스프레드</b></div><div><span>링 기어</span><b>기동 전동기와 물림</b></div><div><span>플라이휠 형태</span><b>중앙 얇고 둘레 두꺼움</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>밸브 기구와 운동 부품</h2>
+  <ul><li><b>흡기 밸브</b>: 공기·혼합기를 실린더로 들여보내요</li><li><b>배기 밸브</b>: 연소 가스를 내보내요</li><li><b>밸브 스프링</b>: 밸브를 닫힘 위치로 되돌려요</li><li><b>타이밍 체인</b>: 크랭크축과 캠축을 동기화해요</li><li><b>캠축</b>: 밸브 개폐 시기를 제어해요</li><li><b>피스톤</b>: 실린더 안에서 왕복 운동을 해요</li><li><b>커넥팅 로드</b>: 피스톤과 크랭크축을 연결해요</li><li><b>크랭크축</b>: 왕복 운동을 회전 운동으로 바꿔요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>밸브를 닫힘으로</span><b>밸브 스프링</b></div><div><span>크랭크축·캠축 동기화</span><b>타이밍 체인</b></div><div><span>밸브 개폐 시기 제어</span><b>캠축</b></div><div><span>왕복 → 회전</span><b>크랭크축</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/insp">다음: 점검 →</button>
+</div>
+
+<div class="sec" id="exam-insp">
+<section class="card">
+  <h2>엔진 오일 점검</h2>
+  <ul><li><b>색이 맑고 이물질 없음</b>: 정상이에요</li><li><b>검고 끈끈함</b>: 교환 시기가 지났어요</li><li><b>우유색</b>: 오일에 <b>냉각수</b>가 섞였어요 (헤드 가스켓 등 점검)</li></ul>
+  <h3>교환 후 확인</h3>
+  <ul><li>오일 게이지가 <b>FULL</b> 가까이에 있어야 해요</li><li>시동 스위치 ON에서 유압 경고등이 켜지고 시동이 걸리면 꺼져요</li><li>시동 후에도 계속 켜지면 비정상이에요</li><li>드레인 볼트는 토크 렌치로 조여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>우유색 오일</span><b>냉각수 혼입</b></div><div><span>검고 끈끈한 오일</span><b>교환 시기</b></div><div><span>교환 후 정상</span><b>시동 후 유압 경고등 소등</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>압축 압력 점검 <span class="star">핵심</span></h2>
+  <p class="lead"><b>출력 부족 · 엔진 부조 · 과다한 오일 소모</b>가 있을 때 측정해요.</p>
+  <h3>건식 측정 순서</h3>
+  <ol class="steps"><li>엔진을 워밍업해요 (냉각수 <b>85~95℃</b>)</li><li><b>모든 점화 플러그</b>를 빼고 압축 압력 게이지를 설치해요</li><li><b>스로틀 밸브를 완전히 열고</b> 크랭킹해요</li><li><b>250~300rpm 이상</b> 돌도록 완충된 배터리를 써요</li><li>실린더마다 규정치와 비교해요</li></ol>
+  <h3>습식 측정</h3>
+  <ul><li>건식으로 피스톤링과 밸브 누설을 구분하기 어려울 때 해요</li><li>플러그 구멍으로 엔진 오일을 약 <b>10cc</b> 넣고 약 <b>1분</b> 뒤에 다시 측정해요</li><li>오일을 넣자 압력이 올라가면 → <b>피스톤링(실린더 벽)</b> 쪽 누설</li><li>오일을 넣어도 변화가 없으면 → <b>밸브</b> 쪽 누설</li></ul>
+  <h3>판정 기준</h3>
+  <ul><li><b>정상</b>: 규정 압력의 90~100%</li><li><b>양호</b>: 70~90% 또는 100~110%</li><li><b>불량</b>: 110% 이상, 70% 미만, 또는 실린더 간 차이 <b>10% 이상</b></li><li>각 실린더 간 차이 한계는 대표 차종 기준 <b>1.0kg/cm² 이하</b>예요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>워밍업 수온</span><b>85~95℃</b></div><div><span>크랭킹 회전수</span><b>250~300rpm 이상</b></div><div><span>습식 오일량</span><b>약 10cc · 1분 후</b></div><div><span>불량 하한</span><b>규정 70% 미만</b></div><div><span>실린더 간 차이</span><b>10% 이상이면 불량</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>압축 압력 시험의 읽는 법</h2>
+  <ul><li>종합 시험기(스캔 툴)의 압축 테스트는 <b>연료를 분사하지 않고</b> 크랭킹하며 실린더별 회전수를 비교해요</li><li>압축이 새는 실린더는 크랭킹이 <b>더 쉬워서 회전수가 높게</b> 나와요</li><li>→ 피스톤링 또는 밸브 밀착 불량을 의심해요</li><li>측정 후 압력이 낮은 실린더는 습식으로 다시 확인해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>회전수가 높은 실린더</span><b>압축이 새는 실린더</b></div><div><span>종합 시험기 압축 테스트</span><b>연료 미분사 크랭킹</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>누설 시험 · 파워 밸런스 <span class="star">핵심</span></h2>
+  <h3>실린더 누설 시험</h3>
+  <ul><li>점화 플러그를 빼고 측정할 실린더를 <b>상사점(TDC)</b>에 둬요</li><li>압축 공기를 <b>3kg/cm²</b>로 조정해 넣고 게이지를 읽어요</li><li>실린더 간 <b>10% 이상</b> 차이가 나거나 한 실린더가 <b>40% 이하</b>면 습식으로 다시 측정해요</li></ul>
+  <h3>파워 밸런스 시험</h3>
+  <ul><li>시동을 걸고 점화 플러그 배선을 <b>하나씩 빼며</b> 회전수 변화를 봐요</li><li>배선을 빼도 회전수가 <b>변하지 않으면</b> 그 실린더가 일을 안 하는 불량 실린더예요</li><li>차이가 큰 실린더는 압축 압력 시험으로 재측정해요</li></ul>
+  <h3>진단 장비가 보여 주는 것</h3>
+  <ul><li><b>스캔 툴</b>: 고장 코드(DTC)와 ECU 데이터</li><li><b>오실로스코프</b>: 시간에 따른 전압 파형</li><li><b>멀티미터</b>: 전압 · 전류 · 저항</li><li><b>압축 압력계</b>: 실린더 압축 압력</li><li><b>누설 시험</b>: 압축 공기가 새는 경로</li><li><b>실화 카운트</b>: ECM이 감지한 실린더별 실화 횟수</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>누설 시험 공기압</span><b>3kg/cm²</b></div><div><span>누설 시험 위치</span><b>TDC</b></div><div><span>파워 밸런스 불량 판정</span><b>배선 빼도 회전수 변화 없음</b></div><div><span>오실로스코프</span><b>전압 파형</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>공회전 점검</h2>
+  <ul><li>워밍업(수온 85~95℃) 후 스캐너로 공회전 속도가 <b>800~850rpm</b>인지 봐요</li><li>불량의 대부분은 <b>스로틀 보디에 카본</b>이 쌓여서 생겨요</li><li><b>낮을 때</b>: 스로틀 보디를 분리해 카본을 확인하고 흡기 클리닝을 해요</li><li><b>높을 때</b>: 먼저 외부 공기가 흡기관으로 새어 들어오는지 확인해요</li><li>점화 시기도 점검해요 (스캐너 또는 타이밍 마크)</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정상 공회전</span><b>800~850rpm</b></div><div><span>공회전 불량 주원인</span><b>스로틀 보디 카본</b></div><div><span>회전수가 높으면</span><b>흡입 공기 누설 먼저</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>엔진 소음 점검</h2>
+  <ul><li>기계적 소음은 <b>금속성</b> 소리라 <b>청진기</b>로 위치를 찾아요</li><li>벨트 부위는 작업등으로 베어링 움직임을 보며 회전수를 올려 가며 들어요</li></ul>
+  <h3>밸브 소음</h3>
+  <ul><li>오일 양과 색부터 확인해요</li><li>회전수를 <b>3000rpm</b>까지 서서히 올려요</li><li>청진기를 <b>로커 암 부위</b>에 대고 실린더별로 들어요</li><li>소음이 큰 곳의 <b>유압 리프터</b>를 분리해 점검·교환해요</li><li>기계식은 <b>심</b>으로 밸브 간극을 조정해요</li></ul>
+  <h3>타이밍 체인 소음</h3>
+  <ul><li>냉간 시동 때 엔진룸에서 확인해요</li><li>시동 중 <b>"가르륵"</b> 소리가 나요</li><li>소음이 나면 타이밍 체인 또는 <b>텐셔너</b>를 교환해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>소음 위치 찾기</span><b>청진기</b></div><div><span>밸브 소음 점검 회전수</span><b>3000rpm</b></div><div><span>체인 소음</span><b>가르륵</b></div><div><span>기계식 간극 조정</span><b>심</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>밸브 간극 점검·조정 <span class="star">핵심</span></h2>
+  <p class="lead">기계식(태핏)은 <b>냉간(20~30℃)</b> 상태에서 점검해요.</p>
+  <ol class="steps"><li>엔진을 끄고 수온이 <b>20~30℃</b>가 되게 해요</li><li>헤드 커버를 벗겨요</li><li>1번 실린더를 <b>압축 상사점</b>에 맞춰요 (댐퍼 풀리 "T" 마크와 CVVT 스프로킷 TDC 마크 일치)</li><li>1번 폭발 위치에서는 <b>1번 흡·배기, 2번 흡기, 3번 배기</b>의 간극을 재요</li><li>크랭크축을 돌려 4번 폭발 위치로 맞추고 <b>4번 흡·배기, 2번 배기, 3번 흡기</b>를 재요</li><li>태핏을 빼서 마이크로미터로 두께를 재요</li></ol>
+  <h3>새 태핏 두께 계산</h3>
+  <ul><li>흡기: <b>N = T + (A − 0.20mm)</b></li><li>배기: <b>N = T + (A − 0.30mm)</b></li><li>T는 뺀 태핏 두께, A는 잰 간극, N은 새 태핏 두께예요</li><li>태핏 두께는 0.015mm 간격으로 3.0~3.69mm, 47가지예요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>점검 온도</span><b>냉간 20~30℃</b></div><div><span>점검 기준 위치</span><b>1번 실린더 압축 상사점</b></div><div><span>흡기 계산식</span><b>N = T + (A − 0.20)</b></div><div><span>배기 계산식</span><b>N = T + (A − 0.30)</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>밸브 스프링 · 캠축 점검</h2>
+  <h3>밸브 스프링</h3>
+  <ul><li>장력 부족은 <b>소음의 원인</b>이라 분해 시 점검해요</li><li>스프링 장력 시험기로 <b>장력과 자유길이</b>를 재요</li><li>예: EF 쏘나타 규정 장력 25.3kgf/40mm, 자유길이 45.82mm</li></ul>
+  <h3>캠축</h3>
+  <ul><li><b>캠 높이 · 양정 · 휨</b>을 점검해요</li><li>마모나 휨은 <b>소음 · 출력 감소 · 연료 소비 증가</b>의 원인이에요</li><li><b>양정 = 캠 높이 − 기초원</b></li><li>마모가 심하면 캠축을 교환해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>스프링 점검 항목</span><b>장력 · 자유길이</b></div><div><span>캠 양정</span><b>캠 높이 − 기초원</b></div><div><span>캠축 마모·휨 결과</span><b>소음 · 출력 감소</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>엔진 기계 고장 진단 <span class="star">핵심</span></h2>
+  <ul><li><b>엔진 부조</b>: 한 실린더씩 멈춰 보며 회전수 변화로 불량 실린더를 찾아요</li><li><b>오일 누유</b>: 헤드 커버 오일 실, 오일 팬, 플라이휠과 변속기 사이 오일 실을 봐요</li><li><b>냉각수 누수</b>: 라디에이터 호스와 히터 호스를 봐요</li><li><b>출력 부족</b>: 스톨 시험으로 엔진 문제인지 변속기 문제인지 가려요</li></ul>
+  <h3>증상과 원인</h3>
+  <ul><li><b>냉각수 소모</b> → 헤드 가스켓 결함</li><li><b>엔진 오일 소모</b> → 피스톤링 마모 · 밸브 실 마모</li><li><b>고음 소음</b> → 낮은 오일 압력 · 밸브 스프링 파손 · 리프터 마모</li><li><b>저음 소음</b> → 벨트 · 밸브 간극 불량 · 과도한 베어링 간극</li><li><b>비정상 밸브 소음</b> → 밸브 고착 · 타이밍 체인 정렬 불량 · 밸브 간극 불량</li><li><b>크랭킹 안 됨</b> → 실린더에 냉각수·오일·연료 유입, 타이밍 체인 파손, 베어링 고착</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>냉각수 소모</span><b>헤드 가스켓</b></div><div><span>오일 소모</span><b>피스톤링 · 밸브 실</b></div><div><span>고음 소음</span><b>낮은 오일 압력 · 스프링 파손</b></div><div><span>출력 부족 확인</span><b>스톨 시험</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/rep">다음: 측정·수리 →</button>
+</div>
+
+<div class="sec" id="exam-rep">
+<section class="card">
+  <h2>실린더 헤드 · 블록 변형</h2>
+  <h3>헤드 변형·균열 원인</h3>
+  <ul><li>겨울철 <b>냉각수 동결</b></li><li>엔진 <b>과열</b></li><li><b>헤드 가스켓</b> 불량</li><li>헤드 볼트의 불균일한 조임 또는 <b>조임 순서</b> 잘못</li></ul>
+  <h3>검사와 수리</h3>
+  <ul><li>가스켓 접촉면을 닦고 <b>직정규와 시크니스 게이지</b>로 <b>6개소</b>를 재요</li><li>균열은 육안이나 <b>침상법</b>으로 검사해요</li><li>경미하면 정반에 광명단을 묻혀 스크레이퍼나 평면 연삭기로 깎아요</li><li><b>한곗값 이상</b>이면 교체해요</li><li>블록 변형도도 헤드와 같은 방법으로 검사해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>변형 측정 도구</span><b>직정규 + 시크니스 게이지</b></div><div><span>측정 개소</span><b>6개소</b></div><div><span>균열 검사</span><b>육안 · 침상법</b></div><div><span>한곗값 초과</span><b>교체</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>실린더 마모 · 간극 <span class="star">핵심</span></h2>
+  <h3>마모 측정</h3>
+  <ul><li>보어 게이지(또는 텔레스코핑 게이지)와 마이크로미터로 재요</li><li><b>상 · 중 · 하</b> 3지점을 <b>크랭크축 방향과 직각 방향</b>으로 재요</li><li>정상 마모는 직각 방향의 폭발 압력이 걸리는 상사점 부근이에요</li><li>마모 원인: 카본 · 흡입 공기의 먼지 · 링과 벽의 접촉 · 농후한 혼합기 · 하중 변화</li></ul>
+  <h3>수리 방법</h3>
+  <ul><li><b>호닝</b>: 미세한 마모를 연마, 이후 <b>오버사이즈</b> 피스톤·링 사용</li><li><b>보링</b>: 마모가 클 때 내경을 넓힘, 오버사이즈 피스톤·링 사용</li><li><b>라이너 삽입</b>: 손상된 벽에 신품 라이너</li><li><b>블록 교체</b>: 오버사이즈 한계를 넘었을 때</li></ul>
+  <h3>한곗값 (안지름 기준)</h3>
+  <ul><li>수정 한곗값: 70mm 이상 <b>0.20mm</b>, 70mm 이하 <b>0.15mm</b></li><li>오버사이즈 한계: 70mm 이상 <b>1.50mm</b>, 70mm 이하 <b>1.25mm</b></li></ul>
+  <h3>실린더 간극</h3>
+  <ul><li><b>실린더 간극 = 실린더 안지름(최솟값) − 피스톤 최대 바깥지름</b></li><li>피스톤 외경은 핀과 <b>직각(90°)</b> 방향, 스커트 부위에서 재요</li><li><b>크면</b>: 압축 저하 · 피스톤 슬랩 · 블로바이 · 오일 연료 희석 · 출력 저하</li><li><b>작으면</b>: 과도한 마찰 · 마모 · 고착(스틱)</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>마모 측정 위치</span><b>상·중·하 3지점, 직각 방향</b></div><div><span>실린더 간극 식</span><b>안지름 − 피스톤 외경</b></div><div><span>간극이 크면</span><b>슬랩 · 블로바이</b></div><div><span>간극이 작으면</span><b>마찰 · 고착</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>피스톤링 · 핀 · 커넥팅 로드</h2>
+  <h3>피스톤링</h3>
+  <ul><li><b>이음 간극</b>: 링을 실린더에 넣고 양 끝 틈을 재요 → 작동 온도의 <b>열팽창</b>을 고려해 둬요</li><li><b>사이드 간극</b>: 링 홈 안에서 링과 홈 사이를 3~4개소 재요, 규정보다 크면 콤파운드로 연마, 한곗값을 넘으면 링 교환</li></ul>
+  <h3>피스톤 핀 · 로드</h3>
+  <ul><li><b>핀 간극</b>: 텔레스코핑 게이지로 핀 홀 내경(가장 큰 값) − 핀 외경(가장 작은 값)</li><li><b>로드 대단부 사이드 간극</b>: 크랭크 핀 위에서 필러 게이지로 재요</li><li><b>로드 휨·비틀림</b>: 커넥팅 로드 얼라이너와 시크니스 게이지로 점검해요</li><li>휨이 있으면 베어링·저널·크랭크 핀에 <b>편마모</b>가 생겨요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>링 이음 간극을 두는 이유</span><b>열팽창</b></div><div><span>핀 간극</span><b>핀 홀 내경 − 핀 외경</b></div><div><span>로드 점검 장비</span><b>커넥팅 로드 얼라이너</b></div><div><span>로드 휨의 결과</span><b>베어링·저널 편마모</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>크랭크축 점검 <span class="star">핵심</span></h2>
+  <h3>메인 저널 마모</h3>
+  <ul><li>저널을 <b>상·하, 좌·우 4개소</b> 재서 <b>최솟값</b>을 기준으로 수정해요</li><li>진원 마멸 수정 한곗값: 50mm 이상 <b>0.20mm</b>, 50mm 이하 <b>0.15mm</b></li><li>언더 사이즈 한곗값: 50mm 이상 <b>1.50mm</b>, 50mm 이하 <b>1.00mm</b></li><li>연마하면 지름이 작아져서 <b>언더 사이즈 베어링</b>으로 교환해요</li><li>수정값 = 최소 측정값 − 진원 절삭값 <b>0.2mm</b>에 맞는 언더 사이즈</li></ul>
+  <h3>오일 간극</h3>
+  <ul><li><b>플라스틱 게이지</b>: 저널과 평행하게 놓고 캡을 규정 토크로 조인 뒤 <b>크랭크축을 절대 돌리지 않아요</b>, 캡을 열어 눌린 폭을 재요</li><li><b>계산 방법</b>: 베어링 안지름(최댓값) − 저널 지름(최솟값)</li><li>간극이 크면 유압이 떨어져요 → 저널을 가공하고 언더 사이즈 베어링으로 교환해요</li></ul>
+  <h3>축 방향 유격</h3>
+  <ul><li>시크니스 게이지(또는 다이얼 게이지)로 스러스트 베어링 쪽을 재요</li><li><b>크면</b>: 소음 · 편마멸 · 밸브 구동 기구와 클러치에 악영향 → 스러스트 베어링·심 교환</li><li><b>작으면</b>: 스러스트 면에서 열이 나 소손 → 연마지로 스러스트 면을 연마해 조정</li></ul>
+  <h3>휨 · 플라이휠</h3>
+  <ul><li>앞뒤 메인 저널을 <b>V 블록</b>에 얹고 중앙 저널에 다이얼 게이지를 대요</li><li><b>휨 = 최대·최솟값 차이의 1/2</b>, 규정 이상이면 교환해요</li><li>플라이휠은 <b>런아웃</b>(변형 정도)을 다이얼 게이지로 재요</li></ul>
+  <h3>조립</h3>
+  <ul><li>메인 베어링 캡 볼트는 <b>밖에서 안으로</b> 달팽이 모양으로 풀어요</li><li>조일 때는 규정 토크로 <b>4~5회 나누어</b> 단계적으로 조여요</li><li>캡은 화살표가 엔진 앞쪽을 향하게 설치해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>저널 측정 개소</span><b>4개소(상하·좌우)</b></div><div><span>오일 간극 측정 도구</span><b>플라스틱 게이지</b></div><div><span>오일 간극 계산</span><b>베어링 내경 − 저널 외경</b></div><div><span>휨 값</span><b>최대·최소 차의 1/2</b></div><div><span>유격이 작으면</span><b>스러스트 면 열 소손</b></div><div><span>캡 볼트 조임</span><b>4~5회 나누어</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/ctl">다음: 센서·가변 →</button>
+</div>
+
+<div class="sec" id="exam-ctl">
+<section class="card">
+  <h2>가변 밸브 타이밍 CVVT <span class="star">핵심</span></h2>
+  <p class="lead">엔진 회전수와 부하에 따라 <b>밸브 개폐 시기(밸브 오버랩)</b>를 연속으로 조절해요.</p>
+  <ul><li>흡기·배기 <b>캠축의 위상</b>을 바꿔서 조절해요</li><li>헤드의 흡기·배기 쪽에 <b>OCV(오일 컨트롤 밸브)</b>가 있어요</li><li>OCV는 <b>오일 압력</b>으로 캠축 위상을 제어해요</li><li>OCV가 단선되면 공회전과 같은 기본 위치(최지각)로 유지돼요 (페일 세이프)</li><li>CVVT 스프로킷의 TDC 마크는 밸브 간극 점검 때도 써요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>CVVT</span><b>캠축 위상 가변(밸브 오버랩 조절)</b></div><div><span>OCV</span><b>오일 압력으로 캠 위상 제어</b></div><div><span>OCV 단선</span><b>공회전 상태와 동일 위치로 유지</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>가변 흡기 · 가변 와류</h2>
+  <ul><li><b>VIS(가변 흡기 시스템)</b>: 흡기 경로의 <b>길이를 바꿔</b> 저속과 고속 영역의 흡입 효율을 높여요 (VICS라고도 해요)</li><li><b>가변 와류</b>: 저속 · 저부하에서 밸브를 닫아 와류를 강화하고 연소를 개선해요</li><li>고속 · 고부하에서는 밸브를 열어 흡입 저항을 줄여요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>가변 흡기 약어</span><b>VIS (VICS)</b></div><div><span>흡기 경로 길이 조절</span><b>저속·고속 모두 효율</b></div><div><span>가변 와류</span><b>저속에서 와류 강화</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>크랭크 각 센서(CKP) <span class="star">핵심</span></h2>
+  <p class="lead"><b>피스톤 위치와 회전 속도</b>를 알려 줘요. 실화 감지에도 써요.</p>
+  <h3>톤 휠</h3>
+  <ul><li>돌기가 <b>60개</b>인 톤 휠은 돌기 하나가 <b>6°</b>예요 (360 ÷ 60)</li><li>돌기 <b>2개를 제거한 빈 곳(갭)</b>이 <b>참조점</b>이에요 → 시작 위치를 알려 줘요</li><li>신호 <b>주파수는 회전 속도에 비례</b>해요</li></ul>
+  <h3>방식 3가지</h3>
+  <ul><li><b>마그네틱 인덕티브</b>: 외부 전원 없이 <b>아날로그 교류</b> 신호, 회전이 빠를수록 전압이 커져요</li><li><b>홀 센서</b>: 반도체에 전압(12V)을 걸고 자기장 변화로 <b>디지털</b> 신호를 내요</li><li><b>광학식</b>: <b>발광다이오드와 포토다이오드</b> 사이에서 구멍 뚫린 원판이 돌며 신호를 만들어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>60개 돌기 한 개</span><b>6°</b></div><div><span>참조점</span><b>돌기 2개 제거한 갭</b></div><div><span>인덕티브 신호</span><b>아날로그, 전원 불필요</b></div><div><span>홀 센서 신호</span><b>디지털</b></div><div><span>광학식 구성</span><b>LED + 포토다이오드</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>캠축 센서(CMP)</h2>
+  <ul><li>캠축 회전을 감지해 <b>1번 실린더의 압축 상사점</b>을 판단하고 분사 순서를 정하는 데 써요</li><li><b>홀 IC 방식</b>이고 센서 전원은 배터리 전압이에요</li><li>캠축 <b>1회전에 펄스 1개</b>가 나와요</li><li>CKP와 CMP 파형의 동기가 안 맞을 때는 센서보다 <b>타이밍 체인·벨트 정렬</b>부터 점검해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>CMP 역할</span><b>1번 실린더 압축 상사점 판단</b></div><div><span>CMP 방식</span><b>홀 IC</b></div><div><span>동기 불일치</span><b>타이밍 정렬부터 점검</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>흡입 공기량 · 흡기 온도 · 차속</h2>
+  <h3>흡입 공기량 계측</h3>
+  <ul><li><b>직접 계측</b>: 베인(메저링 플레이트) · 칼만 와류 · 핫 와이어 · 핫 필름</li><li><b>간접 계측</b>: <b>MAP(흡기압) 방식</b> — 이때는 흡기압 센서 데이터를 봐요</li></ul>
+  <h3>흡기 온도 센서(ATS)</h3>
+  <ul><li>흡입 공기의 <b>온도</b>를 재서 밀도 변화에 따른 산소량을 보정해요</li><li>NTC형이라 온도가 오르면 <b>저항이 줄어요</b></li></ul>
+  <h3>차속 센서(VSS)</h3>
+  <ul><li>주행 속도를 ECU에 보내는 센서의 약자는 <b>VSS</b>예요</li><li>감속 시 시동 꺼짐을 막는 <b>대시포트 기능</b>(스로틀 닫힘 속도 제어)에도 정보를 줘요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>직접 계측 방식</span><b>베인 · 칼만 와류 · 핫 와이어</b></div><div><span>간접 계측 방식</span><b>MAP</b></div><div><span>MAP 점검 데이터</span><b>흡기압 센서</b></div><div><span>ATS 목적</span><b>산소량 보정</b></div><div><span>차속 센서</span><b>VSS</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>센서 신호의 종류 · ECM</h2>
+  <ul><li><b>아날로그</b>: 연속적으로 변하는 전압</li><li><b>디지털</b>: High / Low 두 상태</li><li><b>PWM</b>: 듀티비로 제어량 전달</li><li><b>주파수</b>: 단위 시간당 펄스 수로 정보 전달</li><li>ECM은 센서의 아날로그 신호를 <b>디지털로 변환(A/D)</b>해서 처리해요</li></ul>
+  <h3>제어 개념</h3>
+  <ul><li><b>입력</b>: 센서 → ECM 정보</li><li><b>출력</b>: ECM → 액추에이터 제어</li><li><b>페일 세이프</b>: 고장 시 대체값과 제한 제어</li><li><b>학습값</b>: 부품 편차와 노화를 보정해 저장한 값</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>PWM</span><b>듀티비로 제어</b></div><div><span>디지털 신호</span><b>High · Low</b></div><div><span>ECM 내부 처리</span><b>A/D 변환</b></div><div><span>페일 세이프</span><b>대체값으로 제한 제어</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/fuel">다음: 연료·진단 →</button>
+</div>
+
+<div class="sec" id="exam-fuel">
+<section class="card">
+  <h2>공연비와 람다 <span class="star">핵심</span></h2>
+  <p class="lead"><b>공연비</b>는 공기와 연료의 혼합 비율(무게 비)이에요. 예: 공연비 10 = 공기 10g : 연료 1g.</p>
+  <ul><li><b>공기 과잉률 λ = 실제 공기량 ÷ 이론 공기량</b></li><li>λ = 1 → 이론 공연비 (가솔린 14.7 : 1)</li><li>λ &lt; 1 → <b>농후</b> (연료가 많음)</li><li>λ &gt; 1 → <b>희박</b> (공기가 많음)</li><li>가솔린 엔진의 정상 제어 범위는 <b>λ = 0.99~1.01</b>이에요</li></ul>
+  <h3>유해 가스와의 관계</h3>
+  <ul><li><b>NOx</b>: 연소 온도가 높고 산소가 많은 <b>희박</b> 상태에서 많이 생겨요</li><li><b>HC</b>: 미연소 연료 · 증발 가스, 오존과 발암물질을 만들어요</li><li><b>블로바이 가스</b>: 압축·폭발 행정에서 피스톤 틈으로 크랭크케이스에 새는 가스예요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>λ 공식</span><b>실제 공기량 ÷ 이론 공기량</b></div><div><span>λ 1보다 큼</span><b>희박</b></div><div><span>λ 1보다 작음</span><b>농후</b></div><div><span>정상 제어 범위</span><b>0.99~1.01</b></div><div><span>NOx가 많은 조건</span><b>고온·희박</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>연료 분사 방식</h2>
+  <ul><li><b>MPI</b>: 실린더마다 인젝터가 있고 <b>흡기 포트 근처</b>에서 분사해요</li><li><b>GDI</b>: 연소실 안에 <b>직접 고압 분사</b>해요, MPI보다 연비가 좋고 CO₂가 줄어요</li><li><b>동기(순차) 분사</b>: 점화 순서에 맞춰 각 실린더 <b>흡입 행정 초기</b>에 분사해요 (지금 가솔린의 주 방식)</li><li>동시 · 그룹 분사는 예전 방식이에요</li></ul>
+  <h3>인젝터 작동 4단계</h3>
+  <div class="flowc"><span>닫힘(고압 적용)</span><i>→</i><span>열림(분사 개시)</span><i>→</i><span>완전 열림</span><i>→</i><span>닫힘(분사 완료)</span></div>
+  <ul><li>GDI 인젝터를 순간적으로 열기 위해 <b>높은 피크 전압</b>(약 65V)을 걸어요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>MPI</span><b>흡기 포트 분사</b></div><div><span>GDI</span><b>연소실 직접 분사</b></div><div><span>가솔린 주력 방식</span><b>동기(순차) 분사</b></div><div><span>동기 분사 시기</span><b>흡입 행정 초기</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>연료 보정 · 학습 <span class="star">핵심</span></h2>
+  <ul><li><b>기본 분사량</b>: 흡입 공기량과 회전수로 계산해요</li><li><b>워밍업 보정</b>: 냉간 시 연료량 증가</li><li><b>가속 보정</b>: 급가속 시 순간 연료량 증가</li><li><b>감속 연료 차단(퓨얼 컷)</b>: 스로틀이 닫히고 회전수가 높은 감속에서 분사를 멈춰요 (분사 시간 0ms)</li><li><b>대시포트</b>: 감속 때 스로틀 닫힘 속도를 제어해 충격과 시동 꺼짐을 막아요</li></ul>
+  <h3>단기·장기 보정 읽기</h3>
+  <ul><li><b>(+) 보정</b>: 혼합기가 희박해서 연료를 <b>늘리는</b> 제어</li><li><b>(−) 보정</b>: 혼합기가 농후해서 연료를 <b>줄이는</b> 제어</li><li><b>장기 보정</b>: 누적된 공연비 편차를 장기적으로 보정</li><li>인젝터 불량으로 연료가 너무 많이 나가면 학습값이 <b>(−) 방향</b>으로 가요</li></ul>
+  <h3>엔진 운전 상태</h3>
+  <ul><li><b>공회전</b>: 스로틀이 거의 닫힌 무부하</li><li><b>부분 부하</b>: 정속·완만한 가속</li><li><b>전부하</b>: 스로틀이 크게 열려 최대 출력</li><li><b>오버런</b>: 차량 관성으로 엔진이 돌아가는 감속</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>급가속 순간 증량</span><b>가속 보정</b></div><div><span>감속 분사 정지</span><b>퓨얼 컷</b></div><div><span>감속 시 스로틀 서서히 닫음</span><b>대시포트</b></div><div><span>농후할 때 학습값</span><b>(−) 방향</b></div><div><span>차량 관성으로 엔진 구동</span><b>오버런</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>디젤 연료 <span class="star">핵심</span></h2>
+  <ul><li><b>세탄가</b>: 디젤 연료의 <b>착화성 지표</b>예요, 높을수록 저온 시동성이 좋아요</li><li>구비 조건: 착화성이 좋고, 점도가 적당하고, 부식성이 적고, 인화점이 높을 것</li><li><b>황(S)</b> 성분이 타면 <b>이산화황(SO₂)</b>이 생겨 산성비의 원인이 돼요</li><li>그래서 황 함량을 크게 낮춘 <b>초저유황 디젤(ULSD)</b>을 써요</li><li><b>바이오디젤</b>은 동식물성 원료로 만든 혼합 연료예요</li></ul>
+  <h3>연료 첨가제</h3>
+  <ul><li><b>세탄가 향상제</b>: 착화 지연을 줄여 시동성을 돕고 소음·진동을 줄여요</li><li><b>저온 유동성 향상제</b>: 파라핀 결정으로 필터가 막히는 것을 막아요</li><li>산화방지제 · 소포제 · 분산제 · 부식방지제도 첨가제예요</li><li><b>옥탄가 향상제는 가솔린용</b>이에요</li></ul>
+  <h3>디젤 분사</h3>
+  <ul><li><b>예비 분사</b>: 주 분사 전에 소량을 먼저 뿌려 연소 압력 상승을 부드럽게 하고 소음·진동을 줄여요</li><li>솔레노이드 인젝터는 볼 밸브가 열리면 컨트롤 체임버 압력이 <b>낮아지며</b> 분사가 시작돼요</li><li>IQA 인젝터를 교환하면 인젝터 상단의 <b>보정 코드</b>를 자기진단기로 ECU에 입력해요</li><li>디젤 인젝터 점검 항목: 분사 압력 · 분무 상태 · 분사각 · 분사량</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>착화성 지표</span><b>세탄가</b></div><div><span>산성비 원인 물질</span><b>SO₂ (황 성분)</b></div><div><span>저유황 디젤</span><b>ULSD</b></div><div><span>착화성 첨가제</span><b>세탄가 향상제</b></div><div><span>주 분사 전 소량 분사</span><b>예비 분사</b></div><div><span>IQA 인젝터 교환 후</span><b>보정 코드 입력</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>배기가스 측정과 증발 가스</h2>
+  <ul><li>가솔린 차량 배기가스 측정 시 프로브를 배기구에 <b>20cm 이상</b> 삽입해요</li><li>디젤 매연은 <b>3회 측정</b>해서 산술평균해요 (최대와 최소 차이가 <b>5%</b>를 넘으면 다시 측정)</li><li><b>촉매</b>는 자신은 변하지 않으면서 화학 반응을 촉진하는 물질이에요</li><li><b>캐니스터</b>는 활성탄으로 연료 증발 가스(HC)를 흡착·저장해요, <b>PCSV</b>가 모은 증발 가스를 흡기로 보내요</li><li><b>CCV</b>는 평상시 열려 있다가 누설 시험 때 닫혀요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>프로브 삽입</span><b>20cm 이상</b></div><div><span>매연 측정 횟수</span><b>3회 평균</b></div><div><span>재측정 기준</span><b>최대−최소 5% 초과</b></div><div><span>증발 가스 저장</span><b>캐니스터 (활성탄)</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>경고등과 진단기</h2>
+  <ul><li><b>적색</b>: 중대한 문제 — 브레이크·배터리 충전·엔진 오일 압력·에어백</li><li><b>황색</b>: 주의 — ABS·엔진 체크등</li><li><b>녹색·청색</b>: 이상이 아니라 <b>작동 상태 안내</b>예요</li><li><b>MIL</b>(고장 알림등)은 엔진이 멈추지 않아도 이상이 있음을 알려요</li><li>엔진 체크등이 녹색으로 켜졌다고 정상이라는 뜻은 아니에요</li></ul>
+  <h3>차량 진단기 사용 순서</h3>
+  <div class="flowc"><span>제조사</span><i>→</i><span>차명</span><i>→</i><span>연식</span><i>→</i><span>시스템</span></div>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>적색 경고등</span><b>중대한 문제</b></div><div><span>녹색·청색 표시등</span><b>작동 상태 안내</b></div><div><span>엔진 이상 알림등</span><b>MIL</b></div><div><span>진단기 순서</span><b>제조사→차명→연식→시스템</b></div></div></div>
+</section>
+<button class="prt nx" data-go="exam/cat">다음: 촉매 보충 →</button>
+</div>
+
+<div class="sec" id="exam-cat">
+<section class="card">
+  <h2>촉매 설치 위치 분류 <span class="star">핵심</span></h2>
+  <ul><li><b>WCC</b>: 배기 매니폴드에 아주 가깝게 설치해 빨리 달궈져 정화 효율을 높여요</li><li>촉매는 위치에 따라 <b>WCC · MCC · UCC</b>로 나눠요</li><li><b>ACC</b>는 위치 분류에 없는 이름이에요 (틀린 보기)</li><li>이 내용은 풀 기준이에요(교재 밖). 쌤 확인</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>매니폴드 가까운 촉매</span><b>WCC</b></div><div><span>위치별 분류</span><b>WCC · MCC · UCC</b></div><div><span>분류에 없는 것</span><b>ACC</b></div></div></div>
+</section>
+</div>
+
+</div>
+
+<div class="page" id="quizp">
+  <section class="card" id="quiz"></section>
+  <button class="prt noprint" onclick="window.print()">🖨 요약 + 문제 인쇄하기</button>
+</div>
+</main>
+<script src="lib/edu.js?v=1214d"></script>
+<script src="lib/quiz.js?v=s3"></script>
+<script>
+const QLIST=[
+{"cat": "시험", "g": "구조", "q": "피스톤이 실린더 안에서 가장 위에 위치하는 지점은?", "o": ["상사점", "하사점", "압축 상사점", "참조점"], "why": "상사점(TDC)은 피스톤이 가장 위에 있는 위치예요."},
+{"cat": "시험", "g": "구조", "q": "피스톤이 가장 아래에 위치하는 지점은?", "o": ["하사점", "상사점", "압축 상사점", "참조점"], "why": "하사점(BDC)이에요."},
+{"cat": "시험", "g": "구조", "q": "흡기·배기 밸브가 모두 닫힌 압축 종료 위치를 무엇이라 하는가?", "o": ["압축 상사점", "하사점", "참조점", "배기 상사점"], "why": "1번 실린더 압축 상사점을 기준으로 점검해요."},
+{"cat": "시험", "g": "구조", "q": "4행정 엔진에서 두 밸브가 모두 닫히고 혼합기를 누르는 행정은?", "o": ["압축 행정", "흡입 행정", "폭발 행정", "배기 행정"], "why": "압축 행정이에요."},
+{"cat": "시험", "g": "구조", "q": "4행정 엔진에서 연소 압력으로 피스톤이 내려가는 행정은?", "o": ["폭발 행정", "압축 행정", "흡입 행정", "배기 행정"], "why": "폭발(동력) 행정이에요."},
+{"cat": "시험", "g": "구조", "q": "배기 밸브가 열리고 연소 가스가 나가는 행정은?", "o": ["배기 행정", "흡입 행정", "압축 행정", "폭발 행정"], "why": "배기 행정이에요."},
+{"cat": "시험", "g": "구조", "q": "실린더 헤드의 가장 중요한 역할은?", "o": ["연소실을 덮고 밀봉한다", "오일을 저장한다", "크랭크축을 지지한다", "플라이휠을 고정한다"], "why": "블록 위에서 연소실을 덮어요."},
+{"cat": "시험", "g": "구조", "q": "현재 승용차 실린더 헤드에 가장 많이 쓰는 재질은?", "o": ["알루미늄 합금", "주철", "구리", "납"], "why": "예전에는 주철이 주류였어요."},
+{"cat": "시험", "g": "구조", "q": "실린더 헤드 가스켓은 깨끗이 세척해서 다시 사용한다.", "o": ["X", "O"], "why": "가스켓은 새것으로 교환해요."},
+{"cat": "시험", "g": "구조", "q": "실린더 헤드는 항상 평면도가 유지돼야 한다.", "o": ["O", "X"], "why": "변형이 있으면 기밀이 깨져요."},
+{"cat": "시험", "g": "구조", "q": "실린더 헤드 볼트는 제조사가 정한 규정 토크로 조여야 한다.", "o": ["O", "X"], "why": "규정 토크와 조임 순서를 지켜요."},
+{"cat": "시험", "g": "구조", "q": "실린더 헤드에 설치되지 않는 것은?", "o": ["크랭크축", "점화 플러그", "밸브 기구", "물 재킷"], "why": "크랭크축은 블록 아래쪽에 설치돼요."},
+{"cat": "시험", "g": "구조", "q": "헤드 가스켓이 하는 일은?", "o": ["블록과 헤드 사이 기밀 유지", "오일 냉각", "연료 분사", "배기가스 정화"], "why": "압력 누설을 막아요."},
+{"cat": "시험", "g": "구조", "q": "물 재킷의 역할은?", "o": ["냉각수를 순환시켜 엔진 과열을 막는다", "오일을 저장한다", "배기가스를 모은다", "연료를 데운다"], "why": "냉각수 통로예요."},
+{"cat": "시험", "g": "구조", "q": "코어 플러그의 역할은?", "o": ["냉각수 누설과 동결 손상을 막는다", "오일을 걸러낸다", "점화 시기를 맞춘다", "흡기를 가열한다"], "why": "물 재킷의 구멍을 막고 있어요."},
+{"cat": "시험", "g": "구조", "q": "높은 압축비를 위해 피스톤 헤드에 돔을 둘 수 있는 연소실은?", "o": ["지붕형", "욕조형", "반구형", "다구형"], "why": "DOHC에 많이 쓰는 지붕형 연소실이에요."},
+{"cat": "시험", "g": "구조", "q": "DOHC 엔진에서 많이 쓰는 연소실 형상은?", "o": ["지붕형", "욕조형", "쐐기형", "다구형"], "why": "밸브 위치를 안정되게 둘 수 있어요."},
+{"cat": "시험", "g": "구조", "q": "압축 와류를 얻기 어렵고 열손실이 적으며 체적 효율이 좋은 연소실은?", "o": ["반구형", "쐐기형", "욕조형", "다구형"], "why": "축구공을 반으로 자른 모양이에요."},
+{"cat": "시험", "g": "구조", "q": "강한 와류를 얻기 쉽지만 체적 효율을 높이기 어려운 연소실은?", "o": ["욕조형", "반구형", "지붕형", "다구형"], "why": "밸브 헤드 크기에 제한을 받아요."},
+{"cat": "시험", "g": "구조", "q": "압축 와류를 강하게 얻을 수 있으나 가공이 복잡한 연소실은?", "o": ["다구형", "반구형", "지붕형", "욕조형"], "why": "여러 원이 합쳐진 모양이에요."},
+{"cat": "시험", "g": "구조", "q": "DOHC 엔진의 특징으로 맞는 것은?", "o": ["캠축이 2개이고 실린더당 밸브가 4개이다", "캠축이 1개이다", "소음이 SOHC보다 작다", "구조가 SOHC보다 단순하다"], "why": "흡·배기 효율이 좋아 출력이 높아요."},
+{"cat": "시험", "g": "구조", "q": "SOHC는 캠축 1개로 흡기·배기 캠을 모두 구동한다.", "o": ["O", "X"], "why": "지금은 거의 쓰지 않아요."},
+{"cat": "시험", "g": "구조", "q": "실린더 블록을 흔히 비유하는 말은?", "o": ["엔진의 뼈대", "엔진의 심장", "엔진의 두뇌", "엔진의 허파"], "why": "기초 구조물이에요."},
+{"cat": "시험", "g": "구조", "q": "실린더의 일반적인 길이는?", "o": ["피스톤 행정의 약 2배", "행정과 같게", "행정의 절반", "행정의 5배"], "why": "실린더 길이는 행정의 약 2배예요."},
+{"cat": "시험", "g": "구조", "q": "실린더 안지름보다 행정이 큰 엔진은?", "o": ["장행정 기관", "단행정 기관", "정방형 기관", "무행정 기관"], "why": "언더 스퀘어 엔진이라고도 해요."},
+{"cat": "시험", "g": "구조", "q": "실린더 안지름이 행정보다 큰 엔진은?", "o": ["단행정 기관", "장행정 기관", "정방형 기관", "무행정 기관"], "why": "오버 스퀘어 엔진이에요."},
+{"cat": "시험", "g": "구조", "q": "승용차에 주로 쓰는 실린더 형식은?", "o": ["일체형", "습식 라이너", "건식 라이너", "분리형"], "why": "블록과 같은 재질로 일체 제작해요."},
+{"cat": "시험", "g": "구조", "q": "기관을 가볍게 하고 오일 통로로도 쓰기 위해 속을 비워 만드는 부품은?", "o": ["피스톤 핀", "피스톤 링", "커넥팅 로드", "밸브 스템"], "why": "중공 구조예요."},
+{"cat": "시험", "g": "구조", "q": "피스톤이 하는 일로 가장 알맞은 것은?", "o": ["폭발력을 크랭크축에 전달해 동력을 얻는다", "연료를 분사한다", "오일을 냉각한다", "배기가스를 정화한다"], "why": "왕복 운동을 회전 운동의 힘으로 바꿔요."},
+{"cat": "시험", "g": "구조", "q": "상온에서는 타원이고 정상 온도에서 진원에 가까워지는 피스톤은?", "o": ["캠 연마 피스톤", "스플릿 피스톤", "슬리퍼 피스톤", "솔리드 피스톤"], "why": "알루미늄 합금 피스톤의 대표예요."},
+{"cat": "시험", "g": "구조", "q": "스커트 윗부분에 홈을 파서 열 전달을 막는 피스톤은?", "o": ["스플릿 피스톤", "캠 연마 피스톤", "솔리드 피스톤", "오프셋 피스톤"], "why": "T 또는 U 홈을 둬요."},
+{"cat": "시험", "g": "구조", "q": "측압을 받지 않는 스커트를 잘라 무게와 슬랩을 줄인 피스톤은?", "o": ["슬리퍼 피스톤", "솔리드 피스톤", "스플릿 피스톤", "인바 스트럿 피스톤"], "why": "오일이 고이기 쉬운 단점이 있어요."},
+{"cat": "시험", "g": "구조", "q": "열팽창이 적은 인바 강을 넣어 피스톤 간극을 일정하게 하는 피스톤은?", "o": ["인바 스트럿 피스톤", "오프셋 피스톤", "솔리드 피스톤", "스플릿 피스톤"], "why": "열팽창 억제형이에요."},
+{"cat": "시험", "g": "구조", "q": "폭발 측압을 줄이려고 피스톤 핀을 중심에서 약 1.5mm 편심시킨 피스톤은?", "o": ["오프셋 피스톤", "솔리드 피스톤", "슬리퍼 피스톤", "스플릿 피스톤"], "why": "상사점에서 경사각을 줄여요."},
+{"cat": "시험", "g": "구조", "q": "기계적 강도가 높아 가혹한 디젤 기관에 주로 쓰는 피스톤은?", "o": ["솔리드 피스톤", "슬리퍼 피스톤", "스플릿 피스톤", "캠 연마 피스톤"], "why": "스커트에 홈이 없어요."},
+{"cat": "시험", "g": "구조", "q": "피스톤링의 3대 작용에 해당하지 않는 것은?", "o": ["연료 분사", "기밀 유지", "오일 제어", "열전달"], "why": "기밀·오일 제어·열전달이에요."},
+{"cat": "시험", "g": "구조", "q": "실린더 벽의 오일을 긁어 연소실로 올라가지 않게 하는 작용은?", "o": ["오일 제어 작용", "기밀 작용", "열전달 작용", "냉각 작용"], "why": "오일이 연소하면 매연이 늘어요."},
+{"cat": "시험", "g": "구조", "q": "피스톤링의 경도는 실린더 벽과 비교해 어떠해야 하는가?", "o": ["조금 낮아야 한다", "같아야 한다", "훨씬 높아야 한다", "상관없다"], "why": "벽의 마멸을 줄이기 위해서예요."},
+{"cat": "시험", "g": "구조", "q": "피스톤링 조립 시 각인된 면의 방향은?", "o": ["피스톤 헤드(위쪽)", "피스톤 아래쪽", "커넥팅 로드 쪽", "상관없다"], "why": "각인 면을 위로 향하게 끼워요."},
+{"cat": "시험", "g": "구조", "q": "피스톤 핀을 어디에도 고정하지 않고 스냅 링으로 이탈만 막는 방식은?", "o": ["전부동식", "반부동식", "고정식", "압입식"], "why": "핀이 자유롭게 회전해요."},
+{"cat": "시험", "g": "구조", "q": "피스톤 핀을 커넥팅 로드 소단부에 고정하는 방식은?", "o": ["반부동식", "전부동식", "고정식", "분리식"], "why": "소단부에 고정해요."},
+{"cat": "시험", "g": "구조", "q": "피스톤 핀을 피스톤 보스에 고정하고 로드 소단부에 부싱을 넣는 방식은?", "o": ["고정식", "반부동식", "전부동식", "압축식"], "why": "보스 고정이에요."},
+{"cat": "시험", "g": "구조", "q": "커넥팅 로드 대단부가 연결되는 곳은?", "o": ["크랭크 핀", "피스톤 핀", "캠축", "플라이휠"], "why": "소단부는 피스톤 핀에 연결돼요."},
+{"cat": "시험", "g": "구조", "q": "커넥팅 로드 소단부가 연결되는 곳은?", "o": ["피스톤 핀", "크랭크 핀", "메인 저널", "캠 로브"], "why": "피스톤과 연결해요."},
+{"cat": "시험", "g": "구조", "q": "베어링 바깥 둘레를 하우징 안 둘레보다 크게 한 차이는?", "o": ["베어링 크러시", "베어링 스프레드", "오일 간극", "축 방향 유격"], "why": "밀착과 열전도를 좋게 해요."},
+{"cat": "시험", "g": "구조", "q": "베어링 크러시의 일반적인 값은?", "o": ["0.025~0.075mm", "0.25~0.75mm", "2.5~7.5mm", "0.0025~0.0075mm"], "why": "아주 작은 값이에요."},
+{"cat": "시험", "g": "구조", "q": "베어링을 끼우기 전 베어링 외경과 하우징 내경의 차이는?", "o": ["베어링 스프레드", "베어링 크러시", "오일 간극", "측압"], "why": "끼운 뒤 안쪽으로 찌그러지는 것을 막아요."},
+{"cat": "시험", "g": "구조", "q": "플라이휠 바깥둘레의 링 기어가 물리는 부품은?", "o": ["기동 전동기 피니언", "발전기 풀리", "크랭크축 풀리", "타이밍 체인"], "why": "시동할 때 회전력을 받아요."},
+{"cat": "시험", "g": "구조", "q": "플라이휠의 모양으로 맞는 것은?", "o": ["중앙은 얇고 둘레는 두껍다", "중앙은 두껍고 둘레는 얇다", "전체 두께가 같다", "속이 비어 있다"], "why": "관성은 크고 무게는 가볍게 해요."},
+{"cat": "시험", "g": "구조", "q": "밸브 스프링의 역할은?", "o": ["밸브를 닫힘 위치로 되돌린다", "연료를 분사한다", "오일 압력을 높인다", "캠축을 회전시킨다"], "why": "밸브 기구의 복귀 부품이에요."},
+{"cat": "시험", "g": "구조", "q": "크랭크축과 캠축의 회전을 동기화하는 부품은?", "o": ["타이밍 체인", "밸브 스프링", "피스톤 링", "플라이휠"], "why": "동기화하는 부품이에요."},
+{"cat": "시험", "g": "구조", "q": "캠축이 하는 일은?", "o": ["흡기·배기 밸브 개폐 시기를 제어한다", "피스톤 왕복 운동", "오일 압송", "냉각수 순환"], "why": "캠 로브가 밸브를 밀어요."},
+{"cat": "시험", "g": "구조", "q": "크랭크축이 하는 일은?", "o": ["왕복 운동을 회전 운동으로 변환한다", "밸브를 연다", "연료를 분사한다", "공기를 정화한다"], "why": "출력을 외부로 내보내요."},
+{"cat": "시험", "g": "점검", "q": "엔진 오일이 우유색으로 보이면 무엇이 섞인 것인가?", "o": ["냉각수", "연료", "가솔린 증기", "공기"], "why": "헤드 가스켓 등을 점검해요."},
+{"cat": "시험", "g": "점검", "q": "엔진 오일이 검고 끈끈한 상태를 뜻하는 것은?", "o": ["교환 시기가 지났다", "정상이다", "냉각수가 섞였다", "연료가 섞였다"], "why": "교환이 필요해요."},
+{"cat": "시험", "g": "점검", "q": "오일 교환 후 정상 상태는?", "o": ["시동 후 유압 경고등이 꺼진다", "시동 후에도 경고등이 켜져 있다", "오일 양이 MIN이다", "경고등이 깜박인다"], "why": "시동 전 ON에서는 켜지고 시동 후 꺼져요."},
+{"cat": "시험", "g": "점검", "q": "엔진 오일 드레인 볼트를 조일 때 쓰는 공구는?", "o": ["토크 렌치", "임팩트 렌치", "플라이어", "해머"], "why": "규정 토크로 조여요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력 측정이 필요한 증상이 아닌 것은?", "o": ["타이어 편마모", "출력 부족", "엔진 부조", "과다한 오일 소모"], "why": "타이어 편마모는 얼라인먼트 쪽이에요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력을 측정할 때 엔진 냉각수 온도는?", "o": ["85~95℃", "20~30℃", "50~60℃", "120℃ 이상"], "why": "워밍업 후 측정해요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력 측정 전에 점화 플러그는 어떻게 하는가?", "o": ["모두 탈거한다", "1개만 탈거한다", "그대로 둔다", "교환만 한다"], "why": "모든 플러그를 빼고 게이지를 설치해요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력 측정 때 스로틀 밸브의 위치는?", "o": ["완전히 연다", "완전히 닫는다", "절반만 연다", "상관없다"], "why": "공기가 충분히 들어오게 해요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력 측정 때 크랭킹 회전수의 기준은?", "o": ["250~300rpm 이상", "50rpm 이하", "1000rpm", "3000rpm"], "why": "완충된 배터리를 써요."},
+{"cat": "시험", "g": "점검", "q": "습식 압축 압력 측정에서 플러그 구멍에 넣는 엔진 오일의 양은?", "o": ["약 10cc", "약 100cc", "약 1cc", "약 1L"], "why": "1분 정도 지나 다시 측정해요."},
+{"cat": "시험", "g": "점검", "q": "습식 측정을 하는 이유는?", "o": ["피스톤링과 밸브 누설을 구분하려고", "오일을 교환하려고", "점화 시기를 맞추려고", "냉각수를 점검하려고"], "why": "건식으로 판단하기 어려울 때 해요."},
+{"cat": "시험", "g": "점검", "q": "습식 측정에서 오일을 넣었더니 압력이 올랐다면 피스톤링 쪽 누설이다.", "o": ["O", "X"], "why": "오일이 링 틈을 메워서 압력이 올라요."},
+{"cat": "시험", "g": "점검", "q": "건식 측정은 엔진 회전수가 낮아도 측정값에 영향이 없다.", "o": ["X", "O"], "why": "250~300rpm 이상으로 돌려야 해요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력이 규정의 90~100%일 때의 판정은?", "o": ["정상", "양호", "불량", "측정 오류"], "why": "70~90%, 100~110%는 양호예요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력이 규정의 70% 미만일 때의 판정은?", "o": ["불량", "정상", "양호", "점검 불필요"], "why": "110% 이상도 불량이에요."},
+{"cat": "시험", "g": "점검", "q": "실린더 간 압축 압력 차이가 몇 % 이상이면 불량으로 보는가?", "o": ["10%", "1%", "30%", "50%"], "why": "한 실린더만 낮아도 문제예요."},
+{"cat": "시험", "g": "점검", "q": "압축 압력 시험에서 각 실린더 간 차이의 대표 한곗값은 몇 kg/cm² 이하인가?", "a": ["1.0", "1"], "why": "교재 대표 차종 기준이에요."},
+{"cat": "시험", "g": "점검", "q": "스캔 툴 압축 테스트에서 한 실린더의 회전수가 유독 높게 나오면?", "o": ["그 실린더의 압축이 새고 있다", "그 실린더의 압축이 아주 좋다", "글로우 플러그 과열", "분사량 과다"], "why": "링이나 밸브 밀착 불량을 의심해요."},
+{"cat": "시험", "g": "점검", "q": "종합 시험기의 압축 압력 테스트는 연료를 분사하며 크랭킹한다.", "o": ["X", "O"], "why": "연료를 분사하지 않고 크랭킹해요."},
+{"cat": "시험", "g": "점검", "q": "실린더 누설 시험에서 측정할 실린더의 피스톤 위치는?", "o": ["상사점(TDC)", "하사점(BDC)", "아무 위치", "배기 상사점 후 90°"], "why": "압축 상사점에 두고 재요."},
+{"cat": "시험", "g": "점검", "q": "실린더 누설 시험에 넣는 압축 공기 압력은?", "o": ["3kg/cm²", "30kg/cm²", "0.3kg/cm²", "300kg/cm²"], "why": "레귤레이터로 조정해요."},
+{"cat": "시험", "g": "점검", "q": "누설 시험에서 습식으로 다시 측정해야 하는 경우는?", "o": ["실린더 간 10% 이상 차이 또는 40% 이하", "모든 값이 100%", "차이가 1% 이내", "측정 전 항상"], "why": "비정상이면 다시 확인해요."},
+{"cat": "시험", "g": "점검", "q": "파워 밸런스 시험에서 플러그 배선을 뺐는데 회전수 변화가 없다면?", "o": ["그 실린더가 불량이다", "그 실린더가 정상이다", "점화 코일이 정상이다", "배터리가 불량이다"], "why": "출력에 기여하지 않는다는 뜻이에요."},
+{"cat": "시험", "g": "점검", "q": "압축 공기가 새는 경로를 찾는 실린더 시험은?", "a": ["누설 시험", "실린더 누설 시험"], "why": "압축 압력 시험과 구분해요."},
+{"cat": "시험", "g": "점검", "q": "각 실린더의 최대 압축 압력을 보는 시험은?", "a": ["압축 압력 시험", "압축 시험"], "why": "압축 압력계를 써요."},
+{"cat": "시험", "g": "점검", "q": "ECM이 감지한 실린더별 실화 횟수를 의미하는 데이터는?", "a": ["실화 카운트", "미스파이어 카운트"], "why": "스캔 툴로 확인해요."},
+{"cat": "시험", "g": "점검", "q": "시간에 따른 전압 변화를 보는 진단 장비는?", "o": ["오실로스코프", "멀티미터", "압축 압력계", "스캔 툴"], "why": "파형을 봐요."},
+{"cat": "시험", "g": "점검", "q": "전압·전류·저항을 측정하는 장비는?", "o": ["멀티미터", "오실로스코프", "압축 압력계", "누설 시험기"], "why": "전기 점검의 기본이에요."},
+{"cat": "시험", "g": "점검", "q": "고장 코드(DTC)와 ECU 데이터를 읽는 장비는?", "o": ["스캔 툴", "오실로스코프", "멀티미터", "압축 압력계"], "why": "자기진단기예요."},
+{"cat": "시험", "g": "점검", "q": "정상 공회전 속도의 범위는?", "o": ["800~850rpm", "300~350rpm", "1500~1600rpm", "3000rpm"], "why": "워밍업 후 스캐너로 확인해요."},
+{"cat": "시험", "g": "점검", "q": "공회전 불량의 가장 흔한 원인은?", "o": ["스로틀 보디의 카본 퇴적", "타이어 마모", "브레이크 패드 마모", "와이퍼 불량"], "why": "흡기 클리닝으로 제거해요."},
+{"cat": "시험", "g": "점검", "q": "공회전 속도가 규정보다 높을 때 먼저 확인할 것은?", "o": ["흡입 공기 누설", "배터리 용량", "와이퍼", "타이어 공기압"], "why": "외부 공기가 흡기관으로 들어오는지 봐요."},
+{"cat": "시험", "g": "점검", "q": "스로틀 보디에 카본이 쌓였을 때 발생하는 증상은?", "o": ["공회전 불량", "타이어 편마모", "브레이크 소음", "조향 쏠림"], "why": "주기적으로 청소해요."},
+{"cat": "시험", "g": "점검", "q": "기계적 엔진 소음의 위치를 찾는 데 쓰는 도구는?", "o": ["청진기", "멀티미터", "압력계", "토크 렌치"], "why": "금속성 소리를 구분해요."},
+{"cat": "시험", "g": "점검", "q": "밸브 소음 점검 시 회전수를 올리는 기준은?", "o": ["3000rpm", "500rpm", "1000rpm", "6000rpm"], "why": "서서히 올려요."},
+{"cat": "시험", "g": "점검", "q": "밸브 소음 점검 때 청진기를 대는 곳은?", "o": ["로커 암 부위", "오일 팬", "플라이휠", "라디에이터"], "why": "실린더별로 돌아가며 들어요."},
+{"cat": "시험", "g": "점검", "q": "기계식 밸브 간극을 조정할 때 쓰는 부품은?", "o": ["심(Shim)", "오일 펌프", "가스켓", "피스톤 핀"], "why": "두께를 바꿔 간극을 맞춰요."},
+{"cat": "시험", "g": "점검", "q": "타이밍 체인 소음이 나는 대표적인 소리 표현은?", "a": ["가르륵", "가르륵 소리"], "why": "시동 중 나는 소음이에요."},
+{"cat": "시험", "g": "점검", "q": "타이밍 체인 소음이 확인되면 교환하는 것은?", "o": ["타이밍 체인 또는 텐셔너", "오일 필터", "점화 플러그", "연료 필터"], "why": "체인 장력 부품이에요."},
+{"cat": "시험", "g": "점검", "q": "기계식 밸브 간극은 어떤 엔진 상태에서 점검하는가?", "o": ["냉간(20~30℃)", "열간(100℃)", "과열", "시동 중"], "why": "냉간에서 점검해요."},
+{"cat": "시험", "g": "점검", "q": "밸브 간극 점검 때 먼저 위치시키는 실린더는?", "o": ["1번 실린더 압축 상사점", "4번 실린더 하사점", "2번 실린더 배기 상사점", "아무 곳"], "why": "기준 위치예요."},
+{"cat": "시험", "g": "점검", "q": "흡기 밸브 새 태핏 두께 N을 구하는 식은?", "o": ["N = T + (A − 0.20)", "N = T − (A − 0.20)", "N = T + (A − 0.30)", "N = A − T"], "why": "T는 뺀 두께, A는 측정 간극이에요."},
+{"cat": "시험", "g": "점검", "q": "배기 밸브 새 태핏 두께 N을 구하는 식은?", "o": ["N = T + (A − 0.30)", "N = T + (A − 0.20)", "N = T − (A − 0.30)", "N = A + T"], "why": "배기는 0.30을 써요."},
+{"cat": "시험", "g": "점검", "q": "밸브 스프링에서 점검하는 항목은?", "o": ["장력과 자유길이", "색", "냄새", "소리"], "why": "장력 시험기를 써요."},
+{"cat": "시험", "g": "점검", "q": "엔진 소음 원인 중에는 밸브 스프링 장력 부족도 있다.", "o": ["O", "X"], "why": "분해 시 점검해야 해요."},
+{"cat": "시험", "g": "점검", "q": "캠축 양정을 구하는 식은?", "o": ["캠 높이 − 기초원", "캠 높이 + 기초원", "기초원 − 캠 높이", "캠 높이 × 기초원"], "why": "캠 로브의 높이 차예요."},
+{"cat": "시험", "g": "점검", "q": "캠축 마모나 휨은 출력 감소와 소음의 원인이 된다.", "o": ["O", "X"], "why": "밸브 개폐가 불량해져요."},
+{"cat": "시험", "g": "점검", "q": "냉각수가 줄어드는 엔진 고장의 대표 원인은?", "o": ["헤드 가스켓 결함", "피스톤 링 마모", "밸브 실 마모", "캠 마모"], "why": "가스켓이 터지면 냉각수가 소모돼요."},
+{"cat": "시험", "g": "점검", "q": "엔진 오일 소모가 많은 원인으로 맞는 것은?", "o": ["피스톤링 마모, 밸브 실 마모", "연료 필터 막힘", "배터리 약화", "타이어 마모"], "why": "오일이 연소실로 올라와요."},
+{"cat": "시험", "g": "점검", "q": "엔진 고음 소음의 원인으로 맞는 것은?", "o": ["낮은 오일 압력, 밸브 스프링 파손", "타이어 공기압", "브레이크 마모", "와이퍼 불량"], "why": "윤활 불량과 스프링 파손이에요."},
+{"cat": "시험", "g": "점검", "q": "엔진 출력 부족 시 엔진 문제인지 변속기 문제인지 가리는 시험은?", "o": ["스톨 시험", "누설 시험", "파워 밸런스", "압축 시험"], "why": "스톨 시험으로 가려요."},
+{"cat": "시험", "g": "점검", "q": "엔진 오일 누유를 확인하는 곳으로 맞는 것은?", "o": ["헤드 커버 오일 실, 오일 팬", "타이어", "와이퍼", "배터리 단자"], "why": "플라이휠과 변속기 사이 오일 실도 봐요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 헤드 변형·균열의 원인이 아닌 것은?", "o": ["타이어 공기압 부족", "냉각수 동결", "엔진 과열", "헤드 볼트의 잘못된 조임 순서"], "why": "타이어는 관계없어요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 헤드 변형도를 측정하는 도구는?", "o": ["직정규와 시크니스 게이지", "버니어 캘리퍼스", "토크 렌치", "오실로스코프"], "why": "6개소를 재요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 헤드 변형도를 측정하는 위치 수는?", "o": ["6개소", "1개소", "2개소", "20개소"], "why": "교재 그림의 측정 위치예요."},
+{"cat": "시험", "g": "측정·수리", "q": "헤드 균열을 눈으로 확인하기 어려울 때 쓰는 방법은?", "o": ["침상법", "청진법", "파워 밸런스", "누설 시험"], "why": "육안이나 침상법을 써요."},
+{"cat": "시험", "g": "측정·수리", "q": "헤드 변형이 한곗값을 넘으면 연삭하지 않고 교체한다.", "o": ["O", "X"], "why": "경미한 경우에만 수정해요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 마모량을 측정하는 위치는?", "o": ["상·중·하 3지점, 크랭크축 직각 방향", "상단 1지점", "하단 1지점", "측정하지 않는다"], "why": "방향을 달리해 재요."},
+{"cat": "시험", "g": "측정·수리", "q": "정상적인 실린더 마모가 가장 큰 곳은?", "o": ["크랭크축 직각 방향의 상사점 부근", "크랭크축 방향 하사점", "블록 바깥", "오일 팬"], "why": "폭발 압력이 걸리는 곳이에요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 마모 원인에 해당하지 않는 것은?", "o": ["부동액 보충", "농후한 혼합기", "흡입 공기의 먼지", "카본"], "why": "연료와 이물질이 원인이에요."},
+{"cat": "시험", "g": "측정·수리", "q": "미세한 실린더 마모를 연마한 뒤 쓰는 피스톤은?", "o": ["오버사이즈 피스톤", "언더 사이즈 피스톤", "표준 피스톤", "솔리드 피스톤"], "why": "연마 후에는 오버사이즈로 교체해요."},
+{"cat": "시험", "g": "측정·수리", "q": "마모가 클 때 실린더 안지름을 넓히는 작업은?", "o": ["보링", "호닝", "라이너 삽입", "블록 교체"], "why": "보링 후에도 오버사이즈 피스톤을 써요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 안지름 70mm 이상의 수정 한곗값은?", "o": ["0.20mm", "0.15mm", "1.50mm", "1.25mm"], "why": "70mm 이하는 0.15mm예요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 안지름 70mm 이상의 오버사이즈 한계는?", "o": ["1.50mm", "0.20mm", "1.25mm", "0.15mm"], "why": "70mm 이하는 1.25mm예요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 간극을 구하는 식은?", "o": ["실린더 안지름(최소) − 피스톤 최대 바깥지름", "피스톤 지름 + 실린더 지름", "오일 간극 − 저널 지름", "링 간극 − 사이드 간극"], "why": "두 부품의 지름 차이예요."},
+{"cat": "시험", "g": "측정·수리", "q": "피스톤 외경을 재는 방향은?", "o": ["피스톤 핀과 직각 방향", "핀 방향", "헤드 방향", "임의"], "why": "스커트 부위에서 재요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 간극이 클 때 생기는 현상은?", "o": ["피스톤 슬랩과 블로바이", "고착", "압축 상승", "오일 증가 없음"], "why": "압축 저하와 출력 저하가 따라와요."},
+{"cat": "시험", "g": "측정·수리", "q": "실린더 간극이 작을 때 생기는 현상은?", "o": ["과도한 마찰과 고착", "피스톤 슬랩", "블로바이", "압축 저하"], "why": "스틱 현상이 생겨요."},
+{"cat": "시험", "g": "측정·수리", "q": "피스톤링 이음 간극을 두는 이유는?", "o": ["열팽창을 고려하기 위해서", "소음을 키우려고", "오일을 늘리려고", "무게를 줄이려고"], "why": "작동 온도에서 링이 늘어나요."},
+{"cat": "시험", "g": "측정·수리", "q": "피스톤링 사이드 간극 측정 방법은?", "o": ["링 홈에 링을 넣고 필러 게이지로 3~4개소 측정", "오일 압력 측정", "파형 측정", "청진기 사용"], "why": "링과 홈 사이의 틈이에요."},
+{"cat": "시험", "g": "측정·수리", "q": "피스톤 핀 간극을 구하는 식은?", "o": ["핀 홀 내경(최대) − 핀 외경(최소)", "핀 외경 + 홀 내경", "링 간극 − 핀 외경", "실린더 간극 − 홀 내경"], "why": "텔레스코핑 게이지로 재요."},
+{"cat": "시험", "g": "측정·수리", "q": "커넥팅 로드의 휨·비틀림을 점검하는 장비는?", "o": ["커넥팅 로드 얼라이너", "압축 압력계", "스캔 툴", "멀티미터"], "why": "시크니스 게이지를 함께 써요."},
+{"cat": "시험", "g": "측정·수리", "q": "커넥팅 로드가 휘면 베어링과 저널에 편마모가 생긴다.", "o": ["O", "X"], "why": "엔진 소음과 출력 저하로 이어져요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 메인 저널을 측정하는 개소 수는?", "o": ["4개소(상하·좌우 각 2개소)", "1개소", "2개소", "8개소"], "why": "최솟값을 기준으로 수정해요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 저널 진원 마멸 수정 한곗값(50mm 이상)은?", "o": ["0.20mm", "0.15mm", "1.50mm", "1.00mm"], "why": "50mm 이하는 0.15mm예요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 언더 사이즈 한곗값(저널 50mm 이상)은?", "o": ["1.50mm", "1.00mm", "0.20mm", "0.15mm"], "why": "50mm 이하는 1.00mm예요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 저널을 연마한 뒤 쓰는 베어링은?", "o": ["언더 사이즈 베어링", "오버사이즈 베어링", "표준 베어링", "재사용 베어링"], "why": "저널 지름이 줄어서 그래요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 저널 수정값 결정 방법은?", "o": ["최소 측정값 − 0.2mm에서 알맞은 언더 사이즈 선택", "최대 측정값 + 0.2mm", "평균값", "표준 치수"], "why": "진원 절삭값을 빼요."},
+{"cat": "시험", "g": "측정·수리", "q": "플라스틱 게이지로 오일 간극을 잴 때 금지하는 것은?", "o": ["크랭크축을 회전시키는 것", "캡을 닦는 것", "토크로 조이는 것", "게이지를 자르는 것"], "why": "돌리면 게이지가 망가져요."},
+{"cat": "시험", "g": "측정·수리", "q": "마이크로미터와 텔레스코핑 게이지로 구하는 오일 간극 식은?", "o": ["베어링 안지름(최대) − 저널 지름(최소)", "저널 지름 − 베어링 안지름", "베어링 두께", "링 간극"], "why": "두 값의 차이예요."},
+{"cat": "시험", "g": "측정·수리", "q": "오일 간극이 크면 나타나는 현상은?", "o": ["유압이 낮아진다", "유압이 높아진다", "배터리 방전", "연료 소비 감소"], "why": "저널과 베어링의 틈으로 오일이 새요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 축 방향 유격이 클 때 현상은?", "o": ["소음 발생, 편마멸, 클러치에 악영향", "열 소손", "오일 증가", "압축 상승"], "why": "앞뒤로 움직이기 때문이에요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 축 방향 유격이 작을 때 현상은?", "o": ["스러스트 면에서 열이 발생해 소손", "소음이 커짐", "편마멸", "클러치 슬립"], "why": "열이 몰려서 그래요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 유격이 클 때의 수리 방법은?", "o": ["스러스트 베어링(심) 교환", "연마", "보링", "수정 불필요"], "why": "작을 때는 연마해요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 휨을 구하는 방법은?", "o": ["다이얼 게이지 최대·최소 차이의 1/2", "최대값", "최소값", "두 값의 합"], "why": "V 블록 위에서 측정해요."},
+{"cat": "시험", "g": "측정·수리", "q": "크랭크축 휨을 점검할 때 크랭크축을 올려놓는 것은?", "o": ["V 블록", "오일 팬", "플라이휠", "타이밍 체인"], "why": "앞뒤 메인 저널을 올려요."},
+{"cat": "시험", "g": "측정·수리", "q": "메인 베어링 캡 볼트를 푸는 순서는?", "o": ["밖에서 안으로 달팽이 모양", "안에서 밖으로", "아무 순서", "한쪽 끝부터"], "why": "조일 때는 4~5회 나눠서 단계적으로 조여요."},
+{"cat": "시험", "g": "측정·수리", "q": "플라이휠 변형 정도를 측정하는 검사는?", "o": ["런아웃 검사", "누설 검사", "파워 밸런스 검사", "압축 검사"], "why": "다이얼 게이지로 재요."},
+{"cat": "시험", "g": "센서·가변", "q": "캠축 위상을 변화시켜 밸브 개폐 타이밍을 조절하는 시스템의 약어는?", "a": ["CVVT", "가변 밸브 타이밍"], "why": "연속 가변 밸브 타이밍이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "흡기·배기 캠축의 위상을 조절해 밸브 오버랩을 바꾸는 시스템은?", "o": ["CVVT", "ETC", "ISA", "PCV"], "why": "오일 압력으로 위상을 바꿔요."},
+{"cat": "시험", "g": "센서·가변", "q": "캠축의 위상을 오일 압력으로 제어하는 밸브의 영문 약어는?", "a": ["OCV", "오일 컨트롤 밸브"], "why": "실린더 헤드에 있어요."},
+{"cat": "시험", "g": "센서·가변", "q": "OCV에 공급되는 매개체는?", "o": ["엔진 오일", "냉각수", "연료", "공기"], "why": "오일 압력으로 위상을 바꿔요."},
+{"cat": "시험", "g": "센서·가변", "q": "CVVT의 OCV가 단선되면 오버랩 진각도는 공회전 상태와 같은 위치로 유지된다.", "o": ["O", "X"], "why": "페일 세이프 때문이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "흡기 경로 길이를 바꿔 저속·고속 흡입 효율을 높이는 시스템은?", "o": ["VIS(VICS)", "CVVT", "ETC", "OCV"], "why": "가변 흡기 시스템이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "가변 와류 액추에이터는 고속·고부하에서 밸브를 닫아 와류를 강화한다.", "o": ["X", "O"], "why": "저속·저부하에서 닫아 와류를 강화해요."},
+{"cat": "시험", "g": "센서·가변", "q": "60개 돌기를 가진 톤 휠에서 돌기 하나가 차지하는 각도는?", "o": ["6도", "5도", "10도", "15도"], "why": "360 ÷ 60 = 6이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "톤 휠에서 돌기 2개를 제거한 빈 부분을 부르는 말은?", "a": ["참조점", "갭", "기준점"], "why": "시작 위치를 알려 줘요."},
+{"cat": "시험", "g": "센서·가변", "q": "크랭크 각 센서 신호의 주파수는 크랭크축 회전 속도와 어떤 관계인가?", "o": ["비례한다", "반비례한다", "무관하다", "일정하다"], "why": "빠를수록 주파수가 높아져요."},
+{"cat": "시험", "g": "센서·가변", "q": "마그네틱 인덕티브 방식 크랭크 센서가 ECM에 보내는 신호는?", "o": ["아날로그 신호", "디지털 신호", "PWM 신호", "무선 신호"], "why": "교류 전압이 나와요."},
+{"cat": "시험", "g": "센서·가변", "q": "홀 센서 방식 크랭크 센서가 보내는 신호는?", "o": ["디지털 신호", "아날로그 신호", "PWM 신호", "무선 신호"], "why": "High와 Low로 나와요."},
+{"cat": "시험", "g": "센서·가변", "q": "마그네틱 인덕티브 방식은 외부 전원 없이 신호를 만들고 회전이 빠를수록 전압이 커진다.", "o": ["O", "X"], "why": "전원이 필요한 것은 홀 센서예요."},
+{"cat": "시험", "g": "센서·가변", "q": "홀 센서 방식은 마그네틱 픽업 방식이라고도 부른다.", "o": ["X", "O"], "why": "마그네틱 픽업은 인덕티브 방식이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "발광다이오드와 포토다이오드, 구멍 뚫린 원판으로 구성되는 크랭크 센서는?", "o": ["광학식", "홀 센서", "인덕티브", "가변 저항식"], "why": "빛으로 신호를 단속해요."},
+{"cat": "시험", "g": "센서·가변", "q": "엔진 실린더의 피스톤 위치 정보를 직접 알려 주는 센서는?", "o": ["크랭크 각 센서", "수온 센서", "레일 압력 센서", "가속 페달 센서"], "why": "톤 휠로 위치를 알아요."},
+{"cat": "시험", "g": "센서·가변", "q": "엔진 회전 속도의 변화를 보고 실화를 판단하는 데 크랭크 포지션 센서가 쓰인다.", "o": ["O", "X"], "why": "회전 속도 변동을 분석해요."},
+{"cat": "시험", "g": "센서·가변", "q": "캠축에 장착되어 1번 실린더 압축 상사점을 판단하는 센서는?", "a": ["캠축 포지션 센서", "CMP", "캠 센서"], "why": "분사 순서를 정하는 데 써요."},
+{"cat": "시험", "g": "센서·가변", "q": "캠축 센서의 방식으로 맞는 것은?", "o": ["홀 IC 방식", "광학식", "피에조 방식", "마그네틱 인덕티브만"], "why": "배터리 전압을 전원으로 써요."},
+{"cat": "시험", "g": "센서·가변", "q": "캠축 센서 전원은 배터리 전압(12V) 기준이다.", "o": ["O", "X"], "why": "단품 점검 시 전원을 확인해요."},
+{"cat": "시험", "g": "센서·가변", "q": "크랭크 각 센서와 캠축 센서 파형이 안 맞으면 센서부터 교환해야 한다.", "o": ["X", "O"], "why": "타이밍 체인·벨트 정렬부터 점검해요."},
+{"cat": "시험", "g": "센서·가변", "q": "흡입 공기량 직접 계측 방식이 아닌 것은?", "o": ["MAP 방식", "베인 방식", "칼만 와류 방식", "핫 와이어 방식"], "why": "MAP는 간접 방식이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "공기량 계측이 MAP 방식일 때 확인할 센서 데이터는?", "o": ["흡기압 센서", "흡기 온도 센서", "엔진 회전수", "시동 신호"], "why": "흡기압으로 계산해요."},
+{"cat": "시험", "g": "센서·가변", "q": "흡기 온도 센서가 보정하는 것은?", "o": ["공기 밀도에 따른 산소량", "연료 압력", "점화 시기", "차속"], "why": "온도로 밀도를 알아요."},
+{"cat": "시험", "g": "센서·가변", "q": "ATS는 NTC형이라 온도가 오르면 저항이 증가한다.", "o": ["X", "O"], "why": "NTC는 온도가 오르면 저항이 감소해요."},
+{"cat": "시험", "g": "센서·가변", "q": "자동차 주행 속도를 감지해 ECU에 보내는 센서의 영문 약자는?", "a": ["VSS", "차속 센서"], "why": "감속 제어에 쓰여요."},
+{"cat": "시험", "g": "센서·가변", "q": "감속 시 시동 꺼짐을 막으려 공기량을 조절해 부드럽게 공회전으로 유도하는 기능은?", "o": ["대시포트", "퓨얼 컷", "자기진단", "릴렉션"], "why": "스로틀 닫힘 속도를 제어해요."},
+{"cat": "시험", "g": "센서·가변", "q": "연속적으로 변화하는 전압의 센서 신호는?", "o": ["아날로그 신호", "디지털 신호", "PWM 신호", "주파수 신호"], "why": "ECM이 디지털로 변환해요."},
+{"cat": "시험", "g": "센서·가변", "q": "듀티비로 제어량을 전달하는 신호는?", "o": ["PWM 신호", "아날로그 신호", "디지털 신호", "주파수 신호"], "why": "펄스 폭 변조예요."},
+{"cat": "시험", "g": "센서·가변", "q": "단위 시간당 펄스 수로 정보를 전달하는 신호는?", "o": ["주파수 신호", "PWM 신호", "아날로그 신호", "디지털 신호"], "why": "크랭크 센서 신호가 대표예요."},
+{"cat": "시험", "g": "센서·가변", "q": "ECM이 아날로그 센서 신호를 처리하려면 먼저 디지털로 변환해야 한다.", "o": ["O", "X"], "why": "A/D 변환이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "센서에서 ECM으로 전달되는 정보는?", "o": ["입력", "출력", "페일 세이프", "학습값"], "why": "액추에이터로 가는 것은 출력이에요."},
+{"cat": "시험", "g": "센서·가변", "q": "고장 시 대체값과 제한 제어를 적용하는 개념은?", "o": ["페일 세이프", "학습값", "입력", "출력"], "why": "안전을 위한 보호 제어예요."},
+{"cat": "시험", "g": "센서·가변", "q": "부품 편차와 노화를 보정해 저장한 값은?", "o": ["학습값", "페일 세이프", "출력", "입력"], "why": "공연비 학습 등이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "공기와 연료의 혼합 비율을 일컫는 말은?", "o": ["공연비", "압축비", "감속비", "배기비"], "why": "무게 비로 나타내요."},
+{"cat": "시험", "g": "연료·진단", "q": "공연비 10은 공기와 연료의 무게 비로 어떻게 표현하는가?", "o": ["공기 10g : 연료 1g", "공기 1g : 연료 10g", "공기 10kg : 연료 10kg", "공기 10g : 연료 10g"], "why": "연료 1g당 공기 10g이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "공기 과잉률 λ를 구하는 식은?", "a": ["실제 공기량 ÷ 이론 공기량", "실제 공기량/이론 공기량"], "why": "람다의 정의예요."},
+{"cat": "시험", "g": "연료·진단", "q": "공기 과잉률 λ가 1보다 큰 상태는?", "o": ["공기가 연료보다 많은 희박 상태", "연료가 공기보다 많은 농후 상태", "이론 공연비", "엔진 정지"], "why": "1보다 크면 희박해요."},
+{"cat": "시험", "g": "연료·진단", "q": "공기 과잉률 λ가 1보다 작은 상태는?", "o": ["농후", "희박", "이론 공연비", "엔진 정지"], "why": "연료가 많은 상태예요."},
+{"cat": "시험", "g": "연료·진단", "q": "람다 λ = 1은 이론 공연비 상태를 말한다.", "o": ["O", "X"], "why": "가솔린은 약 14.7 : 1이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "가솔린 엔진의 공기 과잉률 정상 제어 범위는?", "o": ["0.99~1.01", "0.85~0.95", "1.10~1.20", "1.40~1.50"], "why": "이론 공연비 부근이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "높은 연소 온도와 산소가 많은 희박 상태에서 많이 생기는 유해 물질은?", "o": ["NOx", "CO", "HC", "PM"], "why": "질소산화물이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "발암물질과 오존을 만들며 미연소 연료나 증발에서 생기는 성분은?", "o": ["탄화수소(HC)", "일산화탄소", "미세입자", "이산화탄소"], "why": "HC예요."},
+{"cat": "시험", "g": "연료·진단", "q": "크랭크케이스로 새는 폭발 가스는?", "o": ["블로바이 가스", "증발 가스", "흡입 가스", "배기 가스"], "why": "피스톤 틈으로 새요."},
+{"cat": "시험", "g": "연료·진단", "q": "연료 증발 가스(HC)를 활성탄으로 흡착해 저장하는 장치는?", "o": ["캐니스터", "PCSV", "CCV", "촉매"], "why": "증발 가스를 모았다가 흡기로 보내요."},
+{"cat": "시험", "g": "연료·진단", "q": "CCV는 평소에 닫혀 있다가 누설 시험 때만 열린다.", "o": ["X", "O"], "why": "평소에는 열려 있다가 누설 시험 때 닫혀요."},
+{"cat": "시험", "g": "연료·진단", "q": "자신은 변하지 않으면서 화학 반응을 촉진하는 물질을 통칭하는 말은?", "a": ["촉매", "촉매제"], "why": "배기가스 정화 장치에 쓰여요."},
+{"cat": "시험", "g": "연료·진단", "q": "실린더마다 인젝터가 있고 흡기 포트 근처에서 분사하는 방식은?", "o": ["MPI", "GDI", "TBI", "AGI"], "why": "포트 분사 방식이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "연료를 연소실 안에 직접 고압으로 분사하는 가솔린 방식은?", "o": ["GDI", "MPI", "TBI", "EGR"], "why": "직접 분사예요."},
+{"cat": "시험", "g": "연료·진단", "q": "GDI 엔진은 MPI보다 연비가 좋아 CO₂ 배출을 줄이는 장점이 있다.", "o": ["O", "X"], "why": "직접 분사로 효율이 올라가요."},
+{"cat": "시험", "g": "연료·진단", "q": "점화 순서에 맞춰 각 실린더 흡입 행정 초기에 분사하는 방식은?", "o": ["동기(순차) 분사", "동시 분사", "그룹 분사", "간헐 분사"], "why": "현재 가솔린의 주 방식이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "인젝터 작동 4단계의 올바른 순서는?", "o": ["닫힘(고압 적용) → 열림(분사 개시) → 완전 열림 → 닫힘(분사 완료)", "열림 → 닫힘 → 완전 열림 → 고압 적용", "완전 열림 → 닫힘 → 열림 → 고압 적용", "닫힘 → 완전 열림 → 열림 → 닫힘"], "why": "고압이 걸린 닫힘에서 시작해요."},
+{"cat": "시험", "g": "연료·진단", "q": "GDI 인젝터 파형에서 순간적으로 열기 위해 거는 피크 전압의 대략적인 값은?", "o": ["약 65V", "약 12V", "약 24V", "약 110V"], "why": "높은 전압이 필요해요."},
+{"cat": "시험", "g": "연료·진단", "q": "급가속 시 순간 연료량을 늘리는 보정은?", "o": ["가속 보정", "워밍업 보정", "감속 보정", "기본 분사"], "why": "급가속 보정이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "냉간 시 연료량을 늘리는 보정은?", "o": ["워밍업 보정", "가속 보정", "감속 보정", "학습 보정"], "why": "냉각수 온도가 낮을 때 증량해요."},
+{"cat": "시험", "g": "연료·진단", "q": "기본 분사량을 정하는 데 쓰이는 값은?", "o": ["흡입 공기량과 회전수", "배터리 전압", "차속과 타이어", "와이퍼 신호"], "why": "기본 분사량은 이 두 값으로 계산해요."},
+{"cat": "시험", "g": "연료·진단", "q": "가속 페달을 급하게 뗄 때 분사 시간이 즉시 0ms가 되는 것을 연료 차단(퓨얼 컷)이라 한다.", "o": ["O", "X"], "why": "감속 시 분사를 멈춰요."},
+{"cat": "시험", "g": "연료·진단", "q": "인젝터 불량으로 연료가 너무 많이 분사될 때 공연비 학습값의 방향은?", "o": ["(−) 방향", "(+) 방향", "0%에 고정", "변화 없음"], "why": "연료 분사 시간을 줄이려고 해요."},
+{"cat": "시험", "g": "연료·진단", "q": "순시 보정이 큰 (+) 값이면 혼합기가 농후해서 연료를 줄이는 중이다.", "o": ["X", "O"], "why": "(+)는 희박해서 연료를 늘리는 중이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "양(+)의 단기 연료 보정의 의미는?", "o": ["현재 연료량을 증가시키는 제어", "현재 연료량을 감소시키는 제어", "연료 차단", "분사 중지"], "why": "희박한 혼합기를 보정해요."},
+{"cat": "시험", "g": "연료·진단", "q": "스로틀이 거의 닫히고 무부하인 엔진 운전 상태는?", "o": ["공회전", "부분 부하", "전부하", "오버런"], "why": "공회전 상태예요."},
+{"cat": "시험", "g": "연료·진단", "q": "차량 관성으로 엔진이 구동되는 감속 상태는?", "o": ["오버런", "공회전", "부분 부하", "전부하"], "why": "연료 차단이 일어나요."},
+{"cat": "시험", "g": "연료·진단", "q": "스로틀이 크게 열리고 최대 출력을 요구하는 상태는?", "o": ["전부하", "공회전", "부분 부하", "오버런"], "why": "전부하(WOT)예요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 연료의 착화성을 나타내는 지표로 높을수록 저온 시동성이 좋은 것은?", "a": ["세탄가", "세탄가(수치)"], "why": "가솔린의 옥탄가에 해당하는 값이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 연료 중 온도가 낮아지면 점도가 올라가 시동성에 영향을 주는 성분은?", "a": ["파라핀", "왁스"], "why": "저온에서 결정이 생겨 필터를 막아요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 연료 내 황이 연소해 생겨 산성비의 원인이 되는 물질은?", "o": ["이산화황(SO₂)", "물(H₂O)", "산소", "질소"], "why": "황 성분이 원인이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "환경 보호를 위해 황 함량을 극도로 낮춘 디젤은?", "o": ["초저유황 디젤(ULSD)", "고유황 디젤", "등유", "바이오디젤"], "why": "배기 후처리 장치 보호에도 도움이 돼요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 연료의 구비 조건으로 틀린 것은?", "o": ["인화성이 높을 것", "착화성이 좋을 것", "적당한 점도", "부식성이 적을 것"], "why": "인화점은 높아야 안전해요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 연료 첨가제가 아닌 것은?", "o": ["옥탄가 향상제", "세탄가 향상제", "산화방지제", "분산제"], "why": "옥탄가 향상제는 가솔린용이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "착화 지연을 줄여 저온 시동성을 돕고 소음·진동을 줄이는 첨가제는?", "o": ["세탄가 향상제", "소포제", "산화방지제", "부식방지제"], "why": "디젤 노크를 줄여요."},
+{"cat": "시험", "g": "연료·진단", "q": "파라핀 결정으로 필터가 막히는 것을 방지하는 첨가제는?", "o": ["저온 유동성 향상제", "세탄가 향상제", "소포제", "분산제"], "why": "겨울철에 필요해요."},
+{"cat": "시험", "g": "연료·진단", "q": "바이오디젤은 동식물성 원료에서 만든 혼합 연료이다.", "o": ["O", "X"], "why": "경유에 섞어 써요."},
+{"cat": "시험", "g": "연료·진단", "q": "우리나라 경유에는 바이오디젤이 약 10% 의무 혼합된다.", "o": ["X", "O"], "why": "의무 혼합률은 이보다 훨씬 낮아요."},
+{"cat": "시험", "g": "연료·진단", "q": "주 분사 전에 소량을 먼저 분사해 소음과 진동을 줄이는 방식은?", "o": ["예비 분사", "주 분사", "사후 분사", "동시 분사"], "why": "연소 압력 상승을 부드럽게 해요."},
+{"cat": "시험", "g": "연료·진단", "q": "솔레노이드 인젝터는 볼 밸브가 열리면 컨트롤 체임버 압력이 높아져 분사가 시작된다.", "o": ["X", "O"], "why": "압력이 낮아지면서 분사가 시작돼요."},
+{"cat": "시험", "g": "연료·진단", "q": "예비 분사는 연료 압력이 100bar 이하일 때도 정상적으로 수행된다.", "o": ["X", "O"], "why": "압력이 너무 낮으면 예비 분사를 하지 않아요."},
+{"cat": "시험", "g": "연료·진단", "q": "IQA 인젝터를 교환한 뒤 해야 하는 작업은?", "o": ["인젝터 보정 코드를 ECU에 입력한다", "ECU를 함께 교환한다", "연료 압력 센서만 리셋한다", "아무것도 하지 않는다"], "why": "자기진단기로 입력해요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 분사 노즐 시험 항목이 아닌 것은?", "o": ["연료 온도", "분사 압력", "분무 상태", "분사각"], "why": "온도는 노즐 시험 항목이 아니에요."},
+{"cat": "시험", "g": "연료·진단", "q": "가솔린 승용차 배기가스 측정 시 프로브 삽입 깊이는?", "o": ["20cm 이상", "5cm", "50cm", "100cm"], "why": "충분히 깊게 넣어요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 매연 3회 측정에서 최댓값과 최솟값의 차이가 몇 %를 넘으면 재측정하는가?", "a": ["5", "5%"], "why": "산술평균은 허용 편차 안일 때만 써요."},
+{"cat": "시험", "g": "연료·진단", "q": "디젤 매연 3회 측정값이 30%, 31%, 33%일 때 산술평균은? (소수점 이하 반올림)", "o": ["31%", "30%", "32%", "33%"], "why": "(30+31+33) ÷ 3 = 31.3 → 31%예요."},
+{"cat": "시험", "g": "연료·진단", "q": "2016년 9월 이후 제작된 승용 디젤의 광 투과식 매연 허용 기준은 20% 이하이다.", "o": ["X", "O"], "why": "이 기준은 더 엄격하게 10% 이하예요."},
+{"cat": "시험", "g": "연료·진단", "q": "가솔린 승용차(2006.1.1 이후)의 CO 배출 허용 기준은?", "o": ["1.0% 이하", "1.2% 이하", "1.5% 이하", "2.0% 이하"], "why": "HC 120ppm 이하도 함께 봐요."},
+{"cat": "시험", "g": "연료·진단", "q": "계기판 경고등에서 중대한 문제를 뜻하는 색은?", "o": ["적색", "황색", "녹색", "청색"], "why": "적색이 가장 위험해요."},
+{"cat": "시험", "g": "연료·진단", "q": "계기판 경고등 색상으로 쓰지 않는 것은?", "o": ["자주색", "적색", "녹색", "청색"], "why": "적·황·녹·청색을 써요."},
+{"cat": "시험", "g": "연료·진단", "q": "녹색·청색 표시등은 해당 장치에 이상이 생겼다는 뜻이다.", "o": ["X", "O"], "why": "작동 상태 안내예요."},
+{"cat": "시험", "g": "연료·진단", "q": "계기판의 엔진 체크등이 녹색이면 엔진이 아주 정상이라는 뜻이다.", "o": ["X", "O"], "why": "엔진 체크등은 황색 경고등이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "에어백 경고등은 안전과 직결되므로 적색으로 표시된다.", "o": ["O", "X"], "why": "적색 경고등이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "가솔린 자동차의 적색 경고등에 해당하지 않는 것은?", "o": ["ABS 경고등", "브레이크 경고등", "배터리 충전 경고등", "엔진 오일 압력 경고등"], "why": "ABS는 황색이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "엔진이 계속 구동되지만 이상이 있음을 운전자에게 알리는 등은?", "o": ["MIL", "DTC", "VDC", "OBD"], "why": "고장 알림등이에요."},
+{"cat": "시험", "g": "연료·진단", "q": "차량 진단기를 사용할 때의 순서는?", "o": ["제조사 → 차명 → 연식 → 시스템", "차량 연식 → 차명 → 제조사 → 시스템", "시스템 → 연식 → 차명 → 제조사", "차명 → 연식 → 시스템 → 제조사"], "why": "큰 분류에서 작은 분류로 좁혀 가요."},
+{"cat": "시험", "g": "연료·진단", "q": "엔진 상태 점검 장비와 확인 항목의 연결로 맞는 것은?", "o": ["압축 압력계 — 압축 압력", "오실로스코프 — 저항", "멀티미터 — 파형", "스캔 툴 — 압축 압력"], "why": "각 장비가 보는 것이 달라요."},
+{"cat": "시험", "g": "풀 보충(촉매)", "q": "촉매 정화 효율을 높이려고 배기 매니폴드에 아주 가깝게 설치하는 촉매는?", "o": ["WCC", "MCC", "LCC", "UCC"], "why": "WCC가 가장 가까워요."},
+{"cat": "시험", "g": "풀 보충(촉매)", "q": "배기 라인 촉매의 위치에 따른 분류에 해당하지 않는 것은?", "o": ["ACC", "WCC", "MCC", "UCC"], "why": "WCC · MCC · UCC가 분류예요."}
+];
+const QZ=makeQuiz({box:'quiz',key:'eng1',list:QLIST});
+const PG=['exam','quizp'],SUB={exam:'str'};
+function openPage(path,scroll){let[p,s]=String(path||'').split('/');if(!PG.includes(p))p='exam';
+  PG.forEach(k=>$(k).classList.toggle('on',k===p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(SUB[p]){if(!s||!$(p+'-'+s))s=SUB[p];SUB[p]=s;
+    $(p).querySelectorAll('.sec').forEach(e=>e.classList.toggle('on',e.id===p+'-'+s));
+    $(p).querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+  history.replaceState(null,'','#/'+p+(SUB[p]?'/'+SUB[p]:''));if(scroll)window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.p,true));
+document.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>openPage(b.closest('.page').id+'/'+b.dataset.s,true));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{openPage('quizp',true);QZ.group(b.dataset.quiz)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go,true));
+openPage(decodeURI(location.hash.replace(/^#\/?/,'')));
+</script>
+<script>
+(function(){
+  /* 한 줄 한 핵심: 문장·쉼표·화살표·점(·)에서 줄을 나눈다(괄호 안은 그대로) */
+  function split(html){
+    var parts=html.split(/(<[^>]+>)/),d=0,out='';
+    for(var p=0;p<parts.length;p++){
+      var t=parts[p];
+      if(t.charAt(0)==='<'){out+=t;continue}
+      var r='';
+      for(var k=0;k<t.length;k++){
+        var c=t.charAt(k);
+        if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
+        r+=c;
+        if(d===0&&/[.,?!]/.test(c)&&/\s/.test(t.charAt(k+1))&&!/\d/.test(t.charAt(k-1)&&c==='.'?t.charAt(k-1):'a')){
+          while(/\s/.test(t.charAt(k+1)))k++;
+          r+='<br>';
+        }else if(d===0&&c===' '&&t.substr(k+1,2)==='→ '){r=r.slice(0,-1)+'<br>'}
+        else if(d===0&&c===' '&&t.substr(k+1,2)==='· '&&t.charAt(k-1)!==' '){
+          var cur=r.slice(r.lastIndexOf('<br>')+1).replace(/<[^>]*>/g,'').length,nx=t.substr(k+3).split(' · ')[0].length;
+          if(cur>=14&&nx>=8){r=r.slice(0,-1)+'<br>';k+=2}}
+      }
+      out+=r;
+    }
+    out=out.replace(/(<br>)+/g,'<br>').replace(/<br>(\s*<\/(b|span|u)>)/g,'$1<br>').replace(/<br>\s*$/,'');
+    /* 너무 짧은 조각(8자 이하)은 앞뒤 줄과 붙인다: 합쳐서 26자 이하일 때만 */
+    var ls=out.split('<br>'),m=[];
+    function L(x){return x.replace(/<[^>]*>/g,'').trim().length}
+    for(var i=0;i<ls.length;i++){
+      var q=m.length-1;
+      if(q>=0&&(L(m[q])<=8||L(ls[i])<=8)&&L(m[q])+L(ls[i])+1<=26)m[q]=m[q]+' '+ls[i];else m.push(ls[i]);
+    }
+    return m.join('<br>');
+  }
+  function leaf(e){return !e.querySelector('ul,ol,table,div,svg,button,section,h2,h3')}
+  function run(){
+    document.querySelectorAll('.card li,.card td,.card p,.card .key,.card .cond,.card .warnb,.card .lead,.card .pair div,.capt').forEach(function(e){
+      if(e.classList.contains('capt')||e.closest('.ex2'))return;
+      if(leaf(e)&&!e.__s){e.__s=1;var h=e.innerHTML,o=split(h);if(o!==h)e.innerHTML=o}
+    });
+    document.querySelectorAll('.capt').forEach(function(el){
+      function go(){var h=el.innerHTML,o=split(h);if(o!==h){el.__last=o;el.innerHTML=o}}
+      go();new MutationObserver(function(){if(el.innerHTML!==el.__last)go()}).observe(el,{childList:true,subtree:true,characterData:true});
+    });
+  }
+  if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});
+})();
+</script>
+<script>
+(function(){
+  function stack(){
+    document.querySelectorAll('table.vt').forEach(function(t){
+      var tr=t.querySelectorAll('tr');if(!tr.length)return;
+      var th=tr[0].querySelectorAll('th');if(th.length!==3)return;
+      t.classList.add('vs');
+      var lab=[].map.call(th,function(x){return x.textContent.replace(/\s+/g,' ').trim()});
+      for(var i=1;i<tr.length;i++){var td=tr[i].children;for(var j=1;j<td.length&&j<3;j++){td[j].setAttribute('data-l',lab[j])}}
+    });
+  }
+  if(document.readyState!=='loading')stack();else document.addEventListener('DOMContentLoaded',stack);
+})();
+</script>
+</body>
+</html>
