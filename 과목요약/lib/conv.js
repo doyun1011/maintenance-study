@@ -287,4 +287,87 @@ function drawCC(s){
 }
 player('f_cc',drawCC);
 pick('cc',v=>{CC=v;const c=$('c_cc');if(c)c.innerHTML=v==='ser'?'<b>직렬</b>: 한 줄이라 저항을 <b>더하면</b> 끝이에요. 저항이 커질수록 전류는 줄어요':'<b>병렬</b>: 두 갈래라 합성 저항이 <b>작아져요</b>(작은 쪽보다도 작아요). 전류는 갈래마다 나뉘어 흘러요'});
+
+/* ---------- 10~13. 작동 원리 그림 보강 (2026-12-31) ---------- */
+const clp=(a,b,x)=>Math.max(a,Math.min(b,x));
+
+/* 10. 와이퍼 링케이지: 모터 회전 → 왕복(좌우) 운동 */
+player('f_link',s=>{
+  const th=s*2.2,r=26,ll=64,L=122,C=[70,226],Pv=[190,226];
+  const pin=[C[0]+r*Math.cos(th),C[1]+r*Math.sin(th)];
+  let best=0,bd=1e9;
+  for(let a=-170;a<=-10;a+=.5){const ph=a*Math.PI/180,E=[Pv[0]+ll*Math.cos(ph),Pv[1]+ll*Math.sin(ph)],d=Math.abs(Math.hypot(pin[0]-E[0],pin[1]-E[1])-L);if(d<bd){bd=d;best=ph}}
+  const E=[Pv[0]+ll*Math.cos(best),Pv[1]+ll*Math.sin(best)];
+  let g='';
+  g+=`<path d="M30 20H340V150H30Z" fill="#eef3fb" stroke="${GRY}" stroke-width="3"/>`+T(185,44,'앞유리',INK,17);
+  // 와이퍼 암 (피벗 중심 → 유리 위쪽으로)
+  const wa=(best*180/Math.PI)+ 90;   // 레버 각도를 암 각도로
+  g+=`<g transform="translate(190 150) rotate(${(wa*1.0).toFixed(1)})"><rect x="-4" y="-118" width="8" height="118" rx="3" fill="${INK}"/><rect x="-5" y="-118" width="10" height="70" fill="${BLUE}" opacity=".7"/></g>`;
+  g+=circ(190,150,7,INK,YEL);
+  // 링케이지
+  g+=circ(C[0],C[1],r,GRY,'none',3);
+  g+=line(C[0],C[1],pin[0],pin[1],RED,8)+line(pin[0],pin[1],E[0],E[1],ORG,7)+line(Pv[0],Pv[1],E[0],E[1],INK,8);
+  g+=circ(C[0],C[1],9,INK,INK)+circ(pin[0],pin[1],7,INK,YEL)+circ(E[0],E[1],7,INK,YEL)+circ(Pv[0],Pv[1],8,INK,INK);
+  g+=T(C[0],C[1]+54,'모터',INK,17)+T(190,274,'링케이지',ORG,17);
+  g+=T(180,310,'링케이지가 회전을 왕복으로 바꿔요',INK,18);
+  return g;
+});
+
+/* 11. 워셔 + 와이퍼 연동 */
+player('f_ws',s=>{
+  const u=s%9;let g='';
+  const press=u>=0.5&&u<1.5,spray=u>=0.7&&u<2.0;
+  const ws=u>=2.0&&u<6.2?(u-2.0)/4.2:-1;                  // 와이퍼 1회
+  const ang=ws<0?0:Math.sin(Math.PI*ws)*100;
+  g+=`<path d="M40 20H340V170H40Z" fill="#eef3fb" stroke="${GRY}" stroke-width="3"/>`;
+  g+=`<g transform="translate(110 170) rotate(${(-ang+50).toFixed(1)})"><rect x="-4" y="-130" width="8" height="130" rx="3" fill="${INK}"/><rect x="-5" y="-130" width="10" height="70" fill="${BLUE}" opacity=".7"/></g><circle cx="110" cy="170" r="7" fill="${YEL}" stroke="${INK}" stroke-width="2"/>`;
+  // 노즐과 분사
+  g+=`<rect x="210" y="160" width="26" height="14" rx="4" fill="${INK}"/>`+T(223,196,'노즐',INK,17);
+  if(spray)for(let i=0;i<8;i++){const k=(((u-.7)*2.2)+i/8)%1,x=223+k*26+(i%3-1)*6,y=160-k*70-(k*k)*-10;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${BLUE}"/>`}
+  // 스위치
+  g+=`<rect x="10" y="212" width="90" height="40" rx="10" fill="${press?'#ffe9a8':'#fff'}" stroke="${INK}" stroke-width="3"/>`+T(55,238,'워셔 스위치',INK,16);
+  g+=`<text x="150" y="238" font-size="17" font-weight="800" fill="${INK}">${press?'짧게 누름':u<2?'':ws>=0?'와이퍼 1회':'끝'}</text>`;
+  return g+T(180,284,u<2?'워셔액이 뿌려져요':ws>=0?'0.3초 뒤 와이퍼가 저속으로 1회 닦아요':'스위치를 놓으면 끝나요',INK,18)+T(180,308,'(그림은 보기 쉽게 느리게 했어요)',COL.sub,16);
+});
+
+/* 12. 스마트키 인증 */
+player('f_smk',s=>{
+  const u=s%12,k=u<4?0:u<9?1:2;let g='';
+  const kx=k===0?310-60*(u/4):250;
+  // 차
+  g+=`<rect x="20" y="110" width="130" height="44" rx="12" fill="${COL.body}" stroke="${INK}" stroke-width="3"/><rect x="48" y="86" width="74" height="30" rx="8" fill="#cfe0ff" stroke="${INK}" stroke-width="3"/><circle cx="50" cy="156" r="14" fill="${COL.tire}"/><circle cx="120" cy="156" r="14" fill="${COL.tire}"/>`;
+  g+=`<circle cx="22" cy="126" r="7" fill="${k===2?YEL:'#fff'}" stroke="${INK}" stroke-width="2"/>`;
+  g+=T(85,76,'스마트키 유닛',INK,17);
+  // 키
+  g+=`<rect x="${kx-16}" y="118" width="32" height="48" rx="8" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${kx}" cy="136" r="5" fill="${RED}"/>`+T(kx,192,'스마트키',INK,17);
+  if(k===1){const q=((u-4)/1.6)%1;
+    g+=`<circle cx="85" cy="130" r="${(30+q*150).toFixed(1)}" fill="none" stroke="${BLUE}" stroke-width="3" opacity="${(1-q).toFixed(2)}"/>`;
+    const q2=((u-4.8)/1.6)%1;g+=`<circle cx="${kx}" cy="142" r="${(10+q2*50).toFixed(1)}" fill="none" stroke="${ORG}" stroke-width="3" opacity="${(1-q2).toFixed(2)}"/>`;}
+  const cap=['키를 가지고 차에 다가가요','차가 신호를 보내고 키가 답해요 (인증)','인증이 되면 웰컴 라이트가 켜져요'][k];
+  const cp2=['','파란 원: 차 → 키 / 주황 원: 키 → 차','교재: 가까이 가면 조명이 켜져요'][k];
+  return g+T(180,236,cap,INK,18)+T(180,262,cp2,COL.sub,16);
+});
+
+/* 13. IMS: 저장한 위치로 시트·미러·핸들이 움직여요 */
+player('f_ims',s=>{
+  const u=s%12,p=u<2?0:u<8?clp(0,1,(u-2)/5):u<10?1:clp(0,1,1-(u-10)/2);
+  let g='';const e=p*p*(3-2*p);
+  // 레일과 시트 (옆모습)
+  g+=`<path d="M40 190H220" stroke="${INK}" stroke-width="6"/>`;
+  const sx=90+60*e;                       // 앞으로 이동
+  g+=`<g transform="translate(${sx.toFixed(1)} 0)"><rect x="0" y="150" width="60" height="22" rx="6" fill="${BLUE}" stroke="${INK}" stroke-width="3"/><g transform="rotate(${(-8-14*e).toFixed(1)} 6 150)"><rect x="-8" y="86" width="22" height="66" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/></g></g>`;
+  g+=`<path d="M${(150).toFixed(0)} 190V150" stroke="${COL.grey}" stroke-dasharray="4 4" stroke-width="2"/>`+T(155,214,'저장한 위치',COL.sub,16);
+  g+=T(120,236,'시트',INK,17);
+  // 핸들
+  const wa=-30+25*e;
+  g+=`<g transform="translate(262 110) rotate(${wa.toFixed(1)})"><rect x="-6" y="-8" width="12" height="64" rx="4" fill="${INK}"/></g><ellipse cx="262" cy="112" rx="8" ry="30" transform="rotate(${wa.toFixed(1)} 262 112)" fill="none" stroke="${INK}" stroke-width="8"/>`;
+  g+=T(272,176,'핸들',INK,17,'start');
+  // 미러
+  const ma=-20+30*e;
+  g+=`<g transform="translate(316 80) rotate(${ma.toFixed(1)})"><rect x="-5" y="-26" width="10" height="52" rx="3" fill="#cfe0ff" stroke="${INK}" stroke-width="3"/></g>`+T(316,54,'미러',INK,17);
+  // 진행 막대
+  g+=`<rect x="40" y="248" width="280" height="12" fill="#eef3fb" stroke="${INK}" stroke-width="2"/><rect x="40" y="248" width="${(280*p).toFixed(1)}" height="12" fill="${GRN}"/>`;
+  const cap=u<2?'버튼 한 번을 눌러요':u<8?'저장한 위치로 한꺼번에 움직여요':u<10?'도착! 모두 저장 위치예요':'다른 위치로 돌아가는 중 (다시 반복)';
+  return g+T(180,288,cap,INK,18)+T(180,312,'변속 레버가 P가 아니면 멈춰요 (쌤 확인)',COL.sub,16);
+});
 })();
