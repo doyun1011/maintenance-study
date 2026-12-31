@@ -10,15 +10,19 @@ function makeQuiz({box,key,list}){
   const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
   // 풀이 기록: 한 시도에서 '처음 낸 답'만 기록한다(같은 문제가 뒤에 다시 나와도 1회).
   // log: [문제번호, 맞음1/틀림0, 시각] · weak: {요약 줄 이름표: {n: 틀린 횟수, t: 마지막 시각}} (요약본의 ❌ 표시가 읽는다)
+  // 요약 줄 연결: lib/link_<key>.js 의 {문제글 해시: 줄 이름표}. 파일이 없으면(404) 연결 없이 그냥 풀린다.
+  const KH=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+  const kOf=x=>x.k||((window['QKMAP_'+key]||{})[KH(x.q)])||'';
+  try{const sc=document.createElement('script');sc.src='lib/link_'+key+'.js?v=2612311900';sc.async=true;sc.onerror=()=>{};document.head.appendChild(sc)}catch(e){}
   const rec=(x,ok)=>{const s=load(),lg=(s.log||[]).slice();lg.push([x.id,ok?1:0,Date.now()]);if(lg.length>3000)lg.splice(0,lg.length-3000);
     const o={log:lg};
-    if(x.k&&!ok){const w=Object.assign({},s.weak),c=w[x.k]||{n:0};w[x.k]={n:c.n+1,t:Date.now()};o.weak=w}
+    const k=kOf(x);if(k&&!ok){const w=Object.assign({},s.weak),c=w[k]||{n:0};w[k]={n:c.n+1,t:Date.now()};o.weak=w}
     save(o)};
   // '뜻이 같아요 → 맞은 걸로'로 고치면 방금 기록도 맞은 걸로 되돌린다
   const undo=x=>{const s=load(),lg=(s.log||[]).slice();
     for(let i=lg.length-1;i>=0;i--)if(lg[i][0]===x.id){lg[i]=[lg[i][0],1,lg[i][2]];break}
     const o={log:lg};
-    if(x.k&&s.weak&&s.weak[x.k]&&s.weak[x.k].n>0){const w=Object.assign({},s.weak);w[x.k]={n:w[x.k].n-1,t:w[x.k].t};o.weak=w}
+    const k=kOf(x);if(k&&s.weak&&s.weak[k]&&s.weak[k].n>0){const w=Object.assign({},s.weak);w[k]={n:s.weak[k].n-1,t:s.weak[k].t};o.weak=w}
     save(o)};
   // 띄어쓰기·괄호·기호·대소문자 차이는 같은 답으로 본다
   const norm=s=>String(s).toLowerCase().replace(/\(\+\)/g,'+').replace(/\([^)]*\)/g,'').replace(/\.(?!\d)/g,'').replace(/[\s,·\-_/'"“”‘’]/g,'').replace(/(현상|입니다|이에요|예요|요)$/,'');
