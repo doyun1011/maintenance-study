@@ -269,4 +269,98 @@ player('f_hg',s=>{
     g+=T(100,70,'흰 연기',COL.sub,17);}
   return g+T(180,324,sub,INK,18);
 });
+
+/* ---------- 12~15. 작동 원리 그림 보강 (2026-12-31) ---------- */
+const OR2='#e8730c',IK=COL.ink;
+const cl=(a,b,x)=>Math.max(a,Math.min(b,x));
+
+/* 12. 노킹: 정상 연소와 노킹 */
+player('f_knk',s=>{
+  const u=s%14,bad=u>=6;let g='';
+  const shake=bad&&u>9.5?Math.sin(s*60)*2:0;
+  g+=`<defs><clipPath id="kc"><rect x="60" y="40" width="240" height="100" rx="14"/></clipPath></defs>`;
+  g+=`<g transform="translate(${shake.toFixed(1)} 0)">`;
+  g+=`<rect x="60" y="40" width="240" height="100" rx="14" fill="#f1f5f9" stroke="${IK}" stroke-width="4"/>`;
+  let cap='',col1=OR2;
+  if(!bad){const r=cl(0,260,u/5.5*260);g+=`<g clip-path="url(#kc)"><circle cx="66" cy="90" r="${r.toFixed(1)}" fill="${OR2}" opacity=".85"/></g>`;cap=u<5.5?'정상: 불꽃이 점화 플러그에서 퍼져요':'정상: 천천히 끝까지 타요'}
+  else{const v=(u-6)/8,r1=cl(0,140,v*230),r2=v>.3?cl(0,150,(v-.3)*330):0,hit=r1+r2>=222;
+    g+=`<g clip-path="url(#kc)"><circle cx="66" cy="90" r="${r1.toFixed(1)}" fill="${OR2}" opacity=".85"/>`;
+    if(r2>0)g+=`<circle cx="292" cy="90" r="${r2.toFixed(1)}" fill="${RED}" opacity=".85"/>`;g+='</g>';
+    if(v>.3&&!hit)g+=T(260,120,'제멋대로',COL.bad,17);
+    if(hit){const k=((v-.45)*6)%1;for(let i=0;i<3;i++){const q=(k+i/3)%1;g+=`<circle cx="${(66+r1).toFixed(1)}" cy="90" r="${(8+q*40).toFixed(1)}" fill="none" stroke="${IK}" stroke-width="3" opacity="${(1-q).toFixed(2)}"/>`}}
+    cap=!r2?'노킹: 불이 한쪽에서 퍼지는 중':!hit?'끝 쪽에서 불이 제멋대로 붙어요':v<.85?'두 불이 부딪혀요 → 따다닥!':'노크 센서가 느껴 점화를 늦춰요(지각)'}
+  g+='</g>';
+  g+=`<rect x="40" y="62" width="22" height="56" fill="${COL.grey}" stroke="${IK}" stroke-width="2"/>`+T(50,34,'점화 플러그',IK,17);
+  // 노크 센서(블록)
+  const ring=bad&&u>9.5;
+  g+=`<rect x="134" y="156" width="92" height="28" rx="6" fill="${ring?'#ffe9a8':'#fff'}" stroke="${ring?OR2:IK}" stroke-width="3"/>`+T(180,177,'노크 센서',IK,17);
+  if(ring)for(let i=0;i<2;i++){const q=((s*2)+i/2)%1;g+=`<path d="M${(150-10-q*24).toFixed(1)} 164 q-8 0 0 0" stroke="none"/><circle cx="180" cy="156" r="${(10+q*26).toFixed(1)}" fill="none" stroke="${OR2}" stroke-width="3" opacity="${(1-q).toFixed(2)}"/>`}
+  return g+T(180,220,cap,IK,18)+T(180,246,bad?'(교재는 노킹을 조기 점화로 설명해요)':'',COL.sub,16);
+});
+
+/* 13. 감속 연료 차단과 대시포트 */
+player('f_fc',s=>{
+  const u=s%14;let g='';
+  const pedal=u<3?0:1;                       // 0 밟음, 1 뗌
+  const th=u<3?1:u<10?cl(0.1,1,1-(u-3)/7*.9):0.1;     // 스로틀 열림(대시포트: 천천히 닫힘)
+  const cutoff=u>=3.3&&u<9;
+  const rpm=u<3?1:u<9?1-(u-3)/6*.62:u<10?.38+.0:.3+.0;
+  const rp=u<9?rpm:0.3+0.06*Math.sin(s*3);
+  // 페달
+  g+=`<path d="M8 170H70" stroke="${IK}" stroke-width="4"/><g transform="translate(20 166) rotate(${(-52+(pedal?-14:0)+(pedal?0:16)).toFixed(1)})"><rect x="0" y="-9" width="58" height="12" rx="6" fill="${RED}"/></g>`+T(46,196,pedal?'발 뗌':'밟는 중',IK,17);
+  // 스로틀 파이프
+  g+=`<rect x="110" y="60" width="90" height="110" fill="#eef3fb"/><path d="M110 60V170M200 60V170" stroke="${COL.grey}" stroke-width="5"/>`;
+  g+=`<g transform="translate(155 115) rotate(${(8+82*th).toFixed(1)})"><rect x="-38" y="-4" width="76" height="8" rx="4" fill="${IK}"/></g><circle cx="155" cy="115" r="5" fill="${YEL}"/>`;
+  g+=T(155,52,'스로틀 밸브',IK,17);
+  if(u>=3&&u<10)g+=T(155,196,'천천히 닫혀요 (대시포트)',BLUE,16);
+  // 인젝터
+  g+=`<rect x="236" y="60" width="26" height="44" rx="6" fill="${cutoff?'#e5e7eb':'#fff'}" stroke="${IK}" stroke-width="3"/>`+T(280,52,'인젝터',IK,17,'start');
+  if(!cutoff)for(let i=0;i<5;i++){const k=((s*1.6)+i/5)%1;g+=`<circle cx="${(249+((i%3)-1)*8).toFixed(1)}" cy="${(108+k*54).toFixed(1)}" r="4" fill="${OR2}"/>`}
+  else g+=T(249,140,'✕',COL.bad,26)+T(300,130,'연료 차단',COL.bad,17);
+  // rpm
+  g+=`<rect x="316" y="60" width="26" height="110" fill="#eef3fb" stroke="${IK}" stroke-width="2"/><rect x="316" y="${(170-110*rp).toFixed(1)}" width="26" height="${(110*rp).toFixed(1)}" fill="${rp>.6?RED:GRN}"/>`+T(329,194,'rpm',IK,16);
+  const cap=u<3?'가속: 연료를 뿌려요':u<9?'발을 떼면 연료를 끊어요':'rpm이 떨어지면 다시 뿌려요';
+  return g+T(180,232,cap,IK,18);
+});
+
+/* 14. 온도 센서(NTC) 분압 */
+player('f_ntc',s=>{
+  const u=s%12,t=u<3?0:u<6?(u-3)/3:u<9?1:1-(u-9)/3;  // 0 차가움 ~ 1 뜨거움
+  const rn=3*(1-t)+.2*t,v=5*rn/(1+rn);let g='';
+  const hot=t>.5;
+  g+=T(70,24,'5V',IK,18)+`<path d="M70 32V46M70 86V112" stroke="${IK}" stroke-width="3"/>`;
+  g+=`<rect x="50" y="46" width="40" height="40" rx="5" fill="#fff" stroke="${IK}" stroke-width="3"/>`+T(112,72,'고정 저항',IK,16,'start');
+  g+=`<circle cx="70" cy="112" r="5" fill="${IK}"/><path d="M70 112H168" stroke="${IK}" stroke-width="3"/>`;
+  g+=`<path d="M70 112V128M70 168V196" stroke="${IK}" stroke-width="3"/>`;
+  const nc=`rgb(${Math.round(75+150*t)},${Math.round(123-40*t)},${Math.round(236-170*t)})`;
+  g+=`<rect x="50" y="128" width="40" height="${(40*(0.5+0.5*(1-t))).toFixed(1)}" rx="5" fill="${nc}" stroke="${IK}" stroke-width="3"/>`+T(112,152,'NTC 센서',IK,16,'start');
+  g+=`<path d="M60 196H80M64 202H76" stroke="${IK}" stroke-width="3"/>`;
+  // 신호 전압 막대
+  g+=T(210,100,'신호 전압',IK,17)+`<rect x="188" y="110" width="44" height="86" fill="#eef3fb" stroke="${IK}" stroke-width="2"/><rect x="188" y="${(196-86*v/5).toFixed(1)}" width="44" height="${(86*v/5).toFixed(1)}" fill="${GRN}"/>`+T(210,216,v.toFixed(1)+'V',IK,18);
+  // 온도계
+  g+=T(300,24,'온도',IK,17)+`<rect x="290" y="36" width="20" height="130" rx="10" fill="#eef3fb" stroke="${IK}" stroke-width="2"/><rect x="290" y="${(166-130*(.1+.9*t)).toFixed(1)}" width="20" height="${(130*(.1+.9*t)).toFixed(1)}" rx="10" fill="${hot?RED:BLUE}"/><circle cx="300" cy="176" r="16" fill="${hot?RED:BLUE}"/>`;
+  return g+T(180,244,hot?'뜨거우면 저항↓ → 신호 전압↓':'차가우면 저항↑ → 신호 전압↑',IK,18)+T(180,268,'(전압 값은 설명용 예시예요)',COL.sub,16);
+});
+
+/* 15. 스로틀 청소 뒤 학습 */
+player('f_tl',s=>{
+  const u=s%16,sc=Math.min(3,Math.floor(u/4)),q=(u%4)/4;let g='';
+  const carbon=sc===0?1:sc===1?1-q:0;
+  const ang=sc===0?5+0:sc===1?5:sc===2?5:5+0;      // 기본 보상 열림(작은 값이 더 닫힘)
+  const open=sc===0?14:sc===1?14:sc===2?14:14-6*Math.min(1,q*1.5);
+  const flowN=sc===0?4:sc===1?4+Math.round(4*(1-carbon)):sc===2?9:4;
+  const rpm=sc===2?.85:.4;
+  g+=`<rect x="20" y="52" width="250" height="110" fill="#eef3fb"/><path d="M20 52H270M20 162H270" stroke="${COL.grey}" stroke-width="6"/>`;
+  // 카본
+  if(carbon>0.02)for(const [x,y,r] of [[150,60,9],[165,66,7],[196,59,8],[150,154,9],[168,150,7],[198,156,8]])g+=`<circle cx="${x}" cy="${y}" r="${(r*carbon+.1).toFixed(1)}" fill="#111827" opacity="${carbon.toFixed(2)}"/>`;
+  // 스로틀 판
+  g+=`<g transform="translate(175 107) rotate(${open})"><rect x="-4" y="-46" width="8" height="92" rx="4" fill="${IK}"/></g><circle cx="175" cy="107" r="5" fill="${YEL}"/>`;
+  // 공기 점
+  for(let i=0;i<flowN;i++){const x=((s*70+i*(250/flowN))%250)+20,y=64+((i*37)%86);g+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="4.5" fill="${BLUE}" opacity=".85"/>`}
+  g+=T(145,40,'스로틀 밸브',IK,17);
+  // rpm
+  g+=`<rect x="300" y="52" width="26" height="110" fill="#eef3fb" stroke="${IK}" stroke-width="2"/><rect x="300" y="${(162-110*rpm).toFixed(1)}" width="26" height="${(110*rpm).toFixed(1)}" fill="${sc===2?RED:GRN}"/>`+T(313,186,'rpm',IK,16);
+  const cap=['카본이 끼면 ECM이 밸브를 더 열어 보상해요','청소하면 카본이 없어져요','학습 전: 공기가 너무 많이 들어와요','학습 후: 밸브를 다시 닫아 정상이에요'][sc];
+  return g+T(180,214,cap,IK,17)+T(180,240,['(이전 보상값이 기억돼 있어요)','(그런데 기억값은 그대로예요)','→ 공회전 rpm이 높아져요','→ 청소 후엔 꼭 학습해요'][sc],COL.sub,16);
+});
 })();
