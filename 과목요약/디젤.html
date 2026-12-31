@@ -375,6 +375,8 @@
 
 <section class="card">
   <h2>입구 제어 ↔ 출구 제어 <span class="star">시험 중요</span></h2>
+  <svg class="fig" id="f_imv" viewBox="0 0 360 296" role="img" aria-label="입구 제어와 출구 제어"></svg>
+  <div class="actl"><button data-pl="f_imv">⏸ 멈춤</button></div>
   <h3>입구 제어 <small>IMV</small></h3>
   <ul>
     <li>고압 <b>펌프 쪽</b>에 있어요 (저압~고압 펌프 사이)</li>
@@ -402,6 +404,8 @@
 
 <section class="card">
   <h2>연료 필터에 붙은 것들</h2>
+  <svg class="fig" id="f_wf" viewBox="0 0 360 276" role="img" aria-label="연료 필터 수분 분리"></svg>
+  <div class="actl"><button data-pl="f_wf">⏸ 멈춤</button></div>
   <ul>
     <li><b>1차 여과기</b>: 탱크 안 그물망. 큰 이물질</li>
     <li><b>2차 여과기</b>: 엔진룸 필터. 작은 이물질과 <b>수분</b></li>
@@ -434,6 +438,8 @@
 
 <section class="card">
   <h2>공기 빼기가 왜 필요해요?</h2>
+  <svg class="fig" id="f_air" viewBox="0 0 360 372" role="img" aria-label="공기가 섞이면"></svg>
+  <div class="actl"><button data-pl="f_air">⏸ 멈춤</button></div>
   <p class="lead">필터를 갈거나 연료가 바닥나면 라인에 <b>공기</b>가 들어가요.</p>
   <p class="lead">공기는 쉽게 눌려서 고압 펌프가 압력을 못 만들어요.</p>
   <p class="lead">그러면 <b>시동 불량</b>이에요.</p>
@@ -611,6 +617,8 @@
 
 <section class="card">
   <h2>DPF <span class=ab>(Diesel Particulate Filter, 매연 필터)</span> 재생은 어떻게 알고 해요?</h2>
+  <svg class="fig" id="f_dp" viewBox="0 0 360 308" role="img" aria-label="DPF 차압"></svg>
+  <div class="actl"><button data-pl="f_dp">⏸ 멈춤</button></div>
   <ol class="steps">
     <li><b>얼마나 쌓였나</b>: 차압 센서 신호 + 주행 거리 + 계산값으로 ECM이 판단해요</li>
     <li><b>데우기</b>: 사후 분사 2번 + 공기 조절 밸브를 조금 닫아요</li>
@@ -1212,6 +1220,96 @@ player('f_af',s=>{
   g+=TL(180,292,burn?`재생 중 · 약 ${Math.round(T0)}℃ · 재(회색)는 남아요`:'쌓이는 중 · 차압 '+(1+soot*2.1).toFixed(1)+'V',burn?RED:INK,14);
   return g;
 });
+/* =====================================================================
+   9~12. 작동 원리 그림 보강 (2026-12-31)
+   ===================================================================== */
+const clp=(a,b,x)=>Math.max(a,Math.min(b,x));
+const SUB=COL.sub;
+/* 9. 입구 제어(IMV) · 출구 제어(PRV) */
+player('f_imv',s=>{
+  const w=.5+.5*Math.sin(s*.8);let g='';
+  // ① 입구 제어: 펌프로 들어가는 길
+  g+=T(10,22,'① 입구 제어 (IMV)',INK,17,'start');
+  g+=`<path d="M20 62H150" stroke="${GRY}" stroke-width="10" stroke-opacity=".3" stroke-linecap="round"/>`;
+  const gap=4+24*w;
+  g+=`<rect x="100" y="${(62-5-gap/2-14).toFixed(1)}" width="16" height="14" fill="${INK}"/><rect x="100" y="${(62+5+gap/2).toFixed(1)}" width="16" height="14" fill="${INK}"/>`;
+  g+=T(108,112,'밸브',INK,17);
+  const n=1+Math.round(5*w);
+  for(let i=0;i<n;i++){const x=((s*60+i*(130/n))%130)+20;g+=`<circle cx="${x.toFixed(1)}" cy="62" r="4.5" fill="${ORG}"/>`}
+  g+=box(150,34,80,56,INK,'#fff')+T(190,68,'고압 펌프',INK,17);
+  g+=`<rect x="290" y="30" width="30" height="70" fill="#eef3fb" stroke="${INK}" stroke-width="2"/><rect x="290" y="${(100-70*(.15+.85*w)).toFixed(1)}" width="30" height="${(70*(.15+.85*w)).toFixed(1)}" fill="${RED}"/>`+T(305,122,'압력',INK,17);
+  g+=T(190,140,'열수록 압력↑',BLUE,18);
+  // ② 출구 제어
+  const c=w;g+=T(10,170,'② 출구 제어 (PRV)',INK,17,'start');
+  g+=box(20,184,110,50,INK,'#fff')+T(75,214,'레일',INK,17);
+  g+=`<path d="M130 209H260" stroke="${GRY}" stroke-width="10" stroke-opacity=".3" stroke-linecap="round"/>`;
+  const gp=2+22*(1-c);
+  g+=`<rect x="186" y="${(209-5-gp/2-14).toFixed(1)}" width="16" height="14" fill="${INK}"/><rect x="186" y="${(209+5+gp/2).toFixed(1)}" width="16" height="14" fill="${INK}"/>`;
+  g+=T(194,252,'밸브',INK,17);
+  const m=Math.round(5*(1-c));
+  for(let i=0;i<m;i++){const x=((s*60+i*(130/Math.max(1,m)))%130)+130;g+=`<circle cx="${x.toFixed(1)}" cy="209" r="4.5" fill="${ORG}"/>`}
+  g+=T(240,200,'탱크로',SUB,17,'start')+T(240,222,'리턴',SUB,17,'start');
+  g+=`<rect x="320" y="180" width="26" height="62" fill="#eef3fb" stroke="${INK}" stroke-width="2"/><rect x="320" y="${(242-62*(.15+.85*c)).toFixed(1)}" width="26" height="${(62*(.15+.85*c)).toFixed(1)}" fill="${RED}"/>`;
+  return g+T(180,284,'닫을수록 압력↑ (돌아가는 양이 줄어요)',BLUE,18);
+});
+
+/* 10. 공기가 있으면 고압 펌프가 압력을 못 만들어요 */
+player('f_air',s=>{
+  const p=.5-.5*Math.cos(s*3.2);let g='';
+  const row=(y0,air)=>{
+    let r='';
+    r+=`<rect x="40" y="${y0}" width="90" height="110" fill="#f6f7fa" stroke="${INK}" stroke-width="3"/>`;
+    const py=y0+12+44*p;
+    r+=`<rect x="40" y="${py+14}" width="90" height="${(y0+110-py-14).toFixed(1)}" fill="${ORG}" opacity=".75"/>`;
+    if(air){const rr=Math.max(6,26-16*p);r+=`<circle cx="85" cy="${(y0+90).toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="2"/>`}
+    r+=`<rect x="44" y="${py.toFixed(1)}" width="82" height="14" fill="${INK}"/><rect x="82" y="${y0-8}" width="8" height="${(py-y0+8).toFixed(1)}" fill="${INK}"/>`;
+    const pr=air?.12+.08*p:.2+.8*p*p;
+    r+=`<rect x="170" y="${y0+6}" width="34" height="98" fill="#eef3fb" stroke="${INK}" stroke-width="2"/><rect x="170" y="${(y0+104-98*pr).toFixed(1)}" width="34" height="${(98*pr).toFixed(1)}" fill="${air?GRY:RED}"/>`;
+    r+=T(187,y0+126,'압력',INK,17);
+    r+=T(214,y0+50,air?'공기만 눌려요':'연료는 안 눌려요',air?BLUE:RED,17,'start')+T(214,y0+76,air?'→ 압력 안 올라요':'→ 압력이 올라요',air?BLUE:RED,17,'start');
+    return r;
+  };
+  g+=T(10,20,'① 연료만 있을 때',INK,17,'start')+row(40,false);
+  g+=T(10,206,'② 공기가 섞였을 때',INK,17,'start')+row(228,true);
+  return g;
+});
+
+/* 11. 연료 필터: 수분이 가라앉아 쌓여요 */
+player('f_wf',s=>{
+  const u=(s%12)/12,h=u<.7?70*u/.7:u<.88?70:70*(1-(u-.88)/.12);
+  const warn=h>=40;let g='';
+  g+=`<path d="M20 54H100M260 54H340" stroke="${GRY}" stroke-width="10" stroke-opacity=".3" stroke-linecap="round"/>`;
+  g+=T(60,36,'들어와요',SUB,17)+T(300,36,'나가요',SUB,17);
+  g+=`<rect x="100" y="30" width="160" height="170" rx="12" fill="#fff7ec" stroke="${INK}" stroke-width="3"/>`;
+  g+=`<rect x="102" y="${(198-h).toFixed(1)}" width="156" height="${h.toFixed(1)}" fill="#7dd3fc" opacity=".85"/>`;
+  g+=`<path d="M102 ${198-40}H258" stroke="${warn?RED:GRY}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  for(let i=0;i<6;i++){const x=122+i*26,k=((s*.32)+i/6)%1;if(u<.88)g+=`<circle cx="${x}" cy="${(70+k*(120-h)).toFixed(1)}" r="4.5" fill="#38bdf8"/>`}
+  for(let i=0;i<5;i++){const x=((s*60+i*34)%160)+100;g+=`<circle cx="${x.toFixed(1)}" cy="54" r="4.5" fill="${ORG}"/>`}
+  g+=T(180,120,'필터',INK,18);
+  g+=`<circle cx="300" cy="150" r="16" fill="${warn?RED:'#fff'}" stroke="${INK}" stroke-width="3"/>`+T(308,190,'수분 센서',INK,17)+`<path d="M284 ${198-40}H260" stroke="${INK}" stroke-width="3"/>`;
+  g+=T(180,238,warn?'물이 모여 센서가 경고해요':'물방울이 가라앉아 쌓여요',warn?RED:INK,18);
+  g+=T(180,264,'물은 직접 빼요 (펌프가 아니에요)',SUB,17);
+  return g;
+});
+
+/* 12. DPF 차압: 막힐수록 앞뒤 압력 차이가 커져요 */
+player('f_dp',s=>{
+  const u=(s%18)/18,q=u<.6?u/.6:u<.8?1-(u-.6)/.2:0,reg=u>=.6&&u<.8;let g='';
+  g+=`<path d="M10 120H340" stroke="${GRY}" stroke-width="10" stroke-opacity=".3" stroke-linecap="round"/>`;
+  g+=`<rect x="110" y="70" width="140" height="100" rx="10" fill="${reg?'#ffe0cc':'#f6f7fa'}" stroke="${reg?RED:INK}" stroke-width="3"/>`;
+  g+=`<rect x="112" y="72" width="${(136*q).toFixed(1)}" height="96" fill="#374151" opacity=".85"/>`;
+  g+=T(180,62,'DPF',INK,18)+T(40,100,'배기',SUB,17);
+  const sp=reg?150:90*(1-.6*q);
+  for(let i=0;i<5;i++){const x=((s*sp+i*68)%340)+10;g+=`<circle cx="${x.toFixed(1)}" cy="120" r="4.5" fill="${reg?RED:GRY}"/>`}
+  g+=`<path d="M122 70V40M238 70V40" stroke="${INK}" stroke-width="3"/>`+T(122,32,'앞',INK,17)+T(238,32,'뒤',INK,17);
+  const v=1+2.1*q;
+  g+=T(60,214,'차압 센서',INK,17)+`<rect x="130" y="196" width="200" height="22" fill="#eef3fb" stroke="${INK}" stroke-width="2"/><rect x="130" y="196" width="${(200*q).toFixed(1)}" height="22" fill="${q>.8?RED:ORG}"/>`;
+  g+=T(230,242,v.toFixed(1)+'V',INK,18);
+  g+=T(180,272,reg?'재생: 약 600℃로 태워요':q>.95?'가득 찼어요 → 재생이 필요해요':'매연이 쌓이면 압력 차이가 커져요',reg?RED:INK,18);
+  g+=T(180,296,'(1.0V → 3.1V: 교재 예시)',SUB,16);
+  return g;
+});
+
 })();
 
 </script>
