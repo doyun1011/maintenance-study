@@ -38,7 +38,7 @@
 .io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
 @media screen{small,.card small{font-size:17px;color:#2b3445}.cz .ex{font-size:17px;color:#2b3445}.card .cond{color:#2b3445;font-size:17px;line-height:1.7}.chips span{font-size:15px}.pinfo{font-size:17px}.capt{font-size:17px;text-align:left}.abl{font-size:15px}.src a{font-size:16px}.leg{font-size:15px}.ab{font-size:.92em;color:#4a5468}}
 </style>
-<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
+<style>.flowc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:10px 0;font-weight:700;font-size:17px}.flowc span{background:#eef4ff;border:2px solid #9db8f0;border-radius:10px;padding:6px 10px;color:#1b2740;word-break:keep-all}.flowc i{font-style:normal;color:#2b3445;padding:0 2px}</style><style>.anim{background:#f4f8ff;border:2px solid #9db8f0;border-radius:12px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}.anim svg{display:block;margin:0 auto;width:100%;max-width:360px;height:auto}.anim svg text{font-size:20px;font-weight:700;fill:#1b2740}.anim p{margin:6px 0 0;font-size:17px;color:#2b3445;font-weight:700}.anim small{display:block;font-size:17px;color:#2b3445;margin-top:4px}.anim.pz *{animation-play-state:paused!important}@keyframes sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}@keyframes dv{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}@keyframes hh{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-28px)}100%{transform:translateY(0)}}@keyframes ll{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(28px)}100%{transform:translateY(0)}}@keyframes blk{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}@keyframes blk2{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}</style></head>
 <body>
 <header>
   <a href="../index.html">← 모음</a>
@@ -51,7 +51,7 @@
 </nav>
 <main>
 <div class="page" id="exam">
-<div class="snav card"><button data-s="base">통신 기초</button><button data-s="lin">K-line·LIN</button><button data-s="can">CAN</button><button data-s="etc">MOST·게이트웨이</button><button data-s="diag">고장 진단</button><button data-s="obd">CAN·OBD 보충</button></div>
+<div class="snav card"><button data-s="base">통신 기초</button><button data-s="lin">K-line·LIN</button><button data-s="can">CAN</button><button data-s="etc">MOST·게이트웨이</button><button data-s="diag">고장 진단</button></div>
 <div class="sec" id="exam-base">
 <section class="card">
   <h2>왜 통신을 쓰나요? <span class="star">핵심</span></h2>
@@ -158,7 +158,6 @@
 
 <section class="card">
   <h2>우선순위 중재 (Arbitration)</h2>
-  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 194" role="img"><style>@keyframes hl4{0%,21.0%{opacity:1}25.0%,100%{opacity:0}}</style><rect x="6" y="5" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="5" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:0.0s"/><text x="16" y="33" style="font-size:20px">① 두 제어기가 동시 송신</text><rect x="6" y="51" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="51" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:2.2s"/><text x="16" y="79" style="font-size:20px">② ID를 한 비트씩 비교</text><rect x="6" y="97" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="97" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:4.4s"/><text x="16" y="125" style="font-size:20px">③ 우성(0)이 먼저 이김</text><rect x="6" y="143" width="328" height="40" rx="9" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="6" y="143" width="328" height="40" rx="9" fill="#ffd966" style="opacity:0;animation:hl4 8.8s infinite;animation-delay:6.6000000000000005s"/><text x="16" y="171" style="font-size:20px">④ 진 쪽은 멈추고 대기</text></svg><p>ID가 작을수록 우선순위가 높아요</p><small>화면을 누르면 멈춰요</small></div>
   <div class="def"><em>ID가 작은</em> 메시지가<br>우선순위가 <em>높아요</em></div>
   <ul><li>여러 제어기가 동시에 보내면 ID로 순서를 정해요</li><li>열성(1)이 있는 큰 ID는 우선순위가 낮아요</li><li>우성(0)이 이겨서 낮은 순위 노드는 <b>전송을 멈춰요</b></li><li>높은 순위 메시지는 방해 없이 끝까지 가요</li></ul>
   <p class="cond">제어기 주소가 아니라 <b>메시지 ID</b>(데이터 우선순위)로 정해요.</p>
@@ -181,6 +180,18 @@
   <h3>저항을 재면</h3>
   <ul><li>두 개가 병렬이라 합성 <b>60Ω</b>이에요</li><li>주선이 단선되면 한쪽만 재서 <b>120Ω</b>이에요</li><li>0Ω이면 High/Low가 <b>서로 단락</b>이에요</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>종단저항 한 개</span><b>120Ω</b></div><div><span>정상 합성 저항</span><b>60Ω</b></div><div><span>주선 단선 시 측정값</span><b>120Ω</b></div><div><span>0Ω이 측정되면</span><b>High/Low 상호 단락</b></div><div><span>꼬임선을 쓰는 이유</span><b>노이즈 차단 · 자기장 상쇄</b></div><div><span>종단저항을 다는 이유</span><b>전류 흐름 + 반사파 감소</b></div></div></div>
+</section>
+
+<section class="card">
+  <h2>CAN 차동 신호 (움직이는 그림) <span class="star">핵심</span></h2>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 230" role="img" aria-label="CAN 차동 신호"><rect x="4" y="4" width="332" height="222" rx="10" fill="#fff" stroke="#9db8f0"/>
+<line x1="80" y1="86" x2="326" y2="86" stroke="#cfd8ea" stroke-dasharray="6 6"/><text x="14" y="40">CAN-H</text><text x="14" y="150">CAN-L</text><text x="86" y="74" style="font-size:17px">기준 2.5V</text>
+<rect x="150" y="82" width="176" height="8" rx="4" fill="#e0603a" style="animation:hh 4s infinite"/>
+<rect x="150" y="82" width="176" height="8" rx="4" fill="#2f7be0" style="animation:ll 4s infinite"/>
+<g style="animation:blk 4s infinite"><text x="170" y="184" text-anchor="middle">열성(1)</text><text x="170" y="212" text-anchor="middle">H·L 2.5V → 차이 0V</text></g>
+<g style="animation:blk2 4s infinite"><text x="170" y="184" text-anchor="middle">우성(0)</text><text x="170" y="212" text-anchor="middle">H 3.5V · L 1.5V → 차이 2V</text></g></svg><p>H는 올라가고 L은 내려가며 차이가 2V가 돼요</p><small>화면을 누르면 멈춰요</small></div>
+  <ul><li><b>열성(1)</b>: H·L 모두 2.5V → 전압 차이 0V</li><li><b>우성(0)</b>: H 3.5V · L 1.5V → 전압 차이 2V</li><li>두 선의 <b>차이</b>로 신호를 읽어 노이즈에 강해요</li></ul>
+  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>열성(1)</span><b>H·L 2.5V, 차이 0V</b></div><div><span>우성(0)</span><b>H 3.5V · L 1.5V</b></div><div><span>우성 전압 차이</span><b>2V</b></div></div></div>
 </section>
 <button class="prt nx" data-go="exam/etc">다음: MOST·게이트웨이 →</button>
 </div>
@@ -235,21 +246,6 @@
   <h2>파형 측정</h2>
   <ul><li>파형 길이가 달라 보이는 이유는 <b>프레임 구조와 전송 데이터 양</b>이 달라서예요</li><li>단선·단락되면 일정한 모양이 아니라 <b>불규칙한 파형</b>이 나와요</li><li>High/Low가 서로 단락되면 두 전압이 같아져요 (차이 0V)</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>파형 길이가 다른 이유</span><b>데이터 양의 차이</b></div><div><span>단선·단락 파형</span><b>불규칙</b></div><div><span>High/Low 단락 시 전압 차</span><b>0V</b></div></div></div>
-</section>
-<button class="prt nx" data-go="exam/obd">다음: CAN·OBD 보충 →</button>
-</div>
-
-<div class="sec" id="exam-obd">
-<section class="card">
-  <h2>CAN 차동 신호 (움직이는 그림) <span class="star">핵심</span></h2>
-  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 230" role="img" aria-label="CAN 차동 신호"><rect x="4" y="4" width="332" height="222" rx="10" fill="#fff" stroke="#9db8f0"/>
-<line x1="80" y1="86" x2="326" y2="86" stroke="#cfd8ea" stroke-dasharray="6 6"/><text x="14" y="40">CAN-H</text><text x="14" y="150">CAN-L</text><text x="86" y="74" style="font-size:17px">기준 2.5V</text>
-<rect x="150" y="82" width="176" height="8" rx="4" fill="#e0603a" style="animation:hh 4s infinite"/>
-<rect x="150" y="82" width="176" height="8" rx="4" fill="#2f7be0" style="animation:ll 4s infinite"/>
-<g style="animation:blk 4s infinite"><text x="170" y="184" text-anchor="middle">열성(1)</text><text x="170" y="212" text-anchor="middle">H·L 2.5V → 차이 0V</text></g>
-<g style="animation:blk2 4s infinite"><text x="170" y="184" text-anchor="middle">우성(0)</text><text x="170" y="212" text-anchor="middle">H 3.5V · L 1.5V → 차이 2V</text></g></svg><p>H는 올라가고 L은 내려가며 차이가 2V가 돼요</p><small>화면을 누르면 멈춰요</small></div>
-  <ul><li><b>열성(1)</b>: H·L 모두 2.5V → 전압 차이 0V</li><li><b>우성(0)</b>: H 3.5V · L 1.5V → 전압 차이 2V</li><li>두 선의 <b>차이</b>로 신호를 읽어 노이즈에 강해요</li></ul>
-  <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>열성(1)</span><b>H·L 2.5V, 차이 0V</b></div><div><span>우성(0)</span><b>H 3.5V · L 1.5V</b></div><div><span>우성 전압 차이</span><b>2V</b></div></div></div>
 </section>
 
 <section class="card">
@@ -364,13 +360,13 @@ const QLIST=[
 {"cat": "시험", "g": "고장 진단", "q": "C-CAN High와 Low가 서로 단락되면 두 선의 전압 차이는 0V에 가깝다.", "o": ["O", "X"], "why": "전압 차가 사라져 통신이 안 돼요."},
 {"cat": "시험", "g": "고장 진단", "q": "통신 파형을 재면 파형 길이가 서로 다른 이유는?", "o": ["프레임 구조와 전송 데이터 양이 다르기 때문", "오실로스코프 고장", "배터리 전압 차", "배선 길이 때문만"], "why": "데이터 양에 따라 길이가 달라져요."},
 {"cat": "시험", "g": "고장 진단", "q": "CAN 통신 고장 진단의 가장 올바른 첫 단계는?", "o": ["고객 문진 후 진단기로 고장 코드 자동 검색", "바로 배선 교체", "ECU 교체", "종단저항 제거"], "why": "증상을 확인하고 코드를 읽은 뒤 단계적으로 좁혀요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "OBD-II에서 배출가스 관련 문제가 생기면 계기판에 켜지는 경고등의 약어는?", "o": ["MIL", "EPS", "SRS", "ABS"], "why": "고장 표시등이에요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "OBD-II 고장 코드 첫 글자의 의미로 틀린 것은?", "o": ["N - Network", "P - Power Train", "B - Body", "C - Chassis"], "why": "네트워크는 U예요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "삼원촉매 정화 성능을 감시하려고 쓰는 센서는?", "o": ["촉매 후단 산소 센서(S2)", "흡기 온도 센서", "캠축 위치 센서", "수온 센서"], "why": "전단과 후단 산소 센서를 비교해요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "LIN 통신의 특징으로 틀린 것은?", "o": ["통신선이 2선이다", "저비용 통신이다", "통신 속도는 최대 20kbps 정도다", "마스터 1개와 슬레이브로 구성된다"], "why": "LIN은 1선이에요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "MOST 광케이블 취급 시 주의사항으로 틀린 것은?", "o": ["구리 배선처럼 꼬아서 연결한다", "곡률 반경을 지킨다", "페룰에 흠집이 나지 않게 한다", "이물질은 전용 세척제로 닦는다"], "why": "꼬면 안 돼요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "CAN 우성(0) 상태의 전압은?", "o": ["H 3.5V · L 1.5V", "H 2.5V · L 2.5V", "H 5V · L 0V", "H 1.5V · L 3.5V"], "why": "차이가 2V예요."},
-{"cat": "시험", "g": "풀 보충(CAN·OBD)", "q": "CAN 열성(1) 상태에서 H와 L의 전압 차이는 약 0V이다.", "o": ["O", "X"], "why": "둘 다 2.5V예요."}
+{"cat": "시험", "g": "CAN·OBD", "q": "OBD-II에서 배출가스 관련 문제가 생기면 계기판에 켜지는 경고등의 약어는?", "o": ["MIL", "EPS", "SRS", "ABS"], "why": "고장 표시등이에요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "OBD-II 고장 코드 첫 글자의 의미로 틀린 것은?", "o": ["N - Network", "P - Power Train", "B - Body", "C - Chassis"], "why": "네트워크는 U예요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "삼원촉매 정화 성능을 감시하려고 쓰는 센서는?", "o": ["촉매 후단 산소 센서(S2)", "흡기 온도 센서", "캠축 위치 센서", "수온 센서"], "why": "전단과 후단 산소 센서를 비교해요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "LIN 통신의 특징으로 틀린 것은?", "o": ["통신선이 2선이다", "저비용 통신이다", "통신 속도는 최대 20kbps 정도다", "마스터 1개와 슬레이브로 구성된다"], "why": "LIN은 1선이에요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "MOST 광케이블 취급 시 주의사항으로 틀린 것은?", "o": ["구리 배선처럼 꼬아서 연결한다", "곡률 반경을 지킨다", "페룰에 흠집이 나지 않게 한다", "이물질은 전용 세척제로 닦는다"], "why": "꼬면 안 돼요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "CAN 우성(0) 상태의 전압은?", "o": ["H 3.5V · L 1.5V", "H 2.5V · L 2.5V", "H 5V · L 0V", "H 1.5V · L 3.5V"], "why": "차이가 2V예요."},
+{"cat": "시험", "g": "CAN·OBD", "q": "CAN 열성(1) 상태에서 H와 L의 전압 차이는 약 0V이다.", "o": ["O", "X"], "why": "둘 다 2.5V예요."}
 ];
 const QZ=makeQuiz({box:'quiz',key:'net1',list:QLIST});
 const PG=['exam','quizp'],SUB={exam:'base'};
