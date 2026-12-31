@@ -8,6 +8,18 @@ function makeQuiz({box,key,list}){
   const el=document.getElementById(box),KEY='sumquiz_'+key;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
   const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
+  // 풀이 기록: 한 시도에서 '처음 낸 답'만 기록한다(같은 문제가 뒤에 다시 나와도 1회).
+  // log: [문제번호, 맞음1/틀림0, 시각] · weak: {요약 줄 이름표: {n: 틀린 횟수, t: 마지막 시각}} (요약본의 ❌ 표시가 읽는다)
+  const rec=(x,ok)=>{const s=load(),lg=(s.log||[]).slice();lg.push([x.id,ok?1:0,Date.now()]);if(lg.length>3000)lg.splice(0,lg.length-3000);
+    const o={log:lg};
+    if(x.k&&!ok){const w=Object.assign({},s.weak),c=w[x.k]||{n:0};w[x.k]={n:c.n+1,t:Date.now()};o.weak=w}
+    save(o)};
+  // '뜻이 같아요 → 맞은 걸로'로 고치면 방금 기록도 맞은 걸로 되돌린다
+  const undo=x=>{const s=load(),lg=(s.log||[]).slice();
+    for(let i=lg.length-1;i>=0;i--)if(lg[i][0]===x.id){lg[i]=[lg[i][0],1,lg[i][2]];break}
+    const o={log:lg};
+    if(x.k&&s.weak&&s.weak[x.k]&&s.weak[x.k].n>0){const w=Object.assign({},s.weak);w[x.k]={n:w[x.k].n-1,t:w[x.k].t};o.weak=w}
+    save(o)};
   // 띄어쓰기·괄호·기호·대소문자 차이는 같은 답으로 본다
   const norm=s=>String(s).toLowerCase().replace(/\(\+\)/g,'+').replace(/\([^)]*\)/g,'').replace(/\.(?!\d)/g,'').replace(/[\s,·\-_/'"“”‘’]/g,'').replace(/(현상|입니다|이에요|예요|요)$/,'');
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -69,12 +81,12 @@ function makeQuiz({box,key,list}){
   }
   function result(x,ok,ans,typed){
     const first=!seen.has(x.id);seen.add(x.id);lastOk=ok;
-    if(first){ok?right++:miss.push(x.id)}
+    if(first){ok?right++:miss.push(x.id);rec(x,ok)}
     const r=el.querySelector('.qr');
     const paint=k=>{r.className='qr '+(k?'good':'no');r.innerHTML=`<div class="qv">${k?'⭕ 맞았어요':'❌ 아쉬워요'}</div><div class="qans">정답: <b>${ans}</b>${typed&&!ok?`<br><small>내 답: ${esc(typed)}</small>`:''}</div><div class="qwhy">${x.why}</div>${loop&&!k?'<p class="cond">이 문제는 조금 뒤에 다시 나와요.</p>':''}
       ${!k&&typed?'<button class="qmine">뜻이 같아요 → 맞은 걸로</button>':''}<button class="qnext">${at+1<run.length||(loop&&!k)?'다음 문제 →':'결과 보기'}</button>`;
       r.querySelector('.qnext').onclick=next;wireFlag(x);
-      const m=r.querySelector('.qmine');if(m)m.onclick=()=>{lastOk=true;if(first){right++;miss=miss.filter(i=>i!==x.id)}paint(true)};
+      const m=r.querySelector('.qmine');if(m)m.onclick=()=>{lastOk=true;if(first){right++;miss=miss.filter(i=>i!==x.id);undo(x)}paint(true)};
     };
     paint(ok);
     // 저장: 맞히면 틀린 목록에서 빼고, 틀리면 넣는다
