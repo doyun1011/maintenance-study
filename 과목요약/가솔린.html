@@ -42,6 +42,7 @@ svg.wi.s{width:34px!important;height:27px;padding:3px;border-radius:7px;margin-r
 @media screen{.capt{font-size:18px;text-align:left;line-height:1.85;padding:4px 6px}}
 @media screen{.card,.card li,.card td,.card th,.card p,.card div{word-break:keep-all;overflow-wrap:anywhere}}
 .fx{margin-top:6px}.fx>div{display:grid;grid-template-columns:42% 1fr;gap:6px 12px;padding:11px 2px;border-top:1px dashed #e3c76a}.fx>div:first-child{border-top:0}.fx span{font-size:17px;color:#4a3b10;line-height:1.5}.fx b{font-size:18px;line-height:1.5}@media(max-width:520px){.fx>div{grid-template-columns:1fr;gap:2px}.fx span{font-size:16px}}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}.sc{border-radius:14px;padding:12px 14px 8px;border:2px solid #d5dbe8;border-left-width:8px;background:#fff}.sc h4{margin:0 0 10px;font-size:20px}.sc h4 small{font-size:16px;font-weight:600;color:#2b3445;margin-left:6px}.sc.s1{border-color:#9db8f0;background:#f3f7ff}.sc.s2{border-color:#f0c58a;background:#fff8ee}.sc.s3{border-color:#c9b3f0;background:#f8f3ff}.sc .chips span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:6px 10px;margin:0 6px 8px 0;font-size:17px;line-height:1.4}.sc ul{margin:4px 0 6px}.sc.s3{grid-column:1/-1}@media(max-width:699px){.sc.s3{grid-column:auto}}.io li span,.io p span{display:inline;background:none;border:0;padding:0;margin:0;font-size:inherit}.sx{border:2px dashed #cfd6e4;border-radius:14px;padding:10px 14px 4px;margin:6px 0 12px}.sx>b{font-size:18px}
 .io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}@media(max-width:560px){.io{grid-template-columns:1fr}}.io>div{border-radius:14px;padding:12px 12px 8px}.ioi{background:#eef4ff;border:2px solid #9db8f0}.ioo{background:#fff1ea;border:2px solid #f0b79a}.io h4{margin:0 0 10px;font-size:19px}.io h4 small{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}.io span{display:inline-block;background:#fff;border:1px solid #cfd6e4;border-radius:10px;padding:7px 11px;margin:0 8px 10px 0;font-size:17px;line-height:1.4}
 @media screen{small,.card small{font-size:17px;color:#2b3445}.lamp p{font-size:17px}.cz .ex{font-size:17px;color:#2b3445}.ft{font-size:15px;color:#2b3445}.card .cond{color:#2b3445}}
 </style>
@@ -200,46 +201,65 @@ svg.wi.s{width:34px!important;height:27px;padding:3px;border-radius:7px;margin-r
 <text x="346" y="340" text-anchor="end" font-size="15" fill="#394255">희박(산소 많음) →</text>
 </svg>
   <div class="capt">가로: 왼쪽 농후 ↔ 오른쪽 희박 · 초록 줄 = λ=1<br><small>선 모양(방향)만 보세요. 숫자는 아래 표예요.</small></div>
-  <h3>지르코니아 <small class="ab">발전기</small></h3>
-  <ul>
-    <li>스스로 전기를 만들어요 (기전력)</li>
-    <li>농후: <b>0.9V</b>쯤 (높음)</li>
-    <li>희박: <b>0.1V</b>쯤 (낮음)</li>
-    <li>λ=1: 0.45V를 오르내려요</li>
-    <li>최대 <b>1V</b></li>
-    <li>작동 온도 <b>약 370℃</b></li>
-  </ul>
-  <p class="cond">안쪽은 바깥 공기, 바깥쪽은 배기가스예요.</p>
-  <p class="cond">두 쪽의 산소 차이로 전기를 만들어요.</p>
-  <h3>티타니아 <small class="ab">저항</small></h3>
-  <ul>
-    <li>전기를 못 만들고 저항만 바뀌어요</li>
-    <li>ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>5V</b>를 보내 걸린 전압을 재요</li>
-    <li>희박(산소 많음): <b>2.5V</b> (높음)</li>
-    <li>농후(산소 적음): 2.5V 아래 (낮음)</li>
-  </ul>
-  <p class="cond">구교재는 희박 5V, 농후 0V에 가까워요.</p>
-  <p class="cond">숫자는 달라도 방향은 같아요. 시험은 교재 방향대로 답해요.</p>
-  <h3>광역(람다) <small class="ab">펌프</small></h3>
-  <ul>
-    <li>ECM이 늘 <b>λ=1</b>로 맞춰요</li>
-    <li>희박: 산소를 퍼내요 → <b>(+) 전류</b></li>
-    <li>농후: 산소를 넣어요 → <b>(−) 전류</b></li>
-    <li>λ=1: 전류 <b>0</b></li>
-    <li>전류의 양 = 얼마나 진한지 (리니어)</li>
-  </ul>
-  <p class="cond">교재 값(앞 센서): λ=0.65 → −2.22, λ=1 → 0, λ=2.42 → +1.38.</p>
-  <p class="cond">시동 전 키만 켜면 2.54예요.</p>
-  <p class="cond">교재 표는 A로 적었지만 실제 단위는 mA예요.</p>
-  <h3>두 가지로 갈라요</h3>
-  <ul>
-    <li><b>바이너리</b>: 진한지 묽은지만 알아요 (지르코니아·티타니아)</li>
-    <li><b>리니어</b>: 얼마나 진한지 알아요 (광역)</li>
-  </ul>
-  <p class="cond">지르코니아는 히터로 빨리 데워요.</p>
-  <p class="cond">히터는 PWM <span class="ab">(Pulse Width Modulation, 켜진 시간 조절)</span>으로 켜고 꺼요.</p>
-  <p class="cond">히터 저항: 앞 3.3~4.1Ω, 뒤 2.4~4.0Ω</p>
-  <p class="cond">광역 센서 작동 온도 450~600℃는 AI캠퍼스 보기 기준이에요 (쌤 확인).</p>
+  <div class="sg">
+    <div class="sc s1">
+      <h4>지르코니아 <small class="ab">발전기</small></h4>
+      <div class="chips"><span>농후 <b>0.9V</b> (높음)</span><span>희박 <b>0.1V</b> (낮음)</span><span>최대 <b>1V</b></span><span>작동 <b>약 370℃</b></span></div>
+      <ul>
+        <li>스스로 전기를 만들어요 (기전력)</li>
+        <li>λ=1: 0.45V를 오르내려요</li>
+      </ul>
+      <p class="cond">안쪽은 바깥 공기, 바깥쪽은 배기가스예요.</p>
+      <p class="cond">두 쪽의 산소 차이로 전기를 만들어요.</p>
+    </div>
+    <div class="sc s2">
+      <h4>티타니아 <small class="ab">저항</small></h4>
+      <div class="chips"><span>희박(산소 많음) <b>2.5V</b> (높음)</span><span>농후(산소 적음) 2.5V 아래 (낮음)</span></div>
+      <ul>
+        <li>전기를 못 만들고 저항만 바뀌어요</li>
+        <li>ECM <span class="ab">(Engine Control Module, 엔진 컴퓨터)</span>이 <b>5V</b>를 보내 걸린 전압을 재요</li>
+      </ul>
+      <p class="cond">구교재는 희박 5V, 농후 0V에 가까워요.</p>
+      <p class="cond">숫자는 달라도 방향은 같아요.</p>
+      <p class="cond">시험은 교재 방향대로 답해요.</p>
+    </div>
+    <div class="sc s3">
+      <h4>광역(람다) <small class="ab">펌프</small></h4>
+      <div class="chips"><span>희박 <b>(+)</b> 전류</span><span>농후 <b>(−)</b> 전류</span><span>λ=1 전류 <b>0</b></span></div>
+      <ul>
+        <li>ECM이 늘 <b>λ=1</b>로 맞춰요</li>
+        <li>희박이면 산소를 퍼내요</li>
+        <li>농후면 산소를 넣어요</li>
+        <li>전류의 양 = 얼마나 진한지 (리니어)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sx">
+    <b>교재 값 (앞 센서)</b>
+    <p class="cond">λ=0.65 → −2.22, λ=1 → 0, λ=2.42 → +1.38</p>
+    <p class="cond">시동 전 키만 켜면 2.54예요.</p>
+    <p class="cond">교재 표는 A로 적었지만 실제 단위는 mA예요.</p>
+  </div>
+  <div class="io">
+    <div class="ioi">
+      <h4>두 가지로 갈라요</h4>
+      <ul>
+        <li><b>바이너리</b>: 진한지 묽은지만 알아요</li>
+        <li>지르코니아·티타니아가 여기예요</li>
+        <li><b>리니어</b>: 얼마나 진한지 알아요</li>
+        <li>광역이 여기예요</li>
+      </ul>
+    </div>
+    <div class="ioo">
+      <h4>히터</h4>
+      <ul>
+        <li>지르코니아는 히터로 빨리 데워요</li>
+        <li>히터는 PWM <span class="ab">(Pulse Width Modulation, 켜진 시간 조절)</span>으로 켜고 꺼요</li>
+        <li>저항: 앞 3.3~4.1Ω, 뒤 2.4~4.0Ω</li>
+      </ul>
+      <p class="cond">광역 센서 작동 온도 450~600℃는 AI캠퍼스 보기 기준이에요 (쌤 확인).</p>
+    </div>
+  </div>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>산소 발전기라 불리는 센서</span><b>지르코니아</b></div><div><span>산소 분압에 따라 저항이 변하는 센서</span><b>티타니아</b></div><div><span>지르코니아 농후 / 희박</span><b>0.9V / 0.1V</b></div><div><span>티타니아 희박일 때</span><b>약 2.5V</b></div><div><span>광역 센서 농후일 때</span><b>(−) 펌핑 전류</b></div><div><span>지르코니아 작동 온도</span><b>약 370℃</b></div><div><span>최대 출력 전압</span><b>1V</b></div></div></div>
   </section>
 <section class="card">
@@ -909,7 +929,7 @@ svg.wi.s{width:34px!important;height:27px;padding:3px;border-radius:7px;margin-r
 <footer>★숫자 = 학원 문제풀이 280문제(40개×7번)에서 겹치는 것을 뺀 219개 중 나온 개수(대략). 점검 문제는 개념만 참고해 새로 만들었어요.<br>MIL 그림: Wikimedia Commons Motorkontrollleuchte.svg (퍼블릭 도메인). 다른 경고등 그림은 직접 그렸어요.</footer>
 
 <script src="lib/edu.js?v=1216b"></script>
-<script src="lib/quiz.js?v=2612311900b"></script>
+<script src="lib/quiz.js?v=2612312000"></script>
 <script>
 /* ---------- 어드바이저: 증상별 ---------- */
 const SYM=[

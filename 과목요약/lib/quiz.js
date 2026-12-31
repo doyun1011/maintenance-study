@@ -4,6 +4,8 @@
         = {cat:'...', q:'질문', a:['정답','같은 뜻 답',...], why:'해설'}                       ← 주관식
    g:'묶음 이름'을 넣으면 첫 화면에 묶음별 버튼이 생기고, 묶음에서는 틀린 문제가 조금 뒤에 다시 나온다.
    맞든 틀리든 답을 내면 정답과 해설이 나온다. 틀린 문제는 이 기기에 저장돼 '틀린 문제만'으로 다시 풀 수 있다. */
+/* 긴 설명을 칸으로 나누는 공통 스크립트 (lib/split.js) */
+try{var _sp=document.createElement('script');_sp.src='lib/split.js?v=2612312000';document.head.appendChild(_sp)}catch(e){}
 function makeQuiz({box,key,list}){
   const el=document.getElementById(box),KEY='sumquiz_'+key;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
