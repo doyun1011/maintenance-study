@@ -105,11 +105,13 @@ function makeQuiz({box,key,list}){
     if(++at<run.length){show();el.scrollIntoView({behavior:'smooth',block:'start'});return}
     const s=`${right} / ${total}`,ng=gs[gs.indexOf(grp)+1];save({last:s});
     el.innerHTML=`<h2>결과</h2><div class="def"><em>${s}</em> 맞았어요</div>
-      ${miss.length?`<p class="qlead"><b>다시 볼 문제</b></p><ul class="qmiss">${miss.map(i=>`<li>${list[i].q}<br><b>→ ${list[i].o?list[i].o[0]:list[i].a[0]}</b></li>`).join('')}</ul><div class="qstart"><button class="qre">틀린 문제만 다시</button>${gs.includes(grp)&&ng?`<button class="qng">다음 묶음: ${ng} →</button>`:''}<button class="qh">처음으로</button></div>`
-      :`<p class="qlead">모두 맞았어요!</p><div class="qstart">${gs.includes(grp)&&ng?`<button class="qng">다음 묶음: ${ng} →</button>`:''}<button class="qh">처음으로</button></div>`}`;
+      ${miss.length?`<p class="qlead"><b>다시 볼 문제</b></p><ul class="qmiss">${miss.map(i=>`<li>${list[i].q}<br><b>→ ${list[i].o?list[i].o[0]:list[i].a[0]}</b></li>`).join('')}</ul><div class="qstart"><button class="qre">틀린 문제만 다시</button>${gs.includes(grp)&&ng?`<button class="qng">다음 묶음: ${ng} →</button>`:''}<button class="qexit">📖 이 과목 정리본으로</button><button class="qidx">📚 과목 모음으로</button><button class="qh">문제 목록</button></div>`
+      :`<p class="qlead">모두 맞았어요!</p><div class="qstart">${gs.includes(grp)&&ng?`<button class="qng">다음 묶음: ${ng} →</button>`:''}<button class="qexit">📖 이 과목 정리본으로</button><button class="qidx">📚 과목 모음으로</button><button class="qh">문제 목록</button></div>`}`;
     const re=el.querySelector('.qre');if(re)re.onclick=()=>start(miss.map(i=>list[i]),loop?'!':'');
     const gn=el.querySelector('.qng');if(gn)gn.onclick=()=>group(ng);
     el.querySelector('.qh').onclick=home;
+    el.querySelector('.qidx').onclick=()=>{location.href='index.html'};
+    el.querySelector('.qexit').onclick=()=>{const t=document.querySelector('#nav [data-p]');if(t){t.click();window.scrollTo(0,0)}};
     el.scrollIntoView({behavior:'smooth',block:'start'});
   }
   // 인쇄할 때만 보이는 문제지 + 정답
