@@ -119,3 +119,20 @@ function makeQuiz({box,key,list}){
   home();
   return{group};
 }
+
+/* 키보드(2027-01-01 공통): 숫자 1~9로 보기를 고르고, 해설이 나온 뒤에는 Enter나 아무 글쇠로 다음 문제.
+   페이지 안에 이미 있는 같은 기능과 겹쳐 두 번 넘어가지 않게, 먼저 받아서(capture) 처리하면 더 전달하지 않는다. */
+/*QZ_KEYS*/document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const q=document.getElementById('quiz');if(!q||!q.offsetParent)return;
+  const nx=q.querySelector('.qr .qnext');
+  if(nx){
+    if(['Shift','Control','Alt','Meta','CapsLock','Tab','Escape','Process','Dead'].includes(e.key)||/^F\d+$/.test(e.key))return;
+    e.preventDefault();e.stopPropagation();nx.click();
+    const top=q.getBoundingClientRect().top+window.scrollY-80;window.scrollTo(0,top);return;
+  }
+  if(!/^[1-9]$/.test(e.key))return;
+  const b=q.querySelectorAll('.qa .qopt')[+e.key-1];
+  if(b&&!b.disabled){e.preventDefault();e.stopPropagation();b.click()}
+},true);
