@@ -56,8 +56,8 @@
 <section class="card">
   <h2>자동변속기 구성</h2>
   <p class="lead">자동변속기는 크게 <b>3부분</b>이에요.</p>
-  <ul><li><b>동력 전달 기구</b>: 토크 컨버터 · 클러치 · 브레이크류</li><li><b>윤활(유압) 기구</b>: 오일 펌프 · 밸브 보디 · 솔레노이드 밸브</li><li><b>전자제어 기구</b>: 센서 · 액추에이터 · TCU</li></ul>
-  <ul><li>토크 컨버터는 수동변속기의 <b>클러치</b> 역할을 해요</li><li>유성기어 · 다판 클러치 · 밸브 보디 · 센서 · 제어 컴퓨터로 이뤄져요</li><li>TCU = TCM = 변속기 제어 유닛(모듈)이에요</li></ul>
+  <ul><li><b>동력 전달 기구</b>: 토크 컨버터 · 클러치 · 브레이크류</li><li><b>윤활(유압) 기구</b>: 오일 펌프 · 밸브 보디 · 솔레노이드 밸브</li><li><b>전자제어 기구</b>: 센서 · 액추에이터 · TCU<span class="abf">(Transmission Control Unit · 변속기 제어 장치)</span></li></ul>
+  <ul><li>토크 컨버터는 수동변속기의 <b>클러치</b> 역할을 해요</li><li>유성기어 · 다판 클러치 · 밸브 보디 · 센서 · 제어 컴퓨터로 이뤄져요</li><li>TCU = TCM<span class="abf">(Transmission Control Module · 변속기 제어 모듈)</span> = 변속기 제어 유닛(모듈)이에요</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>토크 컨버터의 역할</span><b>수동변속기 클러치 역할 (발진)</b></div><div><span>TCU 뜻</span><b>변속기 제어 유닛</b></div><div><span>유압 기구</span><b>오일 펌프 · 밸브 보디 · 솔레노이드</b></div></div></div>
 </section>
 
@@ -136,21 +136,21 @@
 <div class="sec" id="exam-ctl">
 <section class="card">
   <h2>TCU와 입력 신호 <span class="star">핵심</span></h2>
-  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 346" role="img" aria-label="TCU 변속 제어 흐름"><style>@keyframes fl{to{stroke-dashoffset:-36}}@keyframes at2_f1{0%{opacity:1}24%{opacity:1}24.5%{opacity:0}}@keyframes at2_f2{0%{opacity:0}24.5%{opacity:0}25%{opacity:1}49%{opacity:1}49.5%{opacity:0}}@keyframes at2_f3{0%{opacity:0}49.5%{opacity:0}50%{opacity:1}74%{opacity:1}74.5%{opacity:0}}@keyframes at2_f4{0%{opacity:0}74.5%{opacity:0}75%{opacity:1}100%{opacity:1}}</style><rect x="20" y="14" width="130" height="38" rx="6" fill="#eef4ff" stroke="#2b3445" stroke-width="3"/><text x="85.0" y="39.0" text-anchor="middle" style="font-size:17px">차속 센서</text><rect x="190" y="14" width="130" height="38" rx="6" fill="#eef4ff" stroke="#2b3445" stroke-width="3"/><text x="255.0" y="39.0" text-anchor="middle" style="font-size:17px">스로틀 개도</text><rect x="60" y="100" width="220" height="44" rx="6" fill="#fff3d6" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="128.0" text-anchor="middle" style="font-size:17px">TCU (ROM 변속 패턴)</text><rect x="60" y="196" width="220" height="40" rx="6" fill="#fff" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="222.0" text-anchor="middle" style="font-size:17px">솔레노이드 밸브</text><rect x="60" y="270" width="220" height="40" rx="6" fill="#fff" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="296.0" text-anchor="middle" style="font-size:17px">유압 → 클러치·브레이크</text><path d="M85 52V100" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M85 52V100" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f1 12s infinite"/><path d="M255 52V100" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M255 52V100" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f1 12s infinite"/><path d="M170 144V196" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M170 144V196" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f2 12s infinite"/><path d="M170 236V270" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M170 236V270" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f3 12s infinite"/><g style="opacity:0;animation:at2_f1 12s infinite"><text x="170" y="84" text-anchor="middle" style="font-size:17px">차속 · 개도 입력</text></g><g style="opacity:0;animation:at2_f2 12s infinite"><text x="170" y="176" text-anchor="middle" style="font-size:17px">최적 변속단을 판단해요</text></g><g style="opacity:0;animation:at2_f3 12s infinite"><text x="170" y="256" text-anchor="middle" style="font-size:17px">솔레노이드가 유압 통로를 열어요</text></g><g style="opacity:0;animation:at2_f4 12s infinite"><text x="170" y="332" text-anchor="middle" style="font-size:18px">클러치가 맞물려 변속돼요</text></g></svg><p>센서 신호를 받은 TCU가 솔레노이드로 변속을 지시해요</p><small>화면을 누르면 멈춰요</small></div>
+  <div class="anim" onclick="this.classList.toggle('pz')"><svg viewBox="0 0 340 346" role="img" aria-label="TCU 변속 제어 흐름"><style>@keyframes fl{to{stroke-dashoffset:-36}}@keyframes at2_f1{0%{opacity:1}24%{opacity:1}24.5%{opacity:0}}@keyframes at2_f2{0%{opacity:0}24.5%{opacity:0}25%{opacity:1}49%{opacity:1}49.5%{opacity:0}}@keyframes at2_f3{0%{opacity:0}49.5%{opacity:0}50%{opacity:1}74%{opacity:1}74.5%{opacity:0}}@keyframes at2_f4{0%{opacity:0}74.5%{opacity:0}75%{opacity:1}100%{opacity:1}}</style><rect x="20" y="14" width="130" height="38" rx="6" fill="#eef4ff" stroke="#2b3445" stroke-width="3"/><text x="85.0" y="39.0" text-anchor="middle" style="font-size:17px">차속 센서</text><rect x="190" y="14" width="130" height="38" rx="6" fill="#eef4ff" stroke="#2b3445" stroke-width="3"/><text x="255.0" y="39.0" text-anchor="middle" style="font-size:17px">스로틀 개도</text><rect x="60" y="100" width="220" height="44" rx="6" fill="#fff3d6" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="128.0" text-anchor="middle" style="font-size:17px">TCU (ROM 변속 패턴)</text><rect x="60" y="196" width="220" height="40" rx="6" fill="#fff" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="222.0" text-anchor="middle" style="font-size:17px">솔레노이드 밸브</text><rect x="60" y="270" width="220" height="40" rx="6" fill="#fff" stroke="#2b3445" stroke-width="3"/><text x="170.0" y="296.0" text-anchor="middle" style="font-size:17px">유압 → 클러치·브레이크</text><path d="M85 52V100" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M85 52V100" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f1 12s infinite"/><path d="M255 52V100" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M255 52V100" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f1 12s infinite"/><path d="M170 144V196" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M170 144V196" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f2 12s infinite"/><path d="M170 236V270" fill="none" stroke="#c3cbdb" stroke-width="5"/><path d="M170 236V270" fill="none" stroke="#e0803a" stroke-width="6" stroke-dasharray="10 8" style="opacity:0;animation:fl .7s linear infinite,at2_f3 12s infinite"/><g style="opacity:0;animation:at2_f1 12s infinite"><text x="170" y="84" text-anchor="middle" style="font-size:17px">차속 · 개도 입력</text></g><g style="opacity:0;animation:at2_f2 12s infinite"><text x="170" y="176" text-anchor="middle" style="font-size:17px">최적 변속단을 판단해요</text></g><g style="opacity:0;animation:at2_f3 12s infinite"><text x="170" y="256" text-anchor="middle" style="font-size:17px">솔레노이드가 유압 통로를 열어요</text></g><g style="opacity:0;animation:at2_f4 12s infinite"><text x="170" y="332" text-anchor="middle" style="font-size:18px">클러치가 맞물려 변속돼요</text></g></svg><p>센서 신호를 받은 TCU<span class="abf">(Transmission Control Unit · 변속기 제어 장치)</span>가 솔레노이드로 변속을 지시해요</p><small>화면을 누르면 멈춰요</small></div>
   <ul><li>TCU는 자동변속기의 <b>두뇌</b>예요</li><li>운전 조건에 맞는 <b>최적 변속단을 판단</b>해요</li><li>판단한 단이 다르면 변속하고 <b>댐퍼 클러치 작동 여부</b>를 정해요</li><li>현재 토크로 <b>최적 라인압</b>을 계산·제어해요</li><li>자동변속기 <b>고장 여부를 진단</b>해요</li></ul>
-  <ul><li>변속 패턴을 정하는 <b>두 가지</b>: <b>차속</b>과 <b>가속 페달(스로틀) 개도</b></li><li>변속 패턴은 TCU의 <b>ROM</b>에 저장돼 있어요</li></ul>
+  <ul><li>변속 패턴을 정하는 <b>두 가지</b>: <b>차속</b>과 <b>가속 페달(스로틀) 개도</b></li><li>변속 패턴은 TCU의 <b>ROM<span class="abf">(Read Only Memory · 읽기 전용 메모리)</span></b>에 저장돼 있어요</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>변속 패턴 결정 2요소</span><b>차속 + 가속 페달 개도</b></div><div><span>패턴 저장 위치</span><b>TCU의 ROM</b></div><div><span>TCU가 계산·제어하는 압력</span><b>라인압</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>주요 센서</h2>
-  <ul><li><b>유온 센서</b>: <b>NTC</b>(온도 오르면 저항 낮아지는 부특성) 서미스터, 변속·댐퍼 클러치 영역·유압 보정에 사용</li><li><b>입력축 속도 센서(PG-A)</b>: 입력축 회전수</li><li><b>출력축 속도 센서(PG-B)</b>: 출력축 회전수 (피드백·댐퍼·변속·라인압 제어)</li><li><b>인히비터 스위치</b>: P·N에서 시동 신호, R에서 후진등, P·R·N·D 위치 감지</li><li><b>스로틀 포지션 센서(TPS)</b>: 가속 페달을 밟았을 때 열리는 양 감지</li><li><b>솔레노이드 밸브</b>: 클러치·브레이크에 유압 공급·해제</li></ul>
+  <ul><li><b>유온 센서</b>: <b>NTC<span class="abf">(Negative Temperature Coefficient · 부특성 서미스터)</span></b>(온도 오르면 저항 낮아지는 부특성) 서미스터, 변속·댐퍼 클러치 영역·유압 보정에 사용</li><li><b>입력축 속도 센서(PG-A)</b>: 입력축 회전수</li><li><b>출력축 속도 센서(PG-B)</b>: 출력축 회전수 (피드백·댐퍼·변속·라인압 제어)</li><li><b>인히비터 스위치</b>: P·N에서 시동 신호, R에서 후진등, P·R·N·D 위치 감지</li><li><b>스로틀 포지션 센서(TPS · Throttle Position Sensor)</b>: 가속 페달을 밟았을 때 열리는 양 감지</li><li><b>솔레노이드 밸브</b>: 클러치·브레이크에 유압 공급·해제</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>유온 센서</span><b>NTC 서미스터(부특성)</b></div><div><span>P·N 위치에서 시동 허용</span><b>인히비터 스위치</b></div><div><span>R에서 후진등</span><b>인히비터 스위치</b></div><div><span>스로틀 열림 감지</span><b>TPS</b></div><div><span>입·출력축 속도</span><b>PG-A · PG-B</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>변속 제어 종류</h2>
-  <ul><li><b>업 시프트</b>: 1→6속으로 올라가는 패턴</li><li><b>다운 시프트</b>: 6→1속으로 내려가는 패턴</li><li><b>킥다운</b>: 가속 페달을 순간적으로 많이 밟아 APS 변화량이 차속 변화보다 클 때 <b>고단 → 저단</b>으로 바뀌어 가속·추월 성능이 좋아져요</li><li><b>리프트 풋업</b>: 차속에 비해 APS가 현저히 작을 때 <b>저단 → 고단</b>으로 올라가는 패턴</li></ul>
+  <ul><li><b>업 시프트</b>: 1→6속으로 올라가는 패턴</li><li><b>다운 시프트</b>: 6→1속으로 내려가는 패턴</li><li><b>킥다운</b>: 가속 페달을 순간적으로 많이 밟아 APS<span class="abf">(Accelerator Position Sensor · 가속 페달 위치 센서)</span> 변화량이 차속 변화보다 클 때 <b>고단 → 저단</b>으로 바뀌어 가속·추월 성능이 좋아져요</li><li><b>리프트 풋업</b>: 차속에 비해 APS가 현저히 작을 때 <b>저단 → 고단</b>으로 올라가는 패턴</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>킥다운</span><b>가속 페달 급가속 → 저단</b></div><div><span>리프트 풋업</span><b>페달에서 발 뗌 → 고단</b></div><div><span>업 시프트</span><b>1속 → 6속</b></div><div><span>다운 시프트</span><b>6속 → 1속</b></div></div></div>
 </section>
 
@@ -158,13 +158,13 @@
   <h2>TCU 학습 <span class="star">숫자</span></h2>
   <ul><li><b>정지 학습</b>: 브레이크를 밟고 정지, 스로틀 개도 <b>0%</b>로 N→D, N→R을 반복해요</li><li><b>주행 학습</b>: D단에서 스로틀을 일정하게 해 1단→최고단, 감속하며 최고단→1단</li></ul>
   <h3>목적과 시기</h3>
-  <ul><li>변속기 제품 간 <b>편차를 보정</b>해 학습 시간을 줄이고 초기 운전성을 높여요</li><li><b>자동변속기·TCU 교환, 수리</b> 후에 해요</li><li>변속 충격이 있으면 <b>기존 학습값을 소거</b>하고 다시 학습해요</li></ul>
+  <ul><li>변속기 제품 간 <b>편차를 보정</b>해 학습 시간을 줄이고 초기 운전성을 높여요</li><li><b>자동변속기·TCU<span class="abf">(Transmission Control Unit · 변속기 제어 장치)</span> 교환, 수리</b> 후에 해요</li><li>변속 충격이 있으면 <b>기존 학습값을 소거</b>하고 다시 학습해요</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>정지 학습 스로틀</span><b>0%</b></div><div><span>학습 시기</span><b>변속기·TCU 교환·수리 후</b></div><div><span>학습 목적</span><b>변속기 편차 보정</b></div></div></div>
 </section>
 
 <section class="card">
   <h2>센서 · 솔레노이드 · 변속 패턴 보충 <span class="star">핵심</span></h2>
-  <ul><li><b>차속 센서(VSS)</b>는 홀 센서 방식을 써요</li><li>입력축 속도센서 형식은 <b>액티브(홀) · 인덕티브</b>이고 <b>네거티브 타입</b>은 틀린 보기예요</li><li><b>댐퍼 클러치</b>는 스로틀(TPS) 개도와 차속에 따라 작동·비작동을 정해요</li><li>변속 패턴은 <b>스로틀 개도와 차속</b> 두 신호로 정해요</li><li>솔레노이드 점검 항목에 <b>퍼지 컨트롤 솔레노이드</b>는 없어요 (증발가스용)</li></ul>
+  <ul><li><b>차속 센서(VSS · Vehicle Speed Sensor)</b>는 홀 센서 방식을 써요</li><li>입력축 속도센서 형식은 <b>액티브(홀) · 인덕티브</b>이고 <b>네거티브 타입</b>은 틀린 보기예요</li><li><b>댐퍼 클러치</b>는 스로틀(TPS · Throttle Position Sensor) 개도와 차속에 따라 작동·비작동을 정해요</li><li>변속 패턴은 <b>스로틀 개도와 차속</b> 두 신호로 정해요</li><li>솔레노이드 점검 항목에 <b>퍼지 컨트롤 솔레노이드</b>는 없어요 (증발가스용)</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>차속 센서</span><b>홀 센서 방식</b></div><div><span>속도센서 형식 아닌 것</span><b>네거티브 타입</b></div><div><span>변속 패턴 신호</span><b>스로틀 개도 + 차속</b></div></div></div>
 </section>
 <button class="prt nx" data-go="exam/chk">다음: 시험·점검 →</button>
@@ -177,7 +177,7 @@
   <div class="def">D·R에서 스로틀을 <em>전개</em>해<br>엔진 <em>최대 회전수</em>를 재는 시험</div>
   <ul><li>토크 컨버터와 클러치·브레이크의 <b>체결 성능</b>을 알아봐요</li></ul>
   <h3>준비와 주의</h3>
-  <ul><li>ATF를 정상 작동 온도까지 <b>워밍업</b></li><li>앞뒤 바퀴에 <b>고임목</b>, 차 앞뒤에 사람이 서지 않아요</li><li>주차 브레이크와 브레이크 페달을 완전히 밟아요</li><li>스로틀 전개는 <b>5초 이상</b> 하지 않아요</li><li>2회 이상은 N 레인지에서 <b>1,000rpm</b>으로 오일을 식힌 뒤 해요</li></ul>
+  <ul><li>ATF<span class="abf">(Automatic Transmission Fluid · 자동 변속기 오일)</span>를 정상 작동 온도까지 <b>워밍업</b></li><li>앞뒤 바퀴에 <b>고임목</b>, 차 앞뒤에 사람이 서지 않아요</li><li>주차 브레이크와 브레이크 페달을 완전히 밟아요</li><li>스로틀 전개는 <b>5초 이상</b> 하지 않아요</li><li>2회 이상은 N 레인지에서 <b>1,000rpm</b>으로 오일을 식힌 뒤 해요</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>스로틀 전개 시간</span><b>5초 이상 금지</b></div><div><span>연속 시험 전</span><b>N에서 1,000rpm으로 냉각</b></div><div><span>ATF 온도</span><b>50~60℃</b></div><div><span>시험 대상</span><b>D · R 레인지</b></div></div></div>
 </section>
 
@@ -204,7 +204,7 @@
 
 <section class="card">
   <h2>오일 점검·교환 <span class="star">숫자</span></h2>
-  <ul><li>오일 점검은 ATF 온도 <b>약 50~60℃</b>에서 해요</li><li>레버를 P에서 D 순으로 <b>2회</b> 이동한 뒤 D에 두어요</li><li>레벨 플러그 개스킷은 <b>신품</b>으로 교체해요</li><li>가혹 조건·사업용은 <b>10만 km</b>마다 교환해요</li></ul>
+  <ul><li>오일 점검은 ATF<span class="abf">(Automatic Transmission Fluid · 자동 변속기 오일)</span> 온도 <b>약 50~60℃</b>에서 해요</li><li>레버를 P에서 D 순으로 <b>2회</b> 이동한 뒤 D에 두어요</li><li>레벨 플러그 개스킷은 <b>신품</b>으로 교체해요</li><li>가혹 조건·사업용은 <b>10만 km</b>마다 교환해요</li></ul>
   <h3>가혹 조건</h3>
   <ul><li>요철·모래·자갈·눈길·비포장·산길</li><li>단거리 반복 주행</li><li>경찰차·택시·상용차·견인차</li></ul>
   <div class="key ex2"><b class="exh">📌 꼭 외울 것</b><div class="fx"><div><span>오일 점검 온도</span><b>약 50~60℃</b></div><div><span>가혹 조건 교환 주기</span><b>10만 km</b></div><div><span>레벨 플러그 개스킷</span><b>신품 교체</b></div></div></div>
@@ -229,8 +229,8 @@
 <script>
 const QLIST=[
 {"cat": "시험", "g": "구성·토크 컨버터", "q": "자동변속기의 구성으로 맞는 것은?", "o": ["동력 전달 기구 · 윤활 기구 · 전자제어 기구", "엔진 · 점화 · 연료", "클러치 · 변속기 · 추진축", "브레이크 · 조향 · 현가"], "why": "크게 이 3부분이에요."},
-{"cat": "시험", "g": "구성·토크 컨버터", "q": "수동변속기의 클러치와 같은 역할을 하는 자동변속기 부품은?", "o": ["토크 컨버터", "유성기어", "밸브 보디", "TCU"], "why": "토크 컨버터가 발진 역할을 해요."},
-{"cat": "시험", "g": "구성·토크 컨버터", "q": "변속기 제어 유닛의 약어를 쓰세요. (TCM과 같은 말)", "a": ["TCU", "TCM"], "why": "Transmission Control Unit이에요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "수동변속기의 클러치와 같은 역할을 하는 자동변속기 부품은?", "o": ["토크 컨버터", "유성기어", "밸브 보디", "TCU(Transmission Control Unit · 변속기 제어 장치)"], "why": "토크 컨버터가 발진 역할을 해요."},
+{"cat": "시험", "g": "구성·토크 컨버터", "q": "변속기 제어 유닛의 약어를 쓰세요. (TCM(Transmission Control Module · 변속기 제어 모듈)과 같은 말)", "a": ["TCU(Transmission Control Unit · 변속기 제어 장치)", "TCU", "TCM"], "why": "Transmission Control Unit이에요."},
 {"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터의 3요소는?", "o": ["펌프 · 터빈 · 스테이터", "펌프 · 기어 · 캐리어", "터빈 · 링기어 · 선기어", "스테이터 · 밸브 · 클러치"], "why": "3요소 1단 2상형이 대부분이에요."},
 {"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터에서 엔진과 연결되어 회전하는 것은?", "o": ["펌프(임펠러)", "터빈", "스테이터", "원웨이 클러치"], "why": "펌프는 구동 플레이트에 체결된 하우징에 붙어 있어요."},
 {"cat": "시험", "g": "구성·토크 컨버터", "q": "토크 컨버터에서 변속기 입력축과 연결된 것은?", "o": ["터빈", "펌프", "스테이터", "댐퍼"], "why": "터빈은 입력축 스플라인에 결합돼요."},
@@ -267,28 +267,28 @@ const QLIST=[
 {"cat": "시험", "g": "유압·전자제어", "q": "솔레노이드 ON-OFF로 각 단의 클러치·브레이크에 유압을 공급·차단하는 밸브는?", "o": ["시프트 밸브", "매뉴얼 밸브", "체크 밸브", "안전 밸브"], "why": "유압식 시프트 밸브예요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "엔진 가속에 따라 주 작동 압력을 제어하고 변속 충격을 줄이는 밸브는?", "a": ["압력 제어 밸브", "압력 컨트롤 솔레노이드 밸브"], "why": "승차감 향상에 쓰여요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "클러치와 밴드 브레이크·원웨이 클러치의 역할 차이는?", "o": ["클러치는 입력 제어, 브레이크류는 고정", "클러치는 고정, 브레이크는 입력", "둘 다 고정", "둘 다 입력"], "why": "입력과 고정 조합으로 변속비가 정해져요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 변속 패턴을 정하는 가장 중요한 두 가지는?", "o": ["차속과 가속 페달 개도", "엔진 오일과 냉각수", "배터리와 점화", "타이어와 브레이크"], "why": "이 신호를 TCU ROM의 패턴과 비교해요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "TCU의 주요 기능이 아닌 것은?", "o": ["연료 분사량 계산", "최적 변속단 판단", "댐퍼 클러치 작동 판단", "자동변속기 고장 진단"], "why": "연료 분사는 엔진 ECU 일이에요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 오일 온도 센서의 특성은?", "o": ["NTC(온도가 오르면 저항이 낮아짐)", "PTC", "저항 일정", "전압 발생형"], "why": "부특성 서미스터예요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "온도가 올라갈수록 저항이 낮아지는 부특성 서미스터를 쓰는 센서는?", "a": ["유온 센서", "오일 온도 센서"], "why": "ATF 온도를 감지해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 변속 패턴을 정하는 가장 중요한 두 가지는?", "o": ["차속과 가속 페달 개도", "엔진 오일과 냉각수", "배터리와 점화", "타이어와 브레이크"], "why": "이 신호를 TCU(Transmission Control Unit · 변속기 제어 장치) ROM(Read Only Memory · 읽기 전용 메모리)의 패턴과 비교해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU(Transmission Control Unit · 변속기 제어 장치)의 주요 기능이 아닌 것은?", "o": ["연료 분사량 계산", "최적 변속단 판단", "댐퍼 클러치 작동 판단", "자동변속기 고장 진단"], "why": "연료 분사는 엔진 ECU(Electronic Control Unit · 전자 제어 장치) 일이에요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 오일 온도 센서의 특성은?", "o": ["NTC(온도가 오르면 저항이 낮아짐)", "PTC(Positive Temperature Coefficient · 정특성 서미스터)", "저항 일정", "전압 발생형"], "why": "부특성 서미스터예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "온도가 올라갈수록 저항이 낮아지는 부특성 서미스터를 쓰는 센서는?", "a": ["유온 센서", "오일 온도 센서"], "why": "ATF(Automatic Transmission Fluid · 자동 변속기 오일) 온도를 감지해요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "인히비터 스위치의 기능으로 맞는 것은?", "o": ["P·N에서 시동 허용, R에서 후진등 점등", "엔진 회전수 감지", "오일 압력 측정", "스로틀 개도 감지"], "why": "위치(P·R·N·D)도 감지해요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "셀렉터 레버를 P 또는 N 위치에 두어야 시동이 걸리게 하는 스위치는?", "a": ["인히비터 스위치", "인히비터"], "why": "위치 정보를 TCU에 보내요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "셀렉터 레버를 P 또는 N 위치에 두어야 시동이 걸리게 하는 스위치는?", "a": ["인히비터 스위치", "인히비터"], "why": "위치 정보를 TCU(Transmission Control Unit · 변속기 제어 장치)에 보내요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "인히비터 스위치 4단자의 입력 전원은?", "o": ["12V", "5V", "24V", "0V"], "why": "신호 조합형 출력이에요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "스로틀 포지션 센서(TPS)가 감지하는 것은?", "o": ["가속 페달을 밟았을 때 스로틀이 열리는 양", "엔진 회전수", "차속", "오일 온도"], "why": "변속단 제어에 써요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "스로틀 포지션 센서(TPS(Throttle Position Sensor · 스로틀 위치 센서))가 감지하는 것은?", "o": ["가속 페달을 밟았을 때 스로틀이 열리는 양", "엔진 회전수", "차속", "오일 온도"], "why": "변속단 제어에 써요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "출력축 속도 센서가 변속기에서 감지하는 것은?", "o": ["출력축 회전수", "엔진 회전수", "입력축 회전수", "오일 온도"], "why": "피드백·댐퍼·라인압 제어에 써요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "킥다운이란?", "o": ["가속 페달을 급히 밟아 고단에서 저단으로 변속하는 것", "저단에서 고단으로 변속하는 것", "변속을 고정하는 것", "시동을 끄는 것"], "why": "가속·추월 성능이 좋아져요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "가속 페달을 순간적으로 많이 밟아 변속단이 고단에서 저단으로 바뀌는 제어는?", "a": ["킥다운", "kick down"], "why": "APS 변화량이 차속 변화보다 클 때예요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "주행 중 차속에 비해 APS가 현저히 작을 때 저단에서 고단으로 변속하는 패턴은?", "a": ["리프트 풋업", "리프트 풋 업"], "why": "페달에서 발을 뗐을 때예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "가속 페달을 순간적으로 많이 밟아 변속단이 고단에서 저단으로 바뀌는 제어는?", "a": ["킥다운", "kick down"], "why": "APS(Accelerator Position Sensor · 가속 페달 위치 센서) 변화량이 차속 변화보다 클 때예요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "주행 중 차속에 비해 APS(Accelerator Position Sensor · 가속 페달 위치 센서)가 현저히 작을 때 저단에서 고단으로 변속하는 패턴은?", "a": ["리프트 풋업", "리프트 풋 업"], "why": "페달에서 발을 뗐을 때예요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "업 시프트란?", "o": ["1속에서 6속으로 변속단이 올라가는 것", "6속에서 1속으로 내려가는 것", "고장 상태", "유압이 오르는 것"], "why": "반대는 다운 시프트예요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "자동변속기 6속에서 4속에서 5속으로 변속되는 것은 다운 시프트이다.", "o": ["X", "O"], "why": "4→5는 단이 올라가므로 업 시프트예요."},
 {"cat": "시험", "g": "유압·전자제어", "q": "킥다운이 발생하면 일시적으로 구동력이 줄어든다.", "o": ["X", "O"], "why": "저단으로 내려가 구동력이 커져요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "TCU 정지 학습에서 스로틀 개도는?", "o": ["0%", "50%", "100%", "일정하게 유지"], "why": "가속 페달을 조작하지 않아요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "TCU 학습이 필요한 시기로 틀린 것은?", "o": ["엔진 오일 교환 후", "자동변속기 교환 후", "TCU 교환 후", "변속 충격 발생 후"], "why": "변속기·TCU 교환·수리 때 해요."},
-{"cat": "시험", "g": "유압·전자제어", "q": "TCU 학습의 목적은?", "o": ["변속기 제품 간 편차 보정과 초기 운전성 향상", "연비를 줄이는 것", "오일을 냉각하는 것", "엔진 출력 증가"], "why": "학습 시간도 줄여요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU(Transmission Control Unit · 변속기 제어 장치) 정지 학습에서 스로틀 개도는?", "o": ["0%", "50%", "100%", "일정하게 유지"], "why": "가속 페달을 조작하지 않아요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU(Transmission Control Unit · 변속기 제어 장치) 학습이 필요한 시기로 틀린 것은?", "o": ["엔진 오일 교환 후", "자동변속기 교환 후", "TCU(Transmission Control Unit · 변속기 제어 장치) 교환 후", "변속 충격 발생 후"], "why": "변속기·TCU(Transmission Control Unit · 변속기 제어 장치) 교환·수리 때 해요."},
+{"cat": "시험", "g": "유압·전자제어", "q": "TCU(Transmission Control Unit · 변속기 제어 장치) 학습의 목적은?", "o": ["변속기 제품 간 편차 보정과 초기 운전성 향상", "연비를 줄이는 것", "오일을 냉각하는 것", "엔진 출력 증가"], "why": "학습 시간도 줄여요."},
 {"cat": "시험", "g": "시험·점검", "q": "D·R 레인지에서 스로틀을 전개해 엔진 최대 회전수를 재는 시험은?", "a": ["스톨 테스트", "스톨테스트"], "why": "토크 컨버터와 클러치·브레이크 체결 성능을 알아봐요."},
 {"cat": "시험", "g": "시험·점검", "q": "스톨 테스트의 목적은?", "o": ["토크 컨버터 작동과 클러치·브레이크 체결 성능 확인", "배출가스 측정", "연비 측정", "타이어 마모 점검"], "why": "D·R에서 최고 회전수를 봐요."},
 {"cat": "시험", "g": "시험·점검", "q": "스톨 테스트에서 스로틀 전개 시간 제한은?", "o": ["5초 이내", "30초 이내", "1분 이내", "제한 없음"], "why": "5초 이상 연속하면 클러치가 과열돼요."},
-{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트 주의사항으로 틀린 것은?", "o": ["한 번에 30초 이상 연속 시험한다", "바퀴에 고임목을 설치한다", "차 앞뒤에 사람이 서지 않는다", "ATF를 워밍업한다"], "why": "5초 이상 연속하면 안 돼요."},
+{"cat": "시험", "g": "시험·점검", "q": "스톨 테스트 주의사항으로 틀린 것은?", "o": ["한 번에 30초 이상 연속 시험한다", "바퀴에 고임목을 설치한다", "차 앞뒤에 사람이 서지 않는다", "ATF(Automatic Transmission Fluid · 자동 변속기 오일)를 워밍업한다"], "why": "5초 이상 연속하면 안 돼요."},
 {"cat": "시험", "g": "시험·점검", "q": "스톨 테스트를 2회 이상 할 때는?", "o": ["N에서 1,000rpm으로 오일을 식힌 뒤 한다", "바로 이어서 한다", "시동을 끄고 한다", "P에서 가속한다"], "why": "냉각 없이 하면 클러치 열화 위험이 있어요."},
 {"cat": "시험", "g": "시험·점검", "q": "D·R 레인지 모두 스톨 회전수가 낮을 때 원인은?", "o": ["엔진 출력 부족 또는 토크 컨버터 불량", "라인압 낮음", "리어 클러치", "프런트 클러치"], "why": "둘 다 낮으면 컨버터·엔진 쪽이에요."},
 {"cat": "시험", "g": "시험·점검", "q": "D·R 레인지 모두 스톨 회전수가 높을 때 원인은?", "o": ["낮은 라인압 또는 로-리버스 브레이크 슬립", "엔진 출력 부족", "컨버터 불량", "센서 불량"], "why": "유압·브레이크 슬립이에요."},
@@ -301,18 +301,18 @@ const QLIST=[
 {"cat": "시험", "g": "시험·점검", "q": "타임 래그 시간이 기준보다 길 때 원인은?", "o": ["라인압 낮음 · 클러치 슬립", "연료 부족", "타이어 마모", "배터리 방전"], "why": "유압 전달 이상이에요."},
 {"cat": "시험", "g": "시험·점검", "q": "영구자석(인덕티브) 속도 센서의 정상 P-P 전압은?", "o": ["0.8V 이상", "0.1V 이하", "12V 이상", "0V"], "why": "규정 이상이면 정상이에요."},
 {"cat": "시험", "g": "시험·점검", "q": "홀 타입 속도 센서의 신호선 전압 규정값은 약?", "o": ["5V", "12V", "24V", "0V"], "why": "전원선은 약 12V예요."},
-{"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일 점검 시 ATF 온도는?", "o": ["약 50~60℃", "약 20℃", "약 100℃", "약 -10℃"], "why": "진단기로 온도를 확인해요."},
+{"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일 점검 시 ATF(Automatic Transmission Fluid · 자동 변속기 오일) 온도는?", "o": ["약 50~60℃", "약 20℃", "약 100℃", "약 -10℃"], "why": "진단기로 온도를 확인해요."},
 {"cat": "시험", "g": "시험·점검", "q": "오일 레벨 플러그를 탈거 후 재체결할 때 개스킷은?", "o": ["신품으로 교체한다", "재사용한다", "없이 체결한다", "실리콘으로 대체한다"], "why": "교재의 안전 유의 사항이에요."},
-{"cat": "시험", "g": "시험·점검", "q": "가혹 조건·사업용 차량의 ATF 교환 주기는?", "o": ["10만 km", "1만 km", "50만 km", "교환 안 함"], "why": "제조사마다 일부 달라요."},
+{"cat": "시험", "g": "시험·점검", "q": "가혹 조건·사업용 차량의 ATF(Automatic Transmission Fluid · 자동 변속기 오일) 교환 주기는?", "o": ["10만 km", "1만 km", "50만 km", "교환 안 함"], "why": "제조사마다 일부 달라요."},
 {"cat": "시험", "g": "시험·점검", "q": "자동변속기 오일의 가혹 조건에 해당하지 않는 것은?", "o": ["장거리 고속도로 주행 위주", "요철 길", "단거리 반복 주행", "택시 운행"], "why": "단거리 반복·험한 길·상용차가 해당돼요."},
 {"cat": "시험", "g": "시험·점검", "q": "배터리 단자나 백업 퓨즈로 고장 코드를 강제 소거할 때 탈거 시간은?", "o": ["15초 이상", "1초", "3초", "5초"], "why": "IG ON·시동 OFF·정차 상태에서 해요."},
 {"cat": "시험", "g": "시험·점검", "q": "고장 코드를 읽기 전에 해서는 안 되는 것은?", "o": ["배터리를 분리하는 것", "진단기를 연결하는 것", "키를 ON 하는 것", "정비지침서를 확인하는 것"], "why": "코드가 지워지는 차가 있어요."},
 {"cat": "시험", "g": "시험·점검", "q": "자기진단 후 수리가 끝나면?", "o": ["코드를 지우고 자기진단을 다시 해서 정상 확인", "바로 인도", "배터리를 교체", "오일을 전량 교환"], "why": "교재의 절차예요."},
 {"cat": "시험", "g": "증속·센서·솔레노이드", "q": "유성기어의 증속 작용이 바르게 된 것은?", "o": ["입력 캐리어, 출력 링기어, 고정 선기어", "입력 선기어, 출력 링기어, 고정 캐리어", "입력 캐리어, 출력 선기어, 고정 링기어", "입력 링기어, 출력 캐리어, 고정 선기어"], "why": "캐리어로 넣고 링기어로 빼요."},
-{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "변속기에 장착되어 차속을 감지하며 홀 센서 방식을 쓰는 센서는?", "o": ["차속 센서(VSS)", "산소 센서", "MAP 센서", "노크 센서"], "why": "VSS예요."},
+{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "변속기에 장착되어 차속을 감지하며 홀 센서 방식을 쓰는 센서는?", "o": ["차속 센서(VSS(Vehicle Speed Sensor · 차속 센서))", "산소 센서", "MAP(Manifold Absolute Pressure · 흡기 다기관 절대 압력) 센서", "노크 센서"], "why": "VSS(Vehicle Speed Sensor · 차속 센서)예요."},
 {"cat": "시험", "g": "증속·센서·솔레노이드", "q": "자동변속기 입력축 속도센서 형식으로 옳지 않은 것은?", "o": ["네거티브 타입", "액티브 센서 타입", "홀 센서 타입", "인덕티브 센서 타입"], "why": "네거티브는 없어요."},
-{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "댐퍼 클러치 작동에 대한 설명으로 옳은 것은?", "o": ["TPS 개도와 차속에 따라 작동과 비작동을 정한다", "급가속 때 작동을 유지한다", "정차 중에도 항상 작동한다", "오일 온도와 무관하게 항상 작동한다"], "why": "엔진과 변속기를 직결하는 장치예요."},
-{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "변속 패턴을 결정하는 핵심 두 신호는?", "o": ["스로틀 개도와 차속", "배터리 전압과 연료 잔량", "냉각수 온도와 흡기 온도", "산소 센서와 노크 센서"], "why": "TPS와 VSS예요."},
+{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "댐퍼 클러치 작동에 대한 설명으로 옳은 것은?", "o": ["TPS(Throttle Position Sensor · 스로틀 위치 센서) 개도와 차속에 따라 작동과 비작동을 정한다", "급가속 때 작동을 유지한다", "정차 중에도 항상 작동한다", "오일 온도와 무관하게 항상 작동한다"], "why": "엔진과 변속기를 직결하는 장치예요."},
+{"cat": "시험", "g": "증속·센서·솔레노이드", "q": "변속 패턴을 결정하는 핵심 두 신호는?", "o": ["스로틀 개도와 차속", "배터리 전압과 연료 잔량", "냉각수 온도와 흡기 온도", "산소 센서와 노크 센서"], "why": "TPS(Throttle Position Sensor · 스로틀 위치 센서)와 VSS(Vehicle Speed Sensor · 차속 센서)예요."},
 {"cat": "시험", "g": "증속·센서·솔레노이드", "q": "자동변속기 솔레노이드 점검 항목으로 옳지 않은 것은?", "o": ["퍼지 컨트롤 솔레노이드", "언더드라이브 솔레노이드", "댐퍼 클러치 솔레노이드", "오버 드라이브 솔레노이드"], "why": "퍼지는 증발가스용이에요."}
 ];
 const QZ=makeQuiz({box:'quiz',key:'at1',list:QLIST});
