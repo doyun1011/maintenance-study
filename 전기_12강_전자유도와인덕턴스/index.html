@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12강 전자유도와 인덕턴스 — 자석으로 전기 만들기</title>
+<style>
+:root{--ink:#263951;--blue:#215bc6;--red:#c93e28;--line:#d5deea;--bg:#eef3fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+header{background:#1d2d47;color:#fff;padding:18px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:14px 10px 10px;display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 1px 3px rgba(30,50,80,.12)}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.04em}
+h2 span{color:var(--blue);margin-right:9px}
+.star{color:var(--red);font-size:17px;margin-left:6px}
+.analogy{background:#eaf3ff;border-radius:12px;padding:10px 12px;margin:8px 0;color:#1b3f7e;font-weight:600}
+p{margin:8px 0}
+svg{display:block;width:100%;background:#f3f7fc;border-radius:14px;touch-action:manipulation;cursor:pointer}
+svg text{font-family:inherit}
+button{font:inherit;font-weight:700;min-height:46px;cursor:pointer;touch-action:manipulation;border:1px solid #ced7e4;background:#fff;border-radius:10px;color:#2b3445;padding:0 4px}
+button[aria-pressed=true]{background:#1d2d47;color:#fff;border-color:#1d2d47}
+.pick{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.pick button{flex:1;min-width:72px;letter-spacing:-.04em}
+.lab{font-size:17px;color:#2b3445;margin:6px 0 0}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#2b3445;margin:6px 0}
+.playrow button{width:104px;color:#194eb0}
+.note{margin:6px 0 0}
+.big{text-align:center;font-weight:700;font-size:19px;padding:9px;margin:6px 0;color:#134fa7;background:#eaf3ff;border-radius:10px}
+.formula{text-align:center;font-weight:700;font-size:19px;padding:8px;margin:6px 0;border-top:1px solid var(--line)}
+.small{color:#2b3445;text-align:center}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:17px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center;vertical-align:middle}
+th{background:#eef3fa}
+td.l{text-align:left}
+.rows{display:grid;gap:6px;margin:8px 0}
+.rows div{display:flex;gap:8px;align-items:flex-start;background:#f6f9fd;border-radius:10px;padding:7px 10px}
+.rows b{color:var(--blue);min-width:20px}
+.tag{display:inline-block;font-size:17px;background:#eef3fa;color:#2b3445;border-radius:8px;padding:1px 8px}
+.qtext{font-size:18px;font-weight:700;margin:10px 0;letter-spacing:-.02em}
+.choices{display:grid;gap:8px}
+.choices button{font-size:17px;text-align:left;padding:10px 12px;min-height:50px;font-weight:600;line-height:1.45}
+.choices button.ok{background:#e4f5ea;border-color:#2f9a58;color:#14633a}
+.choices button.bad{background:#fdeceb;border-color:#c93e28;color:#8c2415}
+.exp{margin-top:10px;background:#f6f9fd;border-radius:12px;padding:10px 12px}
+.exp[hidden]{display:none}
+.exp b.r{color:#14633a}
+.next{width:100%;margin-top:10px;background:#1d2d47;color:#fff}
+.bar{height:8px;background:#e3eaf4;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.fig{background:#f3f7fc;border-radius:12px;margin:8px 0;cursor:default}
+footer{max-width:560px;margin:0 auto;padding:6px 14px 30px;color:#2b3445;text-align:center;font-size:17px}
+</style>
+</head><body>
+<a href="../index.html" style="display:inline-block;margin:8px 12px;font:14px sans-serif;color:#34448a;text-decoration:none">← 모음</a>
+<header><h1>12강 전자유도와 인덕턴스</h1>
+<p>자석을 움직이면 전기가 만들어져요.<br>발전기·변압기의 기본 원리예요.<br>영상을 보며 그림을 눌러 멈춰 보세요.</p></header>
+<main>
+
+<section class="card">
+<h2><span>01</span>전자유도 · 자석으로 전기 만들기<span class="star">★</span></h2>
+<div class="analogy">전선 속 전자는 가만히 있다가, 옆에서 자석이 움직이면 꿈틀거려요.<br>전자가 움직이면 그게 전기예요.</div>
+<p class="lab">자석을</p>
+<div class="pick" id="m1"><button>넣어요</button><button>빼요</button><button>가만히</button></div>
+<p class="lab">더 크게 만들려면</p>
+<div class="pick" id="p1"><button>기본</button><button>감은 수 ↑</button><button>센 자석 ↑</button><button>빠르게 ↑</button></div>
+<svg id="s1" viewBox="0 0 340 262" role="img" aria-label="코일에 자석을 넣고 빼면 검류계 바늘이 움직이는 그림"></svg>
+<div class="playrow"><span id="s1Hint">그림을 누르면 멈춰요</span><button id="s1Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o1" aria-live="polite"></p>
+<div class="rows">
+<div><b>·</b><span>이렇게 전기가 만들어지는 현상 = <strong>전자유도</strong></span></div>
+<div><b>·</b><span>만들어진 전압 = <strong>유도 기전력</strong> [V]</span></div>
+<div><b>·</b><span>만들어진 전류 = <strong>유도 전류</strong> [A]</span></div>
+<div><b>·</b><span>자석이 멈추면 전기도 멈춰요. <strong>움직이는 동안만</strong> 나와요</span></div>
+<div><b>·</b><span>자석을 넣었다 뺐다 하는 대신 <strong>빙글빙글 돌리면</strong> 발전기예요</span></div>
+<div><b>·</b><span>돌리는 힘이 바람이면 풍력, 물이면 수력, 증기면 화력·원자력 발전이에요</span></div>
+</div>
+<p class="small">검류계(전류가 흐르는지 보는 기구): 바늘이 움직이면 전기가 생긴 거예요.<br>코일에 전원을 연결했다 끊는 것도 자석을 넣고 빼는 것과 같아요. 변압기의 원리예요.</p>
+</section>
+
+<section class="card">
+<h2><span>02</span>렌츠의 법칙 · 방해하는 방향<span class="star">★ 자주</span></h2>
+<div class="analogy">코일은 자석이 다가오면 "오지 마!" 하고 밀어내고, 멀어지면 "가지 마!" 하고 붙잡아요.<br>늘 <b>변화를 방해</b>하는 쪽으로 전기가 생겨요.</div>
+<div class="pick" id="m2"><button>자석이 다가와요</button><button>자석이 멀어져요</button></div>
+<svg id="s2" viewBox="0 0 340 230" role="img" aria-label="자석이 다가오면 코일이 같은 극을 만들어 밀어내고 멀어지면 다른 극을 만들어 붙잡는 그림"></svg>
+<div class="playrow"><span id="s2Hint">그림을 누르면 멈춰요</span><button id="s2Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o2" aria-live="polite"></p>
+<div class="rows">
+<div><b>·</b><span>자속이 <strong>늘어나면</strong> 줄이려는 방향으로 유도 기전력이 생겨요</span></div>
+<div><b>·</b><span>자속이 <strong>줄어들면</strong> 늘리려는 방향으로 생겨요</span></div>
+<div><b>·</b><span>문제에 <strong>"방해"</strong>라는 말이 나오면 답은 렌츠의 법칙이에요</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span>03</span>패러데이의 법칙 · 전기의 크기<span class="star">★ 계산</span></h2>
+<div class="analogy">전기를 많이 얻고 싶으면 ① 전선을 많이 감고 ② 자기장을 크게 바꾸고 ③ 빨리 바꾸세요.</div>
+<div class="pick" id="m3"><button>기본</button><button>감은 수 2배</button><button>자속 변화 2배</button><button>시간 ½배</button></div>
+<svg id="s3" viewBox="0 0 340 230" role="img" aria-label="감은 수, 자속 변화, 걸린 시간에 따라 유도 기전력 막대가 달라지는 그림"></svg>
+<div class="playrow"><span id="s3Hint">그림을 누르면 멈춰요</span><button id="s3Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o3" aria-live="polite"></p>
+<p class="formula">e = − N · Δφ / Δt <span style="font-weight:400">[V]</span></p>
+<div class="rows">
+<div><b>N</b><span>코일의 감은 수(권수) → <strong>비례</strong></span></div>
+<div><b>Δφ</b><span>자속이 변한 양 [Wb(웨버)] → <strong>비례</strong></span></div>
+<div><b>Δt</b><span>변하는 데 걸린 시간 [s] → <strong>반비례</strong> (빨리 변할수록 커요)</span></div>
+<div><b>−</b><span>마이너스는 렌츠의 법칙 = 변화를 방해하는 방향이라는 뜻이에요</span></div>
+</div>
+<p class="small">Δ(델타)는 "변화한 양"이에요. 지금 수준에서는 그냥 "변화"라고 읽으면 돼요.<br>패러데이의 법칙은 두 가지예요: 전기분해 석출량(W = k I t)과 유도 기전력.</p>
+</section>
+
+<section class="card">
+<h2><span>04</span>도체가 움직일 때의 유도 기전력<span class="star">★ 자주</span></h2>
+<div class="analogy">자석을 움직이나, 전선을 움직이나 똑같아요.<br>서로 상대적으로 움직이면 전기가 생겨요.</div>
+<div class="pick" id="m4"><button>기본</button><button>속도 2배</button><button>길이 2배</button><button>자속밀도 2배</button></div>
+<svg id="s4" viewBox="0 0 340 244" role="img" aria-label="자기장 속에서 도체가 움직일 때 속도, 길이, 자속밀도가 클수록 유도 기전력이 커지는 그림"></svg>
+<div class="playrow"><span id="s4Hint">그림을 누르면 멈춰요</span><button id="s4Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o4" aria-live="polite"></p>
+<p class="formula">e = B l v sinθ <span style="font-weight:400">[V]</span></p>
+<div class="rows">
+<div><b>B</b><span>자속밀도 [Wb/m²]</span></div>
+<div><b>l</b><span>자기장 안에 있는 도체의 길이 [m]</span></div>
+<div><b>v</b><span>도체가 움직이는 속도 [m/s]</span></div>
+<div><b>θ</b><span>도체와 자기장 사이의 각도 → <strong>90°일 때 최대</strong></span></div>
+</div>
+<p class="small">방향은 <b>플레밍의 오른손 법칙</b> (도 · 자 · 기: 도체의 운동, 자속, 기전력)<br>10강의 전자력 F = B I l sinθ 와 모양이 닮았어요. 전류 I 대신 속도 v가 들어가요.</p>
+</section>
+
+<section class="card">
+<h2><span>05</span>자체 인덕턴스 · 코일의 유도 능력<span class="star">★</span></h2>
+<div class="analogy">코일에 전류를 흘리면 자기장이 생기고, 그 자기장이 다시 <b>자기 자신</b>에 전기를 만들어요.<br>같은 자석을 넣어도 어떤 코일은 10 [V], 어떤 코일은 5 [V]가 나와요.<br>이 "유도 능력"이 인덕턴스예요.</div>
+<div class="pick" id="m5"><button>감은 수 ×1</button><button>감은 수 ×2</button><button>감은 수 ×3</button></div>
+<svg id="s5" viewBox="0 0 340 230" role="img" aria-label="코일의 감은 수가 2배, 3배가 되면 인덕턴스가 4배, 9배가 되는 그림"></svg>
+<div class="playrow"><span id="s5Hint">그림을 누르면 멈춰요</span><button id="s5Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o5" aria-live="polite"></p>
+<table>
+<tr><th>이름</th>
+<th>기호</th>
+<th>단위</th></tr>
+<tr><td>인덕턴스</td>
+<td>L</td>
+<td>H 헨리<br><small>(mH 밀리헨리 = 1000분의 1 H)</small></td></tr>
+</table>
+<p class="formula">e = − L · ΔI / Δt <span style="font-weight:400">[V]</span></p>
+<p class="formula">L I = N φ <span style="font-weight:400">→</span> L = N φ / I</p>
+<p class="formula">L = μ S N² / l <span style="font-weight:400">[H]</span></p>
+<div class="rows">
+<div><b>L</b><span>인덕턴스 [H]. 전류가 변할 때 얼마나 잘 전기를 만드나</span></div>
+<div><b>I</b><span>코일에 흐르는 전류 [A]</span></div>
+<div><b>μ</b><span>투자율 · S 철심 단면적 · l 철심 길이</span></div>
+<div><b>N²</b><span>인덕턴스는 감은 수의 <strong>제곱</strong>에 비례해요 (3배 감으면 9배)</span></div>
+</div>
+<p class="small">L = N φ / I 에서 보면 권수·자속에는 비례, 전류에는 <b>반비례</b>예요.</p>
+</section>
+
+<section class="card">
+<h2><span>06</span>상호 인덕턴스 · 결합 계수<span class="star">★ 계산</span></h2>
+<div class="analogy">도넛 모양 철심 양쪽에 코일을 감으면, 왼쪽에 넣은 전기가 자기장을 거쳐 오른쪽에서 전기로 나와요.<br>얼마나 잘 전달되느냐가 상호 인덕턴스예요.</div>
+<table>
+<tr><th>k 값</th>
+<th>뜻</th></tr>
+<tr><td>k = 1</td>
+<td class="l"><b>완전 결합</b><br>보낸 에너지를 상대가 전부 받음 (누설 자속 없음)</td></tr>
+<tr><td>0 &lt; k &lt; 1</td>
+<td class="l">보통의 경우</td></tr>
+<tr><td>k = 0</td>
+<td class="l"><b>비결합</b><br>에너지 전달이 없음<br>두 코일이 <b>직각으로 교차</b>해도 M = 0</td></tr>
+</table>
+<p class="formula">k = M / √(L₁ L₂)</p>
+<p class="formula">k = 1 이면 &nbsp;M² = L₁ L₂</p>
+<p class="small">M = 상호 인덕턴스 [H], L₁·L₂ = 두 코일 각각의 자체 인덕턴스, k = 결합 계수</p>
+<div class="analogy" style="margin-top:14px">두 코일을 한 줄로 이을 때, 감은 방향이 같으면 서로 도와주고(가동 접속), 반대면 서로 깎아요(차동 접속).</div>
+<div class="pick" id="m6"><button>가동 접속</button><button>차동 접속</button></div>
+<svg id="s6" viewBox="0 0 340 244" role="img" aria-label="가동 접속은 합성 인덕턴스가 커지고 차동 접속은 작아지는 그림"></svg>
+<div class="playrow"><span id="s6Hint">그림을 누르면 멈춰요</span><button id="s6Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o6" aria-live="polite"></p>
+<p class="formula">L = L₁ + L₂ ± 2M</p>
+<table>
+<tr><th>접속</th>
+<th>부호</th>
+<th>자기장</th></tr>
+<tr><td>가동</td>
+<td>+ 2M</td>
+<td>같은 방향 → 더해요</td></tr>
+<tr><td>차동</td>
+<td>− 2M</td>
+<td>반대 방향 → 빼요</td></tr>
+</table>
+<p class="small">M = 0 이면 L = L₁ + L₂ (저항을 직렬로 이은 것처럼 그냥 더해요)<br>가동 값(큰 값) − 차동 값(작은 값) = <b>4M</b></p>
+</section>
+
+<section class="card">
+<h2><span>07</span>코일에 저장되는 에너지<span class="star">★ 자주</span></h2>
+<div class="analogy">콘덴서는 전기를 전압으로 모아 두고, 코일은 전류로 모아 둬요.<br>전류가 2배가 되면 에너지는 4배예요.</div>
+<div class="pick" id="m7"><button>전류 ×1</button><button>전류 ×2</button><button>전류 ×3</button></div>
+<svg id="s7" viewBox="0 0 340 230" role="img" aria-label="코일에 흐르는 전류가 2배, 3배가 되면 저장 에너지가 4배, 9배가 되는 그림"></svg>
+<div class="playrow"><span id="s7Hint">그림을 누르면 멈춰요</span><button id="s7Play">Ⅱ 멈춤</button></div>
+<p class="big" id="o7" aria-live="polite"></p>
+<p class="formula">W = ½ L I² <span style="font-weight:400">[J]</span></p>
+<table>
+<tr><th></th>
+<th>저장 에너지</th>
+<th>비례하는 것</th></tr>
+<tr><td>콘덴서</td>
+<td>½ C V²</td>
+<td class="l">정전용량, 전압의 제곱</td></tr>
+<tr><td>코일</td>
+<td>½ L I²</td>
+<td class="l">인덕턴스, 전류의 제곱</td></tr>
+</table>
+<p class="small">문제가 자주 나와요. 숫자만 바꿔서 반복돼요.<br>모르는 값이 I나 L이면 보기의 숫자를 하나씩 넣어 맞는 걸 골라도 돼요.</p>
+</section>
+
+<section class="card">
+<h2><span>08</span>공식 한 장</h2>
+<table>
+<tr><th>무엇</th>
+<th>식</th></tr>
+<tr><td class="l">패러데이 (코일)</td>
+<td>e = − N Δφ / Δt</td></tr>
+<tr><td class="l">도체가 움직일 때</td>
+<td>e = B l v sinθ</td></tr>
+<tr><td class="l">자체 유도</td>
+<td>e = − L ΔI / Δt</td></tr>
+<tr><td class="l">자체 인덕턴스</td>
+<td>L = N φ / I<br>
+L = μ S N² / l</td></tr>
+<tr><td class="l">결합 계수</td>
+<td>k = M / √(L₁ L₂)</td></tr>
+<tr><td class="l">합성 인덕턴스</td>
+<td>L₁ + L₂ ± 2M<br>
+가동 +, 차동 −</td></tr>
+<tr><td class="l">저장 에너지</td>
+<td>W = ½ L I² [J]</td></tr>
+</table>
+<p class="small">방향 규칙: 발전기 → <b>플레밍 오른손</b> · 변화를 방해 → <b>렌츠</b> · 크기 → <b>패러데이</b></p>
+</section>
+
+<section class="card" id="quiz">
+<h2><span>09</span>영상 문제 풀이 33문제</h2>
+<p class="small" style="margin-top:0">숫자키 1~4로 답하고, 해설을 본 뒤 아무 숫자나 Enter로 다음 문제.</p>
+<div class="bar"><i id="qbar"></i></div>
+<div id="qbox"></div>
+</section>
+
+</main>
+<footer>영상 대조 전 시안<br>강사님이 교재 문제를 말로 읽어서, 영상에서 들린 내용으로 문제를 다시 적었어요. 문제의 숫자·답은 영상 그대로이고, 보기 글은 일부 연습용이에요. 영상 소리가 흐린 곳은 문제 아래에 따로 적었어요.</footer>
+
+<script>
+const $=function(id){return document.getElementById(id)};
+const BLUE='#215bc6',RED='#c93e28',INK='#263951',GRAY='#3d4f6b';
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||20)+'" font-weight="'+(o.bold?700:500)+'" fill="'+(o.col||INK)+'" text-anchor="'+(o.anchor||'middle')+'">'+s+'</text>'}
+function choose(id,fn){
+ const b=$(id).children;
+ for(let i=0;i<b.length;i++)b[i].onclick=function(){
+  for(let j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',i===j?'true':'false');
+  fn(i)};
+ b[0].click();
+}
+const scenes=[];
+function scene(id,draw){
+ const svg=$(id),btn=$(id+'Play'),hint=$(id+'Hint');
+ const s={t:0,play:true,vis:true};
+ s.render=function(){svg.innerHTML=draw(s.t)};
+ function toggle(){s.play=!s.play;btn.textContent=s.play?'Ⅱ 멈춤':'▶ 이어서';hint.textContent=s.play?'그림을 누르면 멈춰요':'누르면 이어서 재생돼요'}
+ svg.onclick=btn.onclick=toggle;
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){s.vis=e[0].isIntersecting}).observe(svg);
+ scenes.push(s);s.render();return s;
+}
+let last=null;
+function loop(ts){
+ if(last!==null){const dt=Math.min(.1,(ts-last)/1000);scenes.forEach(function(s){if(s.play&&s.vis){s.t+=dt;s.render()}})}
+ last=ts;requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function along(pts,u){
+ let L=0;const seg=[];
+ for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+ let r=clamp(u,0,1)*L;
+ for(let i=0;i<seg.length;i++){
+  if(r<=seg[i]){const f=seg[i]?r/seg[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}
+  r-=seg[i];
+ }
+ return pts[pts.length-1];
+}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+
+const GREEN='#087562';
+function mag(x0,w,y,h,nLeft){
+ const a=nLeft?RED:BLUE,b=nLeft?BLUE:RED,la=nLeft?'N':'S',lb=nLeft?'S':'N',hw=w/2;
+ return '<rect x="'+x0.toFixed(1)+'" y="'+y+'" width="'+hw+'" height="'+h+'" rx="4" fill="'+a+'"/><rect x="'+(x0+hw).toFixed(1)+'" y="'+y+'" width="'+hw+'" height="'+h+'" rx="4" fill="'+b+'"/>'+T(x0+hw/2,y+h/2+7,la,{bold:1,col:'#fff'})+T(x0+hw+hw/2,y+h/2+7,lb,{bold:1,col:'#fff'});
+}
+function coilDraw(x0,x1,y0,y1,n){
+ let g='<rect x="'+x0+'" y="'+(y0+8)+'" width="'+(x1-x0)+'" height="'+(y1-y0-16)+'" rx="6" fill="#eef3fa" stroke="#8fa3bf" stroke-width="3"/>';
+ for(let i=0;i<n;i++){const x=x0+8+i*(x1-x0-24)/(n-1);g+='<path d="M'+x.toFixed(1)+' '+y0+'L'+(x+10).toFixed(1)+' '+y1+'" stroke="#b9702a" stroke-width="5" stroke-linecap="round"/>'}
+ return g;
+}
+function arrowR(x1,y,x2,col,w){const d=x2>x1?1:-1;return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="'+col+'" stroke-width="'+(w||4)+'"/><path d="M'+x2+' '+(y-7)+'L'+(x2+d*12)+' '+y+'L'+x2+' '+(y+7)+'Z" fill="'+col+'"/>'}
+function grid(x,y,n,total,t){
+ let g='';const vis=Math.min(n,Math.floor((t%7)/.45));
+ for(let i=0;i<total;i++){const cx=x+(i%3)*30,cy=y+Math.floor(i/3)*30;g+='<rect x="'+cx+'" y="'+cy+'" width="26" height="26" rx="4" fill="'+(i<vis?BLUE:'#fff')+'" stroke="'+BLUE+'" stroke-width="2.5"/>'}
+ return g;
+}
+
+/* 01 자석 넣고 빼기 */
+let m1=0,p1=0;
+function induct(t){
+ const nT=p1===1?8:4,big=p1===2,fast=p1===3,amp=p1===0?.45:.85;
+ const mw=big?90:66,mh=big?40:30,my=120-mh/2;
+ const dur=fast?1.5:3,tc=t%7,u=clamp((tc-1)/dur,0,1),e=ease(u);
+ let xm,dir=0;
+ if(m1===0){xm=20+(205-mw/2-20)*e;dir=1}
+ else if(m1===1){xm=(205-mw/2)-(185-mw/2)*e;dir=-1}
+ else{xm=205-mw/2}
+ const moving=m1!==2&&tc>1&&tc<1+dur;
+ const bell=moving?Math.sin(u*Math.PI):0;
+ const ang=dir*amp*60*bell;
+ let g=coilDraw(170,270,92,148,nT);
+ g+=mag(xm,mw,my,mh,false);
+ g+='<path d="M180 150V198H146M262 150V198H194" stroke="'+INK+'" stroke-width="3" fill="none"/>';
+ g+='<circle cx="170" cy="198" r="28" fill="#fff" stroke="'+INK+'" stroke-width="4"/>';
+ const a=ang*Math.PI/180;
+ g+='<path d="M170 208L'+(170+22*Math.sin(a)).toFixed(1)+' '+(208-22*Math.cos(a)).toFixed(1)+'" stroke="'+RED+'" stroke-width="4" stroke-linecap="round"/>';
+ g+=T(170,256,'검류계',{col:GRAY,bold:1});
+ return g+T(170,30,['자석을 넣는 중','자석을 빼는 중','자석이 멈춰 있어요'][m1],{bold:1,col:BLUE})+T(330,204,moving?(dir>0?'바늘 →':'바늘 ←'):'바늘 0',{col:RED,bold:1,anchor:'end'});
+}
+const sc1=scene('s1',induct);
+function upd1(){$('o1').textContent=m1===2?'자석이 멈추면 바늘도 0 → 전기가 안 나와요':'움직이는 동안만 바늘이 움직여요 ('+['기본 크기','감은 수를 많이 → 더 크게','센 자석 → 더 크게','빠르게 움직이면 → 더 크게'][p1]+')';sc1.t=0;sc1.render()}
+choose('m1',function(i){m1=i;upd1()});
+choose('p1',function(i){p1=i;upd1()});
+
+/* 02 렌츠 */
+let m2=0;
+function lenz(t){
+ const tc=t%6,u=clamp((tc-.8)/3.4,0,1),e=ease(u);
+ const xm=m2===0?10+42*e:52-42*e;
+ const push=m2===0;
+ let g=coilDraw(150,270,92,148,6);
+ g+=mag(xm,70,105,30,false);
+ const col=push?RED:BLUE;
+ g+='<rect x="124" y="98" width="26" height="44" rx="5" fill="'+col+'"/>'+T(137,128,push?'N':'S',{bold:1,col:'#fff'});
+ g+=arrowR(xm+40,70,xm+40+(push?40:-40),GRAY,5);
+ g+=T(xm+35,56,'움직임',{col:GRAY,bold:1,anchor:'middle'});
+ g+=push?arrowR(250,170,180,GREEN,6):arrowR(180,170,250,GREEN,6);
+ g+=T(215,198,'코일이 만든 자기장',{col:GREEN,bold:1});
+ return g+T(170,30,push?'자속 증가 → 줄이려고 밀어내요':'자속 감소 → 늘리려고 붙잡아요',{bold:1,col:BLUE})+T(170,226,push?'같은 극(N–N)끼리 → 반발':'다른 극(N–S)끼리 → 흡인',{bold:1,col:col});
+}
+const sc2=scene('s2',lenz);
+choose('m2',function(i){m2=i;sc2.t=0;$('o2').textContent=i===0?'다가옴 → 코일 왼쪽이 N극 → 밀어내서 방해':'멀어짐 → 코일 왼쪽이 S극 → 붙잡아서 방해';sc2.render()});
+
+/* 03 패러데이 */
+let m3=0;
+const V3=[[1,1,1],[2,1,1],[1,2,1],[1,1,.5]];
+function farad(t){
+ const v=V3[m3],e=v[0]*v[1]/v[2],u=ease(((t%6)-.3)/1.6),S=52;
+ const rows=[['감은 수 N',v[0],'#8fb0e6'],['자속 변화 Δφ',v[1],'#8fb0e6'],['걸린 시간 Δt',v[2],'#e6b98f']];
+ let g='';
+ rows.forEach(function(r,i){const y=22+i*42;g+=T(128,y+22,r[0],{anchor:'end',bold:1})+'<rect x="138" y="'+y+'" width="'+(r[1]*S*u).toFixed(1)+'" height="28" rx="6" fill="'+r[2]+'"/>'});
+ g+='<path d="M20 152H320" stroke="#b6c4d8" stroke-width="2"/>'+T(128,186,'기전력 e',{anchor:'end',bold:1,col:RED})+'<rect x="138" y="164" width="'+(e*S*u).toFixed(1)+'" height="28" rx="6" fill="'+RED+'"/>';
+ return g+T(170,222,'e = N × Δφ ÷ Δt = '+(Math.round(e*10)/10)+'배',{bold:1,col:BLUE});
+}
+const sc3=scene('s3',farad);
+choose('m3',function(i){m3=i;sc3.t=0;$('o3').textContent=['기준 (모두 1배)','감은 수 2배 → 기전력 2배 (비례)','자속 변화 2배 → 기전력 2배 (비례)','시간 ½배(빨리 변화) → 기전력 2배 (반비례)'][i];sc3.render()});
+
+/* 04 도체 운동 */
+let m4=0;
+function rod(t){
+ const sp=m4===1?2:1,L=m4===2?120:60,dens=m4===3?2:1,e=[1,2,2,2][m4];
+ let g='';
+ const rows=dens===2?6:3;
+ for(let i=0;i<rows;i++)for(let j=0;j<6;j++){const x=40+j*52,y=40+i*(150/(rows));g+='<circle cx="'+x+'" cy="'+(y+10)+'" r="3.5" fill="#9fb4d2"/><circle cx="'+x+'" cy="'+(y+10)+'" r="8" fill="none" stroke="#c5d3e8" stroke-width="1.5"/>'}
+ const xr=60+150*((t*.25*sp)%1);
+ g+='<rect x="'+(xr-5).toFixed(1)+'" y="'+(115-L/2)+'" width="10" height="'+L+'" rx="5" fill="'+INK+'"/>';
+ g+=arrowR(xr+12,115,xr+12+30*sp,GREEN,5)+T(xr+16,115-L/2-10>22?115-L/2-10:22,'v',{bold:1,col:GREEN,anchor:'start'});
+ g+='<rect x="60" y="208" width="220" height="14" rx="7" fill="#e3eaf4"/><rect x="60" y="208" width="'+(110*e)+'" height="14" rx="7" fill="'+RED+'"/>';
+ return g+T(170,240,'유도 기전력 e ×'+e,{bold:1,col:RED});
+}
+const sc4=scene('s4',rod);
+choose('m4',function(i){m4=i;$('o4').textContent=['기준: B l v 모두 1배 (각도 90°)','속도 v 2배 → 기전력 2배','도체 길이 l 2배 → 기전력 2배','자속밀도 B 2배 → 기전력 2배'][i];sc4.render()});
+
+/* 05 인덕턴스 N² */
+let n5=1;
+function indL(t){
+ let g=coilDraw(20,150,80,140,3*n5);
+ g+=T(85,64,'감은 수 ×'+n5,{bold:1})+T(85,168,'코일',{col:GRAY,bold:1});
+ g+=grid(190,60,n5*n5,9,t);
+ g+=T(230,40,'인덕턴스 L',{bold:1,col:BLUE});
+ return g+T(170,214,'L ×'+(n5*n5)+'  (N의 제곱)',{bold:1,col:BLUE});
+}
+const sc5=scene('s5',indL);
+choose('m5',function(i){n5=i+1;sc5.t=0;$('o5').textContent='감은 수 ×'+n5+' → 인덕턴스 ×'+(n5*n5)+' (제곱에 비례)';sc5.render()});
+
+/* 06 가동·차동 */
+let m6=0;
+function serial(t){
+ const add=m6===0,u=ease(((t%7)-.4)/1.4),S=6;
+ let g=coilDraw(30,140,60,110,5)+coilDraw(200,310,60,110,5);
+ g+=T(85,50,'L₁',{bold:1})+T(255,50,'L₂',{bold:1});
+ g+=arrowR(45,138,125,BLUE,5)+(add?arrowR(215,138,295,BLUE,5):arrowR(295,138,215,RED,5));
+ g+='<path d="M140 85H200" stroke="'+INK+'" stroke-width="3"/>';
+ g+=T(170,170,add?'자기장이 같은 방향 → 더해요':'자기장이 반대 방향 → 빼요',{bold:1,col:add?BLUE:RED});
+ g+='<rect x="20" y="188" width="'+(10*S*u).toFixed(1)+'" height="24" rx="5" fill="#8fb0e6"/><rect x="'+(20+10*S*u).toFixed(1)+'" y="188" width="'+(10*S*u).toFixed(1)+'" height="24" rx="5" fill="#6f96d8"/>';
+ if(add)g+='<rect x="'+(20+20*S*u).toFixed(1)+'" y="188" width="'+(8*S*u).toFixed(1)+'" height="24" rx="5" fill="'+GREEN+'"/>';
+ else g+='<rect x="'+(20+(20-8)*S*u).toFixed(1)+'" y="188" width="'+(8*S*u).toFixed(1)+'" height="24" rx="5" fill="'+RED+'" opacity=".85"/>';
+ return g+T(170,238,add?'L₁ + L₂ + 2M':'L₁ + L₂ − 2M',{bold:1,col:add?GREEN:RED});
+}
+const sc6=scene('s6',serial);
+choose('m6',function(i){m6=i;sc6.t=0;$('o6').textContent=i===0?'가동 접속: L = L₁ + L₂ + 2M (예: 10 + 10 + 8 = 28)':'차동 접속: L = L₁ + L₂ − 2M (예: 10 + 10 − 8 = 12)';sc6.render()});
+
+/* 07 에너지 */
+let i7=1;
+function energy(t){
+ let g=arrowR(24,100,24+34*i7,GREEN,8)+T(24+17*i7,72,'전류 I ×'+i7,{bold:1,col:GREEN});
+ g+=coilDraw(24,24+34*i7+40,130,170,3);
+ g+=grid(190,60,i7*i7,9,t)+T(230,40,'저장 에너지 W',{bold:1,col:BLUE});
+ return g+T(170,214,'W ×'+(i7*i7)+'  (I의 제곱)',{bold:1,col:BLUE});
+}
+const sc7=scene('s7',energy);
+choose('m7',function(i){i7=i+1;sc7.t=0;$('o7').textContent='전류 ×'+i7+' → 저장 에너지 ×'+(i7*i7)+' (전류의 제곱에 비례)';sc7.render()});
+
+const Q=[
+ {q:'다음 중 플레밍의 오른손 법칙에 의하여 동작하는 것은?',c:['전동기','전열기','발전기','축전지'],a:3,e:'우발 좌전 → 오른손은 <b>발전기</b>'},
+ {q:'패러데이의 전자유도 법칙에서 유도 기전력의 크기는 코일을 지나는 (  )의 매초 변화량과 코일의 (  )에 비례한다. 빈칸은?',c:['전류, 저항','자속, 권수','전압, 길이','전하, 면적'],a:2,e:'e = N Δφ / Δt → <b>자속</b>의 변화와 <b>권수</b>에 비례'},
+ {q:'자장 중에서 도선에 발생하는 유도 기전력의 <b>크기</b>는 어떤 법칙으로 설명되는가?',c:['렌츠의 법칙','플레밍의 왼손 법칙','패러데이의 법칙','앙페르의 법칙'],a:3,e:'크기 = <b>패러데이</b>, 방향(방해) = 렌츠'},
+ {q:'자속밀도 10 [Wb/m²]인 자기장 속에서 길이 10 [cm]인 도체를 30 [m/s]의 속도로 자기장과 30°의 각도로 움직일 때 유도 기전력은?',c:['15 [V]','30 [V]','150 [V]','0.15 [V]'],a:1,e:'e = B l v sinθ = 10 × 0.1 × 30 × sin30° = 30 × ½ = <b>15 [V]</b><br>10 cm = 0.1 m 로 먼저 바꿔요<br><span class="tag">속도 30 [m/s]는 영상 답 15 [V]에 맞춰 확인했어요</span>'},
+ {q:'자체 인덕턴스 2 [H]의 코일에서 0.1초 동안에 1 [A]의 전류가 변화했다. 코일에 유도되는 기전력은?',c:['0.2 [V]','2 [V]','20 [V]','200 [V]'],a:3,e:'e = L ΔI / Δt = 2 × 1 / 0.1 = <b>20 [V]</b><br>숫자 위에 L, Δt, ΔI 기호를 먼저 써 보세요.'},
+ {q:'1회 감은 코일에 지나가는 자속이 0.01초 동안에 0.3 [Wb]에서 0.5 [Wb]로 증가했다면 유도 기전력은?',c:['2 [V]','10 [V]','20 [V]','40 [V]'],a:3,e:'e = N Δφ / Δt = 1 × (0.5 − 0.3) / 0.01 = 0.2 / 0.01 = <b>20 [V]</b>'},
+ {q:'50회 감은 코일과 쇄교하는 자속이 0.5초 동안에 0.2 [Wb]에서 0.3 [Wb]로 변화했다면 유도 기전력은?',c:['5 [V]','10 [V]','20 [V]','50 [V]'],a:2,e:'e = 50 × (0.3 − 0.2) / 0.5 = 50 × 0.1 / 0.5 = <b>10 [V]</b><br>쇄교 = 코일을 꿰뚫고 지나간다는 뜻'},
+ {q:'"유도 기전력은 자신의 발생 원인이 되는 자속의 변화를 <u>방해</u>하려는 방향으로 발생한다." 이 법칙은?',c:['렌츠의 법칙','패러데이의 법칙','플레밍의 왼손 법칙','앙페르의 오른나사 법칙'],a:1,e:'"방해"라는 말이 나오면 <b>렌츠의 법칙</b>'},
+ {q:'자장 중에서 도선에 발생되는 유도 기전력의 <b>방향</b>은 어떤 법칙으로 설명되는가?',c:['패러데이의 법칙','앙페르의 오른나사 법칙','렌츠의 법칙','비오·사바르의 법칙'],a:3,e:'방향(방해하는 쪽) = <b>렌츠의 법칙</b>'},
+ {q:'렌츠의 법칙을 올바르게 설명한 것은?',c:['전자유도에 의해 생기는 전류의 방향은 항상 일정하다.','전자유도에 의해 생기는 전류의 방향은 자속의 변화를 방해하는 방향이다.','전자유도에 의해 생기는 전류의 방향은 자속의 변화와 같은 방향이다.','유도 전압은 자속의 변화와 관계가 없다.'],a:2,e:'렌츠 = <b>변화를 방해하는 방향</b><br><span class="tag">보기 글은 연습용이에요</span>'},
+ {q:'자체 인덕턴스 100 [mH] 코일에서 0.1초 동안에 1 [A]의 전류가 변화했다. 코일에 유도되는 기전력은?',c:['0.1 [V]','1 [V]','10 [V]','100 [V]'],a:2,e:'100 mH = 0.1 H<br>e = L ΔI / Δt = 0.1 × 1 / 0.1 = <b>1 [V]</b>'},
+ {q:'단면적 A [m²], 자로의 길이 l [m], 투자율 μ, 권수 N 인 환상 철심의 자체 인덕턴스는?',c:['μ A N² / l','μ A N / l','μ A l / N²','μ N² / (A l)'],a:1,e:'<b>L = μ A N² / l</b> → 권수의 <b>제곱</b>에 비례'},
+ {q:'권수 200회인 코일에 5 [A]의 전류가 흘러서 0.05 [Wb]의 자속이 코일을 지난다면 이 코일의 자체 인덕턴스는?',c:['0.5 [H]','1 [H]','2 [H]','4 [H]'],a:3,e:'L I = N φ → L = N φ / I = 200 × 0.05 / 5 = <b>2 [H]</b>'},
+ {q:'권수 N 인 코일에 I [A]의 전류가 흘러 자속 φ가 발생할 때 인덕턴스에 대한 설명 중 <b>틀린</b> 것은?',c:['인덕턴스는 권수에 비례한다.','인덕턴스는 자속에 비례한다.','인덕턴스는 전류에 반비례한다.','인덕턴스는 전류에 비례한다.'],a:4,e:'L = N φ / I 이므로 전류에는 <b>반비례</b>. "전류에 비례한다"는 ④가 틀렸어요.<br><span class="tag">보기 순서는 연습용이에요</span>'},
+ {q:'코일의 자체 인덕턴스는 권수에는 (  )하고 전류에는 (  )한다. 빈칸은?',c:['비례, 반비례','반비례, 비례','비례, 비례','반비례, 반비례'],a:1,e:'L = N φ / I → 권수에 <b>비례</b>, 전류에 <b>반비례</b>'},
+ {q:'환상 솔레노이드에 감긴 코일의 권수를 3배로 늘리면 자체 인덕턴스는 몇 배가 되는가?',c:['3배','6배','9배','27배'],a:3,e:'L ∝ N² → 3² = <b>9배</b>'},
+ {q:'두 코일이 서로 직각으로 교차할 때 상호 인덕턴스는?',c:['무한대','L₁ + L₂','L₁ L₂','0'],a:4,e:'직각으로 교차하면 서로 영향을 못 주고 <b>M = 0</b>'},
+ {q:'자체 인덕턴스 L₁, L₂ 와 상호 인덕턴스 M 인 두 코일의 결합 계수가 1이면 성립하는 관계는?',c:['M = L₁ L₂','M² = L₁ L₂','M = √(L₁ + L₂)','M = L₁ + L₂'],a:2,e:'k = M / √(L₁L₂) = 1 → 분모 = 분자 → √(L₁L₂) = M<br>양변을 제곱하면 <b>M² = L₁ L₂</b>'},
+ {q:'상호 유도 회로에서 결합 계수 k를 옳게 나타낸 것은?',c:['k = M / √(L₁L₂)','k = √(L₁L₂) / M','k = M² / (L₁L₂)','k = L₁L₂ / M'],a:1,e:'<b>k = M / √(L₁ L₂)</b>'},
+ {q:'자체 인덕턴스가 160 [mH], 250 [mH]인 두 코일이 있다. 두 코일 사이의 상호 인덕턴스가 150 [mH]이면 결합 계수는?',c:['0.5','0.6','0.75','1.0'],a:3,e:'k = M / √(L₁L₂) = 150 / √(160 × 250) = 150 / √40000 = 150 / 200 = <b>0.75</b><br><span class="tag">영상 소리가 흐려서 계산으로 확인했어요</span>'},
+ {q:'자체 인덕턴스가 40 [mH], 90 [mH]인 두 코일 사이에 누설 자속이 없다면 상호 인덕턴스는?',c:['30 [mH]','60 [mH]','90 [mH]','130 [mH]'],a:2,e:'누설 자속이 없다 = 완전 결합 = k = 1<br>M = k √(L₁L₂) = √(40 × 90) = √3600 = <b>60 [mH]</b>'},
+ {q:'자체 인덕턴스가 L₁, L₂ 인 두 코일을 직렬로 접속할 때 합성 인덕턴스를 나타내는 것은?',c:['L₁ + L₂ + M','L₁ + L₂ ± M','L₁ + L₂ ± 2M','L₁ + L₂ ± 4M'],a:3,e:'<b>L₁ + L₂ ± 2M</b> (가동 +, 차동 −)'},
+ {q:'자체 인덕턴스가 L₁, L₂ 인 두 코일을 직렬로 접속했을 때, 상호 인덕턴스가 0이라면 합성 인덕턴스는?',c:['L₁ + L₂','L₁ + L₂ + 2M','L₁ − L₂','0'],a:1,e:'M = 0 이면 2M = 0 → <b>L₁ + L₂</b>'},
+ {q:'자기 인덕턴스가 각각 L₁, L₂ 인 두 코일이 직렬로 <b>가동 접속</b>되었을 때 합성 인덕턴스는?',c:['L₁ + L₂ − 2M','L₁ + L₂','L₁ − L₂ + 2M','L₁ + L₂ + 2M'],a:4,e:'가동 = 더하는 꼴 → <b>+ 2M</b>'},
+ {q:'두 코일의 자체 인덕턴스가 L₁, L₂, 상호 인덕턴스가 M 이다. 자속이 같은 방향이 되도록 직렬 연결했을 때와 반대 방향이 되도록 연결했을 때 합성 인덕턴스의 큰 값과 작은 값의 차이는?',c:['2M','4M','L₁ + L₂','M'],a:2,e:'큰 값(가동) = L₁ + L₂ + 2M<br>작은 값(차동) = L₁ + L₂ − 2M<br>차이 = 2M + 2M = <b>4M</b>'},
+ {q:'L [H]인 코일에 I [A]의 전류가 흐를 때 저장되는 에너지는?',c:['L I','½ L I','½ L I²','L I²'],a:3,e:'<b>W = ½ L I²</b> [J]'},
+ {q:'인덕턴스에 축적되는 에너지에 대한 설명으로 가장 옳은 것은?',c:['인덕턴스에 반비례하고 전류에 비례한다.','인덕턴스와 전류에 모두 반비례한다.','인덕턴스의 제곱에 비례한다.','인덕턴스에 비례하고 전류의 제곱에 비례한다.'],a:4,e:'W = ½ L I² → 인덕턴스에 비례, 전류의 <b>제곱</b>에 비례'},
+ {q:'어느 인덕턴스에 축적되는 에너지가 일정하다고 할 때, 전류를 3배 높이면 인덕턴스는 어떻게 해야 하는가?',c:['3배','9배','1/3배','1/9배'],a:4,e:'전류를 3배 → I²은 9배 → W를 그대로 두려면 L을 <b>1/9배</b>'},
+ {q:'자체 인덕턴스 2 [H]인 코일에 25 [J]의 에너지가 저장되었다면 코일에 흐르는 전류는?',c:['1 [A]','2 [A]','3 [A]','5 [A]'],a:4,e:'25 = ½ × 2 × I² → I² = 25 → I = <b>5 [A]</b><br>막히면 보기 숫자를 하나씩 넣어 보세요.'},
+ {q:'자체 인덕턴스 0.1 [H]인 코일에 5 [A]의 전류가 흐를 때 축적되는 에너지는?',c:['0.25 [J]','1.25 [J]','2.5 [J]','12.5 [J]'],a:2,e:'W = ½ × 0.1 × 5² = ½ × 0.1 × 25 = <b>1.25 [J]</b><br><span class="tag">영상 숫자가 흐려서 계산으로 확인했어요</span>'},
+ {q:'자체 인덕턴스 0.2 [H]인 코일에 5 [A]의 전류가 흐를 때 축적되는 에너지는?',c:['0.5 [J]','1.25 [J]','2.5 [J]','5 [J]'],a:3,e:'W = ½ × 0.2 × 5² = <b>2.5 [J]</b>'},
+ {q:'0.5 [A]의 전류가 흐르고 축적되는 에너지가 0.2 [J]일 때 인덕턴스는?',c:['0.4 [H]','0.8 [H]','1.6 [H]','3.2 [H]'],a:3,e:'W = ½ L I² → L = 2W / I² = 2 × 0.2 / 0.25 = <b>1.6 [H]</b><br><span class="tag">영상에서 0.1과 0.2가 섞여 들려서 답(1.6 H)이 나오는 0.2 [J]로 적었어요</span>'},
+ {q:'자체 인덕턴스 20 [mH]인 코일에 20 [A]의 전류를 흘릴 때 저장되는 에너지는?',c:['0.4 [J]','4 [J]','40 [J]','400 [J]'],a:2,e:'20 mH = 0.02 H<br>W = ½ × 0.02 × 20² = ½ × 0.02 × 400 = <b>4 [J]</b>'}
+];
+
+let qi=0,qdone=false,qscore=0,qwrong=[],list=Q.slice();
+function showQ(){
+ const box=$('qbox');
+ if(qi>=list.length){
+  $('qbar').style.width='100%';
+  box.innerHTML='<p class="big">'+qscore+' / '+list.length+' 맞았어요</p>'+(qwrong.length?'<p>틀린 문제: '+qwrong.map(function(n){return n+'번'}).join(', ')+'</p><button class="next" id="again">틀린 것만 다시</button>':'<p>모두 맞았어요.</p>')+'<button class="next" id="all" style="background:#fff;color:#1d2d47">처음부터 다시</button>';
+  if($('again'))$('again').onclick=function(){const w=qwrong.slice();startQ(Q.filter(function(x,i){return w.indexOf(i+1)>=0}))};
+  $('all').onclick=function(){startQ(Q.slice())};
+  return;
+ }
+ const q=list[qi];qdone=false;
+ $('qbar').style.width=(qi/list.length*100)+'%';
+ box.innerHTML='<b>'+(Q.indexOf(q)+1)+'번 <span style="font-weight:400">('+(qi+1)+'/'+list.length+')</span></b> <span class="tag">영상 문제</span><div class="qtext">'+q.q+'</div>'+(q.fig?figure(JSON.parse(JSON.stringify(q.fig))):'')+'<div class="choices" id="ch"></div><div class="exp" id="ex" hidden></div><button class="next" id="nx" hidden>다음 문제 ▶</button>';
+ q.c.forEach(function(t,i){const b=document.createElement('button');b.innerHTML=(i+1)+'&nbsp; '+t;b.onclick=function(){pickQ(i+1)};$('ch').appendChild(b)});
+ $('nx').onclick=nextQ;
+}
+function startQ(l){list=l;qi=0;qscore=0;qwrong=[];showQ()}
+function pickQ(n){
+ if(qdone)return;qdone=true;
+ const q=list[qi],ok=n===q.a,bs=$('ch').children;
+ bs[q.a-1].classList.add('ok');
+ if(!ok){bs[n-1].classList.add('bad');qwrong.push(Q.indexOf(q)+1)}else qscore++;
+ $('ex').innerHTML=(ok?'<b class="r">정답!</b> ':'<b style="color:#8c2415">정답은 '+q.a+'번.</b> ')+q.e;
+ $('ex').hidden=false;$('nx').hidden=false;
+}
+function nextQ(){qi++;showQ()}
+document.addEventListener('keydown',function(e){
+ if(qi>=list.length)return;
+ if(e.key>='1'&&e.key<='4'){if(!qdone)pickQ(+e.key);else nextQ()}
+ else if(e.key==='Enter'&&qdone)nextQ();
+});
+showQ();
+</script>
+</body></html>
